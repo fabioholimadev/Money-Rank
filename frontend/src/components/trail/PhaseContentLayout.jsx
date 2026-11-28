@@ -50,7 +50,7 @@ function MaterialMetadata({ material }) {
       {metadata.map((item) => (
         <span
           key={item}
-          className="rounded-full border border-[#536670] bg-[#131f24]/70 px-3 py-1 text-[11px] font-bold text-[#a5b7c2]"
+          className="rounded-full border border-(--mr-border-strong) bg-(--mr-canvas)/70 px-3 py-1 text-[11px] font-bold text-(--mr-text-muted)"
         >
           {item}
         </span>
@@ -69,7 +69,7 @@ function SourceLink({ material }) {
       href={material.sourceUrl}
       target="_blank"
       rel="noreferrer"
-      className="mt-4 inline-flex items-center gap-2 text-xs font-semibold text-[#a5b7c2] transition-colors hover:text-[#49c0f8]"
+      className="mt-4 inline-flex items-center gap-2 text-xs font-semibold text-(--mr-text-muted) transition-colors hover:text-(--mr-info-ink)"
     >
       <Launch sx={{ fontSize: 15 }} aria-hidden="true" />
       Fonte: {material.sourceLabel || 'abrir material original'}
@@ -81,11 +81,11 @@ function VideoPanel({ material }) {
   return (
     <div>
       <header className="mb-5">
-        <h2 className="text-lg font-black text-white sm:text-xl">
+        <h2 className="text-lg font-black text-(--mr-text) sm:text-xl">
           {material.title}
         </h2>
         {material.description && (
-          <p className="mt-2 text-sm leading-relaxed text-[#a5b7c2]">
+          <p className="mt-2 text-sm leading-relaxed text-(--mr-text-muted)">
             {material.description}
           </p>
         )}
@@ -94,7 +94,7 @@ function VideoPanel({ material }) {
       <MaterialMetadata material={material} />
 
       {material.embedUrl ? (
-        <div className="relative aspect-video overflow-hidden rounded-2xl border border-[#37464f] bg-black">
+        <div className="relative aspect-video overflow-hidden rounded-2xl border border-(--mr-border) bg-black">
           <iframe
             src={material.embedUrl}
             title={material.title}
@@ -124,7 +124,7 @@ function ExternalMaterialButton({ material, label }) {
       href={url}
       target="_blank"
       rel="noreferrer"
-      className="inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-[#58cc02] px-5 py-3 text-sm font-black text-[#131f24] transition-all hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#49c0f8]"
+      className="inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-(--mr-accent) px-5 py-3 text-sm font-black text-(--mr-on-accent) transition-all hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--mr-info)"
     >
       <DownloadOutlined sx={{ fontSize: 20 }} aria-hidden="true" />
       {label}
@@ -136,11 +136,11 @@ function SlidesPanel({ material }) {
   return (
     <div>
       <header className="mb-5">
-        <h2 className="text-lg font-black text-white sm:text-xl">
+        <h2 className="text-lg font-black text-(--mr-text) sm:text-xl">
           {material.title}
         </h2>
         {material.description && (
-          <p className="mt-2 text-sm leading-relaxed text-[#a5b7c2]">
+          <p className="mt-2 text-sm leading-relaxed text-(--mr-text-muted)">
             {material.description}
           </p>
         )}
@@ -149,7 +149,7 @@ function SlidesPanel({ material }) {
       <MaterialMetadata material={material} />
 
       {material.embedUrl ? (
-        <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-[#37464f] bg-black md:aspect-video">
+        <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-(--mr-border) bg-black md:aspect-video">
           <iframe
             src={material.embedUrl}
             title={material.title}
@@ -170,11 +170,11 @@ function SummaryPanel({ material }) {
   return (
     <div>
       <header className="mb-5">
-        <h2 className="text-lg font-black text-white sm:text-xl">
+        <h2 className="text-lg font-black text-(--mr-text) sm:text-xl">
           {material.title}
         </h2>
         {material.description && (
-          <p className="mt-2 text-sm leading-relaxed text-[#a5b7c2]">
+          <p className="mt-2 text-sm leading-relaxed text-(--mr-text-muted)">
             {material.description}
           </p>
         )}
@@ -187,13 +187,13 @@ function SummaryPanel({ material }) {
           {material.sections.map((section, index) => (
             <article
               key={section.title}
-              className="rounded-2xl border border-[#37464f] bg-[#131f24]/70 p-5"
+              className="rounded-2xl border border-(--mr-border) bg-(--mr-canvas)/70 p-5"
             >
-              <div className="mb-3 flex h-9 w-9 items-center justify-center rounded-xl bg-[#58cc02]/15 text-sm font-black text-[#49c0f8]">
+              <div className="mb-3 flex h-9 w-9 items-center justify-center rounded-xl bg-(--mr-accent)/15 text-sm font-black text-(--mr-info-ink)">
                 {index + 1}
               </div>
-              <h3 className="mb-2 font-black text-white">{section.title}</h3>
-              <p className="text-sm leading-relaxed text-[#a5b7c2]">
+              <h3 className="mb-2 font-black text-(--mr-text)">{section.title}</h3>
+              <p className="text-sm leading-relaxed text-(--mr-text-muted)">
                 {section.description}
               </p>
             </article>
@@ -217,18 +217,18 @@ function SummaryPanel({ material }) {
 
 function PendingMaterialPanel({ material, label }) {
   return (
-    <div className="flex min-h-64 flex-col items-center justify-center rounded-2xl border border-dashed border-[#536670] bg-[#131f24]/40 px-6 py-10 text-center">
-      <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#1f2d33] text-[#a5b7c2]">
+    <div className="flex min-h-64 flex-col items-center justify-center rounded-2xl border border-dashed border-(--mr-border-strong) bg-(--mr-canvas)/40 px-6 py-10 text-center">
+      <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-(--mr-surface) text-(--mr-text-muted)">
         <ArticleOutlined sx={{ fontSize: 28 }} aria-hidden="true" />
       </div>
-      <p className="text-xs font-black uppercase tracking-[0.18em] text-[#49c0f8]">
+      <p className="text-xs font-black uppercase tracking-[0.18em] text-(--mr-info-ink)">
         Espaço reservado: {label}
       </p>
-      <h2 className="mt-3 text-xl font-black text-white">{material.title}</h2>
-      <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#a5b7c2]">
+      <h2 className="mt-3 text-xl font-black text-(--mr-text)">{material.title}</h2>
+      <p className="mt-3 max-w-xl text-sm leading-relaxed text-(--mr-text-muted)">
         {material.description}
       </p>
-      <p className="mt-5 rounded-full border border-[#536670] px-4 py-2 text-xs font-bold text-[#78909c]">
+      <p className="mt-5 rounded-full border border-(--mr-border-strong) px-4 py-2 text-xs font-bold text-(--mr-text-subtle)">
         Materiais ainda não publicados não bloqueiam a conclusão da fase.
       </p>
     </div>
@@ -358,24 +358,24 @@ export default function PhaseContentLayout({ content: fallbackContent }) {
 
   return (
     <TrailPageShell>
-      <div className="w-full min-w-0 overflow-x-hidden py-2 text-white md:py-4">
+      <div className="w-full min-w-0 overflow-x-hidden py-2 text-(--mr-text) md:py-4">
         <button
           type="button"
           onClick={() => navigate('/trilha')}
-          className="mb-7 inline-flex items-center gap-2 rounded-lg text-sm font-bold text-[#a5b7c2] transition-colors hover:text-[#49c0f8] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#49c0f8]"
+          className="mb-7 inline-flex items-center gap-2 rounded-lg text-sm font-bold text-(--mr-text-muted) transition-colors hover:text-(--mr-info-ink) focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--mr-info)"
         >
           <ArrowBack sx={{ fontSize: 19 }} aria-hidden="true" />
           Voltar ao mapa
         </button>
 
         <header className="mb-7">
-          <p className="mb-2 text-xs font-black uppercase tracking-[0.22em] text-[#49c0f8]">
+          <p className="mb-2 text-xs font-black uppercase tracking-[0.22em] text-(--mr-info-ink)">
             Saúde &amp; Consumo · {content.stepLabel}
           </p>
-          <h1 className="bg-gradient-to-r from-[#58cc02] via-[#49c0f8] to-[#58cc02] bg-clip-text text-3xl font-black tracking-tight text-transparent sm:text-4xl md:text-5xl">
+          <h1 className="bg-gradient-to-r from-(--mr-accent) via-(--mr-info) to-(--mr-accent) bg-clip-text text-3xl font-black tracking-tight text-transparent sm:text-4xl md:text-5xl">
             {content.title}
           </h1>
-          <p className="mt-4 max-w-3xl text-sm leading-relaxed text-[#a5b7c2] sm:text-base">
+          <p className="mt-4 max-w-3xl text-sm leading-relaxed text-(--mr-text-muted) sm:text-base">
             {content.description}
           </p>
         </header>
@@ -384,7 +384,7 @@ export default function PhaseContentLayout({ content: fallbackContent }) {
           <div
             role="tablist"
             aria-label={`Conteúdos de ${content.title}`}
-            className="mb-6 grid grid-cols-3 gap-2 rounded-2xl border border-[#37464f] bg-[#17262c] p-2"
+            className="mb-6 grid grid-cols-3 gap-2 rounded-2xl border border-(--mr-border) bg-(--mr-surface-muted) p-2"
           >
             {tabs.map((slot) => {
               const selected = activeTab === slot.id;
@@ -401,10 +401,10 @@ export default function PhaseContentLayout({ content: fallbackContent }) {
                   aria-selected={selected}
                   aria-controls={`${content.id}-${slot.id}-panel`}
                   onClick={() => selectTab(slot)}
-                  className={`relative flex min-h-14 items-center justify-center gap-2 rounded-xl px-2 py-2.5 text-xs font-black transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#49c0f8] sm:px-3 sm:text-sm ${
+                  className={`relative flex min-h-14 items-center justify-center gap-2 rounded-xl px-2 py-2.5 text-xs font-black transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--mr-info) sm:px-3 sm:text-sm ${
                     selected
-                      ? 'bg-[#58cc02] text-[#131f24] shadow-lg shadow-[#58cc02]/20'
-                      : 'text-[#a5b7c2] hover:bg-[#1f2d33] hover:text-white'
+                      ? 'bg-(--mr-accent) text-(--mr-on-accent) shadow-lg shadow-(--mr-accent)/20'
+                      : 'text-(--mr-text-muted) hover:bg-(--mr-surface) hover:text-(--mr-text)'
                   }`}
                 >
                   <Icon sx={{ fontSize: 19 }} aria-hidden="true" />
@@ -433,32 +433,32 @@ export default function PhaseContentLayout({ content: fallbackContent }) {
               ? `${content.id}-${activeSlot.id}-tab`
               : undefined
           }
-          className="mb-7 rounded-3xl border border-[#37464f] bg-[#17262c] p-3 shadow-2xl shadow-black/20 sm:p-6"
+          className="mb-7 rounded-3xl border border-(--mr-border) bg-(--mr-surface-muted) p-3 shadow-2xl shadow-black/20 sm:p-6"
         >
           <MaterialPanel slot={activeSlot} />
         </section>
 
-        <section className="rounded-3xl border border-[#49c0f8]/20 bg-[#17262c]/80 p-5 sm:p-7">
+        <section className="rounded-3xl border border-(--mr-info)/20 bg-(--mr-surface-muted)/80 p-5 sm:p-7">
           <div className="mb-5 flex items-start gap-3">
             <CheckCircle
               sx={{ fontSize: 25 }}
               className={
                 completionRequirementsMet
                   ? 'text-emerald-400'
-                  : 'text-[#78909c]'
+                  : 'text-(--mr-text-subtle)'
               }
               aria-hidden="true"
             />
             <div>
-              <h2 className="font-black text-white">
+              <h2 className="font-black text-(--mr-text)">
                 {content.introduction
                   ? 'Pronto para começar?'
                   : 'Conclua o conteúdo antes da atividade'}
               </h2>
-              <p className="mt-1 text-xs leading-relaxed text-[#a5b7c2] sm:text-sm">
+              <p className="mt-1 text-xs leading-relaxed text-(--mr-text-muted) sm:text-sm">
                 {completionMessage}
               </p>
-              <p className="mt-2 text-xs font-bold text-[#49c0f8]">
+              <p className="mt-2 text-xs font-bold text-(--mr-info-ink)">
                 {contentAlreadyCompleted
                   ? 'Revisão do conteúdo: 0 CapiCoins'
                   : 'Primeira conclusão: 20 CapiCoins-base + streak'}
@@ -469,8 +469,8 @@ export default function PhaseContentLayout({ content: fallbackContent }) {
           <label
             className={`mb-5 flex items-start gap-3 rounded-2xl border p-4 text-sm transition-colors ${
               completionRequirementsMet
-                ? 'cursor-pointer border-[#536670] bg-[#131f24]/60 text-[#f1f7fb]'
-                : 'cursor-not-allowed border-[#37464f] bg-[#131f24]/30 text-[#78909c]'
+                ? 'cursor-pointer border-(--mr-border-strong) bg-(--mr-canvas)/60 text-(--mr-text)'
+                : 'cursor-not-allowed border-(--mr-border) bg-(--mr-canvas)/30 text-(--mr-text-subtle)'
             }`}
           >
             <input
@@ -478,7 +478,7 @@ export default function PhaseContentLayout({ content: fallbackContent }) {
               checked={confirmed}
               disabled={!completionRequirementsMet}
               onChange={(event) => setConfirmed(event.target.checked)}
-              className="mt-0.5 h-4 w-4 accent-[#58cc02]"
+              className="mt-0.5 h-4 w-4 accent-(--mr-accent)"
             />
             <span>{completionLabel}</span>
           </label>
@@ -487,7 +487,7 @@ export default function PhaseContentLayout({ content: fallbackContent }) {
             type="button"
             disabled={!canContinue}
             onClick={saveAndContinue}
-            className="flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#58cc02] to-[#49c0f8] px-5 py-3 text-sm font-black text-[#131f24] shadow-lg shadow-[#58cc02]/15 transition-all hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#49c0f8] disabled:cursor-not-allowed disabled:grayscale disabled:opacity-40 sm:text-base"
+            className="flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-(--mr-accent) to-(--mr-info) px-5 py-3 text-sm font-black text-(--mr-on-accent) shadow-lg shadow-(--mr-accent)/15 transition-all hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--mr-info) disabled:cursor-not-allowed disabled:grayscale disabled:opacity-40 sm:text-base"
           >
             {isSaving ? 'Salvando progresso...' : content.continueLabel}
             <ArrowForward sx={{ fontSize: 20 }} aria-hidden="true" />

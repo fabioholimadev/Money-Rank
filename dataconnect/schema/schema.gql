@@ -70,6 +70,14 @@ enum TestRunAuditAction {
   CLEANED
 }
 
+# Separa a linha do tempo competitiva das turmas regulares das oficinas.
+# Períodos REGULAR não podem se sobrepor e só um fica ACTIVE por vez;
+# períodos WORKSHOP pertencem a uma oficina e podem coexistir entre escolas.
+enum CompetitionPeriodScope {
+  REGULAR
+  WORKSHOP
+}
+
 enum WorkshopStatus {
   DRAFT
   ACTIVE
@@ -125,6 +133,49 @@ enum PedagogicalReviewStatus {
   FULLY_APPROVED
 }
 
+# Escola atendida pela plataforma. Professores e alunos se vinculam por
+# school_id; a escola nunca é apagada, apenas desativada, para preservar o
+# histórico de oficinas e rankings.
+type School
+  @table(
+    name: "schools"
+    singular: "school"
+    plural: "schools"
+  ) {
+  name: String! @col(dataType: "varchar(120)") @unique
+  city: String @col(dataType: "varchar(80)")
+  state: String @col(dataType: "varchar(2)")
+  active: Boolean! @default(value: true) @index
+  createdByUid: String
+    @col(name: "created_by_uid", dataType: "varchar(128)")
+  createdAt: Timestamp!
+    @col(name: "created_at")
+    @default(expr: "request.time")
+  updatedAt: Timestamp!
+    @col(name: "updated_at")
+    @default(expr: "request.time")
+}
+
+# Convite de professor feito pelo administrador. Permite cadastrar o e-mail
+# antes do primeiro login; o papel TEACHER e a escola são aplicados quando a
+# pessoa completa o perfil.
+type SchoolStaffInvite
+  @table(
+    name: "school_staff_invites"
+    singular: "schoolStaffInvite"
+    plural: "schoolStaffInvites"
+  ) {
+  email: String! @col(dataType: "varchar(320)") @unique
+  school: School! @ref(fields: "schoolId", references: "id")
+  schoolId: UUID! @col(name: "school_id")
+  invitedByUid: String!
+    @col(name: "invited_by_uid", dataType: "varchar(128)")
+  acceptedAt: Timestamp @col(name: "accepted_at")
+  createdAt: Timestamp!
+    @col(name: "created_at")
+    @default(expr: "request.time")
+}
+
 # O uid do Firebase Auth é a chave primária. Isso elimina a necessidade de
 # manter um segundo identificador e permite filtros seguros com auth.uid.
 type User
@@ -142,6 +193,12 @@ type User
     @col(name: "preferred_name", dataType: "varchar(40)")
   classGroup: StudentClass @col(name: "class_group") @index
   role: UserRole! @default(value: STUDENT) @index
+  # Administração da plataforma é um sinalizador independente do papel, para
+  # que um professor também possa administrar escolas sem perder o painel.
+  isAdmin: Boolean! @col(name: "is_admin") @default(value: false)
+  # Escola à qual professor ou aluno pertence. Nulo enquanto não houver vínculo.
+  school: School @ref(fields: "schoolId", references: "id")
+  schoolId: UUID @col(name: "school_id") @index
   avatarId: ProfessionalAvatar @col(name: "avatar_id")
   avatarUrl: String @col(name: "avatar_url", dataType: "varchar(2048)")
   profileCompleted: Boolean!
@@ -489,6 +546,7 @@ type CompetitionPeriod
     @col(name: "time_zone", dataType: "varchar(64)")
     @default(value: "America/Fortaleza")
   schedule: Any
+  scope: CompetitionPeriodScope! @default(value: REGULAR) @index
   status: CompetitionPeriodStatus! @default(value: DRAFT)
   # Sentinela anulável: somente ACTIVE usa este valor. A unicidade impede
   # duas ativações concorrentes sem limitar rascunhos ou períodos históricos.
@@ -524,6 +582,9 @@ type WorkshopEvent
   competitionPeriod: CompetitionPeriod!
     @ref(fields: "competitionPeriodId", references: "id")
   competitionPeriodId: UUID! @col(name: "competition_period_id")
+  # Escola herdada do professor que criou a oficina.
+  school: School @ref(fields: "schoolId", references: "id")
+  schoolId: UUID @col(name: "school_id") @index
   createdBy: User! @ref(fields: "createdByUid", references: "uid")
   createdByUid: String!
     @col(name: "created_by_uid", dataType: "varchar(128)")

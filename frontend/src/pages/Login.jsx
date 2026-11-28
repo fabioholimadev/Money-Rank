@@ -41,7 +41,7 @@ export default function Login() {
     getHomePathForProfile(aluno),
   );
 
-  if (loading) return <main className="min-h-screen bg-[#131f24]"><LoadingState label="Verificando sua conta..." /></main>;
+  if (loading) return <main className="min-h-screen bg-(--mr-canvas)"><LoadingState label="Verificando sua conta..." /></main>;
   if (user) return <Navigate to={destination} replace />;
 
   const handleGoogleLogin = async () => {
@@ -58,20 +58,20 @@ export default function Login() {
   };
 
   return (
-    <main className="min-h-screen bg-[#131f24] p-4 sm:p-7">
-      <div className="mx-auto grid min-h-[calc(100vh-2rem)] max-w-6xl overflow-hidden rounded-[1.5rem] border-2 border-[#37464f] bg-[#17262c] lg:grid-cols-[1.08fr_0.92fr] sm:min-h-[calc(100vh-3.5rem)]">
-        <section className="relative hidden overflow-hidden border-r-2 border-[#37464f] bg-[#1f2d33] p-10 lg:flex lg:flex-col lg:justify-between">
-          <div className="absolute -bottom-24 -left-16 h-96 w-96 rounded-full bg-[#58cc02]/10 blur-3xl" aria-hidden="true" />
-          <Link to="/" className="relative flex items-center gap-3 text-xl font-black text-white">
+    <main className="min-h-screen bg-(--mr-canvas) p-4 sm:p-7">
+      <div className="mx-auto grid min-h-[calc(100vh-2rem)] max-w-6xl overflow-hidden rounded-[1.5rem] border-2 border-(--mr-border) bg-(--mr-surface-muted) lg:grid-cols-[1.08fr_0.92fr] sm:min-h-[calc(100vh-3.5rem)]">
+        <section className="relative hidden overflow-hidden border-r-2 border-(--mr-border) bg-(--mr-surface) p-10 lg:flex lg:flex-col lg:justify-between">
+          <div className="absolute -bottom-24 -left-16 h-96 w-96 rounded-full bg-(--mr-accent)/10 blur-3xl" aria-hidden="true" />
+          <Link to="/" className="relative flex items-center gap-3 text-xl font-black text-(--mr-text)">
             <BrandIdentity />
           </Link>
 
           <div className="relative grid grid-cols-[180px_1fr] items-center gap-8">
-            <img src="/avatars/capi-cientista.jpg" alt="Capi Cientista da Money Rank" className="aspect-square w-full rounded-[2rem] border-4 border-[#58cc02] object-cover shadow-[0_8px_0_#46a302]" />
+            <img src="/avatars/capi-cientista.jpg" alt="Capi Cientista da Money Rank" className="aspect-square w-full rounded-[2rem] border-4 border-(--mr-accent) object-cover shadow-[0_8px_0_var(--mr-accent-pressed)]" />
             <div>
               <p className="mr-eyebrow">Sua jornada começa aqui</p>
-              <h1 className="mt-2 text-4xl font-black leading-tight text-white">Aprenda tomando decisões.</h1>
-              <p className="mt-4 font-semibold leading-7 text-[#a5b7c2]">Trilhas curtas, desafios práticos e progresso visível para entender finanças e cidadania fiscal.</p>
+              <h1 className="mt-2 text-4xl font-black leading-tight text-(--mr-text)">Aprenda tomando decisões.</h1>
+              <p className="mt-4 font-semibold leading-7 text-(--mr-text-muted)">Trilhas curtas, desafios práticos e progresso visível para entender finanças e cidadania fiscal.</p>
             </div>
           </div>
 
@@ -81,9 +81,9 @@ export default function Login() {
               [CheckCircleRounded, 'Desafios'],
               [EmojiEventsRounded, 'Progresso'],
             ].map(([Icon, label]) => (
-              <div key={label} className="rounded-2xl border-2 border-[#37464f] bg-[#17262c] p-4 text-center">
-                <Icon className="text-[#58cc02]" />
-                <p className="mt-2 text-xs font-black uppercase tracking-wide text-white">{label}</p>
+              <div key={label} className="rounded-2xl border-2 border-(--mr-border) bg-(--mr-surface-muted) p-4 text-center">
+                <Icon className="text-(--mr-accent-ink)" />
+                <p className="mt-2 text-xs font-black uppercase tracking-wide text-(--mr-text)">{label}</p>
               </div>
             ))}
           </div>
@@ -95,18 +95,18 @@ export default function Login() {
               <BrandIdentity />
             </div>
             <p className="mr-eyebrow">Bem-vindo de volta</p>
-            <h1 className="mt-2 text-3xl font-black tracking-tight text-white sm:text-4xl">Continue sua evolução</h1>
-            <p className="mt-3 text-sm font-semibold leading-6 text-[#a5b7c2]">Entre com sua conta Google institucional para acessar sua trilha ou acompanhar sua turma.</p>
+            <h1 className="mt-2 text-3xl font-black tracking-tight text-(--mr-text) sm:text-4xl">Continue sua evolução</h1>
+            <p className="mt-3 text-sm font-semibold leading-6 text-(--mr-text-muted)">Entre com sua conta Google institucional para acessar sua trilha ou acompanhar sua turma.</p>
 
-            {errorMessage && <div className="mt-6 rounded-2xl border-2 border-[#ff4b4b] bg-[#ff4b4b]/10 p-4 text-sm font-bold text-[#ffb4b4]" role="alert">{errorMessage}</div>}
+            {errorMessage && <div className="mt-6 rounded-2xl border-2 border-(--mr-danger) bg-(--mr-danger)/10 p-4 text-sm font-bold text-(--mr-danger-ink)" role="alert">{errorMessage}</div>}
 
-            <button type="button" disabled={isSubmitting} onClick={handleGoogleLogin} className="mt-8 flex min-h-14 w-full items-center justify-center gap-3 rounded-2xl border-2 border-[#37464f] bg-white px-5 font-black text-[#17262c] shadow-[0_5px_0_#9daeb6] transition active:translate-y-1 active:shadow-[0_1px_0_#9daeb6] disabled:cursor-not-allowed disabled:opacity-60">
-              {isSubmitting ? <span className="h-5 w-5 animate-spin rounded-full border-2 border-[#a5b7c2] border-t-[#17262c]" /> : <GoogleIcon />}
+            <button type="button" disabled={isSubmitting} onClick={handleGoogleLogin} className="mt-8 flex min-h-14 w-full items-center justify-center gap-3 rounded-2xl border-2 border-(--mr-border) bg-white px-5 font-black text-[#1d1a14] shadow-[0_5px_0_var(--mr-text-muted)] transition active:translate-y-1 active:shadow-[0_1px_0_var(--mr-text-muted)] disabled:cursor-not-allowed disabled:opacity-60">
+              {isSubmitting ? <span className="h-5 w-5 animate-spin rounded-full border-2 border-(--mr-text-muted) border-t-[#1d1a14]" /> : <GoogleIcon />}
               {isSubmitting ? 'Conectando...' : 'Continuar com o Google'}
             </button>
 
-            <p className="mt-5 text-center text-xs font-semibold text-[#78909b]">Sua senha do Google nunca é recebida ou armazenada pela Money Rank.</p>
-            <Link to="/" className="mt-8 flex items-center justify-center gap-2 text-sm font-black text-[#49c0f8]">
+            <p className="mt-5 text-center text-xs font-semibold text-(--mr-text-subtle)">Sua senha do Google nunca é recebida ou armazenada pela Money Rank.</p>
+            <Link to="/" className="mt-8 flex items-center justify-center gap-2 text-sm font-black text-(--mr-info-ink)">
               <ArrowBackRounded sx={{ fontSize: 18 }} /> Voltar para o início
             </Link>
           </div>

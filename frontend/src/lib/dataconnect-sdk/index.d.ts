@@ -112,6 +112,14 @@ export enum UserRole {
 
 
 
+export interface AcceptPendingStaffInviteData {
+  affectedRows?: number | null;
+}
+
+export interface AcceptPendingStaffInviteVariables {
+  uid: string;
+}
+
 export interface ActivateTeacherTestRunData {
   affectedRows?: number | null;
 }
@@ -137,6 +145,66 @@ export interface ActivitySession_Key {
   __typename?: 'ActivitySession_Key';
 }
 
+export interface AdminAssignTeacherData {
+  affectedRows?: number | null;
+}
+
+export interface AdminAssignTeacherVariables {
+  inviteId: UUIDString;
+  email: string;
+  schoolId: UUIDString;
+  actorUid: string;
+}
+
+export interface AdminCreateSchoolData {
+  createdSchool?: unknown | null;
+}
+
+export interface AdminCreateSchoolVariables {
+  schoolId: UUIDString;
+  name: string;
+  city?: string | null;
+  state?: string | null;
+  actorUid: string;
+}
+
+export interface AdminDeleteStaffInviteData {
+  affectedRows?: number | null;
+}
+
+export interface AdminDeleteStaffInviteVariables {
+  inviteId: UUIDString;
+}
+
+export interface AdminRevokeTeacherData {
+  affectedRows?: number | null;
+}
+
+export interface AdminRevokeTeacherVariables {
+  uid: string;
+}
+
+export interface AdminSetUserSchoolData {
+  updatedUser?: unknown | null;
+}
+
+export interface AdminSetUserSchoolVariables {
+  uid: string;
+  schoolId?: UUIDString | null;
+}
+
+export interface AdminUpdateSchoolData {
+  updatedSchool?: unknown | null;
+}
+
+export interface AdminUpdateSchoolVariables {
+  schoolId: UUIDString;
+  name: string;
+  city?: string | null;
+  state?: string | null;
+  active: boolean;
+}
+
 export interface ApplyCapiCoinTransactionData {
   user_update?: User_Key | null;
   capiCoinTransaction_insert: CapiCoinTransaction_Key;
@@ -148,6 +216,14 @@ export interface ApplyCapiCoinTransactionVariables {
   transactionType: CapiCoinTransactionType;
   reason: string;
   sourceId?: string | null;
+}
+
+export interface AssignStudentSchoolFromWorkshopData {
+  affectedRows?: number | null;
+}
+
+export interface AssignStudentSchoolFromWorkshopVariables {
+  uid: string;
 }
 
 export interface AuditFreshStartStateData {
@@ -358,6 +434,19 @@ export interface CreateTestActivitySessionVariables {
   expiresAt: TimestampString;
 }
 
+export interface CreateWorkshopCompetitionPeriodData {
+  createdPeriod?: unknown | null;
+}
+
+export interface CreateWorkshopCompetitionPeriodVariables {
+  periodId: UUIDString;
+  name: string;
+  startsAt: TimestampString;
+  endsAt: TimestampString;
+  status: CompetitionPeriodStatus;
+  actorUid: string;
+}
+
 export interface CreateWorkshopEventData {
   affectedRows?: number | null;
 }
@@ -461,6 +550,13 @@ export interface GetActivityDefinitionVersionForEditorialData {
 
 export interface GetActivityDefinitionVersionForEditorialVariables {
   versionId: UUIDString;
+}
+
+export interface GetAdminOverviewData {
+  schools?: unknown[] | null;
+  users?: unknown[] | null;
+  invites?: unknown[] | null;
+  workshops?: unknown[] | null;
 }
 
 export interface GetAuthoritativeActivityResultData {
@@ -660,6 +756,14 @@ export interface GetMyProfileData {
     preferredName: string;
     classGroup?: StudentClass | null;
     role: UserRole;
+    isAdmin: boolean;
+    schoolId?: UUIDString | null;
+    school?: {
+      id: UUIDString;
+      name: string;
+      city?: string | null;
+      state?: string | null;
+    } & School_Key;
     avatarId?: ProfessionalAvatar | null;
     avatarUrl?: string | null;
     profileCompleted: boolean;
@@ -744,6 +848,14 @@ export interface GetPublishedLearningModuleForStudentVariables {
   moduleKey: string;
 }
 
+export interface GetStaffInviteStatusData {
+  invite?: unknown[] | null;
+}
+
+export interface GetStaffInviteStatusVariables {
+  email: string;
+}
+
 export interface GetTeacherDashboardData {
   summary?: unknown | null;
   classMetrics?: unknown[] | null;
@@ -762,6 +874,14 @@ export interface GetTeacherTestRunData {
 
 export interface GetTeacherTestRunVariables {
   actorUid: string;
+}
+
+export interface GetUserAccessData {
+  access?: unknown[] | null;
+}
+
+export interface GetUserAccessVariables {
+  uid: string;
 }
 
 export interface GetWorkshopRankingsData {
@@ -1185,6 +1305,16 @@ export interface ReviewResearchEditorialVariables {
   actorUid: string;
 }
 
+export interface SchoolStaffInvite_Key {
+  id: UUIDString;
+  __typename?: 'SchoolStaffInvite_Key';
+}
+
+export interface School_Key {
+  id: UUIDString;
+  __typename?: 'School_Key';
+}
+
 export interface SeedLoadTestStudentsData {
   affectedRows?: number | null;
 }
@@ -1205,6 +1335,15 @@ export interface SetTeacherCompetitionPeriodStatusVariables {
   periodId: UUIDString;
   status: CompetitionPeriodStatus;
   actorUid: string;
+}
+
+export interface SetUserAdminFlagData {
+  affectedRows?: number | null;
+}
+
+export interface SetUserAdminFlagVariables {
+  uid: string;
+  isAdmin: boolean;
 }
 
 export interface SetUserRoleByEmailData {
@@ -2066,6 +2205,126 @@ export const recordWorkshopActivityAttemptRef: RecordWorkshopActivityAttemptRef;
 export function recordWorkshopActivityAttempt(vars: RecordWorkshopActivityAttemptVariables): MutationPromise<RecordWorkshopActivityAttemptData, RecordWorkshopActivityAttemptVariables>;
 export function recordWorkshopActivityAttempt(dc: DataConnect, vars: RecordWorkshopActivityAttemptVariables): MutationPromise<RecordWorkshopActivityAttemptData, RecordWorkshopActivityAttemptVariables>;
 
+interface CreateWorkshopCompetitionPeriodRef {
+  /* Allow users to create refs without passing in DataConnect */
+  (vars: CreateWorkshopCompetitionPeriodVariables): MutationRef<CreateWorkshopCompetitionPeriodData, CreateWorkshopCompetitionPeriodVariables>;
+  /* Allow users to pass in custom DataConnect instances */
+  (dc: DataConnect, vars: CreateWorkshopCompetitionPeriodVariables): MutationRef<CreateWorkshopCompetitionPeriodData, CreateWorkshopCompetitionPeriodVariables>;
+  operationName: string;
+}
+export const createWorkshopCompetitionPeriodRef: CreateWorkshopCompetitionPeriodRef;
+
+export function createWorkshopCompetitionPeriod(vars: CreateWorkshopCompetitionPeriodVariables): MutationPromise<CreateWorkshopCompetitionPeriodData, CreateWorkshopCompetitionPeriodVariables>;
+export function createWorkshopCompetitionPeriod(dc: DataConnect, vars: CreateWorkshopCompetitionPeriodVariables): MutationPromise<CreateWorkshopCompetitionPeriodData, CreateWorkshopCompetitionPeriodVariables>;
+
+interface SetUserAdminFlagRef {
+  /* Allow users to create refs without passing in DataConnect */
+  (vars: SetUserAdminFlagVariables): MutationRef<SetUserAdminFlagData, SetUserAdminFlagVariables>;
+  /* Allow users to pass in custom DataConnect instances */
+  (dc: DataConnect, vars: SetUserAdminFlagVariables): MutationRef<SetUserAdminFlagData, SetUserAdminFlagVariables>;
+  operationName: string;
+}
+export const setUserAdminFlagRef: SetUserAdminFlagRef;
+
+export function setUserAdminFlag(vars: SetUserAdminFlagVariables): MutationPromise<SetUserAdminFlagData, SetUserAdminFlagVariables>;
+export function setUserAdminFlag(dc: DataConnect, vars: SetUserAdminFlagVariables): MutationPromise<SetUserAdminFlagData, SetUserAdminFlagVariables>;
+
+interface AcceptPendingStaffInviteRef {
+  /* Allow users to create refs without passing in DataConnect */
+  (vars: AcceptPendingStaffInviteVariables): MutationRef<AcceptPendingStaffInviteData, AcceptPendingStaffInviteVariables>;
+  /* Allow users to pass in custom DataConnect instances */
+  (dc: DataConnect, vars: AcceptPendingStaffInviteVariables): MutationRef<AcceptPendingStaffInviteData, AcceptPendingStaffInviteVariables>;
+  operationName: string;
+}
+export const acceptPendingStaffInviteRef: AcceptPendingStaffInviteRef;
+
+export function acceptPendingStaffInvite(vars: AcceptPendingStaffInviteVariables): MutationPromise<AcceptPendingStaffInviteData, AcceptPendingStaffInviteVariables>;
+export function acceptPendingStaffInvite(dc: DataConnect, vars: AcceptPendingStaffInviteVariables): MutationPromise<AcceptPendingStaffInviteData, AcceptPendingStaffInviteVariables>;
+
+interface AdminCreateSchoolRef {
+  /* Allow users to create refs without passing in DataConnect */
+  (vars: AdminCreateSchoolVariables): MutationRef<AdminCreateSchoolData, AdminCreateSchoolVariables>;
+  /* Allow users to pass in custom DataConnect instances */
+  (dc: DataConnect, vars: AdminCreateSchoolVariables): MutationRef<AdminCreateSchoolData, AdminCreateSchoolVariables>;
+  operationName: string;
+}
+export const adminCreateSchoolRef: AdminCreateSchoolRef;
+
+export function adminCreateSchool(vars: AdminCreateSchoolVariables): MutationPromise<AdminCreateSchoolData, AdminCreateSchoolVariables>;
+export function adminCreateSchool(dc: DataConnect, vars: AdminCreateSchoolVariables): MutationPromise<AdminCreateSchoolData, AdminCreateSchoolVariables>;
+
+interface AdminUpdateSchoolRef {
+  /* Allow users to create refs without passing in DataConnect */
+  (vars: AdminUpdateSchoolVariables): MutationRef<AdminUpdateSchoolData, AdminUpdateSchoolVariables>;
+  /* Allow users to pass in custom DataConnect instances */
+  (dc: DataConnect, vars: AdminUpdateSchoolVariables): MutationRef<AdminUpdateSchoolData, AdminUpdateSchoolVariables>;
+  operationName: string;
+}
+export const adminUpdateSchoolRef: AdminUpdateSchoolRef;
+
+export function adminUpdateSchool(vars: AdminUpdateSchoolVariables): MutationPromise<AdminUpdateSchoolData, AdminUpdateSchoolVariables>;
+export function adminUpdateSchool(dc: DataConnect, vars: AdminUpdateSchoolVariables): MutationPromise<AdminUpdateSchoolData, AdminUpdateSchoolVariables>;
+
+interface AdminAssignTeacherRef {
+  /* Allow users to create refs without passing in DataConnect */
+  (vars: AdminAssignTeacherVariables): MutationRef<AdminAssignTeacherData, AdminAssignTeacherVariables>;
+  /* Allow users to pass in custom DataConnect instances */
+  (dc: DataConnect, vars: AdminAssignTeacherVariables): MutationRef<AdminAssignTeacherData, AdminAssignTeacherVariables>;
+  operationName: string;
+}
+export const adminAssignTeacherRef: AdminAssignTeacherRef;
+
+export function adminAssignTeacher(vars: AdminAssignTeacherVariables): MutationPromise<AdminAssignTeacherData, AdminAssignTeacherVariables>;
+export function adminAssignTeacher(dc: DataConnect, vars: AdminAssignTeacherVariables): MutationPromise<AdminAssignTeacherData, AdminAssignTeacherVariables>;
+
+interface AdminRevokeTeacherRef {
+  /* Allow users to create refs without passing in DataConnect */
+  (vars: AdminRevokeTeacherVariables): MutationRef<AdminRevokeTeacherData, AdminRevokeTeacherVariables>;
+  /* Allow users to pass in custom DataConnect instances */
+  (dc: DataConnect, vars: AdminRevokeTeacherVariables): MutationRef<AdminRevokeTeacherData, AdminRevokeTeacherVariables>;
+  operationName: string;
+}
+export const adminRevokeTeacherRef: AdminRevokeTeacherRef;
+
+export function adminRevokeTeacher(vars: AdminRevokeTeacherVariables): MutationPromise<AdminRevokeTeacherData, AdminRevokeTeacherVariables>;
+export function adminRevokeTeacher(dc: DataConnect, vars: AdminRevokeTeacherVariables): MutationPromise<AdminRevokeTeacherData, AdminRevokeTeacherVariables>;
+
+interface AdminDeleteStaffInviteRef {
+  /* Allow users to create refs without passing in DataConnect */
+  (vars: AdminDeleteStaffInviteVariables): MutationRef<AdminDeleteStaffInviteData, AdminDeleteStaffInviteVariables>;
+  /* Allow users to pass in custom DataConnect instances */
+  (dc: DataConnect, vars: AdminDeleteStaffInviteVariables): MutationRef<AdminDeleteStaffInviteData, AdminDeleteStaffInviteVariables>;
+  operationName: string;
+}
+export const adminDeleteStaffInviteRef: AdminDeleteStaffInviteRef;
+
+export function adminDeleteStaffInvite(vars: AdminDeleteStaffInviteVariables): MutationPromise<AdminDeleteStaffInviteData, AdminDeleteStaffInviteVariables>;
+export function adminDeleteStaffInvite(dc: DataConnect, vars: AdminDeleteStaffInviteVariables): MutationPromise<AdminDeleteStaffInviteData, AdminDeleteStaffInviteVariables>;
+
+interface AdminSetUserSchoolRef {
+  /* Allow users to create refs without passing in DataConnect */
+  (vars: AdminSetUserSchoolVariables): MutationRef<AdminSetUserSchoolData, AdminSetUserSchoolVariables>;
+  /* Allow users to pass in custom DataConnect instances */
+  (dc: DataConnect, vars: AdminSetUserSchoolVariables): MutationRef<AdminSetUserSchoolData, AdminSetUserSchoolVariables>;
+  operationName: string;
+}
+export const adminSetUserSchoolRef: AdminSetUserSchoolRef;
+
+export function adminSetUserSchool(vars: AdminSetUserSchoolVariables): MutationPromise<AdminSetUserSchoolData, AdminSetUserSchoolVariables>;
+export function adminSetUserSchool(dc: DataConnect, vars: AdminSetUserSchoolVariables): MutationPromise<AdminSetUserSchoolData, AdminSetUserSchoolVariables>;
+
+interface AssignStudentSchoolFromWorkshopRef {
+  /* Allow users to create refs without passing in DataConnect */
+  (vars: AssignStudentSchoolFromWorkshopVariables): MutationRef<AssignStudentSchoolFromWorkshopData, AssignStudentSchoolFromWorkshopVariables>;
+  /* Allow users to pass in custom DataConnect instances */
+  (dc: DataConnect, vars: AssignStudentSchoolFromWorkshopVariables): MutationRef<AssignStudentSchoolFromWorkshopData, AssignStudentSchoolFromWorkshopVariables>;
+  operationName: string;
+}
+export const assignStudentSchoolFromWorkshopRef: AssignStudentSchoolFromWorkshopRef;
+
+export function assignStudentSchoolFromWorkshop(vars: AssignStudentSchoolFromWorkshopVariables): MutationPromise<AssignStudentSchoolFromWorkshopData, AssignStudentSchoolFromWorkshopVariables>;
+export function assignStudentSchoolFromWorkshop(dc: DataConnect, vars: AssignStudentSchoolFromWorkshopVariables): MutationPromise<AssignStudentSchoolFromWorkshopData, AssignStudentSchoolFromWorkshopVariables>;
+
 interface GetMyProfileRef {
   /* Allow users to create refs without passing in DataConnect */
   (): QueryRef<GetMyProfileData, undefined>;
@@ -2509,4 +2768,40 @@ export const getWorkshopTeacherDashboardRef: GetWorkshopTeacherDashboardRef;
 
 export function getWorkshopTeacherDashboard(vars: GetWorkshopTeacherDashboardVariables, options?: ExecuteQueryOptions): QueryPromise<GetWorkshopTeacherDashboardData, GetWorkshopTeacherDashboardVariables>;
 export function getWorkshopTeacherDashboard(dc: DataConnect, vars: GetWorkshopTeacherDashboardVariables, options?: ExecuteQueryOptions): QueryPromise<GetWorkshopTeacherDashboardData, GetWorkshopTeacherDashboardVariables>;
+
+interface GetUserAccessRef {
+  /* Allow users to create refs without passing in DataConnect */
+  (vars: GetUserAccessVariables): QueryRef<GetUserAccessData, GetUserAccessVariables>;
+  /* Allow users to pass in custom DataConnect instances */
+  (dc: DataConnect, vars: GetUserAccessVariables): QueryRef<GetUserAccessData, GetUserAccessVariables>;
+  operationName: string;
+}
+export const getUserAccessRef: GetUserAccessRef;
+
+export function getUserAccess(vars: GetUserAccessVariables, options?: ExecuteQueryOptions): QueryPromise<GetUserAccessData, GetUserAccessVariables>;
+export function getUserAccess(dc: DataConnect, vars: GetUserAccessVariables, options?: ExecuteQueryOptions): QueryPromise<GetUserAccessData, GetUserAccessVariables>;
+
+interface GetAdminOverviewRef {
+  /* Allow users to create refs without passing in DataConnect */
+  (): QueryRef<GetAdminOverviewData, undefined>;
+  /* Allow users to pass in custom DataConnect instances */
+  (dc: DataConnect): QueryRef<GetAdminOverviewData, undefined>;
+  operationName: string;
+}
+export const getAdminOverviewRef: GetAdminOverviewRef;
+
+export function getAdminOverview(options?: ExecuteQueryOptions): QueryPromise<GetAdminOverviewData, undefined>;
+export function getAdminOverview(dc: DataConnect, options?: ExecuteQueryOptions): QueryPromise<GetAdminOverviewData, undefined>;
+
+interface GetStaffInviteStatusRef {
+  /* Allow users to create refs without passing in DataConnect */
+  (vars: GetStaffInviteStatusVariables): QueryRef<GetStaffInviteStatusData, GetStaffInviteStatusVariables>;
+  /* Allow users to pass in custom DataConnect instances */
+  (dc: DataConnect, vars: GetStaffInviteStatusVariables): QueryRef<GetStaffInviteStatusData, GetStaffInviteStatusVariables>;
+  operationName: string;
+}
+export const getStaffInviteStatusRef: GetStaffInviteStatusRef;
+
+export function getStaffInviteStatus(vars: GetStaffInviteStatusVariables, options?: ExecuteQueryOptions): QueryPromise<GetStaffInviteStatusData, GetStaffInviteStatusVariables>;
+export function getStaffInviteStatus(dc: DataConnect, vars: GetStaffInviteStatusVariables, options?: ExecuteQueryOptions): QueryPromise<GetStaffInviteStatusData, GetStaffInviteStatusVariables>;
 

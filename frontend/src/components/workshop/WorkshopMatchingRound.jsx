@@ -2,7 +2,7 @@ import DeleteSweepRounded from '@mui/icons-material/DeleteSweepRounded';
 import LinkRounded from '@mui/icons-material/LinkRounded';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
-const PAIR_COLORS = ['#58cc02', '#49c0f8', '#ffc800', '#ff86d0'];
+const PAIR_COLORS = ['var(--mr-accent)', 'var(--mr-info)', 'var(--mr-warning)', '#ff86d0'];
 
 export default function WorkshopMatchingRound({ answers, disabled, items, onChange }) {
   const boardRef = useRef(null);
@@ -70,17 +70,17 @@ export default function WorkshopMatchingRound({ answers, disabled, items, onChan
   }
 
   return (
-    <section className="workshop-question-in rounded-3xl border border-[#37464f] bg-[#1f2d33] p-4 sm:p-7">
-      <div className="flex flex-col gap-3 border-b border-[#37464f] pb-5 sm:flex-row sm:items-center sm:justify-between">
+    <section className="workshop-question-in rounded-3xl border border-(--mr-border) bg-(--mr-surface) p-4 sm:p-7">
+      <div className="flex flex-col gap-3 border-b border-(--mr-border) pb-5 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <p className="text-xs font-black uppercase tracking-[0.2em] text-[#49c0f8]">Desafio de conexões</p>
-          <h2 className="mt-1 text-xl font-black text-white">Forme os quatro pares corretos</h2>
-          <p className="mt-2 max-w-2xl text-sm leading-6 text-[#a5b7c2]">
+          <p className="text-xs font-black uppercase tracking-[0.2em] text-(--mr-info-ink)">Desafio de conexões</p>
+          <h2 className="mt-1 text-xl font-black text-(--mr-text)">Forme os quatro pares corretos</h2>
+          <p className="mt-2 max-w-2xl text-sm leading-6 text-(--mr-text-muted)">
             Selecione um conceito à esquerda e depois sua explicação à direita. Cada cor e linha representa um par.
           </p>
         </div>
         <button
-          className="inline-flex min-h-10 shrink-0 items-center justify-center gap-2 rounded-xl border border-[#53666f] px-3 text-xs font-black text-[#d8e2e7] transition hover:border-[#ff9600] hover:text-[#ffd39a] disabled:opacity-40"
+          className="inline-flex min-h-10 shrink-0 items-center justify-center gap-2 rounded-xl border border-(--mr-border-strong) px-3 text-xs font-black text-(--mr-text-soft) transition hover:border-(--mr-orange) hover:text-(--mr-orange-ink) disabled:opacity-40"
           disabled={disabled || Object.keys(answers).length === 0}
           onClick={clearConnections}
           type="button"
@@ -109,9 +109,9 @@ export default function WorkshopMatchingRound({ answers, disabled, items, onChan
         </svg>
 
         <div className="grid grid-cols-[minmax(0,1fr)_32px_minmax(0,1fr)] gap-y-4 sm:grid-cols-[minmax(0,1fr)_minmax(72px,0.2fr)_minmax(0,1fr)]">
-          <p className="px-2 text-xs font-black uppercase tracking-widest text-[#78909b]">Conceitos</p>
+          <p className="px-2 text-xs font-black uppercase tracking-widest text-(--mr-text-subtle)">Conceitos</p>
           <span />
-          <p className="px-2 text-xs font-black uppercase tracking-widest text-[#78909b]">Explicações</p>
+          <p className="px-2 text-xs font-black uppercase tracking-widest text-(--mr-text-subtle)">Explicações</p>
 
           <div className="col-start-1 row-start-2 grid gap-4">
             {items.map((item, index) => {
@@ -121,19 +121,19 @@ export default function WorkshopMatchingRound({ answers, disabled, items, onChan
               return (
                 <button
                   aria-pressed={active}
-                  className={`relative z-20 min-h-24 rounded-2xl border-2 bg-[#17262c] p-3 text-left text-xs font-black leading-5 text-white shadow-[0_4px_0_#0c1519] transition hover:-translate-y-0.5 sm:p-4 sm:text-sm ${active ? 'scale-[1.02]' : ''}`}
+                  className={`relative z-20 min-h-24 rounded-2xl border-2 bg-(--mr-surface-muted) p-3 text-left text-xs font-black leading-5 text-(--mr-text) shadow-[0_4px_0_var(--mr-surface-sunken)] transition hover:-translate-y-0.5 sm:p-4 sm:text-sm ${active ? 'scale-[1.02]' : ''}`}
                   disabled={disabled}
                   key={item.itemId}
                   onClick={() => setSelectedItemId(item.itemId)}
                   ref={(node) => { leftRefs.current[index] = node; }}
-                  style={{ borderColor: active || connected ? color : '#53666f' }}
+                  style={{ borderColor: active || connected ? color : 'var(--mr-border-strong)' }}
                   type="button"
                 >
                   <span className="mb-2 block text-[10px] uppercase tracking-widest" style={{ color }}>
                     {connected ? 'Par conectado' : active ? 'Agora escolha à direita' : `Item ${index + 1}`}
                   </span>
                   {item.prompt}
-                  <span className="absolute -right-3 top-1/2 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-full border-2 bg-[#131f24]" style={{ borderColor: active || connected ? color : '#53666f' }}>
+                  <span className="absolute -right-3 top-1/2 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-full border-2 bg-(--mr-canvas)" style={{ borderColor: active || connected ? color : 'var(--mr-border-strong)' }}>
                     <LinkRounded sx={{ fontSize: 14 }} />
                   </span>
                 </button>
@@ -145,10 +145,10 @@ export default function WorkshopMatchingRound({ answers, disabled, items, onChan
             {options.map((option, optionIndex) => {
               const connection = Object.entries(answers).find(([, linked]) => linked === optionIndex);
               const linkedItemIndex = connection ? itemIndexById.get(connection[0]) : -1;
-              const color = linkedItemIndex >= 0 ? PAIR_COLORS[linkedItemIndex % PAIR_COLORS.length] : '#53666f';
+              const color = linkedItemIndex >= 0 ? PAIR_COLORS[linkedItemIndex % PAIR_COLORS.length] : 'var(--mr-border-strong)';
               return (
                 <button
-                  className="relative z-20 min-h-24 rounded-2xl border-2 bg-[#17262c] p-3 text-left text-xs font-bold leading-5 text-[#d8e2e7] shadow-[0_4px_0_#0c1519] transition hover:-translate-y-0.5 hover:border-[#8edcff] disabled:opacity-70 sm:p-4 sm:text-sm"
+                  className="relative z-20 min-h-24 rounded-2xl border-2 bg-(--mr-surface-muted) p-3 text-left text-xs font-bold leading-5 text-(--mr-text-soft) shadow-[0_4px_0_var(--mr-surface-sunken)] transition hover:-translate-y-0.5 hover:border-(--mr-info-ink) disabled:opacity-70 sm:p-4 sm:text-sm"
                   disabled={disabled || !selectedItemId}
                   key={`${optionIndex}-${option}`}
                   onClick={() => connect(optionIndex)}
@@ -156,7 +156,7 @@ export default function WorkshopMatchingRound({ answers, disabled, items, onChan
                   style={{ borderColor: color }}
                   type="button"
                 >
-                  <span className="absolute -left-3 top-1/2 h-6 w-6 -translate-y-1/2 rounded-full border-2 bg-[#131f24]" style={{ borderColor: color }} />
+                  <span className="absolute -left-3 top-1/2 h-6 w-6 -translate-y-1/2 rounded-full border-2 bg-(--mr-canvas)" style={{ borderColor: color }} />
                   {option}
                 </button>
               );
@@ -165,9 +165,9 @@ export default function WorkshopMatchingRound({ answers, disabled, items, onChan
         </div>
       </div>
 
-      <div className="mt-6 flex items-center justify-between rounded-2xl bg-[#131f24] px-4 py-3 text-sm">
-        <span className="text-[#a5b7c2]">Progresso das conexões</span>
-        <strong className="text-[#79e72e]">{Object.keys(answers).length} de {items.length} pares</strong>
+      <div className="mt-6 flex items-center justify-between rounded-2xl bg-(--mr-canvas) px-4 py-3 text-sm">
+        <span className="text-(--mr-text-muted)">Progresso das conexões</span>
+        <strong className="text-(--mr-accent-ink)">{Object.keys(answers).length} de {items.length} pares</strong>
       </div>
     </section>
   );

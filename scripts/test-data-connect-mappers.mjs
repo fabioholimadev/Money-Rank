@@ -51,6 +51,8 @@ assert.deepEqual(mappedProfile, {
   ultimo_streak_em: '2026-07-27',
   role: 'STUDENT',
   is_admin: false,
+  school_id: null,
+  school_name: null,
   created_at: '2026-07-27T12:00:00.000Z',
   updated_at: '2026-07-27T13:00:00.000Z',
 });

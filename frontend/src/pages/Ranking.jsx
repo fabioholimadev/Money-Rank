@@ -14,19 +14,19 @@ function positionPresentation(position) {
     case 1:
       return { label: '🥇', color: 'bg-amber-500/20 text-amber-400' };
     case 2:
-      return { label: '🥈', color: 'bg-slate-500/20 text-[#dbe7ed]' };
+      return { label: '🥈', color: 'bg-slate-500/20 text-(--mr-text-soft)' };
     case 3:
       return { label: '🥉', color: 'bg-orange-500/20 text-orange-400' };
     default:
-      return { label: `${position}º`, color: 'text-[#a5b7c2]' };
+      return { label: `${position}º`, color: 'text-(--mr-text-muted)' };
   }
 }
 
 function RankingAvatar({ entry, isClassRanking }) {
   if (isClassRanking) {
     return (
-      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border-2 border-[#37464f] bg-[#17262c] md:h-11 md:w-11">
-        <Groups sx={{ fontSize: 20 }} className="text-[#78909c]" />
+      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border-2 border-(--mr-border) bg-(--mr-surface-muted) md:h-11 md:w-11">
+        <Groups sx={{ fontSize: 20 }} className="text-(--mr-text-subtle)" />
       </div>
     );
   }
@@ -39,13 +39,13 @@ function RankingAvatar({ entry, isClassRanking }) {
       <img
         src={avatarUrl}
         alt={`Avatar de ${entry.preferredName}`}
-        className="h-9 w-9 shrink-0 rounded-xl border-2 border-[#37464f] object-cover md:h-11 md:w-11"
+        className="h-9 w-9 shrink-0 rounded-xl border-2 border-(--mr-border) object-cover md:h-11 md:w-11"
       />
     );
   }
 
   return (
-    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border-2 border-[#37464f] bg-[#17262c] md:h-11 md:w-11">
+    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border-2 border-(--mr-border) bg-(--mr-surface-muted) md:h-11 md:w-11">
       <AccountCircle sx={{ fontSize: 20 }} className="text-slate-600" />
     </div>
   );
@@ -99,20 +99,20 @@ export default function Ranking() {
     ? ranking.classes
     : ranking.individuals;
   return (
-    <div className="space-y-6 py-2 text-[#f1f7fb] sm:py-4">
-      <Surface className="bg-gradient-to-br from-[#1f2d33] to-[#183328] p-6 sm:p-8">
+    <div className="space-y-6 py-2 text-(--mr-text) sm:py-4">
+      <Surface className="bg-gradient-to-br from-(--mr-surface) to-(--mr-accent-soft) p-6 sm:p-8">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <PageHeader eyebrow="Tabela de líderes" title="Ranking Geral" description="Cada CapiCoin conquistada na trilha pontua individualmente e soma para sua turma." icon={<Leaderboard sx={{ fontSize: 34 }} />} />
 
-          <div className="flex w-full shrink-0 items-center justify-center rounded-2xl border border-[#37464f] bg-[#1f2d33] p-1.5 md:w-auto">
+          <div className="flex w-full shrink-0 items-center justify-center rounded-2xl border border-(--mr-border) bg-(--mr-surface) p-1.5 md:w-auto">
             <button
               type="button"
               aria-pressed={!isClassRanking}
               onClick={() => setActiveTab('individual')}
               className={`flex flex-1 items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-xs font-black transition-all md:flex-none cursor-pointer ${
                 !isClassRanking
-                  ? 'bg-[#58cc02] text-[#131f24] shadow-[0_2px_0_#46a302]'
-                  : 'text-[#a5b7c2] hover:bg-[#17262c] hover:text-white'
+                  ? 'bg-(--mr-accent) text-(--mr-on-accent) shadow-[0_2px_0_var(--mr-accent-pressed)]'
+                  : 'text-(--mr-text-muted) hover:bg-(--mr-surface-muted) hover:text-(--mr-text)'
               }`}
             >
               <Person sx={{ fontSize: 18 }} /> Alunos
@@ -123,8 +123,8 @@ export default function Ranking() {
               onClick={() => setActiveTab('classes')}
               className={`flex flex-1 items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-xs font-black transition-all md:flex-none cursor-pointer ${
                 isClassRanking
-                  ? 'bg-[#58cc02] text-[#131f24] shadow-[0_2px_0_#46a302]'
-                  : 'text-[#a5b7c2] hover:bg-[#17262c] hover:text-white'
+                  ? 'bg-(--mr-accent) text-(--mr-on-accent) shadow-[0_2px_0_var(--mr-accent-pressed)]'
+                  : 'text-(--mr-text-muted) hover:bg-(--mr-surface-muted) hover:text-(--mr-text)'
               }`}
             >
               <Groups sx={{ fontSize: 18 }} /> Turmas
@@ -140,7 +140,7 @@ export default function Ranking() {
             <button
               type="button"
               onClick={() => setReloadRevision((value) => value + 1)}
-              className="mt-3 rounded-xl bg-rose-300 px-4 py-2 text-xs font-black text-[#131f24] hover:bg-rose-200 cursor-pointer"
+              className="mt-3 rounded-xl bg-rose-300 px-4 py-2 text-xs font-black text-(--mr-on-accent) hover:bg-rose-200 cursor-pointer"
             >
               Tentar novamente
             </button>
@@ -148,33 +148,33 @@ export default function Ranking() {
         )}
 
         {!errorMessage && activeList.length > 0 ? (
-          <div className="overflow-x-auto rounded-3xl border-2 border-[#37464f] bg-[#1f2d33] shadow-[0_5px_0_#0d171b]">
+          <div className="overflow-x-auto rounded-3xl border-2 border-(--mr-border) bg-(--mr-surface) shadow-[0_5px_0_var(--mr-surface-sunken)]">
             <table className="w-full">
-              <thead className="border-b border-[#37464f] bg-[#131f24]/50">
+              <thead className="border-b border-(--mr-border) bg-(--mr-canvas)/50">
                 <tr>
-                  <th className="w-16 px-4 py-4 text-left text-xs font-black uppercase tracking-wider text-[#a5b7c2] md:w-20 md:px-6">
+                  <th className="w-16 px-4 py-4 text-left text-xs font-black uppercase tracking-wider text-(--mr-text-muted) md:w-20 md:px-6">
                     Pos.
                   </th>
-                  <th className="px-4 py-4 text-left text-xs font-black uppercase tracking-wider text-[#a5b7c2] md:px-6">
+                  <th className="px-4 py-4 text-left text-xs font-black uppercase tracking-wider text-(--mr-text-muted) md:px-6">
                     {isClassRanking ? 'Turma' : 'Jogador'}
                   </th>
                   {isClassRanking && (
-                    <th className="w-28 px-4 py-4 text-center text-xs font-black uppercase tracking-wider text-[#a5b7c2]">
+                    <th className="w-28 px-4 py-4 text-center text-xs font-black uppercase tracking-wider text-(--mr-text-muted)">
                       Participação
                     </th>
                   )}
-                  <th className="w-28 px-4 py-4 text-right text-xs font-black uppercase tracking-wider text-[#58cc02] md:w-36 md:px-6">
+                  <th className="w-28 px-4 py-4 text-right text-xs font-black uppercase tracking-wider text-(--mr-accent-ink) md:w-36 md:px-6">
                     CapiCoins
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/[0.04]">
+              <tbody className="divide-y divide-(--mr-border)">
                 {activeList.map((entry) => {
                   const presentation = positionPresentation(entry.position);
                   return (
                     <tr
                       key={entry.key}
-                      className="transition-colors hover:bg-white/[0.02]"
+                      className="transition-colors hover:bg-(--mr-surface-muted)"
                     >
                       <td className={`whitespace-nowrap px-4 py-4 text-sm font-black md:px-6 md:text-lg ${presentation.color}`}>
                         {presentation.label}
@@ -186,13 +186,13 @@ export default function Ranking() {
                             isClassRanking={isClassRanking}
                           />
                           <div className="min-w-0">
-                            <p className="truncate text-sm sm:text-base font-black text-white">
+                            <p className="truncate text-sm sm:text-base font-black text-(--mr-text)">
                               {isClassRanking
                                 ? entry.className
                                 : entry.preferredName}
                             </p>
                             {!isClassRanking && (
-                              <p className="mt-0.5 text-[10px] font-bold uppercase tracking-wider text-[#a5b7c2]">
+                              <p className="mt-0.5 text-[10px] font-bold uppercase tracking-wider text-(--mr-text-muted)">
                                 {entry.className}
                               </p>
                             )}
@@ -200,13 +200,13 @@ export default function Ranking() {
                         </div>
                       </td>
                       {isClassRanking && (
-                        <td className="whitespace-nowrap px-4 py-4 text-center text-xs font-black text-[#dbe7ed]">
+                        <td className="whitespace-nowrap px-4 py-4 text-center text-xs font-black text-(--mr-text-soft)">
                           {entry.participatingStudents}/
                           {entry.registeredStudents}
                         </td>
                       )}
                       <td className="px-4 py-4 md:px-6">
-                        <div className="flex items-center justify-end gap-1.5 whitespace-nowrap text-sm sm:text-base font-black text-[#58cc02] tabular-nums">
+                        <div className="flex items-center justify-end gap-1.5 whitespace-nowrap text-sm sm:text-base font-black text-(--mr-accent-ink) tabular-nums">
                           <MonetizationOn sx={{ fontSize: 18 }} />
                           {entry.totalPoints.toLocaleString('pt-BR')}
                         </div>

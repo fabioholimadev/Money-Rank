@@ -118,7 +118,7 @@ export default function WorkshopQrScanner({ disabled = false, onCode }) {
   return (
     <div className="mt-3">
       <button
-        className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-[#49c0f8]/50 bg-[#49c0f8]/10 px-4 text-sm font-black text-[#8edcff] transition hover:border-[#8edcff] hover:bg-[#49c0f8]/15 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
+        className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-(--mr-info)/50 bg-(--mr-info)/10 px-4 text-sm font-black text-(--mr-info-ink) transition hover:border-(--mr-info-ink) hover:bg-(--mr-info)/15 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
         disabled={disabled}
         onClick={() => {
           setStarting(true);
@@ -132,15 +132,15 @@ export default function WorkshopQrScanner({ disabled = false, onCode }) {
       </button>
 
       {open && (
-        <div className="mt-3 overflow-hidden rounded-2xl border border-[#49c0f8]/40 bg-[#101c21] p-3">
+        <div className="mt-3 overflow-hidden rounded-2xl border border-(--mr-info)/40 bg-(--mr-surface-sunken) p-3">
           <div className="mb-3 flex items-center justify-between gap-3">
             <div>
-              <p className="text-sm font-black text-white">Aponte para o QR Code</p>
-              <p className="mt-0.5 text-xs text-[#a5b7c2]">Mantenha o código inteiro dentro do quadro.</p>
+              <p className="text-sm font-black text-(--mr-text)">Aponte para o QR Code</p>
+              <p className="mt-0.5 text-xs text-(--mr-text-muted)">Mantenha o código inteiro dentro do quadro.</p>
             </div>
             <button
               aria-label="Fechar leitor de QR Code"
-              className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#53666f] text-[#dbe7ed] hover:border-rose-400 hover:text-rose-300"
+              className="flex h-10 w-10 items-center justify-center rounded-xl border border-(--mr-border-strong) text-(--mr-text-soft) hover:border-rose-400 hover:text-rose-300"
               onClick={closeScanner}
               type="button"
             >
@@ -156,7 +156,7 @@ export default function WorkshopQrScanner({ disabled = false, onCode }) {
               playsInline
               ref={videoRef}
             />
-            <div aria-hidden="true" className="pointer-events-none absolute inset-[16%] rounded-2xl border-4 border-[#58cc02] shadow-[0_0_0_999px_rgba(0,0,0,0.28)]" />
+            <div aria-hidden="true" className="pointer-events-none absolute inset-[16%] rounded-2xl border-4 border-(--mr-accent) shadow-[0_0_0_999px_rgba(0,0,0,0.28)]" />
             {starting && (
               <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-black/55 text-white">
                 <CameraAltRounded sx={{ fontSize: 34 }} />
@@ -168,7 +168,7 @@ export default function WorkshopQrScanner({ disabled = false, onCode }) {
       )}
 
       {message && (
-        <p className="mt-2 flex items-center gap-1.5 text-xs font-bold text-[#79e72e]" role="status">
+        <p className="mt-2 flex items-center gap-1.5 text-xs font-bold text-(--mr-accent-ink)" role="status">
           <CheckCircleRounded sx={{ fontSize: 17 }} /> {message}
         </p>
       )}

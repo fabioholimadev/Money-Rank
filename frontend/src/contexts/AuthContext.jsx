@@ -181,9 +181,7 @@ function createStudentSnapshot(
     role:
       remoteProfile?.role ||
       matchingStudent?.role ||
-      (remoteProfile?.is_admin || matchingStudent?.is_admin
-        ? 'TEACHER'
-        : 'STUDENT'),
+      'STUDENT',
     avatar_url: avatarUrl,
     avatar_id: avatarId,
     turma:
@@ -200,6 +198,10 @@ function createStudentSnapshot(
       remoteProfile?.streak_atual ?? matchingStudent?.streak_atual ?? 0,
     is_admin:
       remoteProfile?.is_admin ?? matchingStudent?.is_admin ?? false,
+    school_id:
+      remoteProfile?.school_id ?? matchingStudent?.school_id ?? null,
+    school_name:
+      remoteProfile?.school_name ?? matchingStudent?.school_name ?? null,
     created_at:
       remoteProfile?.created_at ||
       matchingStudent?.created_at ||

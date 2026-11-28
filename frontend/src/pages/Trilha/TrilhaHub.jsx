@@ -19,9 +19,9 @@ export default function TrilhaHub() {
   }
 
   return (
-    <div className="space-y-8 py-2 text-[#f1f7fb] sm:py-4">
+    <div className="space-y-8 py-2 text-(--mr-text) sm:py-4">
       {/* ── Background Glow ───────────────────────────────────────────── */}
-      <Surface className="overflow-hidden bg-gradient-to-br from-[#1f2d33] to-[#183328] p-6 sm:p-8">
+      <Surface className="overflow-hidden bg-gradient-to-br from-(--mr-surface) to-(--mr-accent-soft) p-6 sm:p-8">
         <PageHeader
           eyebrow="Trilha de aprendizado"
           title="Fases & Desafios"

@@ -16,6 +16,8 @@ services:
         sync: false
       - key: TEACHER_EMAILS
         value: fabiooliveiral2020@gmail.com
+      - key: ADMIN_EMAILS
+        value: fabiooliveiral2020@gmail.com
       - key: FIREBASE_PROJECT_ID
         value: money-rank
       - key: FIREBASE_CLIENT_EMAIL

@@ -814,6 +814,7 @@ mutation CreateCompetitionPeriod(
           FROM competition_periods AS existing
           WHERE
             existing.status <> 'CLOSED'
+            AND existing.scope = 'REGULAR'
             AND existing.starts_at < $4
             AND existing.ends_at > $3
         )
@@ -845,7 +846,8 @@ mutation UpdateCompetitionPeriodStatus(
       SET
         status = $2::competition_period_status,
         active_slot = CASE
-          WHEN $2::competition_period_status = 'ACTIVE' THEN 'ACTIVE'
+          WHEN $2::competition_period_status = 'ACTIVE'
+            AND period.scope = 'REGULAR' THEN 'ACTIVE'
           ELSE NULL
         END,
         paused_at = CASE
@@ -890,6 +892,8 @@ mutation UpdateCompetitionPeriodStatus(
             WHERE
               active_period.id <> period.id
               AND active_period.status = 'ACTIVE'
+              AND active_period.scope = 'REGULAR'
+              AND period.scope = 'REGULAR'
           )
         )
       RETURNING
@@ -945,6 +949,7 @@ mutation CreateTeacherCompetitionPeriod(
           FROM competition_periods AS existing
           WHERE
             existing.status <> 'CLOSED'
+            AND existing.scope = 'REGULAR'
             AND existing.starts_at < $4
             AND existing.ends_at > $3
         )
@@ -998,6 +1003,8 @@ mutation UpdateTeacherCompetitionPeriod(
           WHERE
             existing.id <> period.id
             AND existing.status <> 'CLOSED'
+            AND existing.scope = period.scope
+            AND period.scope = 'REGULAR'
             AND existing.starts_at < $4
             AND existing.ends_at > $3
         )
@@ -1035,7 +1042,8 @@ mutation SetTeacherCompetitionPeriodStatus(
       SET
         status = $2::competition_period_status,
         active_slot = CASE
-          WHEN $2::competition_period_status = 'ACTIVE' THEN 'ACTIVE'
+          WHEN $2::competition_period_status = 'ACTIVE'
+            AND period.scope = 'REGULAR' THEN 'ACTIVE'
           ELSE NULL
         END,
         paused_at = CASE
@@ -1075,6 +1083,7 @@ mutation SetTeacherCompetitionPeriodStatus(
               SELECT 1
               FROM competition_periods AS active_period
               WHERE active_period.id <> period.id AND active_period.status = 'ACTIVE'
+                AND active_period.scope = 'REGULAR' AND period.scope = 'REGULAR'
             )
           )
         )
@@ -1375,7 +1384,8 @@ mutation CompleteMyIntroduction @auth(level: USER_EMAIL_VERIFIED) {
         SELECT period.id
         FROM competition_periods AS period
         WHERE
-          period.status IN ('SCHEDULED', 'ACTIVE')
+          period.scope = 'REGULAR'
+          AND period.status IN ('SCHEDULED', 'ACTIVE')
           AND period.starts_at <= CURRENT_TIMESTAMP
           AND period.ends_at > CURRENT_TIMESTAMP
         ORDER BY period.starts_at DESC
@@ -1544,7 +1554,8 @@ mutation CompleteMyCurrentPhaseContent($phaseNumber: Int!)
         SELECT period.id
         FROM competition_periods AS period
         WHERE
-          period.status IN ('SCHEDULED', 'ACTIVE')
+          period.scope = 'REGULAR'
+          AND period.status IN ('SCHEDULED', 'ACTIVE')
           AND period.starts_at <= CURRENT_TIMESTAMP
           AND period.ends_at > CURRENT_TIMESTAMP
         ORDER BY period.starts_at DESC
@@ -1863,7 +1874,8 @@ mutation CompleteMyCurrentPhase(
         SELECT period.id
         FROM competition_periods AS period
         WHERE
-          period.status IN ('SCHEDULED', 'ACTIVE')
+          period.scope = 'REGULAR'
+          AND period.status IN ('SCHEDULED', 'ACTIVE')
           AND period.starts_at <= CURRENT_TIMESTAMP
           AND period.ends_at > CURRENT_TIMESTAMP
         ORDER BY period.starts_at DESC
@@ -3039,6 +3051,7 @@ mutation CreateWorkshopEvent(
         trail_key,
         status,
         competition_period_id,
+        school_id,
         created_by_uid,
         created_at,
         updated_at
@@ -3049,6 +3062,7 @@ mutation CreateWorkshopEvent(
         $5,
         'ACTIVE',
         period.id,
+        teacher.school_id,
         teacher.firebase_uid,
         CURRENT_TIMESTAMP,
         CURRENT_TIMESTAMP
@@ -3405,5 +3419,272 @@ mutation RecordWorkshopActivityAttempt(
       $correctAnswers
       $wrongAnswers
     ]
+  )
+}
+
+
+# Período exclusivo de uma oficina. Não disputa a linha do tempo regular:
+# pode coincidir com períodos regulares e com oficinas de outras escolas.
+mutation CreateWorkshopCompetitionPeriod(
+  $periodId: UUID!
+  $name: String!
+  $startsAt: Timestamp!
+  $endsAt: Timestamp!
+  $status: CompetitionPeriodStatus!
+  $actorUid: String!
+) @auth(level: NO_ACCESS) {
+  createdPeriod: _executeReturningFirst(
+    sql: """
+      INSERT INTO competition_periods (
+        id, name, scope, status, active_slot, starts_at, ends_at,
+        created_at, updated_at
+      )
+      SELECT
+        $1::uuid,
+        BTRIM($2),
+        'WORKSHOP',
+        $5::competition_period_status,
+        NULL,
+        $3,
+        $4,
+        CURRENT_TIMESTAMP,
+        CURRENT_TIMESTAMP
+      FROM users AS teacher
+      WHERE
+        teacher.firebase_uid = $6
+        AND teacher.role = 'TEACHER'
+        AND teacher.profile_completed = TRUE
+        AND LENGTH(BTRIM($2)) BETWEEN 3 AND 80
+        AND $3 < $4
+        AND $4 > CURRENT_TIMESTAMP
+        AND (
+          $5::competition_period_status IN ('DRAFT', 'SCHEDULED')
+          OR (
+            $5::competition_period_status = 'ACTIVE'
+            AND $3 <= CURRENT_TIMESTAMP
+          )
+        )
+      RETURNING
+        id,
+        name,
+        scope::text AS "scope",
+        status::text AS "status",
+        starts_at AS "startsAt",
+        ends_at AS "endsAt"
+    """
+    params: [$periodId, $name, $startsAt, $endsAt, $status, $actorUid]
+  )
+}
+
+# Mantém o sinalizador de administrador alinhado com ADMIN_EMAILS.
+mutation SetUserAdminFlag($uid: String!, $isAdmin: Boolean!)
+  @auth(level: NO_ACCESS) {
+  affectedRows: _execute(
+    sql: """
+      UPDATE users
+      SET is_admin = $2, updated_at = CURRENT_TIMESTAMP
+      WHERE firebase_uid = $1 AND is_admin IS DISTINCT FROM $2
+    """
+    params: [$uid, $isAdmin]
+  )
+}
+
+# Aplica um convite pendente quando o professor convidado completa o perfil.
+# Uma única instrução: o SQL Connect combina raízes múltiplas num só comando.
+mutation AcceptPendingStaffInvite($uid: String!) @auth(level: NO_ACCESS) {
+  affectedRows: _execute(
+    sql: """
+      WITH invite AS (
+        SELECT pending.id, pending.school_id
+        FROM school_staff_invites AS pending
+        INNER JOIN users AS account
+          ON LOWER(account.email) = LOWER(pending.email)
+        WHERE
+          account.firebase_uid = $1
+          AND account.profile_completed = TRUE
+          AND pending.accepted_at IS NULL
+        LIMIT 1
+      ),
+      promoted AS (
+        UPDATE users AS account
+        SET
+          role = 'TEACHER',
+          school_id = invite.school_id,
+          updated_at = CURRENT_TIMESTAMP
+        FROM invite
+        WHERE account.firebase_uid = $1
+        RETURNING account.firebase_uid
+      )
+      UPDATE school_staff_invites AS pending
+      SET accepted_at = CURRENT_TIMESTAMP
+      FROM invite, promoted
+      WHERE pending.id = invite.id
+    """
+    params: [$uid]
+  )
+}
+
+mutation AdminCreateSchool(
+  $schoolId: UUID!
+  $name: String!
+  $city: String
+  $state: String
+  $actorUid: String!
+) @auth(level: NO_ACCESS) {
+  createdSchool: _executeReturningFirst(
+    sql: """
+      INSERT INTO schools (
+        id, name, city, state, active, created_by_uid, created_at, updated_at
+      )
+      VALUES (
+        $1::uuid,
+        BTRIM($2),
+        NULLIF(BTRIM(COALESCE($3, '')), ''),
+        NULLIF(UPPER(BTRIM(COALESCE($4, ''))), ''),
+        TRUE,
+        $5,
+        CURRENT_TIMESTAMP,
+        CURRENT_TIMESTAMP
+      )
+      ON CONFLICT (name) DO NOTHING
+      RETURNING id::text AS id, name, city, state, active
+    """
+    params: [$schoolId, $name, $city, $state, $actorUid]
+  )
+}
+
+mutation AdminUpdateSchool(
+  $schoolId: UUID!
+  $name: String!
+  $city: String
+  $state: String
+  $active: Boolean!
+) @auth(level: NO_ACCESS) {
+  updatedSchool: _executeReturningFirst(
+    sql: """
+      UPDATE schools
+      SET
+        name = BTRIM($2),
+        city = NULLIF(BTRIM(COALESCE($3, '')), ''),
+        state = NULLIF(UPPER(BTRIM(COALESCE($4, ''))), ''),
+        active = $5,
+        updated_at = CURRENT_TIMESTAMP
+      WHERE id = $1::uuid
+      RETURNING id::text AS id, name, city, state, active
+    """
+    params: [$schoolId, $name, $city, $state, $active]
+  )
+}
+
+# Registra o convite e promove imediatamente quem já tem perfil completo.
+# Quem ainda não entrou recebe o papel ao completar o perfil. Devolve 1 linha
+# quando a escola existe e está ativa; a situação é lida depois.
+mutation AdminAssignTeacher(
+  $inviteId: UUID!
+  $email: String!
+  $schoolId: UUID!
+  $actorUid: String!
+) @auth(level: NO_ACCESS) {
+  affectedRows: _execute(
+    sql: """
+      WITH target_school AS (
+        SELECT id FROM schools WHERE id = $3::uuid AND active = TRUE
+      ),
+      promoted AS (
+        UPDATE users AS account
+        SET
+          role = 'TEACHER',
+          school_id = target_school.id,
+          updated_at = CURRENT_TIMESTAMP
+        FROM target_school
+        WHERE
+          LOWER(account.email) = LOWER(BTRIM($2))
+          AND account.profile_completed = TRUE
+        RETURNING account.firebase_uid
+      )
+      INSERT INTO school_staff_invites (
+        id, email, school_id, invited_by_uid, accepted_at, created_at
+      )
+      SELECT
+        $1::uuid,
+        LOWER(BTRIM($2)),
+        target_school.id,
+        $4,
+        CASE WHEN EXISTS (SELECT 1 FROM promoted) THEN CURRENT_TIMESTAMP ELSE NULL END,
+        CURRENT_TIMESTAMP
+      FROM target_school
+      ON CONFLICT (email) DO UPDATE SET
+        school_id = EXCLUDED.school_id,
+        invited_by_uid = EXCLUDED.invited_by_uid,
+        accepted_at = EXCLUDED.accepted_at
+    """
+    params: [$inviteId, $email, $schoolId, $actorUid]
+  )
+}
+
+mutation AdminRevokeTeacher($uid: String!) @auth(level: NO_ACCESS) {
+  affectedRows: _execute(
+    sql: """
+      WITH removed_invites AS (
+        DELETE FROM school_staff_invites AS invite
+        USING users AS account
+        WHERE
+          account.firebase_uid = $1
+          AND LOWER(invite.email) = LOWER(account.email)
+        RETURNING invite.id
+      )
+      UPDATE users
+      SET role = 'STUDENT', updated_at = CURRENT_TIMESTAMP
+      WHERE firebase_uid = $1 AND role = 'TEACHER'
+    """
+    params: [$uid]
+  )
+}
+
+mutation AdminDeleteStaffInvite($inviteId: UUID!) @auth(level: NO_ACCESS) {
+  affectedRows: _execute(
+    sql: """
+      DELETE FROM school_staff_invites
+      WHERE id = $1::uuid AND accepted_at IS NULL
+    """
+    params: [$inviteId]
+  )
+}
+
+mutation AdminSetUserSchool($uid: String!, $schoolId: UUID)
+  @auth(level: NO_ACCESS) {
+  updatedUser: _executeReturningFirst(
+    sql: """
+      UPDATE users
+      SET school_id = $2::uuid, updated_at = CURRENT_TIMESTAMP
+      WHERE
+        firebase_uid = $1
+        AND (
+          $2::uuid IS NULL
+          OR EXISTS (SELECT 1 FROM schools WHERE id = $2::uuid)
+        )
+      RETURNING firebase_uid AS uid, school_id::text AS "schoolId"
+    """
+    params: [$uid, $schoolId]
+  )
+}
+
+# O aluno que entra numa oficina passa a pertencer à escola dela, se ainda
+# não tiver escola. Um vínculo existente nunca é sobrescrito.
+mutation AssignStudentSchoolFromWorkshop($uid: String!)
+  @auth(level: NO_ACCESS) {
+  affectedRows: _execute(
+    sql: """
+      UPDATE users AS account
+      SET school_id = event.school_id, updated_at = CURRENT_TIMESTAMP
+      FROM workshop_memberships AS membership
+      INNER JOIN workshop_events AS event ON event.id = membership.event_id
+      WHERE
+        account.firebase_uid = $1
+        AND membership.user_uid = account.firebase_uid
+        AND account.school_id IS NULL
+        AND event.school_id IS NOT NULL
+    """
+    params: [$uid]
   )
 }

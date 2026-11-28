@@ -95,7 +95,7 @@ async function createProfilePhoto(file) {
     throw new Error('O navegador não conseguiu preparar a foto.');
   }
 
-  context.fillStyle = '#0f172a';
+  context.fillStyle = '#121110';
   context.fillRect(0, 0, canvas.width, canvas.height);
   context.drawImage(
     image,
@@ -239,13 +239,13 @@ export default function ProfileForm({
       <div className="grid gap-5 sm:grid-cols-2">
         {workshopMode && (
           <label className="block sm:col-span-2">
-            <span className="mb-2 flex items-center gap-2 text-xs font-black uppercase tracking-wider text-[#dbe7ed]">
-              <Person className="text-[#58cc02]" sx={{ fontSize: 18 }} />
+            <span className="mb-2 flex items-center gap-2 text-xs font-black uppercase tracking-wider text-(--mr-text-soft)">
+              <Person className="text-(--mr-accent-ink)" sx={{ fontSize: 18 }} />
               Nome completo
             </span>
             <input
               autoComplete="name"
-              className="w-full rounded-2xl border border-[#37464f] bg-[#1f2d33] px-4 py-3.5 text-sm text-white outline-none transition focus:border-[#58cc02] focus:ring-2 focus:ring-[#58cc02]/20 placeholder:text-[#78909c]"
+              className="w-full rounded-2xl border border-(--mr-border) bg-(--mr-surface) px-4 py-3.5 text-sm text-(--mr-text) outline-none transition focus:border-(--mr-accent) focus:ring-2 focus:ring-(--mr-accent)/20 placeholder:text-(--mr-text-subtle)"
               disabled={isBusy}
               maxLength={100}
               onChange={(event) => setFullName(event.target.value)}
@@ -257,13 +257,13 @@ export default function ProfileForm({
           </label>
         )}
         <label className="block">
-          <span className="mb-2 flex items-center gap-2 text-xs font-black uppercase tracking-wider text-[#dbe7ed]">
-            <Person className="text-[#58cc02]" sx={{ fontSize: 18 }} />
+          <span className="mb-2 flex items-center gap-2 text-xs font-black uppercase tracking-wider text-(--mr-text-soft)">
+            <Person className="text-(--mr-accent-ink)" sx={{ fontSize: 18 }} />
             Nome preferido
           </span>
           <input
             autoComplete="name"
-            className="w-full rounded-2xl border border-[#37464f] bg-[#1f2d33] px-4 py-3.5 text-sm text-white outline-none transition focus:border-[#58cc02] focus:ring-2 focus:ring-[#58cc02]/20 disabled:opacity-60 placeholder:text-[#78909c]"
+            className="w-full rounded-2xl border border-(--mr-border) bg-(--mr-surface) px-4 py-3.5 text-sm text-(--mr-text) outline-none transition focus:border-(--mr-accent) focus:ring-2 focus:ring-(--mr-accent)/20 disabled:opacity-60 placeholder:text-(--mr-text-subtle)"
             disabled={isBusy}
             maxLength={40}
             onChange={(event) => setNome(event.target.value)}
@@ -272,19 +272,19 @@ export default function ProfileForm({
             type="text"
             value={nome}
           />
-          <span className="mt-1.5 block text-right text-xs text-[#78909c] font-medium">
+          <span className="mt-1.5 block text-right text-xs text-(--mr-text-subtle) font-medium">
             {nome.length}/40
           </span>
         </label>
 
         <label className="block">
-          <span className="mb-2 flex items-center gap-2 text-xs font-black uppercase tracking-wider text-[#dbe7ed]">
-            <GroupsOutlined className="text-[#58cc02]" sx={{ fontSize: 18 }} />
+          <span className="mb-2 flex items-center gap-2 text-xs font-black uppercase tracking-wider text-(--mr-text-soft)">
+            <GroupsOutlined className="text-(--mr-accent-ink)" sx={{ fontSize: 18 }} />
             Turma
           </span>
           {workshopMode ? (
             <input
-              className="w-full rounded-2xl border border-[#37464f] bg-[#1f2d33] px-4 py-3.5 text-sm text-white outline-none transition focus:border-[#58cc02] focus:ring-2 focus:ring-[#58cc02]/20 placeholder:text-[#78909c]"
+              className="w-full rounded-2xl border border-(--mr-border) bg-(--mr-surface) px-4 py-3.5 text-sm text-(--mr-text) outline-none transition focus:border-(--mr-accent) focus:ring-2 focus:ring-(--mr-accent)/20 placeholder:text-(--mr-text-subtle)"
               disabled={isBusy}
               maxLength={80}
               onChange={(event) => setTurma(event.target.value)}
@@ -295,7 +295,7 @@ export default function ProfileForm({
             />
           ) : (
             <select
-              className="w-full rounded-2xl border border-[#37464f] bg-[#1f2d33] px-4 py-3.5 text-sm text-white outline-none transition focus:border-[#58cc02] focus:ring-2 focus:ring-[#58cc02]/20 disabled:opacity-60 cursor-pointer"
+              className="w-full rounded-2xl border border-(--mr-border) bg-(--mr-surface) px-4 py-3.5 text-sm text-(--mr-text) outline-none transition focus:border-(--mr-accent) focus:ring-2 focus:ring-(--mr-accent)/20 disabled:opacity-60 cursor-pointer"
               disabled={isBusy}
               onChange={(event) => setTurma(event.target.value)}
               required
@@ -307,7 +307,7 @@ export default function ProfileForm({
               ))}
             </select>
           )}
-          <span className="mt-1.5 block text-xs text-[#78909c] font-medium">
+          <span className="mt-1.5 block text-xs text-(--mr-text-subtle) font-medium">
             {workshopMode
               ? 'Use a identificação que a organização da oficina informou.'
               : 'Turmas disponíveis: 3º DSA e 3º DSB.'}
@@ -315,13 +315,13 @@ export default function ProfileForm({
         </label>
         {workshopMode && (
           <div className="block sm:col-span-2">
-            <span className="mb-2 flex items-center gap-2 text-xs font-black uppercase tracking-wider text-[#dbe7ed]">
-              <GroupsOutlined className="text-[#58cc02]" sx={{ fontSize: 18 }} />
+            <span className="mb-2 flex items-center gap-2 text-xs font-black uppercase tracking-wider text-(--mr-text-soft)">
+              <GroupsOutlined className="text-(--mr-accent-ink)" sx={{ fontSize: 18 }} />
               <label htmlFor={teamCodeInputId}>Código da equipe</label>
             </span>
             <input
               id={teamCodeInputId}
-              className="w-full rounded-2xl border border-[#37464f] bg-[#1f2d33] px-4 py-3.5 text-center font-mono text-lg tracking-[0.3em] text-white outline-none transition focus:border-[#58cc02] focus:ring-2 focus:ring-[#58cc02]/20 placeholder:text-[#78909c]"
+              className="w-full rounded-2xl border border-(--mr-border) bg-(--mr-surface) px-4 py-3.5 text-center font-mono text-lg tracking-[0.3em] text-(--mr-text) outline-none transition focus:border-(--mr-accent) focus:ring-2 focus:ring-(--mr-accent)/20 placeholder:text-(--mr-text-subtle)"
               disabled={isBusy}
               inputMode="numeric"
               maxLength={8}
@@ -330,7 +330,7 @@ export default function ProfileForm({
               required
               value={teamCode}
             />
-            <span className="mt-1.5 block text-xs text-[#78909c] font-medium">
+            <span className="mt-1.5 block text-xs text-(--mr-text-subtle) font-medium">
               Digite o código exibido pelo professor ou use a câmera para ler o QR Code.
             </span>
             <WorkshopQrScanner
@@ -345,10 +345,10 @@ export default function ProfileForm({
       </div>
 
       <fieldset disabled={isBusy}>
-        <legend className="text-xs font-black uppercase tracking-wider text-[#dbe7ed]">
+        <legend className="text-xs font-black uppercase tracking-wider text-(--mr-text-soft)">
           Escolha sua Capi profissional
         </legend>
-        <p className="mt-1 text-xs leading-relaxed text-[#a5b7c2]">
+        <p className="mt-1 text-xs leading-relaxed text-(--mr-text-muted)">
           {workshopMode
             ? 'Este avatar aparecerá nos rankings individual e da equipe.'
             : 'Você também pode enviar uma foto pessoal logo abaixo.'}
@@ -366,10 +366,10 @@ export default function ProfileForm({
               <button
                 aria-checked={isSelected}
                 aria-label={avatar.label}
-                className={`relative flex min-h-36 flex-col items-center justify-center gap-2 rounded-2xl border p-2.5 transition focus:outline-none focus:ring-2 focus:ring-[#58cc02] cursor-pointer ${
+                className={`relative flex min-h-36 flex-col items-center justify-center gap-2 rounded-2xl border p-2.5 transition focus:outline-none focus:ring-2 focus:ring-(--mr-accent) cursor-pointer ${
                   isSelected
-                    ? 'border-[#58cc02] bg-[#58cc02]/10 ring-2 ring-[#58cc02]/40 shadow-lg'
-                    : 'border-[#37464f] bg-[#17262c] hover:border-[#536670]'
+                    ? 'border-(--mr-accent) bg-(--mr-accent)/10 ring-2 ring-(--mr-accent)/40 shadow-lg'
+                    : 'border-(--mr-border) bg-(--mr-surface-muted) hover:border-(--mr-border-strong)'
                 }`}
                 key={avatar.id}
                 onClick={() => selectAvatar(avatar.id)}
@@ -377,12 +377,12 @@ export default function ProfileForm({
                 type="button"
               >
                 <ProfileAvatar avatarId={avatar.id} size="lg" />
-                <span className="text-center text-[10px] font-bold leading-tight text-[#dbe7ed]">
+                <span className="text-center text-[10px] font-bold leading-tight text-(--mr-text-soft)">
                   {avatar.label}
                 </span>
                 {isSelected && (
                   <Check
-                    className="absolute right-1.5 top-1.5 rounded-full bg-[#1f2d33] text-[#58cc02]"
+                    className="absolute right-1.5 top-1.5 rounded-full bg-(--mr-surface) text-(--mr-accent-ink)"
                     sx={{ fontSize: 18 }}
                   />
                 )}
@@ -393,18 +393,18 @@ export default function ProfileForm({
       </fieldset>
 
       {!workshopMode && <><div className="relative flex items-center gap-3">
-        <span className="h-px flex-1 bg-white/[0.08]" />
-        <span className="text-[10px] font-black uppercase tracking-[0.25em] text-[#78909c]">
+        <span className="h-px flex-1 bg-(--mr-border)" />
+        <span className="text-[10px] font-black uppercase tracking-[0.25em] text-(--mr-text-subtle)">
           ou use sua foto
         </span>
-        <span className="h-px flex-1 bg-white/[0.08]" />
+        <span className="h-px flex-1 bg-(--mr-border)" />
       </div>
 
       <div
         className={`flex flex-col items-center gap-4 rounded-2xl border border-dashed p-5 sm:flex-row ${
           photoUrl && !avatarId
-            ? 'border-[#58cc02]/50 bg-[#58cc02]/5'
-            : 'border-[#37464f] bg-[#17262c]'
+            ? 'border-(--mr-accent)/50 bg-(--mr-accent)/5'
+            : 'border-(--mr-border) bg-(--mr-surface-muted)'
         }`}
       >
         <ProfileAvatar
@@ -414,12 +414,12 @@ export default function ProfileForm({
           size="lg"
         />
         <div className="flex-1 text-center sm:text-left">
-          <p className="text-sm font-bold text-[#f1f7fb]">
+          <p className="text-sm font-bold text-(--mr-text)">
             {photoUrl && !avatarId
               ? 'Foto pessoal selecionada'
               : 'Prefere usar sua própria foto?'}
           </p>
-          <p className="mt-1 text-xs leading-relaxed text-[#a5b7c2]">
+          <p className="mt-1 text-xs leading-relaxed text-(--mr-text-muted)">
             JPG, PNG ou WebP, com até 5 MB. A imagem será recortada em formato
             quadrado e reduzida automaticamente.
           </p>
@@ -434,7 +434,7 @@ export default function ProfileForm({
           type="file"
         />
         <label
-          className={`flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#37464f] bg-[#1f2d33] px-4 py-2.5 text-xs font-bold text-[#f1f7fb] transition hover:border-[#58cc02] hover:text-[#58cc02] ${
+          className={`flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-(--mr-border) bg-(--mr-surface) px-4 py-2.5 text-xs font-bold text-(--mr-text) transition hover:border-(--mr-accent) hover:text-(--mr-accent-ink) ${
             isBusy ? 'pointer-events-none opacity-50' : ''
           }`}
           htmlFor={photoInputId}
@@ -442,7 +442,7 @@ export default function ProfileForm({
           {isProcessingPhoto ? (
             <span
               aria-hidden="true"
-              className="h-4 w-4 animate-spin rounded-full border-2 border-slate-500 border-t-[#58cc02]"
+              className="h-4 w-4 animate-spin rounded-full border-2 border-slate-500 border-t-(--mr-accent)"
             />
           ) : (
             <PhotoCamera sx={{ fontSize: 18 }} />
@@ -465,14 +465,14 @@ export default function ProfileForm({
       )}
 
       <button
-        className="flex w-full items-center justify-center gap-2 rounded-2xl bg-[#58cc02] hover:bg-[#46a302] px-6 py-4 text-sm font-black text-[#131f24] shadow-[0_4px_0_#46a302] transition-all active:translate-y-1 active:shadow-none focus:outline-none focus:ring-2 focus:ring-[#58cc02] disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer"
+        className="flex w-full items-center justify-center gap-2 rounded-2xl bg-(--mr-accent) hover:bg-(--mr-accent-pressed) px-6 py-4 text-sm font-black text-(--mr-on-accent) shadow-[0_4px_0_var(--mr-accent-pressed)] transition-all active:translate-y-1 active:shadow-none focus:outline-none focus:ring-2 focus:ring-(--mr-accent) disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer"
         disabled={isBusy || (requireChanges && !hasChanges)}
         type="submit"
       >
         {isSubmitting && (
           <span
             aria-hidden="true"
-            className="h-4 w-4 animate-spin rounded-full border-2 border-[#131f24]/30 border-t-[#131f24]"
+            className="h-4 w-4 animate-spin rounded-full border-2 border-(--mr-canvas)/30 border-t-(--mr-canvas)"
           />
         )}
         {isSubmitting ? 'Salvando…' : submitLabel}

@@ -28,21 +28,21 @@ export default function TeacherStudentPreview() {
   if (loading) {
     return (
       <div className="flex min-h-64 items-center justify-center" role="status">
-        <span className="h-10 w-10 animate-spin rounded-full border-4 border-[#37464f] border-t-[#49c0f8]" />
+        <span className="h-10 w-10 animate-spin rounded-full border-4 border-(--mr-border) border-t-(--mr-info)" />
       </div>
     );
   }
 
   if (error || !testRun?.active) {
     return (
-      <section className="mx-auto max-w-2xl rounded-3xl border border-[#49c0f8]/30 bg-[#1f2d33] p-7 text-white">
-        <ScienceRounded className="text-[#49c0f8]" sx={{ fontSize: 44 }} />
+      <section className="mx-auto max-w-2xl rounded-3xl border border-(--mr-info)/30 bg-(--mr-surface) p-7 text-(--mr-text)">
+        <ScienceRounded className="text-(--mr-info-ink)" sx={{ fontSize: 44 }} />
         <h1 className="mt-3 text-2xl font-black">Ative o modo de teste</h1>
-        <p className="mt-3 text-sm leading-6 text-[#a5b7c2]">
+        <p className="mt-3 text-sm leading-6 text-(--mr-text-muted)">
           A visão do aluno só funciona durante uma execução de teste. Assim, todas as sessões permanecem isoladas do saldo e do ranking oficial.
         </p>
         {error && <p className="mt-3 text-sm font-bold text-red-300">{error}</p>}
-        <Link className="mt-6 inline-flex min-h-12 items-center gap-2 rounded-xl bg-[#58cc02] px-5 font-black text-[#13210f]" to="/professor">
+        <Link className="mt-6 inline-flex min-h-12 items-center gap-2 rounded-xl bg-(--mr-accent) px-5 font-black text-(--mr-on-accent)" to="/professor">
           <ArrowBackRounded /> Voltar e ativar
         </Link>
       </section>

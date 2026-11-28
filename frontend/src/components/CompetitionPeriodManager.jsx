@@ -221,7 +221,7 @@ export default function CompetitionPeriodManager({
         ref={triggerRef}
         type="button"
         onClick={openManager}
-        className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-[#58cc02]/30 px-4 text-sm font-black text-[#79e72e] transition hover:border-amber-300 hover:text-amber-200"
+        className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-(--mr-accent)/30 px-4 text-sm font-black text-(--mr-accent-ink) transition hover:border-amber-300 hover:text-amber-200"
       >
         <EditCalendar sx={{ fontSize: 19 }} aria-hidden="true" />
         Gerenciar períodos
@@ -229,7 +229,7 @@ export default function CompetitionPeriodManager({
 
       {isOpen && (
         <div
-          className="fixed inset-0 z-[80] flex items-end justify-center bg-[#131f24]/80 p-0 backdrop-blur-sm sm:items-center sm:p-5"
+          className="fixed inset-0 z-[80] flex items-end justify-center bg-(--mr-canvas)/80 p-0 backdrop-blur-sm sm:items-center sm:p-5"
           role="presentation"
           onMouseDown={(event) => {
             if (event.target === event.currentTarget && !isSaving) closeManager();
@@ -242,17 +242,17 @@ export default function CompetitionPeriodManager({
             onKeyDown={(event) => {
               if (event.key === 'Escape' && !isSaving) closeManager();
             }}
-            className="max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-t-3xl border border-[#53666f] bg-[#1f2d33] p-5 shadow-2xl sm:rounded-3xl sm:p-6"
+            className="max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-t-3xl border border-(--mr-border-strong) bg-(--mr-surface) p-5 shadow-2xl sm:rounded-3xl sm:p-6"
           >
             <div className="flex items-start justify-between gap-4">
               <div>
-                <p className="text-xs font-black uppercase tracking-[0.22em] text-[#58cc02]">
+                <p className="text-xs font-black uppercase tracking-[0.22em] text-(--mr-accent-ink)">
                   Competição
                 </p>
                 <h2 id="period-manager-title" className="mt-1 text-2xl font-black">
                   Gerenciar períodos
                 </h2>
-                <p className="mt-2 text-sm leading-6 text-[#a5b7c2]">
+                <p className="mt-2 text-sm leading-6 text-(--mr-text-muted)">
                   Ajuste a janela, pause ou encerre a competição sem apagar o
                   histórico já registrado.
                 </p>
@@ -263,21 +263,21 @@ export default function CompetitionPeriodManager({
                 disabled={isSaving}
                 autoFocus
                 aria-label="Fechar gerenciamento de períodos"
-                className="rounded-xl border border-[#53666f] p-2 text-[#a5b7c2] transition hover:text-white disabled:opacity-50"
+                className="rounded-xl border border-(--mr-border-strong) p-2 text-(--mr-text-muted) transition hover:text-(--mr-text) disabled:opacity-50"
               >
                 <Close aria-hidden="true" />
               </button>
             </div>
 
-            <div className="mt-5 grid grid-cols-2 gap-2 rounded-2xl bg-[#131f24] p-1.5">
+            <div className="mt-5 grid grid-cols-2 gap-2 rounded-2xl bg-(--mr-canvas) p-1.5">
               <button
                 type="button"
                 onClick={() => switchMode('edit')}
                 disabled={!selectedPeriod}
                 className={`min-h-10 rounded-xl text-sm font-black transition ${
                   mode === 'edit'
-                    ? 'bg-[#58cc02] text-[#13210f]'
-                    : 'text-[#a5b7c2] hover:text-white'
+                    ? 'bg-(--mr-accent) text-(--mr-on-accent)'
+                    : 'text-(--mr-text-muted) hover:text-(--mr-text)'
                 } disabled:opacity-40`}
               >
                 Período selecionado
@@ -287,8 +287,8 @@ export default function CompetitionPeriodManager({
                 onClick={() => switchMode('create')}
                 className={`min-h-10 rounded-xl text-sm font-black transition ${
                   mode === 'create'
-                    ? 'bg-[#58cc02] text-[#13210f]'
-                    : 'text-[#a5b7c2] hover:text-white'
+                    ? 'bg-(--mr-accent) text-(--mr-on-accent)'
+                    : 'text-(--mr-text-muted) hover:text-(--mr-text)'
                 }`}
               >
                 <Add sx={{ mr: 0.5, fontSize: 17 }} aria-hidden="true" />
@@ -297,7 +297,7 @@ export default function CompetitionPeriodManager({
             </div>
 
             {mode === 'edit' && periods.length > 1 && (
-              <p className="mt-3 text-xs text-[#78909b]">
+              <p className="mt-3 text-xs text-(--mr-text-subtle)">
                 Para administrar outro período, feche esta janela e selecione-o
                 na caixa do painel.
               </p>
@@ -305,7 +305,7 @@ export default function CompetitionPeriodManager({
 
             <form onSubmit={handleSave} className="mt-5 space-y-4">
               <label className="block">
-                <span className="mb-2 block text-xs font-black uppercase tracking-wider text-[#78909b]">
+                <span className="mb-2 block text-xs font-black uppercase tracking-wider text-(--mr-text-subtle)">
                   Nome do período
                 </span>
                 <input
@@ -316,63 +316,63 @@ export default function CompetitionPeriodManager({
                   }))}
                   disabled={isSaving || isReadOnly}
                   placeholder="Ex.: Disputa de agosto"
-                  className="min-h-12 w-full rounded-xl border border-[#53666f] bg-[#131f24] px-4 text-sm font-bold outline-none transition focus:border-[#58cc02] disabled:opacity-50"
+                  className="min-h-12 w-full rounded-xl border border-(--mr-border-strong) bg-(--mr-canvas) px-4 text-sm font-bold outline-none transition focus:border-(--mr-accent) disabled:opacity-50"
                 />
               </label>
 
               <div className="grid gap-4 sm:grid-cols-2">
-                <fieldset className="rounded-2xl border border-[#53666f] p-4">
-                  <legend className="px-2 text-xs font-black uppercase tracking-wider text-[#79e72e]">
+                <fieldset className="rounded-2xl border border-(--mr-border-strong) p-4">
+                  <legend className="px-2 text-xs font-black uppercase tracking-wider text-(--mr-accent-ink)">
                     Início · Fortaleza
                   </legend>
                   <div className="mt-1 grid grid-cols-1 gap-3 min-[420px]:grid-cols-[1fr_8rem]">
                     <label className="block">
-                      <span className="mb-1 block text-[10px] font-black uppercase text-[#78909b]">Data</span>
+                      <span className="mb-1 block text-[10px] font-black uppercase text-(--mr-text-subtle)">Data</span>
                       <input
                         type="date"
                         value={form.startsAt.slice(0, 10)}
                         onChange={(event) => setForm((current) => ({ ...current, startsAt: replaceDate(current.startsAt, event.target.value, '07:30') }))}
                         disabled={isSaving || isReadOnly}
-                        className="min-h-12 w-full rounded-xl border border-[#53666f] bg-[#131f24] px-3 text-sm outline-none focus:border-[#58cc02] disabled:opacity-50"
+                        className="min-h-12 w-full rounded-xl border border-(--mr-border-strong) bg-(--mr-canvas) px-3 text-sm outline-none focus:border-(--mr-accent) disabled:opacity-50"
                       />
                     </label>
                     <label className="block">
-                      <span className="mb-1 block text-[10px] font-black uppercase text-[#78909b]">Hora</span>
+                      <span className="mb-1 block text-[10px] font-black uppercase text-(--mr-text-subtle)">Hora</span>
                       <input
                         type="time"
                         step="60"
                         value={form.startsAt.slice(11, 16)}
                         onChange={(event) => setForm((current) => ({ ...current, startsAt: replaceTime(current.startsAt, event.target.value) }))}
                         disabled={isSaving || isReadOnly}
-                        className="min-h-12 w-full rounded-xl border border-[#53666f] bg-[#131f24] px-3 text-sm outline-none focus:border-[#58cc02] disabled:opacity-50"
+                        className="min-h-12 w-full rounded-xl border border-(--mr-border-strong) bg-(--mr-canvas) px-3 text-sm outline-none focus:border-(--mr-accent) disabled:opacity-50"
                       />
                     </label>
                   </div>
                 </fieldset>
-                <fieldset className="rounded-2xl border border-[#53666f] p-4">
-                  <legend className="px-2 text-xs font-black uppercase tracking-wider text-[#79e72e]">
+                <fieldset className="rounded-2xl border border-(--mr-border-strong) p-4">
+                  <legend className="px-2 text-xs font-black uppercase tracking-wider text-(--mr-accent-ink)">
                     Encerramento · Fortaleza
                   </legend>
                   <div className="mt-1 grid grid-cols-1 gap-3 min-[420px]:grid-cols-[1fr_8rem]">
                     <label className="block">
-                      <span className="mb-1 block text-[10px] font-black uppercase text-[#78909b]">Data</span>
+                      <span className="mb-1 block text-[10px] font-black uppercase text-(--mr-text-subtle)">Data</span>
                       <input
                         type="date"
                         value={form.endsAt.slice(0, 10)}
                         onChange={(event) => setForm((current) => ({ ...current, endsAt: replaceDate(current.endsAt, event.target.value, '08:10') }))}
                         disabled={isSaving || isReadOnly}
-                        className="min-h-12 w-full rounded-xl border border-[#53666f] bg-[#131f24] px-3 text-sm outline-none focus:border-[#58cc02] disabled:opacity-50"
+                        className="min-h-12 w-full rounded-xl border border-(--mr-border-strong) bg-(--mr-canvas) px-3 text-sm outline-none focus:border-(--mr-accent) disabled:opacity-50"
                       />
                     </label>
                     <label className="block">
-                      <span className="mb-1 block text-[10px] font-black uppercase text-[#78909b]">Hora</span>
+                      <span className="mb-1 block text-[10px] font-black uppercase text-(--mr-text-subtle)">Hora</span>
                       <input
                         type="time"
                         step="60"
                         value={form.endsAt.slice(11, 16)}
                         onChange={(event) => setForm((current) => ({ ...current, endsAt: replaceTime(current.endsAt, event.target.value) }))}
                         disabled={isSaving || isReadOnly}
-                        className="min-h-12 w-full rounded-xl border border-[#53666f] bg-[#131f24] px-3 text-sm outline-none focus:border-[#58cc02] disabled:opacity-50"
+                        className="min-h-12 w-full rounded-xl border border-(--mr-border-strong) bg-(--mr-canvas) px-3 text-sm outline-none focus:border-(--mr-accent) disabled:opacity-50"
                       />
                     </label>
                   </div>
@@ -383,7 +383,7 @@ export default function CompetitionPeriodManager({
                 <button
                   type="submit"
                   disabled={isSaving}
-                  className="inline-flex min-h-11 items-center justify-center rounded-xl bg-cyan-400 px-5 text-sm font-black text-[#13210f] transition hover:bg-cyan-300 disabled:opacity-50"
+                  className="inline-flex min-h-11 items-center justify-center rounded-xl bg-cyan-400 px-5 text-sm font-black text-(--mr-on-accent) transition hover:bg-cyan-300 disabled:opacity-50"
                 >
                   {mode === 'create' ? 'Criar rascunho' : 'Salvar nome e datas'}
                 </button>
@@ -391,13 +391,13 @@ export default function CompetitionPeriodManager({
             </form>
 
             {mode === 'edit' && currentPeriod && (
-              <div className="mt-6 border-t border-[#37464f] pt-5">
+              <div className="mt-6 border-t border-(--mr-border) pt-5">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div>
-                    <p className="text-xs font-black uppercase tracking-wider text-[#78909b]">
+                    <p className="text-xs font-black uppercase tracking-wider text-(--mr-text-subtle)">
                       Funcionamento atual
                     </p>
-                    <p className="mt-1 font-black text-white">
+                    <p className="mt-1 font-black text-(--mr-text)">
                       {STATUS_LABELS[currentPeriod.status] || currentPeriod.status}
                     </p>
                   </div>
@@ -413,7 +413,7 @@ export default function CompetitionPeriodManager({
                           className={`inline-flex min-h-10 items-center gap-2 rounded-xl border px-3 text-xs font-black transition disabled:opacity-50 ${
                             status === 'CLOSED'
                               ? 'border-red-400/30 text-red-300 hover:border-red-300'
-                              : 'border-[#53666f] text-[#d8e2e7] hover:border-[#58cc02]/50 hover:text-amber-200'
+                              : 'border-(--mr-border-strong) text-(--mr-text-soft) hover:border-(--mr-accent)/50 hover:text-amber-200'
                           }`}
                         >
                           <Icon sx={{ fontSize: 18 }} aria-hidden="true" />
@@ -435,7 +435,7 @@ export default function CompetitionPeriodManager({
                         type="button"
                         onClick={() => handleStatus('CLOSED')}
                         disabled={isSaving}
-                        className="min-h-10 rounded-xl bg-red-400 px-4 text-xs font-black text-[#13210f] disabled:opacity-50"
+                        className="min-h-10 rounded-xl bg-red-400 px-4 text-xs font-black text-(--mr-on-accent) disabled:opacity-50"
                       >
                         Confirmar encerramento
                       </button>
@@ -443,7 +443,7 @@ export default function CompetitionPeriodManager({
                         type="button"
                         onClick={() => setConfirmClose(false)}
                         disabled={isSaving}
-                        className="min-h-10 rounded-xl border border-[#53666f] px-4 text-xs font-bold text-[#d8e2e7] disabled:opacity-50"
+                        className="min-h-10 rounded-xl border border-(--mr-border-strong) px-4 text-xs font-bold text-(--mr-text-soft) disabled:opacity-50"
                       >
                         Cancelar
                       </button>
@@ -452,7 +452,7 @@ export default function CompetitionPeriodManager({
                 )}
 
                 {['DRAFT', 'CLOSED'].includes(currentPeriod.status) && (
-                  <div className="mt-5 border-t border-[#37464f] pt-5">
+                  <div className="mt-5 border-t border-(--mr-border) pt-5">
                     {!confirmDelete ? (
                       <button
                         type="button"
@@ -484,14 +484,14 @@ export default function CompetitionPeriodManager({
                           disabled={isSaving}
                           placeholder="APAGAR"
                           autoComplete="off"
-                          className="mt-3 min-h-11 w-full rounded-xl border border-red-400/40 bg-[#131f24] px-4 text-sm font-black uppercase outline-none focus:border-red-300 disabled:opacity-50"
+                          className="mt-3 min-h-11 w-full rounded-xl border border-red-400/40 bg-(--mr-canvas) px-4 text-sm font-black uppercase outline-none focus:border-red-300 disabled:opacity-50"
                         />
                         <div className="mt-3 flex flex-wrap gap-2">
                           <button
                             type="button"
                             onClick={handleDelete}
                             disabled={isSaving || deleteConfirmation !== 'APAGAR'}
-                            className="min-h-10 rounded-xl bg-red-400 px-4 text-xs font-black text-[#13210f] disabled:opacity-40"
+                            className="min-h-10 rounded-xl bg-red-400 px-4 text-xs font-black text-(--mr-on-accent) disabled:opacity-40"
                           >
                             Apagar definitivamente
                           </button>
@@ -502,7 +502,7 @@ export default function CompetitionPeriodManager({
                               setDeleteConfirmation('');
                             }}
                             disabled={isSaving}
-                            className="min-h-10 rounded-xl border border-[#53666f] px-4 text-xs font-bold text-[#d8e2e7] disabled:opacity-50"
+                            className="min-h-10 rounded-xl border border-(--mr-border-strong) px-4 text-xs font-bold text-(--mr-text-soft) disabled:opacity-50"
                           >
                             Cancelar
                           </button>

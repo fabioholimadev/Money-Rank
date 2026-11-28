@@ -6,6 +6,9 @@ query GetMyProfile @auth(level: USER_EMAIL_VERIFIED) {
     preferredName
     classGroup
     role
+    isAdmin
+    schoolId
+    school { id name city state }
     avatarId
     avatarUrl
     profileCompleted
@@ -401,6 +404,7 @@ query ListVisibleCompetitionPeriods
   competitionPeriods(
     where: {
       status: { nin: [DRAFT, CLOSED] }
+      scope: { eq: REGULAR }
       endsAt: { gt_expr: "request.time" }
     }
     orderBy: [{ startsAt: ASC }]
@@ -748,6 +752,7 @@ query ListTeacherCompetitionPeriods($limit: Int = 20)
         period.closed_at AS "closedAt"
       FROM competition_periods AS period
       CROSS JOIN authorized_teacher
+      WHERE period.scope = 'REGULAR'
       ORDER BY period.starts_at DESC
       LIMIT LEAST(GREATEST($2, 1), 50)
     """
@@ -1569,6 +1574,11 @@ query ListWorkshopEventsForTeacher($actorUid: String!)
         period.ends_at AS "endsAt",
         COUNT(DISTINCT team.id)::integer AS "teamCount",
         COUNT(DISTINCT membership.user_uid)::integer AS "participantCount",
+        period.scope::text AS "periodScope",
+        event.school_id::text AS "schoolId",
+        school.name AS "schoolName",
+        creator.preferred_name AS "createdByName",
+        (event.created_by_uid = $1) AS "createdByMe",
         event.created_at AS "createdAt"
       FROM workshop_events AS event
       INNER JOIN users AS teacher
@@ -1577,10 +1587,16 @@ query ListWorkshopEventsForTeacher($actorUid: String!)
         AND teacher.profile_completed = TRUE
       INNER JOIN competition_periods AS period
         ON period.id = event.competition_period_id
+      LEFT JOIN schools AS school ON school.id = event.school_id
+      LEFT JOIN users AS creator ON creator.firebase_uid = event.created_by_uid
       LEFT JOIN workshop_teams AS team ON team.event_id = event.id
       LEFT JOIN workshop_memberships AS membership
         ON membership.event_id = event.id
-      GROUP BY event.id, period.id
+      WHERE
+        event.created_by_uid = teacher.firebase_uid
+        OR (teacher.school_id IS NOT NULL AND event.school_id = teacher.school_id)
+        OR (teacher.school_id IS NULL AND event.school_id IS NULL)
+      GROUP BY event.id, period.id, school.id, creator.firebase_uid
       ORDER BY event.created_at DESC
     """
     params: [$actorUid]
@@ -1877,5 +1893,159 @@ query GetWorkshopTeacherDashboard($actorUid: String!, $eventId: UUID!)
       ORDER BY members.team_name ASC, members.preferred_name ASC
     """
     params: [$actorUid, $eventId]
+  )
+}
+
+
+# Acesso consolidado usado pela API para autorizar professor e administrador
+# sem depender só da lista de e-mails do ambiente.
+query GetUserAccess($uid: String!) @auth(level: NO_ACCESS) {
+  access: _select(
+    sql: """
+      SELECT
+        account.firebase_uid AS uid,
+        account.email,
+        account.role::text AS role,
+        account.is_admin AS "isAdmin",
+        account.profile_completed AS "profileCompleted",
+        account.school_id::text AS "schoolId",
+        school.name AS "schoolName"
+      FROM users AS account
+      LEFT JOIN schools AS school ON school.id = account.school_id
+      WHERE account.firebase_uid = $1
+      LIMIT 1
+    """
+    params: [$uid]
+  )
+}
+
+# Visão do administrador: escolas, professores, alunos, convites e oficinas.
+# Alunos não expõem e-mail; professores expõem porque o administrador os
+# gerencia pelo endereço institucional.
+query GetAdminOverview @auth(level: NO_ACCESS) {
+  schools: _select(
+    sql: """
+      SELECT
+        school.id::text AS id,
+        school.name,
+        school.city,
+        school.state,
+        school.active,
+        school.created_at AS "createdAt",
+        COUNT(DISTINCT account.firebase_uid) FILTER (
+          WHERE account.role = 'TEACHER'
+        )::integer AS "teacherCount",
+        COUNT(DISTINCT account.firebase_uid) FILTER (
+          WHERE account.role = 'STUDENT'
+        )::integer AS "studentCount",
+        COUNT(DISTINCT event.id)::integer AS "workshopCount"
+      FROM schools AS school
+      LEFT JOIN users AS account
+        ON account.school_id = school.id AND account.is_test = FALSE
+      LEFT JOIN workshop_events AS event ON event.school_id = school.id
+      GROUP BY school.id
+      ORDER BY school.active DESC, school.name ASC
+    """
+    params: []
+  )
+  users: _select(
+    sql: """
+      SELECT
+        account.firebase_uid AS uid,
+        account.preferred_name AS "preferredName",
+        CASE WHEN account.role = 'TEACHER' OR account.is_admin
+          THEN account.email ELSE NULL END AS email,
+        account.role::text AS role,
+        account.is_admin AS "isAdmin",
+        account.school_id::text AS "schoolId",
+        account.class_group::text AS "classGroup",
+        account.capi_coins AS "capiCoins",
+        account.current_phase AS "currentPhase",
+        account.profile_completed AS "profileCompleted",
+        account.created_at AS "createdAt",
+        latest.event_id AS "workshopEventId",
+        latest.event_name AS "workshopName",
+        latest.team_name AS "workshopTeam",
+        latest.class_name AS "workshopClassName",
+        latest.created_by_uid AS "workshopTeacherUid"
+      FROM users AS account
+      LEFT JOIN LATERAL (
+        SELECT
+          event.id::text AS event_id,
+          event.name AS event_name,
+          team.name AS team_name,
+          membership.class_name,
+          event.created_by_uid
+        FROM workshop_memberships AS membership
+        INNER JOIN workshop_events AS event ON event.id = membership.event_id
+        INNER JOIN workshop_teams AS team ON team.id = membership.team_id
+        WHERE membership.user_uid = account.firebase_uid
+        ORDER BY membership.joined_at DESC
+        LIMIT 1
+      ) AS latest ON TRUE
+      WHERE account.is_test = FALSE
+      ORDER BY account.role DESC, account.preferred_name ASC
+      LIMIT 5000
+    """
+    params: []
+  )
+  invites: _select(
+    sql: """
+      SELECT
+        invite.id::text AS id,
+        invite.email,
+        invite.school_id::text AS "schoolId",
+        invite.accepted_at AS "acceptedAt",
+        invite.created_at AS "createdAt"
+      FROM school_staff_invites AS invite
+      ORDER BY invite.created_at DESC
+    """
+    params: []
+  )
+  workshops: _select(
+    sql: """
+      SELECT
+        event.id::text AS id,
+        event.name,
+        event.status::text AS status,
+        event.school_id::text AS "schoolId",
+        event.created_by_uid AS "createdByUid",
+        creator.preferred_name AS "createdByName",
+        period.status::text AS "periodStatus",
+        period.starts_at AS "startsAt",
+        period.ends_at AS "endsAt",
+        COUNT(DISTINCT team.id)::integer AS "teamCount",
+        COUNT(DISTINCT membership.user_uid)::integer AS "participantCount"
+      FROM workshop_events AS event
+      INNER JOIN competition_periods AS period
+        ON period.id = event.competition_period_id
+      LEFT JOIN users AS creator ON creator.firebase_uid = event.created_by_uid
+      LEFT JOIN workshop_teams AS team ON team.event_id = event.id
+      LEFT JOIN workshop_memberships AS membership
+        ON membership.event_id = event.id
+      GROUP BY event.id, period.id, creator.firebase_uid
+      ORDER BY event.created_at DESC
+    """
+    params: []
+  )
+}
+
+
+# Situação de um convite depois de AdminAssignTeacher.
+query GetStaffInviteStatus($email: String!) @auth(level: NO_ACCESS) {
+  invite: _select(
+    sql: """
+      SELECT
+        invite.id::text AS id,
+        invite.email,
+        invite.school_id::text AS "schoolId",
+        invite.accepted_at AS "acceptedAt",
+        account.preferred_name AS "preferredName"
+      FROM school_staff_invites AS invite
+      LEFT JOIN users AS account ON LOWER(account.email) = invite.email
+      WHERE invite.email = LOWER(BTRIM($1))
+      LIMIT 1
+    """
+    params: [$email]
   )
 }

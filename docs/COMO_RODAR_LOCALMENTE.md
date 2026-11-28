@@ -44,7 +44,20 @@ Copy-Item .\frontend\.env.example .\frontend\.env.local
 
 O exemplo ja aponta `VITE_API_URL` para `http://localhost:8080`.
 
-## 3. Fluxo diario atual
+## 3. Opcao recomendada: Docker
+
+Com o Docker Desktop ativo, um comando sobe banco, API e site:
+
+```powershell
+docker compose up -d
+```
+
+Site em `http://localhost:5173`, API em `http://localhost:8080`. Detalhes em
+[`ADMIN_ESCOLAS_OFICINAS_REDESIGN.md`](ADMIN_ESCOLAS_OFICINAS_REDESIGN.md).
+Para entrar como administrador, inclua seu e-mail em `ADMIN_EMAILS` no
+`backend/render-api/.env.local`.
+
+## 3.1 Fluxo diario sem Docker
 
 Use tres terminais, todos iniciados na raiz do repositorio.
 

@@ -27,8 +27,8 @@ function ChoiceIcon({ activityKey, option }) {
   if (activityKey !== 'verdadeiro-falso') return null;
   const truthy = String(option).toLocaleLowerCase('pt-BR').startsWith('verd');
   return truthy
-    ? <CheckRounded className="text-[#79e72e]" sx={{ fontSize: 28 }} />
-    : <CloseRounded className="text-[#ff7878]" sx={{ fontSize: 28 }} />;
+    ? <CheckRounded className="text-(--mr-accent-ink)" sx={{ fontSize: 28 }} />
+    : <CloseRounded className="text-(--mr-danger-ink)" sx={{ fontSize: 28 }} />;
 }
 
 export default function WorkshopActivity({ testMode = false }) {
@@ -111,26 +111,26 @@ export default function WorkshopActivity({ testMode = false }) {
   }
 
   return (
-    <div className="mx-auto max-w-5xl space-y-6 py-3 text-[#f1f7fb]">
-      <header className="rounded-3xl border border-[#37464f] bg-[#1f2d33] p-5 sm:p-7">
+    <div className="mx-auto max-w-5xl space-y-6 py-3 text-(--mr-text)">
+      <header className="rounded-3xl border border-(--mr-border) bg-(--mr-surface) p-5 sm:p-7">
         <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
           <div>
-            <Link className="inline-flex items-center gap-2 text-sm font-black text-[#8edcff]" to={testMode ? '/professor/visao-aluno' : '/trilha/oficina'}>
+            <Link className="inline-flex items-center gap-2 text-sm font-black text-(--mr-info-ink)" to={testMode ? '/professor/visao-aluno' : '/trilha/oficina'}>
               <ArrowBackRounded /> Voltar à oficina
             </Link>
-            <p className="mt-5 text-xs font-black uppercase tracking-[0.2em] text-[#58cc02]">
+            <p className="mt-5 text-xs font-black uppercase tracking-[0.2em] text-(--mr-accent-ink)">
               {testMode ? 'Teste isolado do professor' : `Rodada com ${session?.items?.length || (isMatching ? 4 : 6)} desafios`}
             </p>
-            <h1 className="mt-2 text-3xl font-black text-white">{title}</h1>
+            <h1 className="mt-2 text-3xl font-black text-(--mr-text)">{title}</h1>
           </div>
           {!result && session && !isMatching && (
-            <div className="rounded-2xl border border-[#53666f] bg-[#17262c] px-4 py-3 text-center">
-              <p className="text-2xl font-black text-[#79e72e]">{currentIndex + 1}/{session.items.length}</p>
-              <p className="text-[10px] font-black uppercase tracking-widest text-[#78909b]">Questão atual</p>
+            <div className="rounded-2xl border border-(--mr-border-strong) bg-(--mr-surface-muted) px-4 py-3 text-center">
+              <p className="text-2xl font-black text-(--mr-accent-ink)">{currentIndex + 1}/{session.items.length}</p>
+              <p className="text-[10px] font-black uppercase tracking-widest text-(--mr-text-subtle)">Questão atual</p>
             </div>
           )}
         </div>
-        <p className="mt-4 max-w-3xl text-sm leading-6 text-[#a5b7c2]">
+        <p className="mt-4 max-w-3xl text-sm leading-6 text-(--mr-text-muted)">
           {testMode
             ? 'Esta experiência usa o banco real de questões, mas não altera saldo, ranking ou progresso oficial.'
             : 'Cada rodada concluída durante o período soma CapiCoins. Responda com atenção e avance no seu ritmo.'}
@@ -144,7 +144,7 @@ export default function WorkshopActivity({ testMode = false }) {
               return (
                 <span
                   aria-label={`Desafio ${index + 1}${answered ? ' respondido' : ''}`}
-                  className={`h-2 flex-1 rounded-full transition-all duration-300 ${active ? 'bg-[#58cc02]' : answered ? 'bg-[#49c0f8]' : 'bg-[#37464f]'}`}
+                  className={`h-2 flex-1 rounded-full transition-all duration-300 ${active ? 'bg-(--mr-accent)' : answered ? 'bg-(--mr-info)' : 'bg-(--mr-border)'}`}
                   key={item.itemId}
                 />
               );
@@ -155,7 +155,7 @@ export default function WorkshopActivity({ testMode = false }) {
 
       {loading && !session && (
         <div className="flex min-h-48 items-center justify-center">
-          <span className="h-10 w-10 animate-spin rounded-full border-4 border-[#37464f] border-t-[#58cc02]" />
+          <span className="h-10 w-10 animate-spin rounded-full border-4 border-(--mr-border) border-t-(--mr-accent)" />
         </div>
       )}
       {error && (
@@ -174,14 +174,14 @@ export default function WorkshopActivity({ testMode = false }) {
               onChange={setAnswers}
             />
           ) : currentItem && (
-            <section className="workshop-question-in overflow-hidden rounded-3xl border border-[#37464f] bg-[#1f2d33]" key={currentItem.itemId}>
-              <div className="border-b border-[#37464f] bg-[#17262c] px-5 py-4 sm:px-8">
-                <p className="text-xs font-black uppercase tracking-[0.2em] text-[#49c0f8]">
+            <section className="workshop-question-in overflow-hidden rounded-3xl border border-(--mr-border) bg-(--mr-surface)" key={currentItem.itemId}>
+              <div className="border-b border-(--mr-border) bg-(--mr-surface-muted) px-5 py-4 sm:px-8">
+                <p className="text-xs font-black uppercase tracking-[0.2em] text-(--mr-info-ink)">
                   Desafio {currentIndex + 1} de {session.items.length}
                 </p>
               </div>
               <div className="p-5 sm:p-8">
-                <h2 className="max-w-3xl text-xl font-black leading-8 text-white sm:text-2xl">
+                <h2 className="max-w-3xl text-xl font-black leading-8 text-(--mr-text) sm:text-2xl">
                   {currentItem.prompt}
                 </h2>
                 <div className={`mt-7 grid gap-3 ${activityKey === 'verdadeiro-falso' || activityKey === 'completar-frases' ? 'sm:grid-cols-2' : ''}`}>
@@ -190,13 +190,13 @@ export default function WorkshopActivity({ testMode = false }) {
                     return (
                       <button
                         aria-pressed={selected}
-                        className={`group flex min-h-16 items-center gap-4 rounded-2xl border-2 p-4 text-left font-bold leading-6 shadow-[0_4px_0_#0c1519] transition hover:-translate-y-0.5 ${selected ? 'border-[#58cc02] bg-[#58cc02]/10 text-white' : 'border-[#53666f] bg-[#17262c] text-[#d8e2e7] hover:border-[#8edcff]'}`}
+                        className={`group flex min-h-16 items-center gap-4 rounded-2xl border-2 p-4 text-left font-bold leading-6 shadow-[0_4px_0_var(--mr-surface-sunken)] transition hover:-translate-y-0.5 ${selected ? 'border-(--mr-accent) bg-(--mr-accent)/10 text-(--mr-text)' : 'border-(--mr-border-strong) bg-(--mr-surface-muted) text-(--mr-text-soft) hover:border-(--mr-info-ink)'}`}
                         disabled={loading}
                         key={`${currentItem.itemId}-${option}`}
                         onClick={() => chooseAnswer(currentItem.itemId, optionIndex)}
                         type="button"
                       >
-                        <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border text-sm font-black ${selected ? 'border-[#58cc02] bg-[#58cc02] text-[#13210f]' : 'border-[#53666f] bg-[#131f24] text-[#8edcff]'}`}>
+                        <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border text-sm font-black ${selected ? 'border-(--mr-accent) bg-(--mr-accent) text-(--mr-on-accent)' : 'border-(--mr-border-strong) bg-(--mr-canvas) text-(--mr-info-ink)'}`}>
                           <ChoiceIcon activityKey={activityKey} option={option} />
                           {activityKey !== 'verdadeiro-falso' && OPTION_LETTERS[optionIndex]}
                         </span>
@@ -212,7 +212,7 @@ export default function WorkshopActivity({ testMode = false }) {
           <div className="flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between">
             {!isMatching && (
               <button
-                className="min-h-12 rounded-2xl border-2 border-[#53666f] px-5 font-black text-[#d8e2e7] transition hover:border-[#8edcff] disabled:cursor-not-allowed disabled:opacity-30"
+                className="min-h-12 rounded-2xl border-2 border-(--mr-border-strong) px-5 font-black text-(--mr-text-soft) transition hover:border-(--mr-info-ink) disabled:cursor-not-allowed disabled:opacity-30"
                 disabled={currentIndex === 0 || loading}
                 onClick={() => setCurrentIndex((index) => Math.max(index - 1, 0))}
                 type="button"
@@ -244,25 +244,25 @@ export default function WorkshopActivity({ testMode = false }) {
       )}
 
       {result && (
-        <section className="workshop-question-in space-y-5 rounded-3xl border border-[#58cc02]/40 bg-[#1f2d33] p-6 sm:p-8">
+        <section className="workshop-question-in space-y-5 rounded-3xl border border-(--mr-accent)/40 bg-(--mr-surface) p-6 sm:p-8">
           <div className="text-center">
-            <CheckCircleRounded className="text-[#58cc02]" sx={{ fontSize: 56 }} />
-            <h2 className="mt-2 text-3xl font-black text-white">{result.score} pontos</h2>
-            <p className="mt-2 inline-flex items-center gap-2 font-black text-[#ffc800]">
+            <CheckCircleRounded className="text-(--mr-accent-ink)" sx={{ fontSize: 56 }} />
+            <h2 className="mt-2 text-3xl font-black text-(--mr-text)">{result.score} pontos</h2>
+            <p className="mt-2 inline-flex items-center gap-2 font-black text-(--mr-warning-ink)">
               <MonetizationOnRounded /> {testMode ? 'Sem CapiCoins no teste' : `+${result.rewardAmount} CapiCoins`}
             </p>
-            <p className="mt-2 text-sm text-[#a5b7c2]">{result.correctAnswers} acertos e {result.wrongAnswers} erros.</p>
+            <p className="mt-2 text-sm text-(--mr-text-muted)">{result.correctAnswers} acertos e {result.wrongAnswers} erros.</p>
           </div>
           <div className="space-y-3">
             {result.feedback?.map((feedback, index) => (
-              <article className={`rounded-xl border p-4 ${feedback.correct ? 'border-[#58cc02]/30 bg-[#58cc02]/5' : 'border-[#ff9600]/30 bg-[#ff9600]/5'}`} key={feedback.itemId}>
-                <p className="text-xs font-black uppercase text-[#a5b7c2]">Desafio {index + 1} · {feedback.correct ? 'Acertou' : 'Revisar'}</p>
-                <p className="mt-1 text-sm text-white">{feedback.explanation}</p>
-                <a className="mt-2 inline-block text-xs font-bold text-[#8edcff] underline" href={feedback.sourceUrl} rel="noreferrer" target="_blank">Fonte: {feedback.sourceTitle}</a>
+              <article className={`rounded-xl border p-4 ${feedback.correct ? 'border-(--mr-accent)/30 bg-(--mr-accent)/5' : 'border-(--mr-orange)/30 bg-(--mr-orange)/5'}`} key={feedback.itemId}>
+                <p className="text-xs font-black uppercase text-(--mr-text-muted)">Desafio {index + 1} · {feedback.correct ? 'Acertou' : 'Revisar'}</p>
+                <p className="mt-1 text-sm text-(--mr-text)">{feedback.explanation}</p>
+                <a className="mt-2 inline-block text-xs font-bold text-(--mr-info-ink) underline" href={feedback.sourceUrl} rel="noreferrer" target="_blank">Fonte: {feedback.sourceTitle}</a>
               </article>
             ))}
           </div>
-          <button className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl bg-[#49c0f8] font-black text-[#10252d]" onClick={() => void start()} type="button">
+          <button className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl bg-(--mr-info) font-black text-(--mr-on-info)" onClick={() => void start()} type="button">
             <ReplayRounded /> Fazer nova rodada
           </button>
         </section>

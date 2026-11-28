@@ -18,6 +18,14 @@ import {
   normalizeWorkshopProfileInput,
   normalizeWorkshopTeamInput,
 } from './workshop.mjs';
+import {
+  buildAdminTree,
+  isUuid,
+  normalizeOptionalSchoolId,
+  normalizeSchoolInput,
+  normalizeStandaloneWorkshopInput,
+  normalizeTeacherAssignment,
+} from './admin.mjs';
 
 const environmentAudit = assertRuntimeEnvironment();
 const runtimeConfig = environmentAudit.configuration;
@@ -32,6 +40,7 @@ console.log(JSON.stringify({
   warnings: environmentAudit.warnings,
   frontendOriginCount: runtimeConfig.frontendOrigins.length,
   teacherEmailCount: runtimeConfig.teacherEmails.length,
+  adminEmailCount: runtimeConfig.adminEmails.length,
 }));
 
 export function configureFirebaseProjectEnvironment(projectId, environment = process.env) {
@@ -61,6 +70,7 @@ if (!getApps().length) {
 const dataConnect = getDataConnect(config.dataConnect);
 const app = express();
 const teacherEmails = new Set(runtimeConfig.teacherEmails);
+const adminEmails = new Set(runtimeConfig.adminEmails);
 const isTest = process.env.NODE_ENV === 'test';
 export function allowedFrontendOrigins(environment = process.env) {
   const configured = normalizeFrontendOrigins(environment.FRONTEND_ORIGIN);
@@ -132,9 +142,63 @@ async function verifyAppCheck(req, res, next) {
   try { await getAppCheck().verifyToken(token); return next(); } catch { return res.status(401).json({ error: 'invalid_app_check', requestId: req.requestId }); }
 }
 
-function requireTeacher(req, res, next) {
-  if (!teacherEmails.has(String(req.auth?.email || '').trim().toLowerCase())) return res.status(403).json({ error: 'teacher_required', requestId: req.requestId });
-  return next();
+// Acesso em cache curto: professor promovido pelo administrador e o
+// sinalizador de administrador vêm do banco; as listas do ambiente continuam
+// valendo como inicialização segura.
+const ACCESS_CACHE_TTL_MS = 30_000;
+const accessCache = new Map();
+
+function normalizedAuthEmail(auth) {
+  return String(auth?.email || '').trim().toLowerCase();
+}
+
+function invalidateAccess(uid) {
+  if (uid) accessCache.delete(uid);
+  else accessCache.clear();
+}
+
+async function getUserAccess(auth) {
+  const uid = auth?.uid;
+  if (!uid) return null;
+  const cached = accessCache.get(uid);
+  if (cached && cached.expiresAt > Date.now()) return cached.value;
+  let row = null;
+  try {
+    row = unwrap(await sqlOperation('GetUserAccess', { uid })).access?.[0] || null;
+  } catch (error) {
+    // Falha fechada: sem confirmar o papel no banco, o acesso é negado.
+    console.error(JSON.stringify({ event: 'access_lookup_failed', ...sanitizedError(error) }));
+    return null;
+  }
+  const value = row ? { ...row, profileCompleted: row.profileCompleted === true } : null;
+  accessCache.set(uid, { value, expiresAt: Date.now() + ACCESS_CACHE_TTL_MS });
+  return value;
+}
+
+async function isTeacherAccount(auth) {
+  if (teacherEmails.has(normalizedAuthEmail(auth))) return true;
+  const access = await getUserAccess(auth);
+  return access?.role === 'TEACHER' && access.profileCompleted;
+}
+
+async function isAdminAccount(auth) {
+  if (adminEmails.has(normalizedAuthEmail(auth))) return true;
+  const access = await getUserAccess(auth);
+  return access?.isAdmin === true && access.profileCompleted;
+}
+
+async function requireTeacher(req, res, next) {
+  try {
+    if (!(await isTeacherAccount(req.auth))) return res.status(403).json({ error: 'teacher_required', requestId: req.requestId });
+    return next();
+  } catch (error) { return next(error); }
+}
+
+async function requireAdmin(req, res, next) {
+  try {
+    if (!(await isAdminAccount(req.auth))) return res.status(403).json({ error: 'admin_required', requestId: req.requestId });
+    return next();
+  } catch (error) { return next(error); }
 }
 
 const uidRateLimiter = rateLimit({
@@ -343,19 +407,52 @@ async function ensureTeacherRole(authClaims) {
   return data.updatedUser || null;
 }
 
+function canonicalUuid(value) {
+  const compact = String(value || '').replaceAll('-', '').toLowerCase();
+  if (!/^[0-9a-f]{32}$/.test(compact)) return value || null;
+  return `${compact.slice(0, 8)}-${compact.slice(8, 12)}-${compact.slice(12, 16)}-${compact.slice(16, 20)}-${compact.slice(20)}`;
+}
+
+async function syncAccountAccess(authClaims, profile) {
+  if (!profile?.profileCompleted) return false;
+  let changed = false;
+  if (isTeacherEmail(authClaims.email) && profile.role !== 'TEACHER') {
+    await ensureTeacherRole(authClaims);
+    changed = true;
+  }
+  const shouldBeAdmin = adminEmails.has(normalizedAuthEmail(authClaims)) || profile.isAdmin === true;
+  if (shouldBeAdmin && profile.isAdmin !== true) {
+    await sqlMutation('SetUserAdminFlag', { uid: authClaims.uid, isAdmin: true });
+    changed = true;
+  }
+  if (profile.role !== 'TEACHER') {
+    const accepted = unwrap(await sqlMutation('AcceptPendingStaffInvite', { uid: authClaims.uid }));
+    if (Number(accepted.affectedRows || 0) > 0) changed = true;
+  }
+  if (changed) invalidateAccess(authClaims.uid);
+  return changed;
+}
+
 async function getMyProfile(authClaims) {
-  let profile = unwrap(await sqlOperation(
+  const load = async () => unwrap(await sqlOperation(
     'GetMyProfile',
     {},
     dataConnectAuth(authClaims.uid),
   )).user || null;
-  if (profile && isTeacherEmail(authClaims.email) && profile.role !== 'TEACHER') {
-    await ensureTeacherRole(authClaims);
-    profile = unwrap(await sqlOperation(
-      'GetMyProfile',
-      {},
-      dataConnectAuth(authClaims.uid),
-    )).user || null;
+  let profile = await load();
+  if (profile && await syncAccountAccess(authClaims, profile)) {
+    profile = await load();
+  }
+  if (profile) {
+    // O escalar UUID do SQL Connect vem sem hífens; as consultas SQL devolvem
+    // o formato canônico. A API expõe sempre o canônico.
+    const schoolId = canonicalUuid(profile.schoolId);
+    profile = {
+      ...profile,
+      schoolId,
+      school: profile.school ? { ...profile.school, id: canonicalUuid(profile.school.id) } : null,
+      isAdmin: profile.isAdmin === true || adminEmails.has(normalizedAuthEmail(authClaims)),
+    };
   }
   return profile;
 }
@@ -501,6 +598,7 @@ app.post('/api/workshop/join', ...protectedRoute(), async (req, res, next) => {
         requestId: req.requestId,
       });
     }
+    await sqlMutation('AssignStudentSchoolFromWorkshop', { uid: req.auth.uid });
     const [databaseProfile, context] = await Promise.all([
       getMyProfile(req.auth),
       sqlOperation('GetMyWorkshopContext', { studentUid: req.auth.uid }).then(unwrap),
@@ -878,7 +976,7 @@ const teacherActions = new Set([
 app.post('/api/actions/:action', ...protectedRoute(), async (req, res, next) => {
   try {
     const action = String(req.params.action || '');
-    if (teacherActions.has(action) && !teacherEmails.has(String(req.auth.email || '').trim().toLowerCase())) {
+    if (teacherActions.has(action) && !(await isTeacherAccount(req.auth))) {
       return res.status(403).json({ error: 'teacher_required', requestId: req.requestId });
     }
     const payload = req.body || {};
@@ -1032,6 +1130,40 @@ app.post('/api/teacher/workshops', ...protectedRoute(requireTeacher), async (req
     }));
     const workshop = (data.events || []).find((item) =>
       item.competitionPeriodId === input.competitionPeriodId) || null;
+    return res.status(201).json({ workshop });
+  } catch (error) { return next(error); }
+});
+
+// Oficina independente: cria um período exclusivo (escopo WORKSHOP) e a
+// oficina em sequência, sem disputar a linha do tempo das turmas regulares.
+app.post('/api/teacher/workshops/standalone', ...protectedRoute(requireTeacher), async (req, res, next) => {
+  try {
+    await ensureTeacherRole(req.auth);
+    const input = normalizeStandaloneWorkshopInput(req.body);
+    const periodId = crypto.randomUUID();
+    const period = unwrap(await sqlMutation('CreateWorkshopCompetitionPeriod', {
+      periodId,
+      name: input.name,
+      startsAt: input.startsAt,
+      endsAt: input.endsAt,
+      status: input.status,
+      actorUid: req.auth.uid,
+    })).createdPeriod;
+    if (!period) {
+      return res.status(409).json({ error: 'workshop_period_refused', requestId: req.requestId });
+    }
+    const saved = unwrap(await sqlMutation('CreateWorkshopEvent', {
+      eventId: crypto.randomUUID(),
+      actorUid: req.auth.uid,
+      competitionPeriodId: periodId,
+      name: input.name,
+      trailKey: 'ciencia-delas',
+    }));
+    if (Number(saved.affectedRows || 0) !== 1) {
+      return res.status(409).json({ error: 'workshop_event_refused', requestId: req.requestId });
+    }
+    const data = unwrap(await sqlOperation('ListWorkshopEventsForTeacher', { actorUid: req.auth.uid }));
+    const workshop = (data.events || []).find((item) => item.competitionPeriodId === periodId) || null;
     return res.status(201).json({ workshop });
   } catch (error) { return next(error); }
 });
@@ -1408,6 +1540,115 @@ app.get('/api/export.xlsx', ...protectedRoute(requireTeacher), async (req, res, 
   } catch (error) { return next(error); }
 });
 
+// ── Administração: escolas, professores e dependentes ─────────────────────
+const ADMIN_ERROR_MESSAGES = Object.freeze({
+  invalid_email: 'Informe um e-mail válido.',
+  invalid_school_name: 'O nome da escola deve ter pelo menos 3 caracteres.',
+  invalid_school_state: 'Use a sigla de um estado brasileiro (ex.: CE).',
+  invalid_school_id: 'Selecione uma escola válida.',
+  invalid_workshop_start: 'Informe quando a oficina começa.',
+  invalid_workshop_end: 'Informe quando a oficina termina.',
+  invalid_workshop_window: 'O fim da oficina precisa ser depois do início.',
+  workshop_window_in_past: 'O fim da oficina precisa estar no futuro.',
+  workshop_window_too_long: 'Uma oficina pode durar no máximo 120 dias.',
+});
+
+async function loadAdminOverview() {
+  const data = unwrap(await sqlOperation('GetAdminOverview', {}));
+  const overview = {
+    schools: data.schools || [],
+    users: data.users || [],
+    invites: data.invites || [],
+    workshops: data.workshops || [],
+  };
+  return { ...overview, tree: buildAdminTree(overview) };
+}
+
+app.get('/api/admin/overview', ...protectedRoute(requireAdmin), async (req, res, next) => {
+  try {
+    return res.json(await loadAdminOverview());
+  } catch (error) { return next(error); }
+});
+
+app.post('/api/admin/schools', ...protectedRoute(requireAdmin), async (req, res, next) => {
+  try {
+    const input = normalizeSchoolInput(req.body);
+    const created = unwrap(await sqlMutation('AdminCreateSchool', {
+      schoolId: crypto.randomUUID(),
+      ...input,
+      actorUid: req.auth.uid,
+    })).createdSchool;
+    if (!created) return res.status(409).json({ error: 'school_name_in_use', requestId: req.requestId });
+    return res.status(201).json({ school: created });
+  } catch (error) { return next(error); }
+});
+
+app.put('/api/admin/schools/:schoolId', ...protectedRoute(requireAdmin), async (req, res, next) => {
+  try {
+    if (!isUuid(req.params.schoolId)) return res.status(400).json({ error: 'invalid_school_id', requestId: req.requestId });
+    const input = normalizeSchoolInput(req.body, { requireActive: true });
+    const updated = unwrap(await sqlMutation('AdminUpdateSchool', {
+      schoolId: req.params.schoolId,
+      ...input,
+    })).updatedSchool;
+    if (!updated) return res.status(404).json({ error: 'school_not_found', requestId: req.requestId });
+    return res.json({ school: updated });
+  } catch (error) { return next(error); }
+});
+
+app.post('/api/admin/teachers', ...protectedRoute(requireAdmin), async (req, res, next) => {
+  try {
+    const input = normalizeTeacherAssignment(req.body);
+    const result = unwrap(await sqlMutation('AdminAssignTeacher', {
+      inviteId: crypto.randomUUID(),
+      ...input,
+      actorUid: req.auth.uid,
+    }));
+    if (Number(result.affectedRows || 0) !== 1) return res.status(404).json({ error: 'school_not_found_or_inactive', requestId: req.requestId });
+    invalidateAccess();
+    const invite = unwrap(await sqlOperation('GetStaffInviteStatus', { email: input.email })).invite?.[0] || null;
+    const promoted = Boolean(invite?.acceptedAt);
+    return res.status(201).json({
+      invite,
+      promoted: promoted ? { preferredName: invite.preferredName } : null,
+      status: promoted ? 'PROMOTED' : 'INVITED',
+    });
+  } catch (error) { return next(error); }
+});
+
+app.delete('/api/admin/teachers/:uid', ...protectedRoute(requireAdmin), async (req, res, next) => {
+  try {
+    const uid = String(req.params.uid || '').trim();
+    if (!uid || uid.length > 128) return res.status(400).json({ error: 'invalid_uid', requestId: req.requestId });
+    if (uid === req.auth.uid) return res.status(400).json({ error: 'cannot_revoke_self', requestId: req.requestId });
+    const result = unwrap(await sqlMutation('AdminRevokeTeacher', { uid }));
+    invalidateAccess(uid);
+    if (Number(result.affectedRows || 0) !== 1) return res.status(404).json({ error: 'teacher_not_found', requestId: req.requestId });
+    return res.json({ revoked: { uid } });
+  } catch (error) { return next(error); }
+});
+
+app.delete('/api/admin/invites/:inviteId', ...protectedRoute(requireAdmin), async (req, res, next) => {
+  try {
+    if (!isUuid(req.params.inviteId)) return res.status(400).json({ error: 'invalid_invite_id', requestId: req.requestId });
+    const result = unwrap(await sqlMutation('AdminDeleteStaffInvite', { inviteId: req.params.inviteId }));
+    if (Number(result.affectedRows || 0) !== 1) return res.status(404).json({ error: 'invite_not_found', requestId: req.requestId });
+    return res.json({ deleted: true });
+  } catch (error) { return next(error); }
+});
+
+app.put('/api/admin/users/:uid/school', ...protectedRoute(requireAdmin), async (req, res, next) => {
+  try {
+    const uid = String(req.params.uid || '').trim();
+    if (!uid || uid.length > 128) return res.status(400).json({ error: 'invalid_uid', requestId: req.requestId });
+    const schoolId = normalizeOptionalSchoolId(req.body?.schoolId);
+    const updated = unwrap(await sqlMutation('AdminSetUserSchool', { uid, schoolId })).updatedUser;
+    invalidateAccess(uid);
+    if (!updated) return res.status(404).json({ error: 'user_or_school_not_found', requestId: req.requestId });
+    return res.json({ user: updated });
+  } catch (error) { return next(error); }
+});
+
 app.use((error, req, res, next) => {
   if (res.headersSent) return next(error);
   const rawMessage = String(error?.message || 'internal_error');
@@ -1423,6 +1664,7 @@ app.use((error, req, res, next) => {
   else if (rawMessage === 'invalid_workshop_class_name') { status = 400; code = rawMessage; message = 'Informe sua turma.'; }
   else if (rawMessage === 'workshop_avatar_required') { status = 400; code = rawMessage; message = 'Escolha um avatar.'; }
   else if (rawMessage === 'invalid_avatar' || rawMessage === 'invalid_avatar_url' || rawMessage === 'invalid_preferred_name') { status = 400; code = rawMessage; message = 'Revise os dados do perfil.'; }
+  else if (ADMIN_ERROR_MESSAGES[rawMessage]) { status = 400; code = rawMessage; message = ADMIN_ERROR_MESSAGES[rawMessage]; }
   else if (rawMessage === 'no_official_period_for_export') { status = 409; code = rawMessage; message = 'Não existe período oficial ativo para exportação.'; }
   else if (rawMessage.startsWith('O ') || rawMessage.startsWith('A ') || rawMessage.startsWith('Um ')) { status = 409; code = 'operation_refused'; message = rawMessage; }
   console.error(JSON.stringify({ event: 'request_error', requestId: req.requestId, status, code, ...sanitizedError(error) }));

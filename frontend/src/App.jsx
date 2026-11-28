@@ -19,7 +19,19 @@ import ConteudoEngenhariaDesejo from './pages/Trilha/SaudeConsumo/EngenhariaDese
 import AtividadeFatoFake from './pages/Trilha/SaudeConsumo/EngenhariaDesejo/AtividadeFatoFake';
 import Ranking from './pages/Ranking';
 import Perfil from './pages/Perfil';
-import TeacherDashboard from './pages/TeacherDashboard';
+import TeacherOverview from './pages/teacher/TeacherOverview';
+import TeacherStudents from './pages/teacher/TeacherStudents';
+import TeacherActivities from './pages/teacher/TeacherActivities';
+import TeacherPeriods from './pages/teacher/TeacherPeriods';
+import TeacherWorkshops from './pages/teacher/TeacherWorkshops';
+import TeacherSystem from './pages/teacher/TeacherSystem';
+import AdminOverview from './pages/admin/AdminOverview';
+import AdminSchools from './pages/admin/AdminSchools';
+import AdminTeachers from './pages/admin/AdminTeachers';
+import AdminStudents from './pages/admin/AdminStudents';
+import AdminWorkshops from './pages/admin/AdminWorkshops';
+import { TeacherWorkspaceProvider } from './contexts/TeacherWorkspaceContext';
+import { AdminWorkspaceProvider } from './contexts/AdminWorkspaceContext';
 import TeacherStudio from './pages/TeacherStudio';
 import TeacherTestActivity from './pages/TeacherTestActivity';
 import TeacherStudentPreview from './pages/TeacherStudentPreview';
@@ -87,7 +99,15 @@ function App() {
             </ProtectedRoute>
           }
         >
-          <Route path="/professor" element={<TeacherDashboard />} />
+          <Route element={<TeacherWorkspaceProvider />}>
+            <Route path="/professor" element={<TeacherOverview />} />
+            <Route path="/professor/alunos" element={<TeacherStudents />} />
+            <Route path="/professor/atividades" element={<TeacherActivities />} />
+            <Route path="/professor/periodos" element={<TeacherPeriods />} />
+          </Route>
+          <Route path="/professor/oficinas" element={<TeacherWorkshops />} />
+          <Route path="/professor/oficinas/:eventId" element={<TeacherWorkshops />} />
+          <Route path="/professor/sistema" element={<TeacherSystem />} />
           <Route path="/professor/estudio" element={<TeacherStudio />} />
           <Route path="/professor/visao-aluno" element={<TeacherStudentPreview />} />
           <Route
@@ -96,6 +116,22 @@ function App() {
           />
           <Route path="/professor/teste/:phase" element={<TeacherTestActivity />} />
         </Route>
+        <Route
+          element={
+            <ProtectedRoute requiredRole={USER_ROLES.ADMIN}>
+              <Layout />
+            </ProtectedRoute>
+          }
+        >
+          <Route element={<AdminWorkspaceProvider />}>
+            <Route path="/admin" element={<AdminOverview />} />
+            <Route path="/admin/escolas" element={<AdminSchools />} />
+            <Route path="/admin/professores" element={<AdminTeachers />} />
+            <Route path="/admin/alunos" element={<AdminStudents />} />
+            <Route path="/admin/oficinas" element={<AdminWorkshops />} />
+          </Route>
+        </Route>
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </Router>
   );

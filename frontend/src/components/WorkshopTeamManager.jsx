@@ -2,17 +2,29 @@ import AddRounded from '@mui/icons-material/AddRounded';
 import ContentCopyRounded from '@mui/icons-material/ContentCopyRounded';
 import DeleteOutlineRounded from '@mui/icons-material/DeleteOutlineRounded';
 import GroupsRounded from '@mui/icons-material/GroupsRounded';
+import PauseCircleOutlined from '@mui/icons-material/PauseCircleOutlined';
+import PlayCircleOutlined from '@mui/icons-material/PlayCircleOutlined';
 import QrCode2Rounded from '@mui/icons-material/QrCode2Rounded';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import StopCircleOutlined from '@mui/icons-material/StopCircleOutlined';
+import { useEffect, useState } from 'react';
 import { QRCodeSVG } from 'qrcode.react';
 import {
-  createTeacherWorkshop,
   createWorkshopTeam,
   deleteWorkshopTeam,
-  fetchTeacherWorkshops,
   fetchWorkshopTeams,
 } from '../services/teacherWorkshopService';
 import { setTeacherCompetitionPeriodStatus } from '../services/teacherCompetitionService';
+
+function workshopPeriod(workshop) {
+  if (!workshop) return null;
+  return {
+    id: workshop.competitionPeriodId,
+    name: workshop.periodName || workshop.name,
+    status: workshop.periodStatus,
+    startsAt: workshop.startsAt,
+    endsAt: workshop.endsAt,
+  };
+}
 
 function activationTarget(period, now = Date.now()) {
   if (!period) return null;
@@ -20,84 +32,36 @@ function activationTarget(period, now = Date.now()) {
   const endsAt = Date.parse(period.endsAt);
   if (!Number.isFinite(startsAt) || !Number.isFinite(endsAt) || now >= endsAt) return null;
   if (now < startsAt) return period.status === 'DRAFT' ? 'SCHEDULED' : null;
-  return ['DRAFT', 'PAUSED'].includes(period.status) ? 'ACTIVE' : null;
+  return ['DRAFT', 'PAUSED', 'SCHEDULED'].includes(period.status) ? 'ACTIVE' : null;
 }
 
-export default function WorkshopTeamManager({ periods, selectedPeriodId, onPeriodChanged, onWorkshopChanged }) {
-  const [workshops, setWorkshops] = useState([]);
+export default function WorkshopTeamManager({ workshop, onWorkshopChanged }) {
   const [teams, setTeams] = useState([]);
   const [teamName, setTeamName] = useState('');
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
   const [teamPendingDeletion, setTeamPendingDeletion] = useState(null);
-  const workshop = useMemo(() => workshops.find((item) =>
-    item.competitionPeriodId === selectedPeriodId) || null, [selectedPeriodId, workshops]);
-  const selectedPeriod = periods.find((period) => period.id === selectedPeriodId) || null;
-
-  const load = useCallback(async () => {
-    const events = await fetchTeacherWorkshops();
-    setWorkshops(events);
-    const event = events.find((item) => item.competitionPeriodId === selectedPeriodId);
-    setTeams(event ? await fetchWorkshopTeams(event.id) : []);
-  }, [selectedPeriodId]);
+  const [confirmClose, setConfirmClose] = useState(false);
+  const [now] = useState(() => Date.now());
+  const period = workshopPeriod(workshop);
+  const closed = period?.status === 'CLOSED' || (period && Date.parse(period.endsAt) <= now);
 
   useEffect(() => {
     let cancelled = false;
-    fetchTeacherWorkshops()
-      .then(async (events) => {
-        const event = events.find((item) => item.competitionPeriodId === selectedPeriodId);
-        const loadedTeams = event ? await fetchWorkshopTeams(event.id) : [];
-        if (!cancelled) {
-          setWorkshops(events);
-          setTeams(loadedTeams);
-        }
-      })
+    if (!workshop?.id) return undefined;
+    fetchWorkshopTeams(workshop.id)
+      .then((loaded) => { if (!cancelled) setTeams(loaded); })
       .catch((error) => { if (!cancelled) setMessage(error.message); });
     return () => { cancelled = true; };
-  }, [selectedPeriodId]);
+  }, [workshop?.id]);
 
-  async function prepareWorkshop() {
-    if (!selectedPeriod) return;
+  async function changeStatus(status, successMessage) {
     setBusy(true); setMessage('');
     try {
-      const targetStatus = activationTarget(selectedPeriod);
-      if (selectedPeriod.status === 'DRAFT' && !targetStatus) {
-        throw new Error('Revise o horário: esse período já terminou e não pode receber a oficina.');
-      }
-      if (targetStatus) {
-        const changedPeriod = await setTeacherCompetitionPeriodStatus({
-          periodId: selectedPeriod.id,
-          status: targetStatus,
-        });
-        await onPeriodChanged?.(changedPeriod);
-      }
-      await createTeacherWorkshop({
-        name: 'Oficina Ciência Delas',
-        competitionPeriodId: selectedPeriod.id,
-      });
-      await load();
+      await setTeacherCompetitionPeriodStatus({ periodId: period.id, status });
       await onWorkshopChanged?.();
-      setMessage('Oficina e período preparados. Agora crie as equipes.');
-    } catch (error) { setMessage(error.message); } finally { setBusy(false); }
-  }
-
-  async function openCompetition() {
-    const targetStatus = activationTarget(selectedPeriod);
-    if (!targetStatus) {
-      setMessage('Ajuste a janela do período antes de abrir a competição.');
-      return;
-    }
-    setBusy(true); setMessage('');
-    try {
-      const changedPeriod = await setTeacherCompetitionPeriodStatus({
-        periodId: selectedPeriod.id,
-        status: targetStatus,
-      });
-      await onPeriodChanged?.(changedPeriod);
-      await onWorkshopChanged?.();
-      setMessage(targetStatus === 'ACTIVE'
-        ? 'Competição ativada. As atividades estão liberadas.'
-        : 'Competição agendada. Ela será liberada no horário definido.');
+      setMessage(successMessage);
+      setConfirmClose(false);
     } catch (error) { setMessage(error.message); } finally { setBusy(false); }
   }
 
@@ -131,74 +95,89 @@ export default function WorkshopTeamManager({ periods, selectedPeriodId, onPerio
     } catch (error) { setMessage(error.message); } finally { setBusy(false); }
   }
 
+  if (!workshop) return null;
+  const target = activationTarget(period, now);
+
   return (
-    <details className="mt-6 rounded-3xl border border-[#53666f] bg-[#1f2d33] p-5 sm:p-6" open>
-      <summary className="flex cursor-pointer list-none items-center gap-2 font-black text-white">
-        <GroupsRounded className="text-[#58cc02]" /> Equipes da oficina Ciência Delas
-      </summary>
-      {!selectedPeriod && <p className="mt-4 text-sm text-[#a5b7c2]">Crie e selecione um período antes de preparar a oficina.</p>}
-      {selectedPeriod && !workshop && (
-        <div className="mt-5 rounded-2xl border border-dashed border-[#53666f] p-5">
-          <p className="text-sm text-[#b7c7cf]">A oficina será vinculada ao período <strong className="text-white">{selectedPeriod.name}</strong>. A pontuação usará exatamente essa janela.</p>
-          <button className="mt-4 min-h-11 rounded-xl bg-[#58cc02] px-4 text-sm font-black text-[#13210f] disabled:opacity-50" disabled={busy} onClick={prepareWorkshop} type="button">Preparar oficina neste período</button>
+    <section className="mt-6 rounded-3xl border border-(--mr-border) bg-(--mr-surface) p-5 sm:p-6">
+      <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
+        <h3 className="flex items-center gap-2 text-lg font-black text-(--mr-text)">
+          <GroupsRounded className="text-(--mr-accent-ink)" /> Equipes e competição
+        </h3>
+        {!closed && (
+          <div className="flex flex-wrap gap-2">
+            {target && (
+              <button className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-(--mr-accent) px-4 text-sm font-black text-(--mr-on-accent) disabled:opacity-50" disabled={busy} onClick={() => void changeStatus(target, target === 'ACTIVE' ? 'Competição ativada. As atividades estão liberadas.' : 'Competição agendada para o horário de início.')} type="button">
+                <PlayCircleOutlined sx={{ fontSize: 19 }} /> {period.status === 'PAUSED' ? 'Retomar' : 'Ativar'} competição
+              </button>
+            )}
+            {period.status === 'ACTIVE' && (
+              <button className="inline-flex min-h-11 items-center gap-2 rounded-xl border-2 border-(--mr-orange)/50 px-4 text-sm font-black text-(--mr-orange-ink) disabled:opacity-50" disabled={busy} onClick={() => void changeStatus('PAUSED', 'Competição pausada. Novas rodadas não pontuam até retomar.')} type="button">
+                <PauseCircleOutlined sx={{ fontSize: 19 }} /> Pausar
+              </button>
+            )}
+            <button className="inline-flex min-h-11 items-center gap-2 rounded-xl border-2 border-(--mr-border-strong) px-4 text-sm font-black text-(--mr-text-muted) hover:border-(--mr-danger) hover:text-(--mr-danger-ink) disabled:opacity-50" disabled={busy} onClick={() => setConfirmClose((value) => !value)} type="button">
+              <StopCircleOutlined sx={{ fontSize: 19 }} /> Encerrar oficina
+            </button>
+          </div>
+        )}
+      </div>
+
+      {confirmClose && (
+        <div className="mt-4 rounded-2xl border border-(--mr-danger)/40 bg-(--mr-danger-soft) p-4" role="alert">
+          <p className="text-sm font-black text-(--mr-danger-ink)">Encerrar a oficina {workshop.name}?</p>
+          <p className="mt-1 text-xs leading-5 text-(--mr-text-muted)">O ranking fica congelado e os alunos não pontuam mais. Esta ação não pode ser desfeita.</p>
+          <div className="mt-3 flex flex-wrap gap-2">
+            <button className="min-h-10 rounded-xl border border-(--mr-border-strong) px-3 text-xs font-black text-(--mr-text)" onClick={() => setConfirmClose(false)} type="button">Cancelar</button>
+            <button className="min-h-10 rounded-xl bg-(--mr-danger) px-3 text-xs font-black text-white disabled:opacity-50" disabled={busy} onClick={() => void changeStatus('CLOSED', 'Oficina encerrada. O ranking final está preservado.')} type="button">Confirmar encerramento</button>
+          </div>
         </div>
       )}
-      {workshop && (
-        <>
-          {['DRAFT', 'PAUSED'].includes(selectedPeriod?.status) && (
-            <div className="mt-5 flex flex-col gap-3 rounded-2xl border border-[#ff9600]/30 bg-[#ff9600]/10 p-4 sm:flex-row sm:items-center sm:justify-between">
-              <div>
-                <p className="text-sm font-black text-[#ffd39a]">A competição ainda não está liberada</p>
-                <p className="mt-1 text-xs leading-5 text-[#e7ba83]">Ative o período para os alunos iniciarem rodadas e receberem CapiCoins.</p>
-              </div>
-              <button className="min-h-11 rounded-xl bg-[#ffb020] px-4 text-sm font-black text-[#2b1b00] disabled:opacity-50" disabled={busy || !activationTarget(selectedPeriod)} onClick={() => void openCompetition()} type="button">
-                {selectedPeriod.status === 'PAUSED' ? 'Retomar competição' : 'Ativar competição'}
-              </button>
-            </div>
-          )}
-          <form className="mt-5 flex flex-col gap-3 sm:flex-row" onSubmit={addTeam}>
-            <input className="min-h-12 flex-1 rounded-xl border border-[#53666f] bg-[#131f24] px-4 text-sm text-white outline-none focus:border-[#58cc02]" disabled={busy} maxLength={60} onChange={(event) => setTeamName(event.target.value)} placeholder="Nome da equipe, ex.: Ada Lovelace" required value={teamName} />
-            <button className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#58cc02] px-5 text-sm font-black text-[#13210f] disabled:opacity-50" disabled={busy} type="submit"><AddRounded /> Criar equipe</button>
-          </form>
-          <div className="mt-5 grid gap-4 lg:grid-cols-2">
-            {teams.map((team) => (
-              <article className="grid grid-cols-1 gap-4 rounded-2xl border border-[#37464f] bg-[#131f24] p-4 sm:grid-cols-[1fr_auto]" key={team.id}>
-                <div className="min-w-0">
-                  <h3 className="truncate font-black text-white">{team.name}</h3>
-                  <p className="mt-1 text-xs text-[#a5b7c2]">{team.memberCount || 0} participante(s) · {team.capiCoins || 0} CapiCoins</p>
-                  <button className="mt-3 inline-flex items-center gap-2 rounded-xl border border-[#53666f] px-3 py-2 font-mono text-lg font-black tracking-[0.2em] text-[#ffc800]" onClick={() => void copy(team.joinCode)} type="button"><ContentCopyRounded sx={{ fontSize: 17 }} /> {team.joinCode}</button>
-                  <p className="mt-2 flex items-center gap-1 text-[11px] text-[#78909c]"><QrCode2Rounded sx={{ fontSize: 16 }} /> O QR abre o cadastro com este código preenchido.</p>
-                  {Number(team.memberCount || 0) === 0 ? (
-                    <button
-                      className="mt-3 inline-flex min-h-10 items-center gap-2 rounded-xl border border-rose-400/40 px-3 text-xs font-black text-rose-300 transition hover:border-rose-300 hover:bg-rose-400/10 disabled:cursor-not-allowed disabled:opacity-50"
-                      disabled={busy}
-                      onClick={() => setTeamPendingDeletion(teamPendingDeletion === team.id ? null : team.id)}
-                      type="button"
-                    >
-                      <DeleteOutlineRounded sx={{ fontSize: 18 }} /> Apagar equipe
-                    </button>
-                  ) : (
-                    <p className="mt-3 text-[11px] leading-5 text-[#78909c]">Equipes com participantes não podem ser apagadas, preservando o ranking e as respostas.</p>
-                  )}
-                </div>
-                <div className="justify-self-start rounded-xl bg-white p-2 sm:justify-self-auto"><QRCodeSVG level="M" size={112} value={team.joinUrl} /></div>
-                {teamPendingDeletion === team.id && (
-                  <div className="rounded-xl border border-rose-400/30 bg-rose-400/10 p-3 sm:col-span-2" role="alert">
-                    <p className="text-sm font-bold text-rose-100">Apagar a equipe <strong>{team.name}</strong>?</p>
-                    <p className="mt-1 text-xs leading-5 text-rose-200/80">O código {team.joinCode} deixará de funcionar. Esta ação não pode ser desfeita.</p>
-                    <div className="mt-3 flex flex-wrap gap-2">
-                      <button className="min-h-10 rounded-xl border border-[#53666f] px-3 text-xs font-black text-white disabled:opacity-50" disabled={busy} onClick={() => setTeamPendingDeletion(null)} type="button">Cancelar</button>
-                      <button className="inline-flex min-h-10 items-center gap-2 rounded-xl bg-rose-400 px-3 text-xs font-black text-[#301014] disabled:opacity-50" disabled={busy} onClick={() => void removeTeam(team)} type="button"><DeleteOutlineRounded sx={{ fontSize: 18 }} /> Confirmar exclusão</button>
-                    </div>
-                  </div>
-                )}
-              </article>
-            ))}
-          </div>
-          {teams.length === 0 && <p className="mt-5 rounded-xl border border-dashed border-[#53666f] p-5 text-center text-sm text-[#a5b7c2]">Nenhuma equipe criada ainda.</p>}
-        </>
+
+      {!closed && (
+        <form className="mt-5 flex flex-col gap-3 sm:flex-row" onSubmit={addTeam}>
+          <input className="mr-field flex-1 px-4 text-sm" disabled={busy} maxLength={60} onChange={(event) => setTeamName(event.target.value)} placeholder="Nome da equipe, ex.: Ada Lovelace" required value={teamName} />
+          <button className="mr-button-primary" disabled={busy} type="submit"><AddRounded /> Criar equipe</button>
+        </form>
       )}
-      {message && <p className="mt-4 text-sm font-bold text-[#8edcff]">{message}</p>}
-    </details>
+
+      <div className="mt-5 grid gap-4 lg:grid-cols-2">
+        {teams.map((team) => (
+          <article className="grid grid-cols-1 gap-4 rounded-2xl border border-(--mr-border) bg-(--mr-surface-muted) p-4 sm:grid-cols-[1fr_auto]" key={team.id}>
+            <div className="min-w-0">
+              <h4 className="truncate font-black text-(--mr-text)">{team.name}</h4>
+              <p className="mt-1 text-xs text-(--mr-text-muted)">{team.memberCount || 0} participante(s) · {team.capiCoins || 0} CapiCoins</p>
+              <button className="mt-3 inline-flex items-center gap-2 rounded-xl border border-(--mr-border-strong) px-3 py-2 font-mono text-lg font-black tracking-[0.2em] text-(--mr-accent-ink)" onClick={() => void copy(team.joinCode)} type="button" title="Copiar código"><ContentCopyRounded sx={{ fontSize: 17 }} /> {team.joinCode}</button>
+              <p className="mt-2 flex items-center gap-1 text-[11px] text-(--mr-text-subtle)"><QrCode2Rounded sx={{ fontSize: 16 }} /> O QR abre o cadastro com este código preenchido.</p>
+              {Number(team.memberCount || 0) === 0 ? (
+                <button
+                  className="mt-3 inline-flex min-h-10 items-center gap-2 rounded-xl border border-(--mr-danger)/40 px-3 text-xs font-black text-(--mr-danger-ink) transition hover:bg-(--mr-danger-soft) disabled:cursor-not-allowed disabled:opacity-50"
+                  disabled={busy}
+                  onClick={() => setTeamPendingDeletion(teamPendingDeletion === team.id ? null : team.id)}
+                  type="button"
+                >
+                  <DeleteOutlineRounded sx={{ fontSize: 18 }} /> Apagar equipe
+                </button>
+              ) : (
+                <p className="mt-3 text-[11px] leading-5 text-(--mr-text-subtle)">Equipes com participantes não podem ser apagadas, preservando o ranking e as respostas.</p>
+              )}
+            </div>
+            <div className="justify-self-start rounded-xl bg-white p-2 sm:justify-self-auto"><QRCodeSVG level="M" size={112} value={team.joinUrl} /></div>
+            {teamPendingDeletion === team.id && (
+              <div className="rounded-xl border border-(--mr-danger)/40 bg-(--mr-danger-soft) p-3 sm:col-span-2" role="alert">
+                <p className="text-sm font-bold text-(--mr-danger-ink)">Apagar a equipe <strong>{team.name}</strong>?</p>
+                <p className="mt-1 text-xs leading-5 text-(--mr-text-muted)">O código {team.joinCode} deixará de funcionar. Esta ação não pode ser desfeita.</p>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  <button className="min-h-10 rounded-xl border border-(--mr-border-strong) px-3 text-xs font-black text-(--mr-text) disabled:opacity-50" disabled={busy} onClick={() => setTeamPendingDeletion(null)} type="button">Cancelar</button>
+                  <button className="inline-flex min-h-10 items-center gap-2 rounded-xl bg-(--mr-danger) px-3 text-xs font-black text-white disabled:opacity-50" disabled={busy} onClick={() => void removeTeam(team)} type="button"><DeleteOutlineRounded sx={{ fontSize: 18 }} /> Confirmar exclusão</button>
+                </div>
+              </div>
+            )}
+          </article>
+        ))}
+      </div>
+      {teams.length === 0 && <p className="mt-5 rounded-xl border border-dashed border-(--mr-border-strong) p-5 text-center text-sm text-(--mr-text-muted)">Nenhuma equipe criada ainda. Crie as equipes e projete os QR Codes para os alunos entrarem.</p>}
+      {message && <p className="mt-4 text-sm font-bold text-(--mr-info-ink)" role="status">{message}</p>}
+    </section>
   );
 }

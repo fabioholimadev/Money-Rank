@@ -56,18 +56,18 @@ export default function TestModePanel() {
   const canClean = ['ENDED', 'EXPIRED'].includes(testRun?.status);
 
   return (
-    <section className="mt-6 rounded-3xl border border-[#49c0f8]/25 bg-[#49c0f8]/5 p-5 sm:p-6">
+    <section className="mt-6 rounded-3xl border border-(--mr-info)/25 bg-(--mr-info)/5 p-5 sm:p-6">
       <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
         <div>
-          <p className="text-xs font-black uppercase tracking-[0.22em] text-[#7ed5fb]">Validação isolada</p>
+          <p className="text-xs font-black uppercase tracking-[0.22em] text-(--mr-info-ink)">Validação isolada</p>
           <h2 className="mt-1 text-xl font-black">Modo de teste do professor</h2>
-          <p className="mt-2 max-w-3xl text-sm leading-6 text-[#a5b7c2]">
+          <p className="mt-2 max-w-3xl text-sm leading-6 text-(--mr-text-muted)">
             Acesso exclusivo desta conta de professor. As sessões usam o banco pedagógico real,
             mas recebem <code>is_test</code> e <code>test_run_id</code>; não alteram saldo,
             progresso nem ranking oficial.
           </p>
         </div>
-        <span className={`rounded-full border-2 px-3 py-1 text-xs font-black ${active ? 'border-[#49c0f8] text-[#49c0f8]' : 'border-[#53666f] text-[#a5b7c2]'}`}>
+        <span className={`rounded-full border-2 px-3 py-1 text-xs font-black ${active ? 'border-(--mr-info) text-(--mr-info-ink)' : 'border-(--mr-border-strong) text-(--mr-text-muted)'}`}>
           {active ? 'Modo de teste ativo' : testRun?.status === 'CLEANED' ? 'Dados limpos' : 'Modo de teste inativo'}
         </span>
       </div>
@@ -75,10 +75,10 @@ export default function TestModePanel() {
       {!active && !canClean && (
         <div className="mt-5 flex flex-wrap items-end gap-3">
           <label>
-            <span className="mb-1 block text-xs font-black uppercase text-[#78909b]">Duração (minutos)</span>
-            <input type="number" min="5" max="120" value={durationMinutes} onChange={(event) => setDurationMinutes(Number(event.target.value))} className="min-h-11 w-36 rounded-xl border border-[#53666f] bg-[#131f24] px-3" />
+            <span className="mb-1 block text-xs font-black uppercase text-(--mr-text-subtle)">Duração (minutos)</span>
+            <input type="number" min="5" max="120" value={durationMinutes} onChange={(event) => setDurationMinutes(Number(event.target.value))} className="min-h-11 w-36 rounded-xl border border-(--mr-border-strong) bg-(--mr-canvas) px-3" />
           </label>
-          <button type="button" disabled={loading} onClick={() => run(() => activateTeacherTestMode(durationMinutes))} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#58cc02] px-4 text-sm font-black text-[#13210f] shadow-[0_4px_0_#46a302] disabled:opacity-50">
+          <button type="button" disabled={loading} onClick={() => run(() => activateTeacherTestMode(durationMinutes))} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-(--mr-accent) px-4 text-sm font-black text-(--mr-on-accent) shadow-[0_4px_0_var(--mr-accent-pressed)] disabled:opacity-50">
             <Science sx={{ fontSize: 19 }} /> Ativar modo de teste
           </button>
         </div>
@@ -86,14 +86,14 @@ export default function TestModePanel() {
 
       {active && (
         <div className="mt-5">
-          <p className="text-sm font-bold text-[#dbe7ed]">Encerra automaticamente em {DATE_TIME.format(new Date(testRun.endsAt))}.</p>
-          <p className="mt-1 text-xs text-[#78909b]">Execução {testRun.id} · {testRun.sessionCount} sessões · {testRun.attemptCount} submissões · {testRun.auditCount} eventos auditados</p>
+          <p className="text-sm font-bold text-(--mr-text-soft)">Encerra automaticamente em {DATE_TIME.format(new Date(testRun.endsAt))}.</p>
+          <p className="mt-1 text-xs text-(--mr-text-subtle)">Execução {testRun.id} · {testRun.sessionCount} sessões · {testRun.attemptCount} submissões · {testRun.auditCount} eventos auditados</p>
           <div className="mt-4 flex flex-wrap gap-2">
-            <button type="button" onClick={() => navigate('/professor/visao-aluno')} className="inline-flex min-h-10 items-center gap-2 rounded-xl bg-[#49c0f8] px-3 text-xs font-black text-[#10252d] shadow-[0_3px_0_#2393c6]">
+            <button type="button" onClick={() => navigate('/professor/visao-aluno')} className="inline-flex min-h-10 items-center gap-2 rounded-xl bg-(--mr-info) px-3 text-xs font-black text-(--mr-on-info) shadow-[0_3px_0_var(--mr-info-pressed)]">
               <VisibilityRounded sx={{ fontSize: 18 }} /> Abrir visão do aluno
             </button>
             {ACTIVITIES.map(([phase, label]) => (
-              <button key={phase} type="button" onClick={() => navigate(`/professor/teste/${phase}`)} className="min-h-10 rounded-xl border-2 border-[#37464f] bg-[#17262c] px-3 text-xs font-black text-[#49c0f8] hover:border-[#49c0f8]">
+              <button key={phase} type="button" onClick={() => navigate(`/professor/teste/${phase}`)} className="min-h-10 rounded-xl border-2 border-(--mr-border) bg-(--mr-surface-muted) px-3 text-xs font-black text-(--mr-info-ink) hover:border-(--mr-info)">
                 Iniciar {label}
               </button>
             ))}
@@ -106,7 +106,7 @@ export default function TestModePanel() {
 
       {canClean && (
         <div className="mt-5 flex flex-wrap items-center gap-3">
-          <p className="text-sm text-[#d8e2e7]">Execução encerrada: {testRun.sessionCount} sessões, {testRun.attemptCount} submissões e {testRun.auditCount} eventos auditados.</p>
+          <p className="text-sm text-(--mr-text-soft)">Execução encerrada: {testRun.sessionCount} sessões, {testRun.attemptCount} submissões e {testRun.auditCount} eventos auditados.</p>
           <button type="button" disabled={loading} onClick={() => run(cleanTeacherTestModeData)} className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-red-400/30 px-3 text-xs font-black text-red-300 disabled:opacity-50">
             <DeleteSweep sx={{ fontSize: 18 }} /> Limpar dados do teste
           </button>

@@ -45,6 +45,9 @@ This README will guide you through the process of using the generated JavaScript
   - [*ListWorkshopTeamsForTeacher*](#listworkshopteamsforteacher)
   - [*GetWorkshopRankings*](#getworkshoprankings)
   - [*GetWorkshopTeacherDashboard*](#getworkshopteacherdashboard)
+  - [*GetUserAccess*](#getuseraccess)
+  - [*GetAdminOverview*](#getadminoverview)
+  - [*GetStaffInviteStatus*](#getstaffinvitestatus)
 - [**Mutations**](#mutations)
   - [*UpsertMyProfileWithAvatar*](#upsertmyprofilewithavatar)
   - [*CreateLearningModuleVersionEditorial*](#createlearningmoduleversioneditorial)
@@ -99,6 +102,16 @@ This README will guide you through the process of using the generated JavaScript
   - [*DeleteEmptyWorkshopTeam*](#deleteemptyworkshopteam)
   - [*JoinWorkshopTeamAndCompleteProfile*](#joinworkshopteamandcompleteprofile)
   - [*RecordWorkshopActivityAttempt*](#recordworkshopactivityattempt)
+  - [*CreateWorkshopCompetitionPeriod*](#createworkshopcompetitionperiod)
+  - [*SetUserAdminFlag*](#setuseradminflag)
+  - [*AcceptPendingStaffInvite*](#acceptpendingstaffinvite)
+  - [*AdminCreateSchool*](#admincreateschool)
+  - [*AdminUpdateSchool*](#adminupdateschool)
+  - [*AdminAssignTeacher*](#adminassignteacher)
+  - [*AdminRevokeTeacher*](#adminrevoketeacher)
+  - [*AdminDeleteStaffInvite*](#admindeletestaffinvite)
+  - [*AdminSetUserSchool*](#adminsetuserschool)
+  - [*AssignStudentSchoolFromWorkshop*](#assignstudentschoolfromworkshop)
 
 # Accessing the connector
 A connector is a collection of Queries and Mutations. One SDK is generated for each connector - this SDK is generated for the connector `money-rank-connector`. You can find more information about connectors in the [Data Connect documentation](https://firebase.google.com/docs/data-connect#how-does).
@@ -188,6 +201,14 @@ export interface GetMyProfileData {
     preferredName: string;
     classGroup?: StudentClass | null;
     role: UserRole;
+    isAdmin: boolean;
+    schoolId?: UUIDString | null;
+    school?: {
+      id: UUIDString;
+      name: string;
+      city?: string | null;
+      state?: string | null;
+    } & School_Key;
     avatarId?: ProfessionalAvatar | null;
     avatarUrl?: string | null;
     profileCompleted: boolean;
@@ -4478,6 +4499,330 @@ executeQuery(ref).then((response) => {
   console.log(data.summary);
   console.log(data.activityMetrics);
   console.log(data.studentMetrics);
+});
+```
+
+## GetUserAccess
+You can execute the `GetUserAccess` query using the following action shortcut function, or by calling `executeQuery()` after calling the following `QueryRef` function, both of which are defined in [dataconnect-sdk/index.d.ts](./index.d.ts):
+```typescript
+getUserAccess(vars: GetUserAccessVariables, options?: ExecuteQueryOptions): QueryPromise<GetUserAccessData, GetUserAccessVariables>;
+
+interface GetUserAccessRef {
+  ...
+  /* Allow users to create refs without passing in DataConnect */
+  (vars: GetUserAccessVariables): QueryRef<GetUserAccessData, GetUserAccessVariables>;
+}
+export const getUserAccessRef: GetUserAccessRef;
+```
+You can also pass in a `DataConnect` instance to the action shortcut function or `QueryRef` function.
+```typescript
+getUserAccess(dc: DataConnect, vars: GetUserAccessVariables, options?: ExecuteQueryOptions): QueryPromise<GetUserAccessData, GetUserAccessVariables>;
+
+interface GetUserAccessRef {
+  ...
+  (dc: DataConnect, vars: GetUserAccessVariables): QueryRef<GetUserAccessData, GetUserAccessVariables>;
+}
+export const getUserAccessRef: GetUserAccessRef;
+```
+
+If you need the name of the operation without creating a ref, you can retrieve the operation name by calling the `operationName` property on the getUserAccessRef:
+```typescript
+const name = getUserAccessRef.operationName;
+console.log(name);
+```
+
+### Variables
+The `GetUserAccess` query requires an argument of type `GetUserAccessVariables`, which is defined in [dataconnect-sdk/index.d.ts](./index.d.ts). It has the following fields:
+
+```typescript
+export interface GetUserAccessVariables {
+  uid: string;
+}
+```
+### Return Type
+Recall that executing the `GetUserAccess` query returns a `QueryPromise` that resolves to an object with a `data` property.
+
+The `data` property is an object of type `GetUserAccessData`, which is defined in [dataconnect-sdk/index.d.ts](./index.d.ts). It has the following fields:
+```typescript
+export interface GetUserAccessData {
+  access?: unknown[] | null;
+}
+```
+### Using `GetUserAccess`'s action shortcut function
+
+```typescript
+import { getDataConnect } from 'firebase/data-connect';
+import { connectorConfig, getUserAccess, GetUserAccessVariables } from '@money-rank/dataconnect';
+
+// The `GetUserAccess` query requires an argument of type `GetUserAccessVariables`:
+const getUserAccessVars: GetUserAccessVariables = {
+  uid: ..., 
+};
+
+// Call the `getUserAccess()` function to execute the query.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await getUserAccess(getUserAccessVars);
+// Variables can be defined inline as well.
+const { data } = await getUserAccess({ uid: ..., });
+
+// You can also pass in a `DataConnect` instance to the action shortcut function.
+const dataConnect = getDataConnect(connectorConfig);
+const { data } = await getUserAccess(dataConnect, getUserAccessVars);
+
+console.log(data.access);
+
+// Or, you can use the `Promise` API.
+getUserAccess(getUserAccessVars).then((response) => {
+  const data = response.data;
+  console.log(data.access);
+});
+```
+
+### Using `GetUserAccess`'s `QueryRef` function
+
+```typescript
+import { getDataConnect, executeQuery } from 'firebase/data-connect';
+import { connectorConfig, getUserAccessRef, GetUserAccessVariables } from '@money-rank/dataconnect';
+
+// The `GetUserAccess` query requires an argument of type `GetUserAccessVariables`:
+const getUserAccessVars: GetUserAccessVariables = {
+  uid: ..., 
+};
+
+// Call the `getUserAccessRef()` function to get a reference to the query.
+const ref = getUserAccessRef(getUserAccessVars);
+// Variables can be defined inline as well.
+const ref = getUserAccessRef({ uid: ..., });
+
+// You can also pass in a `DataConnect` instance to the `QueryRef` function.
+const dataConnect = getDataConnect(connectorConfig);
+const ref = getUserAccessRef(dataConnect, getUserAccessVars);
+
+// Call `executeQuery()` on the reference to execute the query.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await executeQuery(ref);
+
+console.log(data.access);
+
+// Or, you can use the `Promise` API.
+executeQuery(ref).then((response) => {
+  const data = response.data;
+  console.log(data.access);
+});
+```
+
+## GetAdminOverview
+You can execute the `GetAdminOverview` query using the following action shortcut function, or by calling `executeQuery()` after calling the following `QueryRef` function, both of which are defined in [dataconnect-sdk/index.d.ts](./index.d.ts):
+```typescript
+getAdminOverview(options?: ExecuteQueryOptions): QueryPromise<GetAdminOverviewData, undefined>;
+
+interface GetAdminOverviewRef {
+  ...
+  /* Allow users to create refs without passing in DataConnect */
+  (): QueryRef<GetAdminOverviewData, undefined>;
+}
+export const getAdminOverviewRef: GetAdminOverviewRef;
+```
+You can also pass in a `DataConnect` instance to the action shortcut function or `QueryRef` function.
+```typescript
+getAdminOverview(dc: DataConnect, options?: ExecuteQueryOptions): QueryPromise<GetAdminOverviewData, undefined>;
+
+interface GetAdminOverviewRef {
+  ...
+  (dc: DataConnect): QueryRef<GetAdminOverviewData, undefined>;
+}
+export const getAdminOverviewRef: GetAdminOverviewRef;
+```
+
+If you need the name of the operation without creating a ref, you can retrieve the operation name by calling the `operationName` property on the getAdminOverviewRef:
+```typescript
+const name = getAdminOverviewRef.operationName;
+console.log(name);
+```
+
+### Variables
+The `GetAdminOverview` query has no variables.
+### Return Type
+Recall that executing the `GetAdminOverview` query returns a `QueryPromise` that resolves to an object with a `data` property.
+
+The `data` property is an object of type `GetAdminOverviewData`, which is defined in [dataconnect-sdk/index.d.ts](./index.d.ts). It has the following fields:
+```typescript
+export interface GetAdminOverviewData {
+  schools?: unknown[] | null;
+  users?: unknown[] | null;
+  invites?: unknown[] | null;
+  workshops?: unknown[] | null;
+}
+```
+### Using `GetAdminOverview`'s action shortcut function
+
+```typescript
+import { getDataConnect } from 'firebase/data-connect';
+import { connectorConfig, getAdminOverview } from '@money-rank/dataconnect';
+
+
+// Call the `getAdminOverview()` function to execute the query.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await getAdminOverview();
+
+// You can also pass in a `DataConnect` instance to the action shortcut function.
+const dataConnect = getDataConnect(connectorConfig);
+const { data } = await getAdminOverview(dataConnect);
+
+console.log(data.schools);
+console.log(data.users);
+console.log(data.invites);
+console.log(data.workshops);
+
+// Or, you can use the `Promise` API.
+getAdminOverview().then((response) => {
+  const data = response.data;
+  console.log(data.schools);
+  console.log(data.users);
+  console.log(data.invites);
+  console.log(data.workshops);
+});
+```
+
+### Using `GetAdminOverview`'s `QueryRef` function
+
+```typescript
+import { getDataConnect, executeQuery } from 'firebase/data-connect';
+import { connectorConfig, getAdminOverviewRef } from '@money-rank/dataconnect';
+
+
+// Call the `getAdminOverviewRef()` function to get a reference to the query.
+const ref = getAdminOverviewRef();
+
+// You can also pass in a `DataConnect` instance to the `QueryRef` function.
+const dataConnect = getDataConnect(connectorConfig);
+const ref = getAdminOverviewRef(dataConnect);
+
+// Call `executeQuery()` on the reference to execute the query.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await executeQuery(ref);
+
+console.log(data.schools);
+console.log(data.users);
+console.log(data.invites);
+console.log(data.workshops);
+
+// Or, you can use the `Promise` API.
+executeQuery(ref).then((response) => {
+  const data = response.data;
+  console.log(data.schools);
+  console.log(data.users);
+  console.log(data.invites);
+  console.log(data.workshops);
+});
+```
+
+## GetStaffInviteStatus
+You can execute the `GetStaffInviteStatus` query using the following action shortcut function, or by calling `executeQuery()` after calling the following `QueryRef` function, both of which are defined in [dataconnect-sdk/index.d.ts](./index.d.ts):
+```typescript
+getStaffInviteStatus(vars: GetStaffInviteStatusVariables, options?: ExecuteQueryOptions): QueryPromise<GetStaffInviteStatusData, GetStaffInviteStatusVariables>;
+
+interface GetStaffInviteStatusRef {
+  ...
+  /* Allow users to create refs without passing in DataConnect */
+  (vars: GetStaffInviteStatusVariables): QueryRef<GetStaffInviteStatusData, GetStaffInviteStatusVariables>;
+}
+export const getStaffInviteStatusRef: GetStaffInviteStatusRef;
+```
+You can also pass in a `DataConnect` instance to the action shortcut function or `QueryRef` function.
+```typescript
+getStaffInviteStatus(dc: DataConnect, vars: GetStaffInviteStatusVariables, options?: ExecuteQueryOptions): QueryPromise<GetStaffInviteStatusData, GetStaffInviteStatusVariables>;
+
+interface GetStaffInviteStatusRef {
+  ...
+  (dc: DataConnect, vars: GetStaffInviteStatusVariables): QueryRef<GetStaffInviteStatusData, GetStaffInviteStatusVariables>;
+}
+export const getStaffInviteStatusRef: GetStaffInviteStatusRef;
+```
+
+If you need the name of the operation without creating a ref, you can retrieve the operation name by calling the `operationName` property on the getStaffInviteStatusRef:
+```typescript
+const name = getStaffInviteStatusRef.operationName;
+console.log(name);
+```
+
+### Variables
+The `GetStaffInviteStatus` query requires an argument of type `GetStaffInviteStatusVariables`, which is defined in [dataconnect-sdk/index.d.ts](./index.d.ts). It has the following fields:
+
+```typescript
+export interface GetStaffInviteStatusVariables {
+  email: string;
+}
+```
+### Return Type
+Recall that executing the `GetStaffInviteStatus` query returns a `QueryPromise` that resolves to an object with a `data` property.
+
+The `data` property is an object of type `GetStaffInviteStatusData`, which is defined in [dataconnect-sdk/index.d.ts](./index.d.ts). It has the following fields:
+```typescript
+export interface GetStaffInviteStatusData {
+  invite?: unknown[] | null;
+}
+```
+### Using `GetStaffInviteStatus`'s action shortcut function
+
+```typescript
+import { getDataConnect } from 'firebase/data-connect';
+import { connectorConfig, getStaffInviteStatus, GetStaffInviteStatusVariables } from '@money-rank/dataconnect';
+
+// The `GetStaffInviteStatus` query requires an argument of type `GetStaffInviteStatusVariables`:
+const getStaffInviteStatusVars: GetStaffInviteStatusVariables = {
+  email: ..., 
+};
+
+// Call the `getStaffInviteStatus()` function to execute the query.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await getStaffInviteStatus(getStaffInviteStatusVars);
+// Variables can be defined inline as well.
+const { data } = await getStaffInviteStatus({ email: ..., });
+
+// You can also pass in a `DataConnect` instance to the action shortcut function.
+const dataConnect = getDataConnect(connectorConfig);
+const { data } = await getStaffInviteStatus(dataConnect, getStaffInviteStatusVars);
+
+console.log(data.invite);
+
+// Or, you can use the `Promise` API.
+getStaffInviteStatus(getStaffInviteStatusVars).then((response) => {
+  const data = response.data;
+  console.log(data.invite);
+});
+```
+
+### Using `GetStaffInviteStatus`'s `QueryRef` function
+
+```typescript
+import { getDataConnect, executeQuery } from 'firebase/data-connect';
+import { connectorConfig, getStaffInviteStatusRef, GetStaffInviteStatusVariables } from '@money-rank/dataconnect';
+
+// The `GetStaffInviteStatus` query requires an argument of type `GetStaffInviteStatusVariables`:
+const getStaffInviteStatusVars: GetStaffInviteStatusVariables = {
+  email: ..., 
+};
+
+// Call the `getStaffInviteStatusRef()` function to get a reference to the query.
+const ref = getStaffInviteStatusRef(getStaffInviteStatusVars);
+// Variables can be defined inline as well.
+const ref = getStaffInviteStatusRef({ email: ..., });
+
+// You can also pass in a `DataConnect` instance to the `QueryRef` function.
+const dataConnect = getDataConnect(connectorConfig);
+const ref = getStaffInviteStatusRef(dataConnect, getStaffInviteStatusVars);
+
+// Call `executeQuery()` on the reference to execute the query.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await executeQuery(ref);
+
+console.log(data.invite);
+
+// Or, you can use the `Promise` API.
+executeQuery(ref).then((response) => {
+  const data = response.data;
+  console.log(data.invite);
 });
 ```
 
@@ -10830,6 +11175,1150 @@ const ref = recordWorkshopActivityAttemptRef({ attemptId: ..., sessionId: ..., s
 // You can also pass in a `DataConnect` instance to the `MutationRef` function.
 const dataConnect = getDataConnect(connectorConfig);
 const ref = recordWorkshopActivityAttemptRef(dataConnect, recordWorkshopActivityAttemptVars);
+
+// Call `executeMutation()` on the reference to execute the mutation.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await executeMutation(ref);
+
+console.log(data.affectedRows);
+
+// Or, you can use the `Promise` API.
+executeMutation(ref).then((response) => {
+  const data = response.data;
+  console.log(data.affectedRows);
+});
+```
+
+## CreateWorkshopCompetitionPeriod
+You can execute the `CreateWorkshopCompetitionPeriod` mutation using the following action shortcut function, or by calling `executeMutation()` after calling the following `MutationRef` function, both of which are defined in [dataconnect-sdk/index.d.ts](./index.d.ts):
+```typescript
+createWorkshopCompetitionPeriod(vars: CreateWorkshopCompetitionPeriodVariables): MutationPromise<CreateWorkshopCompetitionPeriodData, CreateWorkshopCompetitionPeriodVariables>;
+
+interface CreateWorkshopCompetitionPeriodRef {
+  ...
+  /* Allow users to create refs without passing in DataConnect */
+  (vars: CreateWorkshopCompetitionPeriodVariables): MutationRef<CreateWorkshopCompetitionPeriodData, CreateWorkshopCompetitionPeriodVariables>;
+}
+export const createWorkshopCompetitionPeriodRef: CreateWorkshopCompetitionPeriodRef;
+```
+You can also pass in a `DataConnect` instance to the action shortcut function or `MutationRef` function.
+```typescript
+createWorkshopCompetitionPeriod(dc: DataConnect, vars: CreateWorkshopCompetitionPeriodVariables): MutationPromise<CreateWorkshopCompetitionPeriodData, CreateWorkshopCompetitionPeriodVariables>;
+
+interface CreateWorkshopCompetitionPeriodRef {
+  ...
+  (dc: DataConnect, vars: CreateWorkshopCompetitionPeriodVariables): MutationRef<CreateWorkshopCompetitionPeriodData, CreateWorkshopCompetitionPeriodVariables>;
+}
+export const createWorkshopCompetitionPeriodRef: CreateWorkshopCompetitionPeriodRef;
+```
+
+If you need the name of the operation without creating a ref, you can retrieve the operation name by calling the `operationName` property on the createWorkshopCompetitionPeriodRef:
+```typescript
+const name = createWorkshopCompetitionPeriodRef.operationName;
+console.log(name);
+```
+
+### Variables
+The `CreateWorkshopCompetitionPeriod` mutation requires an argument of type `CreateWorkshopCompetitionPeriodVariables`, which is defined in [dataconnect-sdk/index.d.ts](./index.d.ts). It has the following fields:
+
+```typescript
+export interface CreateWorkshopCompetitionPeriodVariables {
+  periodId: UUIDString;
+  name: string;
+  startsAt: TimestampString;
+  endsAt: TimestampString;
+  status: CompetitionPeriodStatus;
+  actorUid: string;
+}
+```
+### Return Type
+Recall that executing the `CreateWorkshopCompetitionPeriod` mutation returns a `MutationPromise` that resolves to an object with a `data` property.
+
+The `data` property is an object of type `CreateWorkshopCompetitionPeriodData`, which is defined in [dataconnect-sdk/index.d.ts](./index.d.ts). It has the following fields:
+```typescript
+export interface CreateWorkshopCompetitionPeriodData {
+  createdPeriod?: unknown | null;
+}
+```
+### Using `CreateWorkshopCompetitionPeriod`'s action shortcut function
+
+```typescript
+import { getDataConnect } from 'firebase/data-connect';
+import { connectorConfig, createWorkshopCompetitionPeriod, CreateWorkshopCompetitionPeriodVariables } from '@money-rank/dataconnect';
+
+// The `CreateWorkshopCompetitionPeriod` mutation requires an argument of type `CreateWorkshopCompetitionPeriodVariables`:
+const createWorkshopCompetitionPeriodVars: CreateWorkshopCompetitionPeriodVariables = {
+  periodId: ..., 
+  name: ..., 
+  startsAt: ..., 
+  endsAt: ..., 
+  status: ..., 
+  actorUid: ..., 
+};
+
+// Call the `createWorkshopCompetitionPeriod()` function to execute the mutation.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await createWorkshopCompetitionPeriod(createWorkshopCompetitionPeriodVars);
+// Variables can be defined inline as well.
+const { data } = await createWorkshopCompetitionPeriod({ periodId: ..., name: ..., startsAt: ..., endsAt: ..., status: ..., actorUid: ..., });
+
+// You can also pass in a `DataConnect` instance to the action shortcut function.
+const dataConnect = getDataConnect(connectorConfig);
+const { data } = await createWorkshopCompetitionPeriod(dataConnect, createWorkshopCompetitionPeriodVars);
+
+console.log(data.createdPeriod);
+
+// Or, you can use the `Promise` API.
+createWorkshopCompetitionPeriod(createWorkshopCompetitionPeriodVars).then((response) => {
+  const data = response.data;
+  console.log(data.createdPeriod);
+});
+```
+
+### Using `CreateWorkshopCompetitionPeriod`'s `MutationRef` function
+
+```typescript
+import { getDataConnect, executeMutation } from 'firebase/data-connect';
+import { connectorConfig, createWorkshopCompetitionPeriodRef, CreateWorkshopCompetitionPeriodVariables } from '@money-rank/dataconnect';
+
+// The `CreateWorkshopCompetitionPeriod` mutation requires an argument of type `CreateWorkshopCompetitionPeriodVariables`:
+const createWorkshopCompetitionPeriodVars: CreateWorkshopCompetitionPeriodVariables = {
+  periodId: ..., 
+  name: ..., 
+  startsAt: ..., 
+  endsAt: ..., 
+  status: ..., 
+  actorUid: ..., 
+};
+
+// Call the `createWorkshopCompetitionPeriodRef()` function to get a reference to the mutation.
+const ref = createWorkshopCompetitionPeriodRef(createWorkshopCompetitionPeriodVars);
+// Variables can be defined inline as well.
+const ref = createWorkshopCompetitionPeriodRef({ periodId: ..., name: ..., startsAt: ..., endsAt: ..., status: ..., actorUid: ..., });
+
+// You can also pass in a `DataConnect` instance to the `MutationRef` function.
+const dataConnect = getDataConnect(connectorConfig);
+const ref = createWorkshopCompetitionPeriodRef(dataConnect, createWorkshopCompetitionPeriodVars);
+
+// Call `executeMutation()` on the reference to execute the mutation.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await executeMutation(ref);
+
+console.log(data.createdPeriod);
+
+// Or, you can use the `Promise` API.
+executeMutation(ref).then((response) => {
+  const data = response.data;
+  console.log(data.createdPeriod);
+});
+```
+
+## SetUserAdminFlag
+You can execute the `SetUserAdminFlag` mutation using the following action shortcut function, or by calling `executeMutation()` after calling the following `MutationRef` function, both of which are defined in [dataconnect-sdk/index.d.ts](./index.d.ts):
+```typescript
+setUserAdminFlag(vars: SetUserAdminFlagVariables): MutationPromise<SetUserAdminFlagData, SetUserAdminFlagVariables>;
+
+interface SetUserAdminFlagRef {
+  ...
+  /* Allow users to create refs without passing in DataConnect */
+  (vars: SetUserAdminFlagVariables): MutationRef<SetUserAdminFlagData, SetUserAdminFlagVariables>;
+}
+export const setUserAdminFlagRef: SetUserAdminFlagRef;
+```
+You can also pass in a `DataConnect` instance to the action shortcut function or `MutationRef` function.
+```typescript
+setUserAdminFlag(dc: DataConnect, vars: SetUserAdminFlagVariables): MutationPromise<SetUserAdminFlagData, SetUserAdminFlagVariables>;
+
+interface SetUserAdminFlagRef {
+  ...
+  (dc: DataConnect, vars: SetUserAdminFlagVariables): MutationRef<SetUserAdminFlagData, SetUserAdminFlagVariables>;
+}
+export const setUserAdminFlagRef: SetUserAdminFlagRef;
+```
+
+If you need the name of the operation without creating a ref, you can retrieve the operation name by calling the `operationName` property on the setUserAdminFlagRef:
+```typescript
+const name = setUserAdminFlagRef.operationName;
+console.log(name);
+```
+
+### Variables
+The `SetUserAdminFlag` mutation requires an argument of type `SetUserAdminFlagVariables`, which is defined in [dataconnect-sdk/index.d.ts](./index.d.ts). It has the following fields:
+
+```typescript
+export interface SetUserAdminFlagVariables {
+  uid: string;
+  isAdmin: boolean;
+}
+```
+### Return Type
+Recall that executing the `SetUserAdminFlag` mutation returns a `MutationPromise` that resolves to an object with a `data` property.
+
+The `data` property is an object of type `SetUserAdminFlagData`, which is defined in [dataconnect-sdk/index.d.ts](./index.d.ts). It has the following fields:
+```typescript
+export interface SetUserAdminFlagData {
+  affectedRows?: number | null;
+}
+```
+### Using `SetUserAdminFlag`'s action shortcut function
+
+```typescript
+import { getDataConnect } from 'firebase/data-connect';
+import { connectorConfig, setUserAdminFlag, SetUserAdminFlagVariables } from '@money-rank/dataconnect';
+
+// The `SetUserAdminFlag` mutation requires an argument of type `SetUserAdminFlagVariables`:
+const setUserAdminFlagVars: SetUserAdminFlagVariables = {
+  uid: ..., 
+  isAdmin: ..., 
+};
+
+// Call the `setUserAdminFlag()` function to execute the mutation.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await setUserAdminFlag(setUserAdminFlagVars);
+// Variables can be defined inline as well.
+const { data } = await setUserAdminFlag({ uid: ..., isAdmin: ..., });
+
+// You can also pass in a `DataConnect` instance to the action shortcut function.
+const dataConnect = getDataConnect(connectorConfig);
+const { data } = await setUserAdminFlag(dataConnect, setUserAdminFlagVars);
+
+console.log(data.affectedRows);
+
+// Or, you can use the `Promise` API.
+setUserAdminFlag(setUserAdminFlagVars).then((response) => {
+  const data = response.data;
+  console.log(data.affectedRows);
+});
+```
+
+### Using `SetUserAdminFlag`'s `MutationRef` function
+
+```typescript
+import { getDataConnect, executeMutation } from 'firebase/data-connect';
+import { connectorConfig, setUserAdminFlagRef, SetUserAdminFlagVariables } from '@money-rank/dataconnect';
+
+// The `SetUserAdminFlag` mutation requires an argument of type `SetUserAdminFlagVariables`:
+const setUserAdminFlagVars: SetUserAdminFlagVariables = {
+  uid: ..., 
+  isAdmin: ..., 
+};
+
+// Call the `setUserAdminFlagRef()` function to get a reference to the mutation.
+const ref = setUserAdminFlagRef(setUserAdminFlagVars);
+// Variables can be defined inline as well.
+const ref = setUserAdminFlagRef({ uid: ..., isAdmin: ..., });
+
+// You can also pass in a `DataConnect` instance to the `MutationRef` function.
+const dataConnect = getDataConnect(connectorConfig);
+const ref = setUserAdminFlagRef(dataConnect, setUserAdminFlagVars);
+
+// Call `executeMutation()` on the reference to execute the mutation.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await executeMutation(ref);
+
+console.log(data.affectedRows);
+
+// Or, you can use the `Promise` API.
+executeMutation(ref).then((response) => {
+  const data = response.data;
+  console.log(data.affectedRows);
+});
+```
+
+## AcceptPendingStaffInvite
+You can execute the `AcceptPendingStaffInvite` mutation using the following action shortcut function, or by calling `executeMutation()` after calling the following `MutationRef` function, both of which are defined in [dataconnect-sdk/index.d.ts](./index.d.ts):
+```typescript
+acceptPendingStaffInvite(vars: AcceptPendingStaffInviteVariables): MutationPromise<AcceptPendingStaffInviteData, AcceptPendingStaffInviteVariables>;
+
+interface AcceptPendingStaffInviteRef {
+  ...
+  /* Allow users to create refs without passing in DataConnect */
+  (vars: AcceptPendingStaffInviteVariables): MutationRef<AcceptPendingStaffInviteData, AcceptPendingStaffInviteVariables>;
+}
+export const acceptPendingStaffInviteRef: AcceptPendingStaffInviteRef;
+```
+You can also pass in a `DataConnect` instance to the action shortcut function or `MutationRef` function.
+```typescript
+acceptPendingStaffInvite(dc: DataConnect, vars: AcceptPendingStaffInviteVariables): MutationPromise<AcceptPendingStaffInviteData, AcceptPendingStaffInviteVariables>;
+
+interface AcceptPendingStaffInviteRef {
+  ...
+  (dc: DataConnect, vars: AcceptPendingStaffInviteVariables): MutationRef<AcceptPendingStaffInviteData, AcceptPendingStaffInviteVariables>;
+}
+export const acceptPendingStaffInviteRef: AcceptPendingStaffInviteRef;
+```
+
+If you need the name of the operation without creating a ref, you can retrieve the operation name by calling the `operationName` property on the acceptPendingStaffInviteRef:
+```typescript
+const name = acceptPendingStaffInviteRef.operationName;
+console.log(name);
+```
+
+### Variables
+The `AcceptPendingStaffInvite` mutation requires an argument of type `AcceptPendingStaffInviteVariables`, which is defined in [dataconnect-sdk/index.d.ts](./index.d.ts). It has the following fields:
+
+```typescript
+export interface AcceptPendingStaffInviteVariables {
+  uid: string;
+}
+```
+### Return Type
+Recall that executing the `AcceptPendingStaffInvite` mutation returns a `MutationPromise` that resolves to an object with a `data` property.
+
+The `data` property is an object of type `AcceptPendingStaffInviteData`, which is defined in [dataconnect-sdk/index.d.ts](./index.d.ts). It has the following fields:
+```typescript
+export interface AcceptPendingStaffInviteData {
+  affectedRows?: number | null;
+}
+```
+### Using `AcceptPendingStaffInvite`'s action shortcut function
+
+```typescript
+import { getDataConnect } from 'firebase/data-connect';
+import { connectorConfig, acceptPendingStaffInvite, AcceptPendingStaffInviteVariables } from '@money-rank/dataconnect';
+
+// The `AcceptPendingStaffInvite` mutation requires an argument of type `AcceptPendingStaffInviteVariables`:
+const acceptPendingStaffInviteVars: AcceptPendingStaffInviteVariables = {
+  uid: ..., 
+};
+
+// Call the `acceptPendingStaffInvite()` function to execute the mutation.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await acceptPendingStaffInvite(acceptPendingStaffInviteVars);
+// Variables can be defined inline as well.
+const { data } = await acceptPendingStaffInvite({ uid: ..., });
+
+// You can also pass in a `DataConnect` instance to the action shortcut function.
+const dataConnect = getDataConnect(connectorConfig);
+const { data } = await acceptPendingStaffInvite(dataConnect, acceptPendingStaffInviteVars);
+
+console.log(data.affectedRows);
+
+// Or, you can use the `Promise` API.
+acceptPendingStaffInvite(acceptPendingStaffInviteVars).then((response) => {
+  const data = response.data;
+  console.log(data.affectedRows);
+});
+```
+
+### Using `AcceptPendingStaffInvite`'s `MutationRef` function
+
+```typescript
+import { getDataConnect, executeMutation } from 'firebase/data-connect';
+import { connectorConfig, acceptPendingStaffInviteRef, AcceptPendingStaffInviteVariables } from '@money-rank/dataconnect';
+
+// The `AcceptPendingStaffInvite` mutation requires an argument of type `AcceptPendingStaffInviteVariables`:
+const acceptPendingStaffInviteVars: AcceptPendingStaffInviteVariables = {
+  uid: ..., 
+};
+
+// Call the `acceptPendingStaffInviteRef()` function to get a reference to the mutation.
+const ref = acceptPendingStaffInviteRef(acceptPendingStaffInviteVars);
+// Variables can be defined inline as well.
+const ref = acceptPendingStaffInviteRef({ uid: ..., });
+
+// You can also pass in a `DataConnect` instance to the `MutationRef` function.
+const dataConnect = getDataConnect(connectorConfig);
+const ref = acceptPendingStaffInviteRef(dataConnect, acceptPendingStaffInviteVars);
+
+// Call `executeMutation()` on the reference to execute the mutation.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await executeMutation(ref);
+
+console.log(data.affectedRows);
+
+// Or, you can use the `Promise` API.
+executeMutation(ref).then((response) => {
+  const data = response.data;
+  console.log(data.affectedRows);
+});
+```
+
+## AdminCreateSchool
+You can execute the `AdminCreateSchool` mutation using the following action shortcut function, or by calling `executeMutation()` after calling the following `MutationRef` function, both of which are defined in [dataconnect-sdk/index.d.ts](./index.d.ts):
+```typescript
+adminCreateSchool(vars: AdminCreateSchoolVariables): MutationPromise<AdminCreateSchoolData, AdminCreateSchoolVariables>;
+
+interface AdminCreateSchoolRef {
+  ...
+  /* Allow users to create refs without passing in DataConnect */
+  (vars: AdminCreateSchoolVariables): MutationRef<AdminCreateSchoolData, AdminCreateSchoolVariables>;
+}
+export const adminCreateSchoolRef: AdminCreateSchoolRef;
+```
+You can also pass in a `DataConnect` instance to the action shortcut function or `MutationRef` function.
+```typescript
+adminCreateSchool(dc: DataConnect, vars: AdminCreateSchoolVariables): MutationPromise<AdminCreateSchoolData, AdminCreateSchoolVariables>;
+
+interface AdminCreateSchoolRef {
+  ...
+  (dc: DataConnect, vars: AdminCreateSchoolVariables): MutationRef<AdminCreateSchoolData, AdminCreateSchoolVariables>;
+}
+export const adminCreateSchoolRef: AdminCreateSchoolRef;
+```
+
+If you need the name of the operation without creating a ref, you can retrieve the operation name by calling the `operationName` property on the adminCreateSchoolRef:
+```typescript
+const name = adminCreateSchoolRef.operationName;
+console.log(name);
+```
+
+### Variables
+The `AdminCreateSchool` mutation requires an argument of type `AdminCreateSchoolVariables`, which is defined in [dataconnect-sdk/index.d.ts](./index.d.ts). It has the following fields:
+
+```typescript
+export interface AdminCreateSchoolVariables {
+  schoolId: UUIDString;
+  name: string;
+  city?: string | null;
+  state?: string | null;
+  actorUid: string;
+}
+```
+### Return Type
+Recall that executing the `AdminCreateSchool` mutation returns a `MutationPromise` that resolves to an object with a `data` property.
+
+The `data` property is an object of type `AdminCreateSchoolData`, which is defined in [dataconnect-sdk/index.d.ts](./index.d.ts). It has the following fields:
+```typescript
+export interface AdminCreateSchoolData {
+  createdSchool?: unknown | null;
+}
+```
+### Using `AdminCreateSchool`'s action shortcut function
+
+```typescript
+import { getDataConnect } from 'firebase/data-connect';
+import { connectorConfig, adminCreateSchool, AdminCreateSchoolVariables } from '@money-rank/dataconnect';
+
+// The `AdminCreateSchool` mutation requires an argument of type `AdminCreateSchoolVariables`:
+const adminCreateSchoolVars: AdminCreateSchoolVariables = {
+  schoolId: ..., 
+  name: ..., 
+  city: ..., // optional
+  state: ..., // optional
+  actorUid: ..., 
+};
+
+// Call the `adminCreateSchool()` function to execute the mutation.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await adminCreateSchool(adminCreateSchoolVars);
+// Variables can be defined inline as well.
+const { data } = await adminCreateSchool({ schoolId: ..., name: ..., city: ..., state: ..., actorUid: ..., });
+
+// You can also pass in a `DataConnect` instance to the action shortcut function.
+const dataConnect = getDataConnect(connectorConfig);
+const { data } = await adminCreateSchool(dataConnect, adminCreateSchoolVars);
+
+console.log(data.createdSchool);
+
+// Or, you can use the `Promise` API.
+adminCreateSchool(adminCreateSchoolVars).then((response) => {
+  const data = response.data;
+  console.log(data.createdSchool);
+});
+```
+
+### Using `AdminCreateSchool`'s `MutationRef` function
+
+```typescript
+import { getDataConnect, executeMutation } from 'firebase/data-connect';
+import { connectorConfig, adminCreateSchoolRef, AdminCreateSchoolVariables } from '@money-rank/dataconnect';
+
+// The `AdminCreateSchool` mutation requires an argument of type `AdminCreateSchoolVariables`:
+const adminCreateSchoolVars: AdminCreateSchoolVariables = {
+  schoolId: ..., 
+  name: ..., 
+  city: ..., // optional
+  state: ..., // optional
+  actorUid: ..., 
+};
+
+// Call the `adminCreateSchoolRef()` function to get a reference to the mutation.
+const ref = adminCreateSchoolRef(adminCreateSchoolVars);
+// Variables can be defined inline as well.
+const ref = adminCreateSchoolRef({ schoolId: ..., name: ..., city: ..., state: ..., actorUid: ..., });
+
+// You can also pass in a `DataConnect` instance to the `MutationRef` function.
+const dataConnect = getDataConnect(connectorConfig);
+const ref = adminCreateSchoolRef(dataConnect, adminCreateSchoolVars);
+
+// Call `executeMutation()` on the reference to execute the mutation.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await executeMutation(ref);
+
+console.log(data.createdSchool);
+
+// Or, you can use the `Promise` API.
+executeMutation(ref).then((response) => {
+  const data = response.data;
+  console.log(data.createdSchool);
+});
+```
+
+## AdminUpdateSchool
+You can execute the `AdminUpdateSchool` mutation using the following action shortcut function, or by calling `executeMutation()` after calling the following `MutationRef` function, both of which are defined in [dataconnect-sdk/index.d.ts](./index.d.ts):
+```typescript
+adminUpdateSchool(vars: AdminUpdateSchoolVariables): MutationPromise<AdminUpdateSchoolData, AdminUpdateSchoolVariables>;
+
+interface AdminUpdateSchoolRef {
+  ...
+  /* Allow users to create refs without passing in DataConnect */
+  (vars: AdminUpdateSchoolVariables): MutationRef<AdminUpdateSchoolData, AdminUpdateSchoolVariables>;
+}
+export const adminUpdateSchoolRef: AdminUpdateSchoolRef;
+```
+You can also pass in a `DataConnect` instance to the action shortcut function or `MutationRef` function.
+```typescript
+adminUpdateSchool(dc: DataConnect, vars: AdminUpdateSchoolVariables): MutationPromise<AdminUpdateSchoolData, AdminUpdateSchoolVariables>;
+
+interface AdminUpdateSchoolRef {
+  ...
+  (dc: DataConnect, vars: AdminUpdateSchoolVariables): MutationRef<AdminUpdateSchoolData, AdminUpdateSchoolVariables>;
+}
+export const adminUpdateSchoolRef: AdminUpdateSchoolRef;
+```
+
+If you need the name of the operation without creating a ref, you can retrieve the operation name by calling the `operationName` property on the adminUpdateSchoolRef:
+```typescript
+const name = adminUpdateSchoolRef.operationName;
+console.log(name);
+```
+
+### Variables
+The `AdminUpdateSchool` mutation requires an argument of type `AdminUpdateSchoolVariables`, which is defined in [dataconnect-sdk/index.d.ts](./index.d.ts). It has the following fields:
+
+```typescript
+export interface AdminUpdateSchoolVariables {
+  schoolId: UUIDString;
+  name: string;
+  city?: string | null;
+  state?: string | null;
+  active: boolean;
+}
+```
+### Return Type
+Recall that executing the `AdminUpdateSchool` mutation returns a `MutationPromise` that resolves to an object with a `data` property.
+
+The `data` property is an object of type `AdminUpdateSchoolData`, which is defined in [dataconnect-sdk/index.d.ts](./index.d.ts). It has the following fields:
+```typescript
+export interface AdminUpdateSchoolData {
+  updatedSchool?: unknown | null;
+}
+```
+### Using `AdminUpdateSchool`'s action shortcut function
+
+```typescript
+import { getDataConnect } from 'firebase/data-connect';
+import { connectorConfig, adminUpdateSchool, AdminUpdateSchoolVariables } from '@money-rank/dataconnect';
+
+// The `AdminUpdateSchool` mutation requires an argument of type `AdminUpdateSchoolVariables`:
+const adminUpdateSchoolVars: AdminUpdateSchoolVariables = {
+  schoolId: ..., 
+  name: ..., 
+  city: ..., // optional
+  state: ..., // optional
+  active: ..., 
+};
+
+// Call the `adminUpdateSchool()` function to execute the mutation.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await adminUpdateSchool(adminUpdateSchoolVars);
+// Variables can be defined inline as well.
+const { data } = await adminUpdateSchool({ schoolId: ..., name: ..., city: ..., state: ..., active: ..., });
+
+// You can also pass in a `DataConnect` instance to the action shortcut function.
+const dataConnect = getDataConnect(connectorConfig);
+const { data } = await adminUpdateSchool(dataConnect, adminUpdateSchoolVars);
+
+console.log(data.updatedSchool);
+
+// Or, you can use the `Promise` API.
+adminUpdateSchool(adminUpdateSchoolVars).then((response) => {
+  const data = response.data;
+  console.log(data.updatedSchool);
+});
+```
+
+### Using `AdminUpdateSchool`'s `MutationRef` function
+
+```typescript
+import { getDataConnect, executeMutation } from 'firebase/data-connect';
+import { connectorConfig, adminUpdateSchoolRef, AdminUpdateSchoolVariables } from '@money-rank/dataconnect';
+
+// The `AdminUpdateSchool` mutation requires an argument of type `AdminUpdateSchoolVariables`:
+const adminUpdateSchoolVars: AdminUpdateSchoolVariables = {
+  schoolId: ..., 
+  name: ..., 
+  city: ..., // optional
+  state: ..., // optional
+  active: ..., 
+};
+
+// Call the `adminUpdateSchoolRef()` function to get a reference to the mutation.
+const ref = adminUpdateSchoolRef(adminUpdateSchoolVars);
+// Variables can be defined inline as well.
+const ref = adminUpdateSchoolRef({ schoolId: ..., name: ..., city: ..., state: ..., active: ..., });
+
+// You can also pass in a `DataConnect` instance to the `MutationRef` function.
+const dataConnect = getDataConnect(connectorConfig);
+const ref = adminUpdateSchoolRef(dataConnect, adminUpdateSchoolVars);
+
+// Call `executeMutation()` on the reference to execute the mutation.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await executeMutation(ref);
+
+console.log(data.updatedSchool);
+
+// Or, you can use the `Promise` API.
+executeMutation(ref).then((response) => {
+  const data = response.data;
+  console.log(data.updatedSchool);
+});
+```
+
+## AdminAssignTeacher
+You can execute the `AdminAssignTeacher` mutation using the following action shortcut function, or by calling `executeMutation()` after calling the following `MutationRef` function, both of which are defined in [dataconnect-sdk/index.d.ts](./index.d.ts):
+```typescript
+adminAssignTeacher(vars: AdminAssignTeacherVariables): MutationPromise<AdminAssignTeacherData, AdminAssignTeacherVariables>;
+
+interface AdminAssignTeacherRef {
+  ...
+  /* Allow users to create refs without passing in DataConnect */
+  (vars: AdminAssignTeacherVariables): MutationRef<AdminAssignTeacherData, AdminAssignTeacherVariables>;
+}
+export const adminAssignTeacherRef: AdminAssignTeacherRef;
+```
+You can also pass in a `DataConnect` instance to the action shortcut function or `MutationRef` function.
+```typescript
+adminAssignTeacher(dc: DataConnect, vars: AdminAssignTeacherVariables): MutationPromise<AdminAssignTeacherData, AdminAssignTeacherVariables>;
+
+interface AdminAssignTeacherRef {
+  ...
+  (dc: DataConnect, vars: AdminAssignTeacherVariables): MutationRef<AdminAssignTeacherData, AdminAssignTeacherVariables>;
+}
+export const adminAssignTeacherRef: AdminAssignTeacherRef;
+```
+
+If you need the name of the operation without creating a ref, you can retrieve the operation name by calling the `operationName` property on the adminAssignTeacherRef:
+```typescript
+const name = adminAssignTeacherRef.operationName;
+console.log(name);
+```
+
+### Variables
+The `AdminAssignTeacher` mutation requires an argument of type `AdminAssignTeacherVariables`, which is defined in [dataconnect-sdk/index.d.ts](./index.d.ts). It has the following fields:
+
+```typescript
+export interface AdminAssignTeacherVariables {
+  inviteId: UUIDString;
+  email: string;
+  schoolId: UUIDString;
+  actorUid: string;
+}
+```
+### Return Type
+Recall that executing the `AdminAssignTeacher` mutation returns a `MutationPromise` that resolves to an object with a `data` property.
+
+The `data` property is an object of type `AdminAssignTeacherData`, which is defined in [dataconnect-sdk/index.d.ts](./index.d.ts). It has the following fields:
+```typescript
+export interface AdminAssignTeacherData {
+  affectedRows?: number | null;
+}
+```
+### Using `AdminAssignTeacher`'s action shortcut function
+
+```typescript
+import { getDataConnect } from 'firebase/data-connect';
+import { connectorConfig, adminAssignTeacher, AdminAssignTeacherVariables } from '@money-rank/dataconnect';
+
+// The `AdminAssignTeacher` mutation requires an argument of type `AdminAssignTeacherVariables`:
+const adminAssignTeacherVars: AdminAssignTeacherVariables = {
+  inviteId: ..., 
+  email: ..., 
+  schoolId: ..., 
+  actorUid: ..., 
+};
+
+// Call the `adminAssignTeacher()` function to execute the mutation.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await adminAssignTeacher(adminAssignTeacherVars);
+// Variables can be defined inline as well.
+const { data } = await adminAssignTeacher({ inviteId: ..., email: ..., schoolId: ..., actorUid: ..., });
+
+// You can also pass in a `DataConnect` instance to the action shortcut function.
+const dataConnect = getDataConnect(connectorConfig);
+const { data } = await adminAssignTeacher(dataConnect, adminAssignTeacherVars);
+
+console.log(data.affectedRows);
+
+// Or, you can use the `Promise` API.
+adminAssignTeacher(adminAssignTeacherVars).then((response) => {
+  const data = response.data;
+  console.log(data.affectedRows);
+});
+```
+
+### Using `AdminAssignTeacher`'s `MutationRef` function
+
+```typescript
+import { getDataConnect, executeMutation } from 'firebase/data-connect';
+import { connectorConfig, adminAssignTeacherRef, AdminAssignTeacherVariables } from '@money-rank/dataconnect';
+
+// The `AdminAssignTeacher` mutation requires an argument of type `AdminAssignTeacherVariables`:
+const adminAssignTeacherVars: AdminAssignTeacherVariables = {
+  inviteId: ..., 
+  email: ..., 
+  schoolId: ..., 
+  actorUid: ..., 
+};
+
+// Call the `adminAssignTeacherRef()` function to get a reference to the mutation.
+const ref = adminAssignTeacherRef(adminAssignTeacherVars);
+// Variables can be defined inline as well.
+const ref = adminAssignTeacherRef({ inviteId: ..., email: ..., schoolId: ..., actorUid: ..., });
+
+// You can also pass in a `DataConnect` instance to the `MutationRef` function.
+const dataConnect = getDataConnect(connectorConfig);
+const ref = adminAssignTeacherRef(dataConnect, adminAssignTeacherVars);
+
+// Call `executeMutation()` on the reference to execute the mutation.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await executeMutation(ref);
+
+console.log(data.affectedRows);
+
+// Or, you can use the `Promise` API.
+executeMutation(ref).then((response) => {
+  const data = response.data;
+  console.log(data.affectedRows);
+});
+```
+
+## AdminRevokeTeacher
+You can execute the `AdminRevokeTeacher` mutation using the following action shortcut function, or by calling `executeMutation()` after calling the following `MutationRef` function, both of which are defined in [dataconnect-sdk/index.d.ts](./index.d.ts):
+```typescript
+adminRevokeTeacher(vars: AdminRevokeTeacherVariables): MutationPromise<AdminRevokeTeacherData, AdminRevokeTeacherVariables>;
+
+interface AdminRevokeTeacherRef {
+  ...
+  /* Allow users to create refs without passing in DataConnect */
+  (vars: AdminRevokeTeacherVariables): MutationRef<AdminRevokeTeacherData, AdminRevokeTeacherVariables>;
+}
+export const adminRevokeTeacherRef: AdminRevokeTeacherRef;
+```
+You can also pass in a `DataConnect` instance to the action shortcut function or `MutationRef` function.
+```typescript
+adminRevokeTeacher(dc: DataConnect, vars: AdminRevokeTeacherVariables): MutationPromise<AdminRevokeTeacherData, AdminRevokeTeacherVariables>;
+
+interface AdminRevokeTeacherRef {
+  ...
+  (dc: DataConnect, vars: AdminRevokeTeacherVariables): MutationRef<AdminRevokeTeacherData, AdminRevokeTeacherVariables>;
+}
+export const adminRevokeTeacherRef: AdminRevokeTeacherRef;
+```
+
+If you need the name of the operation without creating a ref, you can retrieve the operation name by calling the `operationName` property on the adminRevokeTeacherRef:
+```typescript
+const name = adminRevokeTeacherRef.operationName;
+console.log(name);
+```
+
+### Variables
+The `AdminRevokeTeacher` mutation requires an argument of type `AdminRevokeTeacherVariables`, which is defined in [dataconnect-sdk/index.d.ts](./index.d.ts). It has the following fields:
+
+```typescript
+export interface AdminRevokeTeacherVariables {
+  uid: string;
+}
+```
+### Return Type
+Recall that executing the `AdminRevokeTeacher` mutation returns a `MutationPromise` that resolves to an object with a `data` property.
+
+The `data` property is an object of type `AdminRevokeTeacherData`, which is defined in [dataconnect-sdk/index.d.ts](./index.d.ts). It has the following fields:
+```typescript
+export interface AdminRevokeTeacherData {
+  affectedRows?: number | null;
+}
+```
+### Using `AdminRevokeTeacher`'s action shortcut function
+
+```typescript
+import { getDataConnect } from 'firebase/data-connect';
+import { connectorConfig, adminRevokeTeacher, AdminRevokeTeacherVariables } from '@money-rank/dataconnect';
+
+// The `AdminRevokeTeacher` mutation requires an argument of type `AdminRevokeTeacherVariables`:
+const adminRevokeTeacherVars: AdminRevokeTeacherVariables = {
+  uid: ..., 
+};
+
+// Call the `adminRevokeTeacher()` function to execute the mutation.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await adminRevokeTeacher(adminRevokeTeacherVars);
+// Variables can be defined inline as well.
+const { data } = await adminRevokeTeacher({ uid: ..., });
+
+// You can also pass in a `DataConnect` instance to the action shortcut function.
+const dataConnect = getDataConnect(connectorConfig);
+const { data } = await adminRevokeTeacher(dataConnect, adminRevokeTeacherVars);
+
+console.log(data.affectedRows);
+
+// Or, you can use the `Promise` API.
+adminRevokeTeacher(adminRevokeTeacherVars).then((response) => {
+  const data = response.data;
+  console.log(data.affectedRows);
+});
+```
+
+### Using `AdminRevokeTeacher`'s `MutationRef` function
+
+```typescript
+import { getDataConnect, executeMutation } from 'firebase/data-connect';
+import { connectorConfig, adminRevokeTeacherRef, AdminRevokeTeacherVariables } from '@money-rank/dataconnect';
+
+// The `AdminRevokeTeacher` mutation requires an argument of type `AdminRevokeTeacherVariables`:
+const adminRevokeTeacherVars: AdminRevokeTeacherVariables = {
+  uid: ..., 
+};
+
+// Call the `adminRevokeTeacherRef()` function to get a reference to the mutation.
+const ref = adminRevokeTeacherRef(adminRevokeTeacherVars);
+// Variables can be defined inline as well.
+const ref = adminRevokeTeacherRef({ uid: ..., });
+
+// You can also pass in a `DataConnect` instance to the `MutationRef` function.
+const dataConnect = getDataConnect(connectorConfig);
+const ref = adminRevokeTeacherRef(dataConnect, adminRevokeTeacherVars);
+
+// Call `executeMutation()` on the reference to execute the mutation.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await executeMutation(ref);
+
+console.log(data.affectedRows);
+
+// Or, you can use the `Promise` API.
+executeMutation(ref).then((response) => {
+  const data = response.data;
+  console.log(data.affectedRows);
+});
+```
+
+## AdminDeleteStaffInvite
+You can execute the `AdminDeleteStaffInvite` mutation using the following action shortcut function, or by calling `executeMutation()` after calling the following `MutationRef` function, both of which are defined in [dataconnect-sdk/index.d.ts](./index.d.ts):
+```typescript
+adminDeleteStaffInvite(vars: AdminDeleteStaffInviteVariables): MutationPromise<AdminDeleteStaffInviteData, AdminDeleteStaffInviteVariables>;
+
+interface AdminDeleteStaffInviteRef {
+  ...
+  /* Allow users to create refs without passing in DataConnect */
+  (vars: AdminDeleteStaffInviteVariables): MutationRef<AdminDeleteStaffInviteData, AdminDeleteStaffInviteVariables>;
+}
+export const adminDeleteStaffInviteRef: AdminDeleteStaffInviteRef;
+```
+You can also pass in a `DataConnect` instance to the action shortcut function or `MutationRef` function.
+```typescript
+adminDeleteStaffInvite(dc: DataConnect, vars: AdminDeleteStaffInviteVariables): MutationPromise<AdminDeleteStaffInviteData, AdminDeleteStaffInviteVariables>;
+
+interface AdminDeleteStaffInviteRef {
+  ...
+  (dc: DataConnect, vars: AdminDeleteStaffInviteVariables): MutationRef<AdminDeleteStaffInviteData, AdminDeleteStaffInviteVariables>;
+}
+export const adminDeleteStaffInviteRef: AdminDeleteStaffInviteRef;
+```
+
+If you need the name of the operation without creating a ref, you can retrieve the operation name by calling the `operationName` property on the adminDeleteStaffInviteRef:
+```typescript
+const name = adminDeleteStaffInviteRef.operationName;
+console.log(name);
+```
+
+### Variables
+The `AdminDeleteStaffInvite` mutation requires an argument of type `AdminDeleteStaffInviteVariables`, which is defined in [dataconnect-sdk/index.d.ts](./index.d.ts). It has the following fields:
+
+```typescript
+export interface AdminDeleteStaffInviteVariables {
+  inviteId: UUIDString;
+}
+```
+### Return Type
+Recall that executing the `AdminDeleteStaffInvite` mutation returns a `MutationPromise` that resolves to an object with a `data` property.
+
+The `data` property is an object of type `AdminDeleteStaffInviteData`, which is defined in [dataconnect-sdk/index.d.ts](./index.d.ts). It has the following fields:
+```typescript
+export interface AdminDeleteStaffInviteData {
+  affectedRows?: number | null;
+}
+```
+### Using `AdminDeleteStaffInvite`'s action shortcut function
+
+```typescript
+import { getDataConnect } from 'firebase/data-connect';
+import { connectorConfig, adminDeleteStaffInvite, AdminDeleteStaffInviteVariables } from '@money-rank/dataconnect';
+
+// The `AdminDeleteStaffInvite` mutation requires an argument of type `AdminDeleteStaffInviteVariables`:
+const adminDeleteStaffInviteVars: AdminDeleteStaffInviteVariables = {
+  inviteId: ..., 
+};
+
+// Call the `adminDeleteStaffInvite()` function to execute the mutation.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await adminDeleteStaffInvite(adminDeleteStaffInviteVars);
+// Variables can be defined inline as well.
+const { data } = await adminDeleteStaffInvite({ inviteId: ..., });
+
+// You can also pass in a `DataConnect` instance to the action shortcut function.
+const dataConnect = getDataConnect(connectorConfig);
+const { data } = await adminDeleteStaffInvite(dataConnect, adminDeleteStaffInviteVars);
+
+console.log(data.affectedRows);
+
+// Or, you can use the `Promise` API.
+adminDeleteStaffInvite(adminDeleteStaffInviteVars).then((response) => {
+  const data = response.data;
+  console.log(data.affectedRows);
+});
+```
+
+### Using `AdminDeleteStaffInvite`'s `MutationRef` function
+
+```typescript
+import { getDataConnect, executeMutation } from 'firebase/data-connect';
+import { connectorConfig, adminDeleteStaffInviteRef, AdminDeleteStaffInviteVariables } from '@money-rank/dataconnect';
+
+// The `AdminDeleteStaffInvite` mutation requires an argument of type `AdminDeleteStaffInviteVariables`:
+const adminDeleteStaffInviteVars: AdminDeleteStaffInviteVariables = {
+  inviteId: ..., 
+};
+
+// Call the `adminDeleteStaffInviteRef()` function to get a reference to the mutation.
+const ref = adminDeleteStaffInviteRef(adminDeleteStaffInviteVars);
+// Variables can be defined inline as well.
+const ref = adminDeleteStaffInviteRef({ inviteId: ..., });
+
+// You can also pass in a `DataConnect` instance to the `MutationRef` function.
+const dataConnect = getDataConnect(connectorConfig);
+const ref = adminDeleteStaffInviteRef(dataConnect, adminDeleteStaffInviteVars);
+
+// Call `executeMutation()` on the reference to execute the mutation.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await executeMutation(ref);
+
+console.log(data.affectedRows);
+
+// Or, you can use the `Promise` API.
+executeMutation(ref).then((response) => {
+  const data = response.data;
+  console.log(data.affectedRows);
+});
+```
+
+## AdminSetUserSchool
+You can execute the `AdminSetUserSchool` mutation using the following action shortcut function, or by calling `executeMutation()` after calling the following `MutationRef` function, both of which are defined in [dataconnect-sdk/index.d.ts](./index.d.ts):
+```typescript
+adminSetUserSchool(vars: AdminSetUserSchoolVariables): MutationPromise<AdminSetUserSchoolData, AdminSetUserSchoolVariables>;
+
+interface AdminSetUserSchoolRef {
+  ...
+  /* Allow users to create refs without passing in DataConnect */
+  (vars: AdminSetUserSchoolVariables): MutationRef<AdminSetUserSchoolData, AdminSetUserSchoolVariables>;
+}
+export const adminSetUserSchoolRef: AdminSetUserSchoolRef;
+```
+You can also pass in a `DataConnect` instance to the action shortcut function or `MutationRef` function.
+```typescript
+adminSetUserSchool(dc: DataConnect, vars: AdminSetUserSchoolVariables): MutationPromise<AdminSetUserSchoolData, AdminSetUserSchoolVariables>;
+
+interface AdminSetUserSchoolRef {
+  ...
+  (dc: DataConnect, vars: AdminSetUserSchoolVariables): MutationRef<AdminSetUserSchoolData, AdminSetUserSchoolVariables>;
+}
+export const adminSetUserSchoolRef: AdminSetUserSchoolRef;
+```
+
+If you need the name of the operation without creating a ref, you can retrieve the operation name by calling the `operationName` property on the adminSetUserSchoolRef:
+```typescript
+const name = adminSetUserSchoolRef.operationName;
+console.log(name);
+```
+
+### Variables
+The `AdminSetUserSchool` mutation requires an argument of type `AdminSetUserSchoolVariables`, which is defined in [dataconnect-sdk/index.d.ts](./index.d.ts). It has the following fields:
+
+```typescript
+export interface AdminSetUserSchoolVariables {
+  uid: string;
+  schoolId?: UUIDString | null;
+}
+```
+### Return Type
+Recall that executing the `AdminSetUserSchool` mutation returns a `MutationPromise` that resolves to an object with a `data` property.
+
+The `data` property is an object of type `AdminSetUserSchoolData`, which is defined in [dataconnect-sdk/index.d.ts](./index.d.ts). It has the following fields:
+```typescript
+export interface AdminSetUserSchoolData {
+  updatedUser?: unknown | null;
+}
+```
+### Using `AdminSetUserSchool`'s action shortcut function
+
+```typescript
+import { getDataConnect } from 'firebase/data-connect';
+import { connectorConfig, adminSetUserSchool, AdminSetUserSchoolVariables } from '@money-rank/dataconnect';
+
+// The `AdminSetUserSchool` mutation requires an argument of type `AdminSetUserSchoolVariables`:
+const adminSetUserSchoolVars: AdminSetUserSchoolVariables = {
+  uid: ..., 
+  schoolId: ..., // optional
+};
+
+// Call the `adminSetUserSchool()` function to execute the mutation.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await adminSetUserSchool(adminSetUserSchoolVars);
+// Variables can be defined inline as well.
+const { data } = await adminSetUserSchool({ uid: ..., schoolId: ..., });
+
+// You can also pass in a `DataConnect` instance to the action shortcut function.
+const dataConnect = getDataConnect(connectorConfig);
+const { data } = await adminSetUserSchool(dataConnect, adminSetUserSchoolVars);
+
+console.log(data.updatedUser);
+
+// Or, you can use the `Promise` API.
+adminSetUserSchool(adminSetUserSchoolVars).then((response) => {
+  const data = response.data;
+  console.log(data.updatedUser);
+});
+```
+
+### Using `AdminSetUserSchool`'s `MutationRef` function
+
+```typescript
+import { getDataConnect, executeMutation } from 'firebase/data-connect';
+import { connectorConfig, adminSetUserSchoolRef, AdminSetUserSchoolVariables } from '@money-rank/dataconnect';
+
+// The `AdminSetUserSchool` mutation requires an argument of type `AdminSetUserSchoolVariables`:
+const adminSetUserSchoolVars: AdminSetUserSchoolVariables = {
+  uid: ..., 
+  schoolId: ..., // optional
+};
+
+// Call the `adminSetUserSchoolRef()` function to get a reference to the mutation.
+const ref = adminSetUserSchoolRef(adminSetUserSchoolVars);
+// Variables can be defined inline as well.
+const ref = adminSetUserSchoolRef({ uid: ..., schoolId: ..., });
+
+// You can also pass in a `DataConnect` instance to the `MutationRef` function.
+const dataConnect = getDataConnect(connectorConfig);
+const ref = adminSetUserSchoolRef(dataConnect, adminSetUserSchoolVars);
+
+// Call `executeMutation()` on the reference to execute the mutation.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await executeMutation(ref);
+
+console.log(data.updatedUser);
+
+// Or, you can use the `Promise` API.
+executeMutation(ref).then((response) => {
+  const data = response.data;
+  console.log(data.updatedUser);
+});
+```
+
+## AssignStudentSchoolFromWorkshop
+You can execute the `AssignStudentSchoolFromWorkshop` mutation using the following action shortcut function, or by calling `executeMutation()` after calling the following `MutationRef` function, both of which are defined in [dataconnect-sdk/index.d.ts](./index.d.ts):
+```typescript
+assignStudentSchoolFromWorkshop(vars: AssignStudentSchoolFromWorkshopVariables): MutationPromise<AssignStudentSchoolFromWorkshopData, AssignStudentSchoolFromWorkshopVariables>;
+
+interface AssignStudentSchoolFromWorkshopRef {
+  ...
+  /* Allow users to create refs without passing in DataConnect */
+  (vars: AssignStudentSchoolFromWorkshopVariables): MutationRef<AssignStudentSchoolFromWorkshopData, AssignStudentSchoolFromWorkshopVariables>;
+}
+export const assignStudentSchoolFromWorkshopRef: AssignStudentSchoolFromWorkshopRef;
+```
+You can also pass in a `DataConnect` instance to the action shortcut function or `MutationRef` function.
+```typescript
+assignStudentSchoolFromWorkshop(dc: DataConnect, vars: AssignStudentSchoolFromWorkshopVariables): MutationPromise<AssignStudentSchoolFromWorkshopData, AssignStudentSchoolFromWorkshopVariables>;
+
+interface AssignStudentSchoolFromWorkshopRef {
+  ...
+  (dc: DataConnect, vars: AssignStudentSchoolFromWorkshopVariables): MutationRef<AssignStudentSchoolFromWorkshopData, AssignStudentSchoolFromWorkshopVariables>;
+}
+export const assignStudentSchoolFromWorkshopRef: AssignStudentSchoolFromWorkshopRef;
+```
+
+If you need the name of the operation without creating a ref, you can retrieve the operation name by calling the `operationName` property on the assignStudentSchoolFromWorkshopRef:
+```typescript
+const name = assignStudentSchoolFromWorkshopRef.operationName;
+console.log(name);
+```
+
+### Variables
+The `AssignStudentSchoolFromWorkshop` mutation requires an argument of type `AssignStudentSchoolFromWorkshopVariables`, which is defined in [dataconnect-sdk/index.d.ts](./index.d.ts). It has the following fields:
+
+```typescript
+export interface AssignStudentSchoolFromWorkshopVariables {
+  uid: string;
+}
+```
+### Return Type
+Recall that executing the `AssignStudentSchoolFromWorkshop` mutation returns a `MutationPromise` that resolves to an object with a `data` property.
+
+The `data` property is an object of type `AssignStudentSchoolFromWorkshopData`, which is defined in [dataconnect-sdk/index.d.ts](./index.d.ts). It has the following fields:
+```typescript
+export interface AssignStudentSchoolFromWorkshopData {
+  affectedRows?: number | null;
+}
+```
+### Using `AssignStudentSchoolFromWorkshop`'s action shortcut function
+
+```typescript
+import { getDataConnect } from 'firebase/data-connect';
+import { connectorConfig, assignStudentSchoolFromWorkshop, AssignStudentSchoolFromWorkshopVariables } from '@money-rank/dataconnect';
+
+// The `AssignStudentSchoolFromWorkshop` mutation requires an argument of type `AssignStudentSchoolFromWorkshopVariables`:
+const assignStudentSchoolFromWorkshopVars: AssignStudentSchoolFromWorkshopVariables = {
+  uid: ..., 
+};
+
+// Call the `assignStudentSchoolFromWorkshop()` function to execute the mutation.
+// You can use the `await` keyword to wait for the promise to resolve.
+const { data } = await assignStudentSchoolFromWorkshop(assignStudentSchoolFromWorkshopVars);
+// Variables can be defined inline as well.
+const { data } = await assignStudentSchoolFromWorkshop({ uid: ..., });
+
+// You can also pass in a `DataConnect` instance to the action shortcut function.
+const dataConnect = getDataConnect(connectorConfig);
+const { data } = await assignStudentSchoolFromWorkshop(dataConnect, assignStudentSchoolFromWorkshopVars);
+
+console.log(data.affectedRows);
+
+// Or, you can use the `Promise` API.
+assignStudentSchoolFromWorkshop(assignStudentSchoolFromWorkshopVars).then((response) => {
+  const data = response.data;
+  console.log(data.affectedRows);
+});
+```
+
+### Using `AssignStudentSchoolFromWorkshop`'s `MutationRef` function
+
+```typescript
+import { getDataConnect, executeMutation } from 'firebase/data-connect';
+import { connectorConfig, assignStudentSchoolFromWorkshopRef, AssignStudentSchoolFromWorkshopVariables } from '@money-rank/dataconnect';
+
+// The `AssignStudentSchoolFromWorkshop` mutation requires an argument of type `AssignStudentSchoolFromWorkshopVariables`:
+const assignStudentSchoolFromWorkshopVars: AssignStudentSchoolFromWorkshopVariables = {
+  uid: ..., 
+};
+
+// Call the `assignStudentSchoolFromWorkshopRef()` function to get a reference to the mutation.
+const ref = assignStudentSchoolFromWorkshopRef(assignStudentSchoolFromWorkshopVars);
+// Variables can be defined inline as well.
+const ref = assignStudentSchoolFromWorkshopRef({ uid: ..., });
+
+// You can also pass in a `DataConnect` instance to the `MutationRef` function.
+const dataConnect = getDataConnect(connectorConfig);
+const ref = assignStudentSchoolFromWorkshopRef(dataConnect, assignStudentSchoolFromWorkshopVars);
 
 // Call `executeMutation()` on the reference to execute the mutation.
 // You can use the `await` keyword to wait for the promise to resolve.

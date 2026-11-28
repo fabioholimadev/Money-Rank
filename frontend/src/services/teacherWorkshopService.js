@@ -13,6 +13,16 @@ export async function createTeacherWorkshop(input) {
   return result.workshop;
 }
 
+// Oficina independente: o servidor cria um período exclusivo da oficina,
+// sem disputar a linha do tempo das turmas regulares.
+export async function createStandaloneWorkshop({ name, startNow, startsAt, endsAt }) {
+  const result = await fetchApiJson('/api/teacher/workshops/standalone', {
+    method: 'POST',
+    body: { name, startNow, startsAt, endsAt },
+  });
+  return result.workshop;
+}
+
 export async function fetchWorkshopTeams(eventId) {
   const result = await fetchApiJson(`/api/teacher/workshops/${eventId}/teams`);
   return result.teams || [];

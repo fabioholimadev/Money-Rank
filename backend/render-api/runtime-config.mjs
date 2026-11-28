@@ -33,6 +33,10 @@ export function buildRuntimeConfiguration(environment = process.env) {
       .split(',')
       .map((email) => email.trim().toLowerCase())
       .filter(Boolean),
+    adminEmails: readEnvironmentValue(environment, 'ADMIN_EMAILS')
+      .split(',')
+      .map((email) => email.trim().toLowerCase())
+      .filter(Boolean),
     firebase: {
       projectId: readEnvironmentValue(environment, 'FIREBASE_PROJECT_ID'),
       clientEmail: readEnvironmentValue(environment, 'FIREBASE_CLIENT_EMAIL'),
@@ -87,6 +91,9 @@ export function auditRuntimeEnvironment(environment = process.env) {
     }
   }
 
+  if (configuration.adminEmails.some((email) => !isValidEmail(email))) {
+    errors.push('INVALID_ADMIN_EMAILS');
+  }
   if (!configuration.firebase.storageBucket) warnings.push('MISSING_FIREBASE_STORAGE_BUCKET');
   return { configuration, errors, warnings, ok: errors.length === 0 };
 }

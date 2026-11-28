@@ -152,26 +152,26 @@ export default function AuthoritativeActivityRunner({ phaseNumber, title, testMo
     setError('');
   }
 
-  if (trailLoading) return <TrailPageShell><div className="p-12 text-center text-[#a5b7c2] font-bold"><div className="w-8 h-8 rounded-full border-4 border-[#58cc02] border-t-transparent animate-spin mx-auto mb-3" />Carregando atividade...</div></TrailPageShell>;
+  if (trailLoading) return <TrailPageShell><div className="p-12 text-center text-(--mr-text-muted) font-bold"><div className="w-8 h-8 rounded-full border-4 border-(--mr-accent) border-t-transparent animate-spin mx-auto mb-3" />Carregando atividade...</div></TrailPageShell>;
   if (!unlocked) return <TrailLockedState title={`${title} bloqueada`} message={`Conclua o conteúdo da Fase ${phaseNumber} para liberar esta atividade.`} />;
 
   return (
     <TrailPageShell>
-      <div className="w-full py-3 text-[#F8F8F8]">
+      <div className="w-full py-3 text-(--mr-text)">
         <button
           type="button"
           onClick={() => navigate(testMode ? '/professor' : '/trilha')}
-          className="mb-7 inline-flex items-center gap-2 text-xs font-black uppercase tracking-wider text-[#a5b7c2] hover:text-white transition-colors cursor-pointer"
+          className="mb-7 inline-flex items-center gap-2 text-xs font-black uppercase tracking-wider text-(--mr-text-muted) hover:text-(--mr-text) transition-colors cursor-pointer"
         >
           <ArrowBack sx={{ fontSize: 18 }} /> {testMode ? 'Voltar ao painel do professor' : 'Voltar ao mapa'}
         </button>
 
         <header className="mb-8">
-          <p className="text-xs font-black uppercase tracking-[0.25em] text-[#58cc02]">
+          <p className="text-xs font-black uppercase tracking-[0.25em] text-(--mr-accent-ink)">
             Fase {phaseNumber} · {testMode ? 'Ambiente de Teste' : 'Atividade Avaliativa'}
           </p>
-          <h1 className="mt-2 text-3xl sm:text-4xl font-black tracking-tight text-white">{title}</h1>
-          <p className="mt-2 max-w-3xl text-xs sm:text-sm text-[#a5b7c2]">
+          <h1 className="mt-2 text-3xl sm:text-4xl font-black tracking-tight text-(--mr-text)">{title}</h1>
+          <p className="mt-2 max-w-3xl text-xs sm:text-sm text-(--mr-text-muted)">
             Suas decisões e respostas são auditadas pelo Capi Bank para pontuação segura.
           </p>
         </header>
@@ -185,12 +185,12 @@ export default function AuthoritativeActivityRunner({ phaseNumber, title, testMo
                 onClick={() => setCharacterId(character.id)}
                 className={`rounded-3xl border p-6 text-left transition-all cursor-pointer ${
                   characterId === character.id
-                    ? 'border-[#58cc02] bg-[#58cc02]/10 ring-2 ring-[#58cc02]/30 shadow-lg'
-                    : 'border-[#37464f] bg-[#17262c] hover:border-[#536670]'
+                    ? 'border-(--mr-accent) bg-(--mr-accent)/10 ring-2 ring-(--mr-accent)/30 shadow-lg'
+                    : 'border-(--mr-border) bg-(--mr-surface-muted) hover:border-(--mr-border-strong)'
                 }`}
               >
-                <span className="text-xl font-black text-white">{character.name}</span>
-                <span className="mt-2 block text-xs sm:text-sm text-[#a5b7c2]">{character.description}</span>
+                <span className="text-xl font-black text-(--mr-text)">{character.name}</span>
+                <span className="mt-2 block text-xs sm:text-sm text-(--mr-text-muted)">{character.description}</span>
               </button>
             ))}
           </div>
@@ -201,25 +201,25 @@ export default function AuthoritativeActivityRunner({ phaseNumber, title, testMo
             type="button"
             disabled={loading || (phaseNumber === 2 && !characterId)}
             onClick={start}
-            className="flex items-center justify-center gap-2 rounded-2xl bg-[#58cc02] hover:bg-[#46a302] px-8 py-4 text-sm font-black text-[#131f24] shadow-[0_4px_0_#46a302] transition-all active:translate-y-1 active:shadow-none disabled:opacity-50 cursor-pointer"
+            className="flex items-center justify-center gap-2 rounded-2xl bg-(--mr-accent) hover:bg-(--mr-accent-pressed) px-8 py-4 text-sm font-black text-(--mr-on-accent) shadow-[0_4px_0_var(--mr-accent-pressed)] transition-all active:translate-y-1 active:shadow-none disabled:opacity-50 cursor-pointer"
           >
             {loading ? 'Preparando...' : 'Iniciar Atividade'}
           </button>
         )}
 
         {session && !result && currentItem && (
-          <section className="rounded-3xl border border-[#37464f] bg-[#1f2d33] p-6 sm:p-9 shadow-2xl">
-            <div className="mb-6 flex flex-wrap items-center justify-between gap-3 text-xs font-black uppercase tracking-wider text-[#a5b7c2]">
-              <span className="px-3 py-1 rounded-full bg-[#17262c] border border-[#37464f]">
+          <section className="rounded-3xl border border-(--mr-border) bg-(--mr-surface) p-6 sm:p-9 shadow-2xl">
+            <div className="mb-6 flex flex-wrap items-center justify-between gap-3 text-xs font-black uppercase tracking-wider text-(--mr-text-muted)">
+              <span className="px-3 py-1 rounded-full bg-(--mr-surface-muted) border border-(--mr-border)">
                 Etapa {itemIndex + 1}{phaseNumber === 3 ? ' de 6' : ` de ${items.length}`}
               </span>
-              <span className="text-[#58cc02] font-bold">{difficultyLabel(currentItem.difficulty)}</span>
+              <span className="text-(--mr-accent-ink) font-bold">{difficultyLabel(currentItem.difficulty)}</span>
               {phaseNumber === 3 && (
                 <span className="text-amber-400 font-bold">Crédito Atual: {currentCredit}</span>
               )}
             </div>
 
-            <h2 className="text-xl sm:text-2xl font-black leading-relaxed text-white">
+            <h2 className="text-xl sm:text-2xl font-black leading-relaxed text-(--mr-text)">
               {currentItem.prompt || currentItem.question}
             </h2>
 
@@ -231,11 +231,11 @@ export default function AuthoritativeActivityRunner({ phaseNumber, title, testMo
                   onClick={() => setSelectedOptionId(option.id)}
                   className={`rounded-2xl border p-4 sm:p-5 text-left text-sm font-bold transition-all cursor-pointer ${
                     selectedOptionId === option.id
-                      ? 'border-[#58cc02] bg-[#58cc02]/10 text-white ring-2 ring-[#58cc02]/30 shadow-md'
-                      : 'border-[#37464f] bg-[#17262c] hover:border-[#536670] text-[#f1f7fb]'
+                      ? 'border-(--mr-accent) bg-(--mr-accent)/10 text-(--mr-text) ring-2 ring-(--mr-accent)/30 shadow-md'
+                      : 'border-(--mr-border) bg-(--mr-surface-muted) hover:border-(--mr-border-strong) text-(--mr-text)'
                   }`}
                 >
-                  <span className="mr-3 inline-flex h-7 w-7 items-center justify-center rounded-xl bg-[#1f2d33] border border-[#37464f] text-xs font-black text-[#58cc02]">
+                  <span className="mr-3 inline-flex h-7 w-7 items-center justify-center rounded-xl bg-(--mr-surface) border border-(--mr-border) text-xs font-black text-(--mr-accent-ink)">
                     {option.id}
                   </span>
                   {option.label || option.text}
@@ -247,7 +247,7 @@ export default function AuthoritativeActivityRunner({ phaseNumber, title, testMo
               type="button"
               disabled={!selectedOptionId || loading}
               onClick={advance}
-              className="mt-8 inline-flex items-center gap-2 rounded-2xl bg-[#58cc02] hover:bg-[#46a302] px-8 py-4 text-sm font-black text-[#131f24] shadow-[0_4px_0_#46a302] transition-all active:translate-y-1 active:shadow-none disabled:opacity-50 cursor-pointer"
+              className="mt-8 inline-flex items-center gap-2 rounded-2xl bg-(--mr-accent) hover:bg-(--mr-accent-pressed) px-8 py-4 text-sm font-black text-(--mr-on-accent) shadow-[0_4px_0_var(--mr-accent-pressed)] transition-all active:translate-y-1 active:shadow-none disabled:opacity-50 cursor-pointer"
             >
               {loading ? 'Registrando...' : 'Confirmar e Avançar'} <ArrowForward sx={{ fontSize: 18 }} />
             </button>
@@ -255,24 +255,24 @@ export default function AuthoritativeActivityRunner({ phaseNumber, title, testMo
         )}
 
         {result && (
-          <section className="rounded-3xl border border-[#58cc02]/30 bg-[#1f2d33] p-6 sm:p-9 shadow-2xl">
-            <CheckCircle className="text-[#58cc02]" sx={{ fontSize: 48 }} />
-            <h2 className="mt-3 text-2xl sm:text-3xl font-black text-white">
+          <section className="rounded-3xl border border-(--mr-accent)/30 bg-(--mr-surface) p-6 sm:p-9 shadow-2xl">
+            <CheckCircle className="text-(--mr-accent-ink)" sx={{ fontSize: 48 }} />
+            <h2 className="mt-3 text-2xl sm:text-3xl font-black text-(--mr-text)">
               {result.passed ? 'Atividade Aprovada!' : 'Atividade Registrada'}
             </h2>
             {testMode && (
-              <p className="mt-2 text-sm font-black text-[#49c0f8]">
+              <p className="mt-2 text-sm font-black text-(--mr-info-ink)">
                 Resultado de teste: nenhuma recompensa ou progressão oficial foi concedida.
               </p>
             )}
-            <p className="mt-3 text-5xl font-black text-[#58cc02] tracking-tight">{result.score}/100</p>
+            <p className="mt-3 text-5xl font-black text-(--mr-accent-ink) tracking-tight">{result.score}/100</p>
             {result.totalPoints !== undefined && (
-              <p className="mt-2 text-sm font-bold text-[#dbe7ed]">
+              <p className="mt-2 text-sm font-bold text-(--mr-text-soft)">
                 {result.totalPoints}/18 pontos de decisão
               </p>
             )}
             {result.finalCredit !== undefined && (
-              <p className="mt-2 text-sm font-bold text-[#dbe7ed]">
+              <p className="mt-2 text-sm font-bold text-(--mr-text-soft)">
                 Crédito final: {result.finalCredit} · Final: {result.ending}
               </p>
             )}
@@ -281,17 +281,17 @@ export default function AuthoritativeActivityRunner({ phaseNumber, title, testMo
               {feedback.map((item) => (
                 <div
                   key={item.itemId}
-                  className="rounded-2xl border border-[#37464f] bg-[#17262c] p-5 text-sm"
+                  className="rounded-2xl border border-(--mr-border) bg-(--mr-surface-muted) p-5 text-sm"
                 >
-                  <p className="font-black text-white">{item.itemId}</p>
+                  <p className="font-black text-(--mr-text)">{item.itemId}</p>
                   {item.correctOptionId && (
-                    <p className="mt-1 text-xs font-bold text-[#58cc02]">
+                    <p className="mt-1 text-xs font-bold text-(--mr-accent-ink)">
                       Resposta esperada: {item.correctOptionId}
                     </p>
                   )}
-                  {item.feedback && <p className="mt-2 text-xs sm:text-sm text-[#dbe7ed]">{item.feedback}</p>}
+                  {item.feedback && <p className="mt-2 text-xs sm:text-sm text-(--mr-text-soft)">{item.feedback}</p>}
                   {item.explanation && (
-                    <p className="mt-2 text-xs text-[#a5b7c2] leading-relaxed">{item.explanation}</p>
+                    <p className="mt-2 text-xs text-(--mr-text-muted) leading-relaxed">{item.explanation}</p>
                   )}
                 </div>
               ))}
@@ -300,7 +300,7 @@ export default function AuthoritativeActivityRunner({ phaseNumber, title, testMo
             <button
               type="button"
               onClick={restart}
-              className="mt-8 inline-flex items-center gap-2 rounded-2xl border-2 border-[#37464f] bg-[#17262c] px-6 py-3.5 text-sm font-bold text-white shadow-[0_4px_0_#0d171b] transition-all hover:border-[#49c0f8] active:translate-y-1 active:shadow-none cursor-pointer"
+              className="mt-8 inline-flex items-center gap-2 rounded-2xl border-2 border-(--mr-border) bg-(--mr-surface-muted) px-6 py-3.5 text-sm font-bold text-(--mr-text) shadow-[0_4px_0_var(--mr-surface-sunken)] transition-all hover:border-(--mr-info) active:translate-y-1 active:shadow-none cursor-pointer"
             >
               <Replay sx={{ fontSize: 18 }} /> Nova Tentativa
             </button>

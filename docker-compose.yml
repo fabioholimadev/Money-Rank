@@ -1,0 +1,100 @@
+# Ambiente local completo do Money Rank em Docker.
+#
+#   docker compose up -d            # banco (SQL Connect), API e site
+#   docker compose logs -f api      # acompanhar a API
+#   docker compose down             # parar (os dados do banco ficam no volume)
+#
+# Site: http://localhost:5173 · API: http://localhost:8080 · banco: localhost:9399
+# O login continua usando o Firebase Auth real do projeto money-rank.
+
+name: money-rank
+
+x-node-dev: &node-dev
+  image: node:22-bookworm-slim
+  working_dir: /workspace
+  environment: &node-env
+    PNPM_HOME: /pnpm
+    COREPACK_ENABLE_DOWNLOAD_PROMPT: "0"
+  volumes:
+    - .:/workspace
+    - pnpm-store:/pnpm/store
+
+services:
+  # Banco PostgreSQL (PGlite) servido pelo emulador do Firebase SQL Connect.
+  # O emulador só escuta 127.0.0.1 dentro do contêiner; o proxy expõe 9400.
+  dataconnect:
+    image: node:22-bookworm-slim
+    working_dir: /workspace
+    command: >
+      sh -lc "node scripts/dataconnect-docker-proxy.mjs &
+      exec npx -y firebase-tools@15.30.0 emulators:start --only dataconnect --project money-rank"
+    ports:
+      - "9399:9400"
+    volumes:
+      - .:/workspace
+      # Dados do banco separados dos dados do emulador nativo do Windows.
+      - dataconnect-data:/workspace/dataconnect/.dataconnect/pgliteData
+      - firebase-cache:/root/.cache/firebase
+      - npm-cache:/root/.npm
+    healthcheck:
+      test: ["CMD-SHELL", "node -e \"require('net').connect(9400,'127.0.0.1').on('connect',()=>process.exit(0)).on('error',()=>process.exit(1))\""]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 60s
+
+  api:
+    <<: *node-dev
+    working_dir: /workspace/backend/render-api
+    command: >
+      sh -lc "corepack enable && pnpm install --frozen-lockfile --config.confirmModulesPurge=false &&
+      node --watch server.mjs"
+    env_file:
+      - path: backend/render-api/.env.local
+        required: false
+    environment:
+      <<: *node-env
+      NODE_ENV: development
+      PORT: "8080"
+      APP_CHECK_ENFORCEMENT: "false"
+      FRONTEND_ORIGIN: http://localhost:5173,http://127.0.0.1:5173
+      DATA_CONNECT_EMULATOR_HOST: dataconnect:9400
+    ports:
+      - "8080:8080"
+    volumes:
+      - .:/workspace
+      - pnpm-store:/pnpm/store
+      # node_modules do Linux ficam no volume, sem misturar com os do Windows.
+      - api-node-modules:/workspace/backend/render-api/node_modules
+      # functions/src é importado pela API e resolve pacotes a partir da raiz.
+      - api-node-modules:/workspace/node_modules
+    depends_on:
+      dataconnect:
+        condition: service_healthy
+
+  web:
+    <<: *node-dev
+    working_dir: /workspace/frontend
+    command: >
+      sh -lc "corepack enable && pnpm install --frozen-lockfile --config.confirmModulesPurge=false &&
+      pnpm exec vite --host 0.0.0.0 --port 5173"
+    environment:
+      <<: *node-env
+      VITE_API_URL: http://localhost:8080
+      CHOKIDAR_USEPOLLING: "true"
+    ports:
+      - "5173:5173"
+    volumes:
+      - .:/workspace
+      - pnpm-store:/pnpm/store
+      - web-node-modules:/workspace/frontend/node_modules
+    depends_on:
+      - api
+
+volumes:
+  dataconnect-data:
+  firebase-cache:
+  npm-cache:
+  pnpm-store:
+  api-node-modules:
+  web-node-modules:

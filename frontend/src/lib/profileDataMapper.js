@@ -66,7 +66,11 @@ export function mapDataConnectUser(databaseUser) {
     streak_atual: databaseUser.currentStreak ?? 0,
     ultimo_streak_em: databaseUser.lastStreakDate ?? null,
     role,
-    is_admin: role === 'TEACHER',
+    // Administrador da plataforma (escolas, professores e alunos). É
+    // independente do papel: um professor também pode administrar.
+    is_admin: databaseUser.isAdmin === true,
+    school_id: databaseUser.schoolId ?? databaseUser.school?.id ?? null,
+    school_name: databaseUser.school?.name ?? null,
     created_at: databaseUser.createdAt ?? null,
     updated_at: databaseUser.updatedAt ?? null,
   };

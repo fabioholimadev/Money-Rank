@@ -23,7 +23,7 @@ export default function Layout() {
   }, [sidebarCollapsed]);
 
   return (
-    <div className="min-h-screen bg-[#131f24] text-[#f1f7fb]">
+    <div className="min-h-screen bg-(--mr-canvas) text-(--mr-text)">
       {aluno && (
         <TopBar
           collapsed={sidebarCollapsed}

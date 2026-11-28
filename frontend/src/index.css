@@ -1,40 +1,110 @@
 @import "tailwindcss";
 
 @theme {
-  --color-brand-canvas: #131f24;
-  --color-brand-surface: #1f2d33;
-  --color-brand-surface-muted: #17262c;
-  --color-brand-border: #37464f;
-  --color-brand-text: #f1f7fb;
-  --color-brand-muted: #a5b7c2;
-  --color-brand-green: #58cc02;
-  --color-brand-green-pressed: #46a302;
-  --color-brand-blue: #49c0f8;
-  --color-brand-yellow: #ffc800;
-  --color-brand-red: #ff4b4b;
+  --color-brand-canvas: var(--mr-canvas);
+  --color-brand-surface: var(--mr-surface);
+  --color-brand-border: var(--mr-border);
+  --color-brand-text: var(--mr-text);
+  --color-brand-muted: var(--mr-text-muted);
+  --color-brand-gold: var(--mr-accent);
+  --font-display: "Montserrat", "Nunito", "Segoe UI", system-ui, sans-serif;
+}
+
+/*
+ * Identidade Money Rank: dourado do selo sobre preto, suavizado para leitura
+ * longa. O tema escuro é o padrão da marca; o claro usa creme quente para
+ * manter o dourado legível sem cansar a vista. Componentes usam apenas os
+ * tokens --mr-*; nunca cores fixas.
+ */
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --mr-canvas: #0f0e0c;
+  --mr-surface: #1a1814;
+  --mr-surface-muted: #15130f;
+  --mr-surface-sunken: #0a0908;
+  --mr-border: #34302a;
+  --mr-border-strong: #4d463b;
+  --mr-text: #f4efe4;
+  --mr-text-soft: #e0d8c8;
+  --mr-text-muted: #b3a993;
+  --mr-text-subtle: #8c826d;
+  --mr-accent: #d9a832;
+  --mr-accent-pressed: #9c7716;
+  --mr-accent-bright: #ecc35a;
+  --mr-accent-ink: #e8bd52;
+  --mr-on-accent: #1a1405;
+  --mr-accent-soft: #2a2311;
+  --mr-info: #5fb3e4;
+  --mr-info-ink: #9fd3f2;
+  --mr-info-pressed: #3a87b8;
+  --mr-on-info: #0b1d28;
+  --mr-warning: #f2c14e;
+  --mr-warning-ink: #f5cf70;
+  --mr-warning-soft: #2b2108;
+  --mr-orange: #f09a3e;
+  --mr-orange-ink: #f7b877;
+  --mr-danger: #f07070;
+  --mr-danger-ink: #f6a3a3;
+  --mr-danger-soft: #301414;
+  --mr-shadow: rgb(0 0 0 / 0.45);
+  --mr-hero-glow: rgb(217 168 50 / 0.16);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --mr-canvas: #f7f4ec;
+  --mr-surface: #ffffff;
+  --mr-surface-muted: #f1ece0;
+  --mr-surface-sunken: #e6dfcf;
+  --mr-border: #e2d9c6;
+  --mr-border-strong: #c9bc9f;
+  --mr-text: #1d1a14;
+  --mr-text-soft: #3b352a;
+  --mr-text-muted: #655c4b;
+  --mr-text-subtle: #7d725e;
+  --mr-accent: #d4a22a;
+  --mr-accent-pressed: #a87c14;
+  --mr-accent-bright: #b8891a;
+  --mr-accent-ink: #855f0c;
+  --mr-on-accent: #1d1505;
+  --mr-accent-soft: #f8edcf;
+  --mr-info: #2f7fb5;
+  --mr-info-ink: #1f5f8b;
+  --mr-info-pressed: #22608a;
+  --mr-on-info: #ffffff;
+  --mr-warning: #e0a400;
+  --mr-warning-ink: #8f6200;
+  --mr-warning-soft: #fdf3d6;
+  --mr-orange: #e07b00;
+  --mr-orange-ink: #a5520a;
+  --mr-danger: #d64545;
+  --mr-danger-ink: #b42323;
+  --mr-danger-soft: #fde8e8;
+  --mr-shadow: rgb(80 60 20 / 0.14);
+  --mr-hero-glow: rgb(212 162 42 / 0.18);
 }
 
 :root {
-  color: #f1f7fb;
-  background: #131f24;
+  color: var(--mr-text);
+  background: var(--mr-canvas);
   font-family: "Nunito", "Segoe UI", system-ui, -apple-system, sans-serif;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
-  --mr-canvas: #131f24;
-  --mr-surface: #1f2d33;
-  --mr-surface-muted: #17262c;
-  --mr-border: #37464f;
-  --mr-text: #f1f7fb;
-  --mr-text-muted: #a5b7c2;
-  --mr-green: #58cc02;
-  --mr-green-pressed: #46a302;
-  --mr-blue: #49c0f8;
-  --mr-yellow: #ffc800;
-  --mr-red: #ff4b4b;
   --mr-sidebar-width: 17.5rem;
   --mr-mobile-header-height: 4rem;
   --mr-mobile-nav-height: 4.5rem;
+  transition: background-color 200ms ease, color 200ms ease;
 }
+
+/* Cores utilitárias do Tailwind usadas em alertas e métricas ficam claras
+   demais sobre o fundo creme; no tema claro elas escurecem. */
+:root[data-theme="light"] :is(.text-red-200, .text-red-300, .text-rose-300) { color: var(--mr-danger-ink); }
+:root[data-theme="light"] :is(.text-emerald-200, .text-emerald-300) { color: #17734a; }
+:root[data-theme="light"] :is(.text-cyan-100, .text-cyan-300, .text-blue-300) { color: var(--mr-info-ink); }
+:root[data-theme="light"] :is(.text-amber-200, .text-amber-300) { color: var(--mr-warning-ink); }
+:root[data-theme="light"] .text-pink-300 { color: #a3306f; }
+:root[data-theme="light"] .text-slate-200 { color: var(--mr-text-soft); }
 
 * { box-sizing: border-box; }
 
@@ -50,8 +120,8 @@ body,
 body { min-height: 100vh; overflow-x: hidden; }
 button, input, select, textarea { font: inherit; }
 button, a { -webkit-tap-highlight-color: transparent; }
-:focus-visible { outline: 3px solid var(--mr-blue); outline-offset: 3px; }
-::selection { color: #102015; background: var(--mr-green); }
+:focus-visible { outline: 3px solid var(--mr-accent); outline-offset: 3px; }
+::selection { color: var(--mr-on-accent); background: var(--mr-accent); }
 
 @layer components {
   .mr-surface {
@@ -75,15 +145,15 @@ button, a { -webkit-tap-highlight-color: transparent; }
     border: 0;
     border-radius: 0.875rem;
     padding: 0.75rem 1.25rem;
-    background: var(--mr-green);
-    box-shadow: 0 5px 0 var(--mr-green-pressed);
-    color: #13210f;
+    background: var(--mr-accent);
+    box-shadow: 0 5px 0 var(--mr-accent-pressed);
+    color: var(--mr-on-accent);
     font-weight: 900;
     transition: transform 120ms ease, box-shadow 120ms ease, filter 120ms ease;
   }
 
   .mr-button-primary:hover { filter: brightness(1.05); }
-  .mr-button-primary:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--mr-green-pressed); }
+  .mr-button-primary:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--mr-accent-pressed); }
 
   .mr-button-secondary {
     display: inline-flex;
@@ -95,14 +165,14 @@ button, a { -webkit-tap-highlight-color: transparent; }
     border-radius: 0.875rem;
     padding: 0.7rem 1.2rem;
     background: var(--mr-surface);
-    box-shadow: 0 4px 0 #0c1519;
+    box-shadow: 0 4px 0 var(--mr-shadow);
     color: var(--mr-text);
     font-weight: 800;
     transition: border-color 120ms ease, transform 120ms ease, box-shadow 120ms ease;
   }
 
-  .mr-button-secondary:hover { border-color: #53666f; }
-  .mr-button-secondary:active { transform: translateY(2px); box-shadow: 0 2px 0 #0c1519; }
+  .mr-button-secondary:hover { border-color: var(--mr-accent); }
+  .mr-button-secondary:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--mr-shadow); }
 
   .mr-field {
     width: 100%;
@@ -115,10 +185,10 @@ button, a { -webkit-tap-highlight-color: transparent; }
     transition: border-color 120ms ease, box-shadow 120ms ease;
   }
 
-  .mr-field:focus { border-color: var(--mr-blue); box-shadow: 0 0 0 3px rgb(73 192 248 / 0.16); }
+  .mr-field:focus { border-color: var(--mr-accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--mr-accent) 22%, transparent); }
 
   .mr-eyebrow {
-    color: var(--mr-blue);
+    color: var(--mr-accent-ink);
     font-size: 0.75rem;
     font-weight: 900;
     letter-spacing: 0.12em;
@@ -159,7 +229,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .workshop-connection-line {
   stroke-dasharray: 1;
   animation: workshop-line-draw 300ms ease-out both;
-  filter: drop-shadow(0 0 4px rgb(255 255 255 / 0.18));
+  filter: drop-shadow(0 0 4px var(--mr-hero-glow));
 }
 
 @media (prefers-reduced-motion: reduce) {

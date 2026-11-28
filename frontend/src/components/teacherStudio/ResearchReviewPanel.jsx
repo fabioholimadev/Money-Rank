@@ -119,7 +119,7 @@ export default function ResearchReviewPanel({ research, onRefresh }) {
           <button
             type="submit"
             disabled={busyId === 'new'}
-            className="min-h-11 rounded-xl bg-[#58cc02] px-5 text-sm font-black text-[#13210f] disabled:opacity-50"
+            className="min-h-11 rounded-xl bg-(--mr-accent) px-5 text-sm font-black text-(--mr-on-accent) disabled:opacity-50"
           >
             {busyId === 'new' ? 'Registrando...' : 'Adicionar à fila'}
           </button>
@@ -127,31 +127,31 @@ export default function ResearchReviewPanel({ research, onRefresh }) {
       </StudioSection>
 
       {message && (
-        <p className="rounded-xl border border-[#53666f] bg-[#1f2d33] p-3 text-sm text-[#d8e2e7]">
+        <p className="rounded-xl border border-(--mr-border-strong) bg-(--mr-surface) p-3 text-sm text-(--mr-text-soft)">
           {message}
         </p>
       )}
 
       <div className="space-y-3">
         {research.map((item) => (
-          <article key={item.id} className="rounded-2xl border border-[#37464f] bg-[#1f2d33] p-5">
+          <article key={item.id} className="rounded-2xl border border-(--mr-border) bg-(--mr-surface) p-5">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
               <div>
                 <p className="text-xs font-black uppercase tracking-wider text-cyan-300">
                   {item.activityKey} · {item.proposedBy}
                 </p>
-                <h3 className="mt-1 font-black text-white">{item.title}</h3>
-                <p className="mt-2 text-sm leading-6 text-[#a5b7c2]">{item.claim}</p>
+                <h3 className="mt-1 font-black text-(--mr-text)">{item.title}</h3>
+                <p className="mt-2 text-sm leading-6 text-(--mr-text-muted)">{item.claim}</p>
                 <a
                   href={item.sourceUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="mt-3 inline-block text-sm font-bold text-[#79e72e] underline"
+                  className="mt-3 inline-block text-sm font-bold text-(--mr-accent-ink) underline"
                 >
                   Conferir fonte original
                 </a>
               </div>
-              <span className="rounded-full border border-[#53666f] px-3 py-1 text-xs font-black text-[#d8e2e7]">
+              <span className="rounded-full border border-(--mr-border-strong) px-3 py-1 text-xs font-black text-(--mr-text-soft)">
                 {item.status}
               </span>
             </div>
@@ -161,7 +161,7 @@ export default function ResearchReviewPanel({ research, onRefresh }) {
                   type="button"
                   disabled={busyId === item.id}
                   onClick={() => decide(item.id, 'TEACHER_APPROVED')}
-                  className="min-h-10 rounded-xl bg-emerald-400 px-4 text-sm font-black text-[#13210f] disabled:opacity-50"
+                  className="min-h-10 rounded-xl bg-emerald-400 px-4 text-sm font-black text-(--mr-on-accent) disabled:opacity-50"
                 >
                   Aprovar fonte
                 </button>
@@ -178,7 +178,7 @@ export default function ResearchReviewPanel({ research, onRefresh }) {
           </article>
         ))}
         {research.length === 0 && (
-          <p className="rounded-2xl border border-dashed border-[#53666f] p-8 text-center text-sm text-[#78909b]">
+          <p className="rounded-2xl border border-dashed border-(--mr-border-strong) p-8 text-center text-sm text-(--mr-text-subtle)">
             Nenhuma pesquisa aguardando validação.
           </p>
         )}

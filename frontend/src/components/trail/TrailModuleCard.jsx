@@ -27,22 +27,22 @@ export default function TrailModuleCard({
         transition-all duration-300 ${offsetClass}
         ${
           liberado
-            ? `bg-[#17262c] border-[#37464f] hover:border-[#58cc02]/40 hover:-translate-y-1 hover:shadow-2xl`
-            : 'border-white/[0.04] bg-[#1f2d33]/50 opacity-50'
+            ? `bg-(--mr-surface-muted) border-(--mr-border) hover:border-(--mr-accent)/40 hover:-translate-y-1 hover:shadow-2xl`
+            : 'border-(--mr-border) bg-(--mr-surface)/50 opacity-50'
         }
       `}
     >
       {concluido && (
         <div
-          className="absolute -right-2 -top-2 rounded-full bg-[#58cc02] p-1 shadow-lg shadow-[#58cc02]/30 flex items-center justify-center"
+          className="absolute -right-2 -top-2 rounded-full bg-(--mr-accent) p-1 shadow-lg shadow-(--mr-accent)/30 flex items-center justify-center"
           title="Fase concluída"
         >
-          <CheckCircle sx={{ fontSize: 20 }} className="text-[#131f24]" />
+          <CheckCircle sx={{ fontSize: 20 }} className="text-(--mr-on-accent)" />
         </div>
       )}
 
       {!liberado && (
-        <div className="absolute right-4 top-4 text-[#78909c]">
+        <div className="absolute right-4 top-4 text-(--mr-text-subtle)">
           <Lock sx={{ fontSize: 20 }} aria-hidden="true" />
         </div>
       )}
@@ -51,26 +51,26 @@ export default function TrailModuleCard({
         <div
           className={`
             flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-2xl
-            bg-[#1f2d33] border border-[#37464f] shadow-md
+            bg-(--mr-surface) border border-(--mr-border) shadow-md
             ${!liberado ? 'grayscale' : ''}
           `}
         >
-          <span className="text-lg font-black text-[#58cc02]">
+          <span className="text-lg font-black text-(--mr-accent-ink)">
             {modulo.fase}
           </span>
         </div>
 
         <div>
-          <p className="mb-0.5 text-xs font-black uppercase tracking-wider text-[#78909c]">
+          <p className="mb-0.5 text-xs font-black uppercase tracking-wider text-(--mr-text-subtle)">
             {etapaLabel}
           </p>
-          <h3 className="text-base font-black leading-tight text-white">
+          <h3 className="text-base font-black leading-tight text-(--mr-text)">
             {modulo.titulo}
           </h3>
         </div>
       </div>
 
-      <p className="mb-5 text-xs leading-relaxed text-[#a5b7c2]">
+      <p className="mb-5 text-xs leading-relaxed text-(--mr-text-muted)">
         {modulo.descricao}
       </p>
 
@@ -79,9 +79,9 @@ export default function TrailModuleCard({
           <button
             type="button"
             onClick={() => onNavigate(`${modulo.rota}/conteudo`)}
-            className="flex w-full items-center gap-2 rounded-2xl border border-[#37464f] bg-[#1f2d33] px-4 py-3 text-left text-[#dbe7ed] transition-colors hover:border-[#536670] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#58cc02] cursor-pointer"
+            className="flex w-full items-center gap-2 rounded-2xl border border-(--mr-border) bg-(--mr-surface) px-4 py-3 text-left text-(--mr-text-soft) transition-colors hover:border-(--mr-border-strong) hover:text-(--mr-text) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--mr-accent) cursor-pointer"
           >
-            <IconeConteudo sx={{ fontSize: 18 }} className="text-[#58cc02]" aria-hidden="true" />
+            <IconeConteudo sx={{ fontSize: 18 }} className="text-(--mr-accent-ink)" aria-hidden="true" />
             <span className="flex-1 text-xs font-bold">
               {modulo.rotuloConteudo ||
                 (concluido ? 'Rever conteúdo' : 'Ver conteúdo')}
@@ -97,14 +97,14 @@ export default function TrailModuleCard({
               }
               className={`flex w-full items-center gap-2 rounded-2xl px-4 py-3 text-left transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white cursor-pointer ${
                 atividadeLiberada
-                  ? 'bg-[#58cc02] hover:bg-[#46a302] text-[#131f24] font-black shadow-[0_4px_0_#46a302] active:translate-y-1 active:shadow-none'
-                  : 'cursor-not-allowed border border-white/[0.04] bg-[#1f2d33] text-[#78909c] shadow-none'
+                  ? 'bg-(--mr-accent) hover:bg-(--mr-accent-pressed) text-(--mr-on-accent) font-black shadow-[0_4px_0_var(--mr-accent-pressed)] active:translate-y-1 active:shadow-none'
+                  : 'cursor-not-allowed border border-(--mr-border) bg-(--mr-surface) text-(--mr-text-subtle) shadow-none'
               }`}
             >
               {atividadeLiberada ? (
                 <PlayArrow
                   sx={{ fontSize: 18 }}
-                  className="text-[#131f24]"
+                  className="text-(--mr-on-accent)"
                   aria-hidden="true"
                 />
               ) : (
@@ -113,13 +113,13 @@ export default function TrailModuleCard({
               <IconeAtividade
                 sx={{ fontSize: 16 }}
                 className={
-                  atividadeLiberada ? 'text-[#131f24]' : 'text-[#78909c]'
+                  atividadeLiberada ? 'text-(--mr-on-accent)' : 'text-(--mr-text-subtle)'
                 }
                 aria-hidden="true"
               />
               <span
                 className={`text-xs font-black ${
-                  atividadeLiberada ? 'text-[#131f24]' : 'text-[#78909c]'
+                  atividadeLiberada ? 'text-(--mr-on-accent)' : 'text-(--mr-text-subtle)'
                 }`}
               >
                 {modulo.nomeAtividade}
@@ -128,13 +128,13 @@ export default function TrailModuleCard({
           )}
 
           {!modulo.contentOnly && !atividadeLiberada && (
-            <p className="text-center text-[10px] font-bold uppercase tracking-wider text-[#78909c]">
+            <p className="text-center text-[10px] font-bold uppercase tracking-wider text-(--mr-text-subtle)">
               Conclua o conteúdo para liberar a atividade
             </p>
           )}
         </div>
       ) : (
-        <div className="flex items-center gap-2 text-xs font-bold text-[#78909c]">
+        <div className="flex items-center gap-2 text-xs font-bold text-(--mr-text-subtle)">
           <Lock sx={{ fontSize: 14 }} aria-hidden="true" />
           <span>Complete a fase anterior para desbloquear</span>
         </div>

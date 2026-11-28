@@ -743,6 +743,126 @@ export function recordWorkshopActivityAttempt(dcOrVars, vars) {
   return executeMutation(recordWorkshopActivityAttemptRef(dcInstance, inputVars));
 }
 
+export const createWorkshopCompetitionPeriodRef = (dcOrVars, vars) => {
+  const { dc: dcInstance, vars: inputVars} = validateArgs(connectorConfig, dcOrVars, vars, true);
+  dcInstance._useGeneratedSdk();
+  return mutationRef(dcInstance, 'CreateWorkshopCompetitionPeriod', inputVars);
+}
+createWorkshopCompetitionPeriodRef.operationName = 'CreateWorkshopCompetitionPeriod';
+
+export function createWorkshopCompetitionPeriod(dcOrVars, vars) {
+  const { dc: dcInstance, vars: inputVars } = validateArgs(connectorConfig, dcOrVars, vars, true);
+  return executeMutation(createWorkshopCompetitionPeriodRef(dcInstance, inputVars));
+}
+
+export const setUserAdminFlagRef = (dcOrVars, vars) => {
+  const { dc: dcInstance, vars: inputVars} = validateArgs(connectorConfig, dcOrVars, vars, true);
+  dcInstance._useGeneratedSdk();
+  return mutationRef(dcInstance, 'SetUserAdminFlag', inputVars);
+}
+setUserAdminFlagRef.operationName = 'SetUserAdminFlag';
+
+export function setUserAdminFlag(dcOrVars, vars) {
+  const { dc: dcInstance, vars: inputVars } = validateArgs(connectorConfig, dcOrVars, vars, true);
+  return executeMutation(setUserAdminFlagRef(dcInstance, inputVars));
+}
+
+export const acceptPendingStaffInviteRef = (dcOrVars, vars) => {
+  const { dc: dcInstance, vars: inputVars} = validateArgs(connectorConfig, dcOrVars, vars, true);
+  dcInstance._useGeneratedSdk();
+  return mutationRef(dcInstance, 'AcceptPendingStaffInvite', inputVars);
+}
+acceptPendingStaffInviteRef.operationName = 'AcceptPendingStaffInvite';
+
+export function acceptPendingStaffInvite(dcOrVars, vars) {
+  const { dc: dcInstance, vars: inputVars } = validateArgs(connectorConfig, dcOrVars, vars, true);
+  return executeMutation(acceptPendingStaffInviteRef(dcInstance, inputVars));
+}
+
+export const adminCreateSchoolRef = (dcOrVars, vars) => {
+  const { dc: dcInstance, vars: inputVars} = validateArgs(connectorConfig, dcOrVars, vars, true);
+  dcInstance._useGeneratedSdk();
+  return mutationRef(dcInstance, 'AdminCreateSchool', inputVars);
+}
+adminCreateSchoolRef.operationName = 'AdminCreateSchool';
+
+export function adminCreateSchool(dcOrVars, vars) {
+  const { dc: dcInstance, vars: inputVars } = validateArgs(connectorConfig, dcOrVars, vars, true);
+  return executeMutation(adminCreateSchoolRef(dcInstance, inputVars));
+}
+
+export const adminUpdateSchoolRef = (dcOrVars, vars) => {
+  const { dc: dcInstance, vars: inputVars} = validateArgs(connectorConfig, dcOrVars, vars, true);
+  dcInstance._useGeneratedSdk();
+  return mutationRef(dcInstance, 'AdminUpdateSchool', inputVars);
+}
+adminUpdateSchoolRef.operationName = 'AdminUpdateSchool';
+
+export function adminUpdateSchool(dcOrVars, vars) {
+  const { dc: dcInstance, vars: inputVars } = validateArgs(connectorConfig, dcOrVars, vars, true);
+  return executeMutation(adminUpdateSchoolRef(dcInstance, inputVars));
+}
+
+export const adminAssignTeacherRef = (dcOrVars, vars) => {
+  const { dc: dcInstance, vars: inputVars} = validateArgs(connectorConfig, dcOrVars, vars, true);
+  dcInstance._useGeneratedSdk();
+  return mutationRef(dcInstance, 'AdminAssignTeacher', inputVars);
+}
+adminAssignTeacherRef.operationName = 'AdminAssignTeacher';
+
+export function adminAssignTeacher(dcOrVars, vars) {
+  const { dc: dcInstance, vars: inputVars } = validateArgs(connectorConfig, dcOrVars, vars, true);
+  return executeMutation(adminAssignTeacherRef(dcInstance, inputVars));
+}
+
+export const adminRevokeTeacherRef = (dcOrVars, vars) => {
+  const { dc: dcInstance, vars: inputVars} = validateArgs(connectorConfig, dcOrVars, vars, true);
+  dcInstance._useGeneratedSdk();
+  return mutationRef(dcInstance, 'AdminRevokeTeacher', inputVars);
+}
+adminRevokeTeacherRef.operationName = 'AdminRevokeTeacher';
+
+export function adminRevokeTeacher(dcOrVars, vars) {
+  const { dc: dcInstance, vars: inputVars } = validateArgs(connectorConfig, dcOrVars, vars, true);
+  return executeMutation(adminRevokeTeacherRef(dcInstance, inputVars));
+}
+
+export const adminDeleteStaffInviteRef = (dcOrVars, vars) => {
+  const { dc: dcInstance, vars: inputVars} = validateArgs(connectorConfig, dcOrVars, vars, true);
+  dcInstance._useGeneratedSdk();
+  return mutationRef(dcInstance, 'AdminDeleteStaffInvite', inputVars);
+}
+adminDeleteStaffInviteRef.operationName = 'AdminDeleteStaffInvite';
+
+export function adminDeleteStaffInvite(dcOrVars, vars) {
+  const { dc: dcInstance, vars: inputVars } = validateArgs(connectorConfig, dcOrVars, vars, true);
+  return executeMutation(adminDeleteStaffInviteRef(dcInstance, inputVars));
+}
+
+export const adminSetUserSchoolRef = (dcOrVars, vars) => {
+  const { dc: dcInstance, vars: inputVars} = validateArgs(connectorConfig, dcOrVars, vars, true);
+  dcInstance._useGeneratedSdk();
+  return mutationRef(dcInstance, 'AdminSetUserSchool', inputVars);
+}
+adminSetUserSchoolRef.operationName = 'AdminSetUserSchool';
+
+export function adminSetUserSchool(dcOrVars, vars) {
+  const { dc: dcInstance, vars: inputVars } = validateArgs(connectorConfig, dcOrVars, vars, true);
+  return executeMutation(adminSetUserSchoolRef(dcInstance, inputVars));
+}
+
+export const assignStudentSchoolFromWorkshopRef = (dcOrVars, vars) => {
+  const { dc: dcInstance, vars: inputVars} = validateArgs(connectorConfig, dcOrVars, vars, true);
+  dcInstance._useGeneratedSdk();
+  return mutationRef(dcInstance, 'AssignStudentSchoolFromWorkshop', inputVars);
+}
+assignStudentSchoolFromWorkshopRef.operationName = 'AssignStudentSchoolFromWorkshop';
+
+export function assignStudentSchoolFromWorkshop(dcOrVars, vars) {
+  const { dc: dcInstance, vars: inputVars } = validateArgs(connectorConfig, dcOrVars, vars, true);
+  return executeMutation(assignStudentSchoolFromWorkshopRef(dcInstance, inputVars));
+}
+
 export const getMyProfileRef = (dc) => {
   const { dc: dcInstance} = validateArgs(connectorConfig, dc, undefined);
   dcInstance._useGeneratedSdk();
@@ -1222,5 +1342,44 @@ export function getWorkshopTeacherDashboard(dcOrVars, varsOrOptions, options) {
   
   const { dc: dcInstance, vars: inputVars, options: inputOpts } = validateArgsWithOptions(connectorConfig, dcOrVars, varsOrOptions, options, true, true);
   return executeQuery(getWorkshopTeacherDashboardRef(dcInstance, inputVars), inputOpts && { fetchPolicy: inputOpts.fetchPolicy });
+}
+
+export const getUserAccessRef = (dcOrVars, vars) => {
+  const { dc: dcInstance, vars: inputVars} = validateArgs(connectorConfig, dcOrVars, vars, true);
+  dcInstance._useGeneratedSdk();
+  return queryRef(dcInstance, 'GetUserAccess', inputVars);
+}
+getUserAccessRef.operationName = 'GetUserAccess';
+
+export function getUserAccess(dcOrVars, varsOrOptions, options) {
+  
+  const { dc: dcInstance, vars: inputVars, options: inputOpts } = validateArgsWithOptions(connectorConfig, dcOrVars, varsOrOptions, options, true, true);
+  return executeQuery(getUserAccessRef(dcInstance, inputVars), inputOpts && { fetchPolicy: inputOpts.fetchPolicy });
+}
+
+export const getAdminOverviewRef = (dc) => {
+  const { dc: dcInstance} = validateArgs(connectorConfig, dc, undefined);
+  dcInstance._useGeneratedSdk();
+  return queryRef(dcInstance, 'GetAdminOverview');
+}
+getAdminOverviewRef.operationName = 'GetAdminOverview';
+
+export function getAdminOverview(dcOrOptions, options) {
+  
+  const { dc: dcInstance, vars: inputVars, options: inputOpts } = validateArgsWithOptions(connectorConfig, dcOrOptions, options, undefined,false, false);
+  return executeQuery(getAdminOverviewRef(dcInstance, inputVars), inputOpts && { fetchPolicy: inputOpts.fetchPolicy });
+}
+
+export const getStaffInviteStatusRef = (dcOrVars, vars) => {
+  const { dc: dcInstance, vars: inputVars} = validateArgs(connectorConfig, dcOrVars, vars, true);
+  dcInstance._useGeneratedSdk();
+  return queryRef(dcInstance, 'GetStaffInviteStatus', inputVars);
+}
+getStaffInviteStatusRef.operationName = 'GetStaffInviteStatus';
+
+export function getStaffInviteStatus(dcOrVars, varsOrOptions, options) {
+  
+  const { dc: dcInstance, vars: inputVars, options: inputOpts } = validateArgsWithOptions(connectorConfig, dcOrVars, varsOrOptions, options, true, true);
+  return executeQuery(getStaffInviteStatusRef(dcInstance, inputVars), inputOpts && { fetchPolicy: inputOpts.fetchPolicy });
 }
 

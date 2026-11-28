@@ -94,11 +94,11 @@ export default function SimpleTrailActivity({ activity }) {
 
   return (
     <TrailPageShell>
-      <div className="w-full min-w-0 py-2 text-white md:py-4">
+      <div className="w-full min-w-0 py-2 text-(--mr-text) md:py-4">
         <button
           type="button"
           onClick={() => navigate('/trilha')}
-          className="mb-7 inline-flex items-center gap-2 text-sm font-bold text-[#a5b7c2] transition-colors hover:text-[#49c0f8]"
+          className="mb-7 inline-flex items-center gap-2 text-sm font-bold text-(--mr-text-muted) transition-colors hover:text-(--mr-info-ink)"
         >
           <ArrowBack sx={{ fontSize: 19 }} aria-hidden="true" />
           Voltar ao mapa
@@ -107,19 +107,19 @@ export default function SimpleTrailActivity({ activity }) {
         {!result ? (
           <>
             <header className="mb-7">
-              <p className="text-xs font-black uppercase tracking-[0.2em] text-[#49c0f8]">
+              <p className="text-xs font-black uppercase tracking-[0.2em] text-(--mr-info-ink)">
                 {activity.stepLabel} · {activity.mechanicLabel}
               </p>
               <h1 className="mt-2 text-3xl font-black tracking-tight sm:text-4xl">
                 {activity.title}
               </h1>
-              <p className="mt-3 text-sm text-[#a5b7c2]">
+              <p className="mt-3 text-sm text-(--mr-text-muted)">
                 A primeira conclusão vale 100 CapiCoins-base. Revisões
                 aprovadas valem 20, e o streak multiplica a recompensa.
               </p>
             </header>
 
-            <section className="rounded-3xl border border-[#37464f] bg-[#17262c] p-5 sm:p-7">
+            <section className="rounded-3xl border border-(--mr-border) bg-(--mr-surface-muted) p-5 sm:p-7">
               <h2 className="text-lg font-black leading-relaxed sm:text-xl">
                 {activity.prompt}
               </h2>
@@ -129,7 +129,7 @@ export default function SimpleTrailActivity({ activity }) {
                   const selected = selectedIndex === index;
                   const answered = selectedIndex !== null;
                   let color =
-                    'border-[#536670] bg-[#131f24]/60 text-[#dbe7ed] hover:border-[#49c0f8]/50';
+                    'border-(--mr-border-strong) bg-(--mr-canvas)/60 text-(--mr-text-soft) hover:border-(--mr-info)/50';
 
                   if (answered && option.correct) {
                     color =
@@ -139,7 +139,7 @@ export default function SimpleTrailActivity({ activity }) {
                       'border-red-500 bg-red-500/10 text-red-200';
                   } else if (answered) {
                     color =
-                      'border-[#37464f] bg-[#131f24]/30 text-[#78909c]';
+                      'border-(--mr-border) bg-(--mr-canvas)/30 text-(--mr-text-subtle)';
                   }
 
                   return (
@@ -184,7 +184,7 @@ export default function SimpleTrailActivity({ activity }) {
                     onClick={
                       selectedOption.correct ? finishActivity : retry
                     }
-                    className="mt-5 flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#58cc02] px-4 py-3 text-sm font-black text-[#131f24] transition-colors hover:bg-[#70e823] disabled:opacity-50"
+                    className="mt-5 flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-(--mr-accent) px-4 py-3 text-sm font-black text-(--mr-on-accent) transition-colors hover:bg-(--mr-accent-bright) disabled:opacity-50"
                   >
                     {isSaving
                       ? 'Salvando progresso...'
@@ -210,10 +210,10 @@ export default function SimpleTrailActivity({ activity }) {
             </section>
           </>
         ) : (
-          <section className="rounded-3xl border border-[#49c0f8]/30 bg-[#17262c] p-7 text-center">
+          <section className="rounded-3xl border border-(--mr-info)/30 bg-(--mr-surface-muted) p-7 text-center">
             <MonetizationOn
               sx={{ fontSize: 54 }}
-              className="mx-auto text-[#49c0f8]"
+              className="mx-auto text-(--mr-info-ink)"
               aria-hidden="true"
             />
             <h1 className="mt-3 text-2xl font-black">
@@ -221,14 +221,14 @@ export default function SimpleTrailActivity({ activity }) {
                 ? 'Revisão concluída!'
                 : 'Fase concluída!'}
             </h1>
-            <p className="mt-3 text-sm text-[#a5b7c2]">
+            <p className="mt-3 text-sm text-(--mr-text-muted)">
               {getRewardSuppressionMessage(
                 result.rewardSuppressionReason,
               ) ??
                 `+${result.reward} CapiCoins registrados. Saldo atual: ${result.profile?.capicoins ?? 0}.`}
             </p>
             {!result.rewardSuppressed && (
-              <p className="mt-2 text-xs font-semibold text-[#a5b7c2]">
+              <p className="mt-2 text-xs font-semibold text-(--mr-text-muted)">
                 Base: {result.baseReward} · Streak:{' '}
                 {result.multiplierPercent}% · Bônus: +
                 {result.streakBonus}
@@ -242,7 +242,7 @@ export default function SimpleTrailActivity({ activity }) {
             <button
               type="button"
               onClick={() => navigate(activity.nextPath)}
-              className="mt-7 inline-flex items-center gap-2 rounded-xl bg-[#58cc02] px-5 py-3 text-sm font-black text-[#131f24] transition-colors hover:bg-[#70e823]"
+              className="mt-7 inline-flex items-center gap-2 rounded-xl bg-(--mr-accent) px-5 py-3 text-sm font-black text-(--mr-on-accent) transition-colors hover:bg-(--mr-accent-bright)"
             >
               {activity.nextLabel}
               <ArrowForward sx={{ fontSize: 18 }} aria-hidden="true" />

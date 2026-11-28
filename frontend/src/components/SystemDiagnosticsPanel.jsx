@@ -32,13 +32,13 @@ export default function SystemDiagnosticsPanel() {
 
   const period = data?.database?.recognizedPeriod;
   return (
-    <details className="mt-6 rounded-3xl border border-[#53666f] bg-[#1f2d33] p-5 sm:p-6">
+    <details className="mt-6 rounded-3xl border border-(--mr-border-strong) bg-(--mr-surface) p-5 sm:p-6">
       <summary className="flex cursor-pointer list-none items-center gap-2 font-black">
         <HealthAndSafety className="text-cyan-300" /> Diagnóstico administrativo
       </summary>
       <div className="mt-5 grid gap-4 lg:grid-cols-2">
-        <section className="rounded-2xl border border-[#37464f] bg-[#131f24] p-4 text-xs leading-6 text-[#d8e2e7]">
-          <h3 className="font-black text-white">Banco e período</h3>
+        <section className="rounded-2xl border border-(--mr-border) bg-(--mr-canvas) p-4 text-xs leading-6 text-(--mr-text-soft)">
+          <h3 className="font-black text-(--mr-text)">Banco e período</h3>
           <p>SQL Connect: {data?.database?.accessible ? 'acessível' : 'indisponível'}</p>
           <p>Itens ativos: {value(data?.database?.activeItems)}</p>
           <p>Servidor: {data?.serverTime ? new Date(data.serverTime).toLocaleString('pt-BR', { timeZone: data.timezone }) : '—'} ({value(data?.timezone)})</p>
@@ -46,8 +46,8 @@ export default function SystemDiagnosticsPanel() {
           <p>Período reconhecido: {value(period?.selectedPeriodName)}</p>
           <p>Última falha SQL: {value(data?.database?.lastFailure?.message, 'nenhuma neste processo')}</p>
         </section>
-        <section className="rounded-2xl border border-[#37464f] bg-[#131f24] p-4 text-xs leading-6 text-[#d8e2e7]">
-          <h3 className="font-black text-white">Build publicado</h3>
+        <section className="rounded-2xl border border-(--mr-border) bg-(--mr-canvas) p-4 text-xs leading-6 text-(--mr-text-soft)">
+          <h3 className="font-black text-(--mr-text)">Build publicado</h3>
           <p>Frontend: {value(import.meta.env.VITE_BUILD_COMMIT, 'commit não injetado')}</p>
           <p>API: {value(data?.render?.apiCommit)}</p>
           <p>API usada pelo frontend: {API_BASE}</p>
@@ -57,7 +57,7 @@ export default function SystemDiagnosticsPanel() {
       </div>
       {error && <p role="alert" className="mt-4 text-sm font-bold text-red-300">{error}</p>}
       <div className="mt-4 flex flex-wrap gap-2">
-        <button type="button" disabled={loading} onClick={() => void load()} className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-[#53666f] px-3 text-xs font-black disabled:opacity-50"><Refresh sx={{ fontSize: 17 }} /> Atualizar</button>
+        <button type="button" disabled={loading} onClick={() => void load()} className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-(--mr-border-strong) px-3 text-xs font-black disabled:opacity-50"><Refresh sx={{ fontSize: 17 }} /> Atualizar</button>
       </div>
     </details>
   );

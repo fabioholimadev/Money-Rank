@@ -1,15 +1,17 @@
 import { createTheme } from '@mui/material/styles';
 
 const theme = createTheme({
+  // O MUI calcula variações de cor e não aceita var(); os componentes de
+  // tela usam os tokens --mr-* do index.css, que acompanham claro/escuro.
   palette: {
     mode: 'dark',
-    primary: { main: '#58cc02', dark: '#46a302', contrastText: '#13210f' },
-    secondary: { main: '#49c0f8' },
-    warning: { main: '#ffc800' },
-    error: { main: '#ff4b4b' },
-    background: { default: '#131f24', paper: '#1f2d33' },
-    text: { primary: '#f1f7fb', secondary: '#a5b7c2' },
-    divider: '#37464f',
+    primary: { main: '#d9a832', dark: '#9c7716', contrastText: '#1a1405' },
+    secondary: { main: '#5fb3e4' },
+    warning: { main: '#f2c14e' },
+    error: { main: '#f07070' },
+    background: { default: '#0f0e0c', paper: '#1a1814' },
+    text: { primary: '#f4efe4', secondary: '#b3a993' },
+    divider: '#34302a',
   },
   shape: { borderRadius: 14 },
   typography: {
@@ -20,7 +22,7 @@ const theme = createTheme({
     h3: { fontWeight: 800 },
   },
   components: {
-    MuiCssBaseline: { styleOverrides: { body: { backgroundColor: '#131f24' } } },
+    MuiCssBaseline: { styleOverrides: { body: { backgroundColor: 'var(--mr-canvas)' } } },
   },
 });
 
