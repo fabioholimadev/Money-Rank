@@ -31,3 +31,9 @@ outputs/
 firebase-debug.log*
 dataconnect-debug.log*
 pglite-debug.log*
+
+# Python (API Django)
+.venv/
+__pycache__/
+*.pyc
+backend/django-api/local.sqlite3

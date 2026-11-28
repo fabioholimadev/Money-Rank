@@ -4,7 +4,8 @@
 #   docker compose logs -f api      # acompanhar a API
 #   docker compose down             # parar (os dados do banco ficam no volume)
 #
-# Site: http://localhost:5173 · API: http://localhost:8080 · banco: localhost:9399
+# Site: http://localhost:5173 · API Node: http://localhost:8080 · API Django: http://localhost:8000
+# Banco: localhost:9399 (SQL Connect)
 # O login continua usando o Firebase Auth real do projeto money-rank.
 
 name: money-rank
@@ -47,7 +48,7 @@ services:
     <<: *node-dev
     working_dir: /workspace/backend/render-api
     command: >
-      sh -lc "corepack enable && pnpm install --frozen-lockfile --config.confirmModulesPurge=false &&
+      sh -lc "corepack enable && pnpm install --config.confirmModulesPurge=false &&
       node --watch server.mjs"
     env_file:
       - path: backend/render-api/.env.local
@@ -72,11 +73,37 @@ services:
       dataconnect:
         condition: service_healthy
 
+  # API Django em migração (rotas já portadas: perfil e administração).
+  # Usa o mesmo PostgreSQL do emulador, exposto pelo proxy na porta 5433.
+  api-django:
+    image: python:3.14-slim
+    working_dir: /workspace/backend/django-api
+    command: >
+      sh -lc "pip install --quiet --root-user-action=ignore -r requirements.txt &&
+      python manage.py runserver 0.0.0.0:8000"
+    env_file:
+      - path: backend/render-api/.env.local
+        required: false
+    environment:
+      MONEYRANK_ENV: development
+      DATABASE_URL: postgresql://postgres@dataconnect:5433/money-rank-db
+      APP_CHECK_ENFORCEMENT: "false"
+      FRONTEND_ORIGIN: http://localhost:5173,http://127.0.0.1:5173
+      PIP_CACHE_DIR: /pip-cache
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/workspace
+      - pip-cache:/pip-cache
+    depends_on:
+      dataconnect:
+        condition: service_healthy
+
   web:
     <<: *node-dev
     working_dir: /workspace/frontend
     command: >
-      sh -lc "corepack enable && pnpm install --frozen-lockfile --config.confirmModulesPurge=false &&
+      sh -lc "corepack enable && pnpm install --config.confirmModulesPurge=false &&
       pnpm exec vite --host 0.0.0.0 --port 5173"
     environment:
       <<: *node-env
@@ -98,3 +125,4 @@ volumes:
   pnpm-store:
   api-node-modules:
   web-node-modules:
+  pip-cache:
