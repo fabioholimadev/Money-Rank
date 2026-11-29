@@ -71,7 +71,7 @@ WSGI_APPLICATION = 'moneyrank.wsgi.application'
 DATABASES = {
     'default': dj_database_url.config(
         default=os.environ.get('DATABASE_URL', f'sqlite:///{BASE_DIR / "local.sqlite3"}'),
-        conn_max_age=60,
+        conn_max_age=int(os.environ.get('DJANGO_CONN_MAX_AGE', '60')),
     ),
 }
 

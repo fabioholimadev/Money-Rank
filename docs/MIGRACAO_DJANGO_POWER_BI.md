@@ -25,6 +25,27 @@ Por que não reescrever tudo de uma vez: as regras de pontos, períodos, sequên
 | `POST /api/admin/teachers`, `DELETE /api/admin/teachers/:uid` | portadas |
 | `DELETE /api/admin/invites/:id`, `PUT /api/admin/users/:uid/school` | portadas |
 
+**Fase 2 (29/11/2026):**
+
+| Rota | Situação |
+| --- | --- |
+| `GET /api/period` | portada: estado do período, sessão de teste do professor (com expiração das vencidas) e turma |
+| `GET /api/ranking` | portada (SQL bruto igual ao `GetGlobalRankings`) |
+| `GET /api/teacher/periods` | portada, com `allowedActions` e `recognizedByApi` |
+| `GET /api/teacher/dashboard` | portada (SQL bruto igual ao `GetTeacherDashboard`) |
+| `GET /api/export.xlsx` | portada com openpyxl: mesmas 6 abas, mesmas colunas, aluno pseudonimizado e sem respostas |
+
+Como foi feito:
+
+- `core/services/periods.py`: `periodStateFromPeriods`, `allowedPeriodActions`, períodos visíveis, períodos do professor, sessão de teste e vínculo de turma, pelo ORM.
+- `core/activity_access.py`: porte de `functions/src/activityAccess.js`, que a fase 4 também vai usar.
+- `core/services/report_sql.py`: SQL do ranking, do painel e da exportação, **copiado sem alteração** de `queries.gql` (gerado por script). Ele usa `DENSE_RANK`, `FILTER`, `GENERATE_SERIES` e o `ROUND` do PostgreSQL. Reescrever no ORM mudaria empates e arredondamentos, então essas consultas só rodam no PostgreSQL. `row_to_json` mantém o formato de datas da API Node.
+- `core/services/export.py`: a planilha.
+
+Diferença intencional: a API Node devolve o UUID sem hífens nos campos que vêm da consulta tipada (`/api/period`: `periods[].id`, `selectedPeriodId`, `periodId`; e o `periodId` do Resumo da planilha). O Django usa sempre o formato canônico com hífens, igual às rotas do professor. O frontend só exibe esses valores do aluno; a lista do professor, que compara IDs, já vinha com hífens.
+
+Comportamento mantido de propósito: `/api/period` para uma conta sem perfil no banco responde 500 (`student_profile_required`), como na API Node.
+
 Estrutura:
 
 - `moneyrank/settings.py`: configuração por variáveis de ambiente (`DATABASE_URL`, `FIREBASE_*`, `TEACHER_EMAILS`, `ADMIN_EMAILS`, `FRONTEND_ORIGIN`, `DJANGO_SECRET_KEY`, `MONEYRANK_ENV`).
@@ -47,6 +68,8 @@ py -3.14 -m venv .venv
 - 18 testes (validações, árvore do admin e fluxo completo pela API em SQLite).
 - `scripts/smoke_postgres.py`: roda perfil, escola, promoção, árvore, vínculo e revogação no **PostgreSQL real do emulador**, dentro de uma transação desfeita no fim. Validado em 28/11/2026 com o esquema atual.
 - `GET /readyz` do Django e da API Node devolveram os mesmos 140 itens ativos no mesmo banco.
+- 47 testes no total depois da fase 2 (regras de período, ações permitidas, acesso a atividades, formatos de data, planilha e rotas).
+- `scripts/compare_phase2.py`: chama a API Node e a API Django, as duas em modo de teste no mesmo banco, e compara o JSON e as células das planilhas. São 20 casos: aluno, professor, filtros de turma, limites, IDs inválidos, acesso negado e exportação sem período. Com `--open-window`, abre por alguns segundos um período DRAFT e repete tudo. Em 29/11/2026 os 40 casos deram iguais. Para rodar, suba a API Node com `NODE_ENV=test` e o Django com `MONEYRANK_ENV=test` e `DATABASE_URL` do emulador (instruções no topo do script).
 
 Rodar localmente contra o emulador (o PGlite escuta em `127.0.0.1:5432`):
 
@@ -62,7 +85,7 @@ No Docker, o serviço `api-django` sobe em http://localhost:8000. O proxy do con
 
 | Fase | Rotas | Observações |
 | --- | --- | --- |
-| 2 | `/api/teacher/periods`, `/api/period`, `/api/ranking`, `/api/teacher/dashboard`, `/api/export.xlsx` | leitura; período e ranking são a base das demais |
+| 2 | `/api/teacher/periods`, `/api/period`, `/api/ranking`, `/api/teacher/dashboard`, `/api/export.xlsx` | **concluída em 29/11/2026** |
 | 3 | `/api/teacher/workshops*`, `/api/workshop/*` | oficinas, equipes, QR e ranking da oficina |
 | 4 | `/api/activity/sessions/*`, `/api/workshop/activities/*`, `/api/me/trail/*`, `/api/me/progress`, `/api/me/transactions` | motor de atividades e economia (`functions/src/activityEngine.js`, `workshopActivityEngine.js`); exige testes de equivalência com a versão Node |
 | 5 | `/api/actions/:action`, `/api/teacher/test-mode/*`, `/api/teacher/diagnostics`, Estúdio | ações de professor, modo de teste e conteúdo editorial |

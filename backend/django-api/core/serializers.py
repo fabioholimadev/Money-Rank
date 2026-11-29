@@ -13,6 +13,31 @@ def iso(value):
     return value.isoformat()
 
 
+def _utc(value):
+    if getattr(value, 'tzinfo', None) is None:
+        value = value.replace(tzinfo=dt_timezone.utc)
+    return value.astimezone(dt_timezone.utc)
+
+
+def pg_timestamp(value):
+    """Formato do JSON do PostgreSQL (consultas `_select` do SQL Connect):
+    2026-11-28T16:36:25.878+00:00, sem zeros finais na fração."""
+    if value is None:
+        return None
+    value = _utc(value)
+    text = value.strftime('%Y-%m-%dT%H:%M:%S')
+    if value.microsecond:
+        text += ('.%06d' % value.microsecond).rstrip('0')
+    return text + '+00:00'
+
+
+def typed_timestamp(value):
+    """Formato das consultas tipadas do SQL Connect: 2109-01-24T01:00:00.000000Z."""
+    if value is None:
+        return None
+    return _utc(value).strftime('%Y-%m-%dT%H:%M:%S.%fZ')
+
+
 def uuid_text(value):
     return str(value) if value is not None else None
 

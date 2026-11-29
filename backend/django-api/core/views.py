@@ -1,17 +1,25 @@
 """Rotas já portadas da API Node. Os caminhos e o JSON são os mesmos."""
 import os
+import re
+from datetime import datetime, timezone as dt_timezone
 
 from django.db.models import Count, Q
+from django.http import HttpResponse
 from rest_framework.decorators import api_view, authentication_classes, permission_classes, throttle_classes
 from rest_framework.response import Response
 
 from . import access
-from .access import IsAdmin
+from .access import IsAdmin, IsTeacher
+from .activity_access import can_access_activity
 from .errors import ApiError
 from .models import PedagogicalItem
+from .serializers import iso
 from .serializers import profile as profile_json
 from .services import admin as admin_service
+from .services import export as export_service
+from .services import periods as periods_service
 from .services import profile as profile_service
+from .services import reports as reports_service
 from .validation import (
     is_uuid,
     normalize_optional_school_id,
@@ -151,3 +159,133 @@ def admin_set_user_school(request, uid):
     if updated is None:
         raise ApiError('user_or_school_not_found', status=404)
     return Response({'user': updated})
+
+
+# ── Fase 2: períodos, ranking, painel e exportação ────────────────────────
+
+def _js_parse_int(value, default):
+    """Number.parseInt(value, 10) || default, como na API Node."""
+    match = re.match(r'^\s*([+-]?\d+)', str(value or ''))
+    parsed = int(match.group(1)) if match else 0
+    return parsed or default
+
+
+@api_view(['GET'])
+def current_period(request):
+    uid = request.user.uid
+    periods, current = periods_service.resolve_runtime_period()
+    test_grant = periods_service.active_test_run_for_user(uid)
+    class_id = periods_service.pilot_class_binding(uid)
+    activity = can_access_activity(
+        user={'uid': uid, 'classId': class_id},
+        current_period=current,
+        test_grant=test_grant,
+        operation='START',
+    )
+    return Response({
+        'serverTime': current['serverTime'],
+        'timezone': periods_service.TIME_ZONE,
+        'state': current['state'],
+        'reason': activity['reason'],
+        'selectedPeriodId': current['selectedPeriodId'],
+        'selectedPeriodName': current['selectedPeriodName'],
+        'startsAt': current['startsAt'],
+        'endsAt': current['endsAt'],
+        'canStartActivity': activity['allowed'],
+        'canSubmitActivity': activity['allowed'],
+        'nextPeriod': current['nextPeriod'],
+        'testMode': {
+            'active': True,
+            'testRunId': test_grant['id'],
+            'endsAt': test_grant['endsAt'],
+            'accessPolicy': 'TEACHER_OWNER_ONLY',
+        } if test_grant else {'active': False},
+        'periodId': current['periodId'],
+        'periodKey': current['periodKey'],
+        'current': current,
+        'classId': class_id,
+        'periods': periods,
+    })
+
+
+@api_view(['GET'])
+def ranking(request):
+    data = reports_service.global_rankings(request.user.uid)
+    class_id = str(request.query_params.get('classId') or 'TODAS').upper()
+    individual = [
+        row for row in data['individualRanking']
+        if class_id == 'TODAS' or periods_service.public_class(row.get('classGroup')) == class_id
+    ]
+    return Response({
+        'scope': 'ALL_TIME',
+        'classId': class_id,
+        'individualRanking': individual,
+        'classRanking': data['classRanking'],
+    })
+
+
+@api_view(['GET'])
+@permission_classes([IsTeacher])
+def teacher_periods(request):
+    profile_service.ensure_teacher_role(request.user)
+    now = datetime.now(dt_timezone.utc)
+    limit = min(max(_js_parse_int(request.query_params.get('limit'), 20), 1), 50)
+    periods = periods_service.list_teacher_periods(request.user.uid, limit)
+    recognized = periods_service.period_state_from_periods(periods, now)
+    return Response({
+        'serverTime': iso(now),
+        'timezone': periods_service.TIME_ZONE,
+        'recognizedPeriod': recognized,
+        'periods': [
+            {
+                **period,
+                'allowedActions': periods_service.allowed_period_actions(period, periods, now),
+                'recognizedByApi': period['id'] == recognized['selectedPeriodId'],
+            }
+            for period in periods
+        ],
+    })
+
+
+@api_view(['GET'])
+@permission_classes([IsTeacher])
+def teacher_dashboard(request):
+    profile_service.ensure_teacher_role(request.user)
+    period_id = str(request.query_params.get('periodId') or '').strip()
+    if not is_uuid(period_id):
+        raise ApiError('invalid_period_id', status=400)
+    return Response(reports_service.teacher_dashboard(request.user.uid, period_id))
+
+
+def _export_period_id(requested):
+    if requested:
+        if not is_uuid(requested):
+            raise ApiError('invalid_period_id', status=400, message='Selecione um período válido.')
+        return requested
+    _, current = periods_service.resolve_runtime_period()
+    if current['state'] != 'ACTIVE' or not current['selectedPeriodId']:
+        raise ApiError(
+            'no_official_period_for_export', status=409,
+            message='Não existe período oficial ativo para exportação.',
+        )
+    return current['selectedPeriodId']
+
+
+@api_view(['GET'])
+@permission_classes([IsTeacher])
+def teacher_export(request):
+    profile_service.ensure_teacher_role(request.user)
+    period_id = _export_period_id(str(request.query_params.get('periodId') or ''))
+    class_id = str(request.query_params.get('classId') or 'TODAS').upper()
+    if class_id not in export_service.CLASS_FILTERS:
+        raise ApiError('invalid_class_filter', status=400)
+    dashboard = reports_service.teacher_dashboard(request.user.uid, period_id)
+    export_rows = reports_service.pilot_export_rows(period_id)
+    content = export_service.build_workbook(
+        export_service.build_sheets(period_id, class_id, dashboard, export_rows),
+    )
+    response = HttpResponse(
+        content, content_type='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+    )
+    response['Content-Disposition'] = f'attachment; filename="money-rank-{class_id.lower()}.xlsx"'
+    return response
