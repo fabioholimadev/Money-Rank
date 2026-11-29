@@ -127,3 +127,62 @@ def normalize_profile_input(value):
         'avatar_id': avatar_id,
         'avatar_url': avatar_url,
     }
+
+
+# ── Oficinas (porte de backend/render-api/workshop.mjs) ───────────────────
+
+def normalize_join_code(value):
+    # \d do JavaScript só aceita 0-9.
+    code = re.sub(r'[^0-9]', '', _text(value))
+    if not re.fullmatch(r'[0-9]{8}', code):
+        raise ValidationFailure('invalid_workshop_join_code')
+    return code
+
+
+def normalize_workshop_event_input(value):
+    value = value if isinstance(value, dict) else {}
+    name = compact_text(value.get('name'), 100)
+    competition_period_id = _text(value.get('competitionPeriodId')).strip()
+    if len(name) < 3:
+        raise ValidationFailure('invalid_workshop_name')
+    if not is_uuid(competition_period_id):
+        raise ValidationFailure('invalid_period_id')
+    return {'name': name, 'competition_period_id': competition_period_id, 'trail_key': 'ciencia-delas'}
+
+
+def normalize_workshop_team_input(value):
+    value = value if isinstance(value, dict) else {}
+    name = compact_text(value.get('name'), 60)
+    if len(name) < 2:
+        raise ValidationFailure('invalid_workshop_team_name')
+    return {'name': name}
+
+
+def normalize_workshop_profile_input(value):
+    value = value if isinstance(value, dict) else {}
+    full_name = compact_text(value.get('fullName'), 100)
+    preferred_name = compact_text(value.get('preferredName'), 40)
+    class_name = compact_text(value.get('className'), 80)
+    join_code = normalize_join_code(value.get('joinCode'))
+    avatar_id = _text(value.get('avatarId')) or None
+    avatar_url = _text(value.get('avatarUrl')).strip() or None
+    if len(full_name) < 3:
+        raise ValidationFailure('invalid_workshop_full_name')
+    if len(preferred_name) < 2:
+        raise ValidationFailure('invalid_preferred_name')
+    if len(class_name) < 1:
+        raise ValidationFailure('invalid_workshop_class_name')
+    if avatar_id and avatar_id not in ProfessionalAvatar.values:
+        raise ValidationFailure('invalid_avatar')
+    if not avatar_id and not avatar_url:
+        raise ValidationFailure('workshop_avatar_required')
+    if avatar_url and urlparse(avatar_url).scheme != 'https':
+        raise ValidationFailure('invalid_avatar_url')
+    return {
+        'full_name': full_name,
+        'preferred_name': preferred_name,
+        'class_name': class_name,
+        'join_code': join_code,
+        'avatar_id': avatar_id,
+        'avatar_url': None if avatar_id else avatar_url,
+    }

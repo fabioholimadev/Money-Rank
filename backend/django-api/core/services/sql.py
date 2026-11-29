@@ -37,3 +37,20 @@ def select_rows(sql, params):
 def select_first(sql, params):
     rows = select_rows(sql, params)
     return rows[0] if rows else None
+
+
+def execute(sql, params):
+    """Equivalente a `_execute`: devolve o número de linhas afetadas."""
+    _require_postgres()
+    with connection.cursor() as cursor:
+        cursor.execute(sql, params)
+        return cursor.rowcount
+
+
+def execute_returning_first(sql, params):
+    """Equivalente a `_executeReturningFirst` (INSERT/UPDATE ... RETURNING)."""
+    _require_postgres()
+    with connection.cursor() as cursor:
+        cursor.execute(f'WITH result AS ({sql}) SELECT row_to_json(result) FROM result', params)
+        row = cursor.fetchone()
+        return sorted_keys(row[0]) if row else None

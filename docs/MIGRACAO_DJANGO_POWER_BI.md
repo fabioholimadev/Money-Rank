@@ -46,6 +46,27 @@ Diferença intencional: a API Node devolve o UUID sem hífens nos campos que vê
 
 Comportamento mantido de propósito: `/api/period` para uma conta sem perfil no banco responde 500 (`student_profile_required`), como na API Node.
 
+**Fase 3 (29/11/2026):**
+
+| Rota | Situação |
+| --- | --- |
+| `GET /api/workshop/context`, `GET /api/workshop/team?code=` | portadas |
+| `POST /api/workshop/join` | portada: completa o perfil, entra na equipe e herda a escola da oficina |
+| `GET /api/workshop/ranking` | portada |
+| `GET /api/teacher/workshops`, `POST /api/teacher/workshops` | portadas |
+| `POST /api/teacher/workshops/standalone` | portada (período WORKSHOP e oficina) |
+| `GET`/`POST /api/teacher/workshops/:id/teams`, `DELETE .../teams/:teamId` | portadas, com link do QR (`joinUrl`) |
+| `GET /api/teacher/workshops/:id/ranking`, `GET .../dashboard` | portadas; o painel troca o UID do aluno por uma chave pseudônima |
+
+As atividades da oficina (`/api/workshop/activities/*`) ficam para a fase 4, junto com o motor de atividades.
+
+Como foi feito:
+
+- `core/services/workshop_sql.py`: SQL das 12 operações de oficina (6 consultas e 6 alterações), **copiado sem alteração** de `queries.gql` e `mutations.gql`, gerado por script.
+- `core/services/workshops.py`: o serviço. `core/views_workshops.py`: as rotas. `core/validation.py`: porte de `workshop.mjs`.
+- `core/services/sql.py` ganhou `execute` (equivale a `_execute`) e `execute_returning_first` (equivale a `_executeReturningFirst`).
+- As escritas não usam transação única, igual à API Node: entrar na equipe e herdar a escola são dois comandos.
+
 Estrutura:
 
 - `moneyrank/settings.py`: configuração por variáveis de ambiente (`DATABASE_URL`, `FIREBASE_*`, `TEACHER_EMAILS`, `ADMIN_EMAILS`, `FRONTEND_ORIGIN`, `DJANGO_SECRET_KEY`, `MONEYRANK_ENV`).
@@ -53,7 +74,7 @@ Estrutura:
 - `core/auth.py`: ID token do Firebase e App Check. Os cabeçalhos `x-test-*` só valem com `MONEYRANK_ENV=test`.
 - `core/access.py`: papéis de professor e admin com cache de 30 s e falha fechada.
 - `core/validation.py`: porte de `admin.mjs` e das regras do perfil.
-- `core/services/`: regras de perfil e administração.
+- `core/services/`: regras de perfil, administração, períodos, relatórios e oficinas.
 - `core/errors.py`: mesmo formato de erro da API Node (`error`, `message`, `requestId`).
 
 ## 3. Testes
@@ -70,6 +91,8 @@ py -3.14 -m venv .venv
 - `GET /readyz` do Django e da API Node devolveram os mesmos 140 itens ativos no mesmo banco.
 - 47 testes no total depois da fase 2 (regras de período, ações permitidas, acesso a atividades, formatos de data, planilha e rotas).
 - `scripts/compare_phase2.py`: chama a API Node e a API Django, as duas em modo de teste no mesmo banco, e compara o JSON e as células das planilhas. São 20 casos: aluno, professor, filtros de turma, limites, IDs inválidos, acesso negado e exportação sem período. Com `--open-window`, abre por alguns segundos um período DRAFT e repete tudo. Em 29/11/2026 os 40 casos deram iguais. Para rodar, suba a API Node com `NODE_ENV=test` e o Django com `MONEYRANK_ENV=test` e `DATABASE_URL` do emulador (instruções no topo do script).
+- 64 testes no total depois da fase 3 (validações de oficina e rotas com o SQL substituído por dados fixos).
+- `scripts/compare_phase3.py <uid-professor>`: roda o mesmo fluxo de oficina nas duas APIs. São 30 passos: criação, equipes, exclusão, código, inscrição, rankings, painel, renomeação e erros. IDs e códigos gerados viram marcadores. Depois faz a leitura cruzada: a oficina de cada API é lida pelas duas, 10 casos que precisam dar idênticos. No fim, encerra os períodos criados. Em 29/11/2026 os 40 casos deram iguais.
 
 Rodar localmente contra o emulador (o PGlite escuta em `127.0.0.1:5432`):
 
@@ -86,7 +109,7 @@ No Docker, o serviço `api-django` sobe em http://localhost:8000. O proxy do con
 | Fase | Rotas | Observações |
 | --- | --- | --- |
 | 2 | `/api/teacher/periods`, `/api/period`, `/api/ranking`, `/api/teacher/dashboard`, `/api/export.xlsx` | **concluída em 29/11/2026** |
-| 3 | `/api/teacher/workshops*`, `/api/workshop/*` | oficinas, equipes, QR e ranking da oficina |
+| 3 | `/api/teacher/workshops*`, `/api/workshop/*` | **concluída em 29/11/2026** (menos `/api/workshop/activities/*`, que foi para a fase 4) |
 | 4 | `/api/activity/sessions/*`, `/api/workshop/activities/*`, `/api/me/trail/*`, `/api/me/progress`, `/api/me/transactions` | motor de atividades e economia (`functions/src/activityEngine.js`, `workshopActivityEngine.js`); exige testes de equivalência com a versão Node |
 | 5 | `/api/actions/:action`, `/api/teacher/test-mode/*`, `/api/teacher/diagnostics`, Estúdio | ações de professor, modo de teste e conteúdo editorial |
 | 6 | troca de dono do esquema | `inspectdb` para comparar, primeira migração com `--fake-initial`, desligar SQL Connect e API Node |

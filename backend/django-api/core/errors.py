@@ -24,6 +24,12 @@ VALIDATION_MESSAGES = {
     'invalid_avatar': 'Revise os dados do perfil.',
     'invalid_avatar_url': 'Revise os dados do perfil.',
     'invalid_preferred_name': 'Revise os dados do perfil.',
+    'invalid_period_id': 'Selecione um período válido.',
+    'invalid_workshop_join_code': 'Informe um código de equipe com oito dígitos.',
+    'invalid_workshop_team_name': 'Informe um nome válido para a equipe.',
+    'invalid_workshop_full_name': 'Informe seu nome completo.',
+    'invalid_workshop_class_name': 'Informe sua turma.',
+    'workshop_avatar_required': 'Escolha um avatar.',
 }
 
 
