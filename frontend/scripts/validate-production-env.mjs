@@ -1,6 +1,4 @@
 const requiredFlags = Object.freeze({
-  VITE_DATA_CONNECT_ENABLED: 'false',
-  VITE_USE_DATA_CONNECT_EMULATOR: 'false',
   VITE_FIREBASE_APPCHECK_DEBUG: 'false',
 });
 

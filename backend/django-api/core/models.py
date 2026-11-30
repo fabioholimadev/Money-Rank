@@ -1,18 +1,19 @@
-"""Modelos Django das tabelas existentes do Money Rank.
+"""Modelos Django das tabelas do Money Rank.
 
-Espelham `dataconnect/schema/schema.gql` coluna a coluna. Enquanto a API Node
-estiver em produção, o esquema oficial continua no SQL Connect: os modelos
-são `managed = False` e o Django só lê e grava linhas. Nos testes
-(`MONEYRANK_MANAGED_TABLES=true`) o Django cria as tabelas em SQLite.
+Espelham `dataconnect/schema/schema.gql` coluna a coluna. A migração
+0001_baseline recria exatamente o esquema feito pelo SQL Connect (DDL em
+core/migrations/baseline_schema.sql). Em bancos que já existem, ela é marcada
+como aplicada (`migrate core 0001 --fake`) na troca de dono do esquema; veja a
+fase 6 em docs/MIGRACAO_DJANGO_POWER_BI.md.
 """
+import re
 import uuid
 
-from django.conf import settings
 from django.contrib.postgres.fields import ArrayField
 from django.db import models
 from django.utils import timezone
 
-MANAGED = settings.MONEYRANK_MANAGED_TABLES
+MANAGED = True
 
 
 class UserRole(models.TextChoices):
@@ -143,10 +144,46 @@ class PedagogicalReviewStatus(models.TextChoices):
     FULLY_APPROVED = 'FULLY_APPROVED'
 
 
+class PgEnumField(models.CharField):
+    """Coluna de um enum do PostgreSQL (CREATE TYPE ... AS ENUM).
+
+    No PostgreSQL o tipo da coluna é o enum; em outros bancos (SQLite dos
+    testes), texto. Os valores são lidos e gravados como texto.
+    """
+
+    def __init__(self, *args, enum_type, **kwargs):
+        self.enum_type = enum_type
+        super().__init__(*args, **kwargs)
+
+    def db_type(self, connection):
+        if connection.vendor == 'postgresql':
+            return self.enum_type
+        return super().db_type(connection)
+
+    def deconstruct(self):
+        name, path, args, kwargs = super().deconstruct()
+        kwargs['enum_type'] = self.enum_type
+        return name, path, args, kwargs
+
+
+class FixedCharField(models.CharField):
+    """character(n) do PostgreSQL (o código de equipe é sempre de 8 dígitos)."""
+
+    def db_type(self, connection):
+        if connection.vendor == 'postgresql':
+            return f'character({self.max_length})'
+        return super().db_type(connection)
+
+
+def enum_type_name(choices):
+    """StudentClass → student_class (mesmo nome do tipo criado pelo SQL Connect)."""
+    return re.sub(r'(?<!^)(?=[A-Z])', '_', choices.__name__).lower()
+
+
 def enum_field(choices, *, default=None, null=False, db_column=None, db_index=False):
-    """Os enums do PostgreSQL são lidos e gravados como texto."""
-    return models.CharField(
+    return PgEnumField(
         max_length=32,
+        enum_type=enum_type_name(choices),
         choices=choices.choices,
         default=default,
         null=null,
@@ -484,7 +521,7 @@ class WorkshopTeam(models.Model):
     id = uuid_pk()
     event = models.ForeignKey(WorkshopEvent, db_column='event_id', on_delete=models.DO_NOTHING, related_name='teams')
     name = models.CharField(max_length=60)
-    join_code = models.CharField(max_length=8, unique=True)
+    join_code = FixedCharField(max_length=8, unique=True)
     active = models.BooleanField(default=True, db_index=True)
     created_by = user_fk('created_by_uid')
     created_at = created_at()

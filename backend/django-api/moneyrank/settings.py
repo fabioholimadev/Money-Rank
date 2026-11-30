@@ -1,8 +1,10 @@
 """Configuração da API Django do Money Rank.
 
 A API Django convive com a API Node (backend/render-api) durante a migração e
-usa o mesmo PostgreSQL. As tabelas continuam sendo criadas pelo esquema do
-SQL Connect; por isso os modelos são `managed = False` fora dos testes.
+usa o mesmo PostgreSQL. O esquema é descrito pelas migrações do Django
+(core/migrations, a partir do DDL de base do SQL Connect). Enquanto o SQL
+Connect estiver em produção, não rode `migrate` no banco de produção; veja a
+fase 6 em docs/MIGRACAO_DJANGO_POWER_BI.md.
 """
 import os
 from pathlib import Path
@@ -75,9 +77,6 @@ DATABASES = {
     ),
 }
 
-# Fora dos testes o Django não cria nem altera as tabelas: o esquema oficial
-# continua em dataconnect/schema/schema.gql até a migração terminar.
-MONEYRANK_MANAGED_TABLES = env_bool('MONEYRANK_MANAGED_TABLES', default=TESTING)
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 LANGUAGE_CODE = 'pt-br'

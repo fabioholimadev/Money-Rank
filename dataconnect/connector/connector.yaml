@@ -1,5 +1,3 @@
 connectorId: "money-rank-connector"
-generate:
-  javascriptSdk:
-    outputDir: "../../frontend/src/lib/dataconnect-sdk"
-    package: "@money-rank/dataconnect"
+# O navegador não usa mais o SDK gerado: os dados passam pela API
+# (fase 6 da migração para Django).

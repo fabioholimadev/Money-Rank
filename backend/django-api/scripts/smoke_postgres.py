@@ -14,7 +14,6 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'moneyrank.settings')
-os.environ['MONEYRANK_MANAGED_TABLES'] = 'false'
 
 url = os.environ.get('DATABASE_URL', '')
 if not any(host in url for host in ('127.0.0.1', 'localhost', '@dataconnect', '@postgres')):

@@ -62,10 +62,6 @@ services:
         value: 22.22.0
       - key: VITE_API_URL
         sync: false
-      - key: VITE_DATA_CONNECT_ENABLED
-        value: "false"
-      - key: VITE_USE_DATA_CONNECT_EMULATOR
-        value: "false"
       - key: VITE_RECAPTCHA_ENTERPRISE_SITE_KEY
         sync: false
       - key: VITE_FIREBASE_APPCHECK_DEBUG

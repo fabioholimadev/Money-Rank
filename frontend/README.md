@@ -50,7 +50,6 @@ npm run test:trail-progress
 - `src/lib/`: regras de negocio e adaptadores de infraestrutura;
 - `src/pages/`: telas e rotas;
 - `src/services/`: comunicacao com IA e dados do aluno;
-- `src/lib/dataconnect-sdk/`: SDK gerado; não editar manualmente;
 - `public/avatars/`: Capivaras profissionais usadas no perfil.
 
 ## Cuidados

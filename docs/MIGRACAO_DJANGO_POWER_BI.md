@@ -7,7 +7,7 @@
 
 A API Node (`backend/render-api`, cerca de 1.700 linhas mais 5.700 linhas de SQL em `dataconnect/connector`) não é reescrita de uma vez. A troca é feita **rota por rota**, com as duas APIs convivendo:
 
-1. A API Django (`backend/django-api`) usa **o mesmo PostgreSQL**. Os modelos espelham as 23 tabelas do `dataconnect/schema/schema.gql` com `managed = False`, então o Django não altera o esquema enquanto o SQL Connect for o dono dele.
+1. A API Django (`backend/django-api`) usa **o mesmo PostgreSQL**. Os modelos espelham as 22 tabelas do `dataconnect/schema/schema.gql`. Enquanto o SQL Connect for o dono do esquema, o Django não roda migrações no banco de produção (veja a fase 6).
 2. Cada rota portada mantém **o mesmo caminho e o mesmo JSON**. O frontend não muda: basta apontar aquele caminho para o Django.
 3. A autenticação continua no Firebase Auth (Google), com o mesmo ID token e o mesmo App Check. Não há troca de login para os usuários.
 4. Quando todas as rotas estiverem no Django, o esquema passa a ser do Django (migrações), e o SQL Connect e a API Node são desligados.
@@ -143,7 +143,7 @@ Testes golden (saídas gravadas do JS):
 Estrutura:
 
 - `moneyrank/settings.py`: configuração por variáveis de ambiente (`DATABASE_URL`, `FIREBASE_*`, `TEACHER_EMAILS`, `ADMIN_EMAILS`, `FRONTEND_ORIGIN`, `DJANGO_SECRET_KEY`, `MONEYRANK_ENV`).
-- `core/models.py`: as 23 tabelas.
+- `core/models.py`: as 22 tabelas.
 - `core/auth.py`: ID token do Firebase e App Check. Os cabeçalhos `x-test-*` só valem com `MONEYRANK_ENV=test`.
 - `core/access.py`: papéis de professor e admin com cache de 30 s e falha fechada.
 - `core/validation.py`: porte de `admin.mjs` e das regras do perfil.
@@ -169,7 +169,7 @@ py -3.14 -m venv .venv
 - `scripts/compare_phase4.py <uid-professor>`: dois alunos novos, um em cada API, recebem as mesmas sessões gravadas no banco (motor Python com semente fixa) e seguem o mesmo roteiro: trilha, envio certo e errado, repetição, missão da fase 3, erros, progresso, extrato e oficina. O início de sessão, que é sorteado, é comparado pela estrutura. Também testa o modo de teste do professor. Em 29/11/2026 os 68 casos deram iguais, depois da correção do defeito acima na API Node.
 - 94 testes no total depois da fase 5, parte 1.
 - `scripts/compare_phase5.py`: um professor novo em cada API passa pelo modo de teste, pelo diagnóstico e pelo ciclo de um período regular (criar, sobrepor, editar, mudar de status, encerrar, apagar). As janelas ficam em anos distantes para as duas execuções não se sobreporem. Em 30/11/2026 os 42 casos deram iguais, mais as 2 diferenças esperadas do defeito de `DeleteTeacherCompetitionPeriod`.
-- 107 testes no total depois da fase 5.
+- 107 testes no total depois da fase 5; 108 depois da fase 6 (o novo confere as rotas do frontend).
 - `scripts/compare_phase5_studio.py`: fotografa as 5 tabelas editoriais, roda o roteiro do Estúdio na API Node, restaura a foto e roda o mesmo roteiro na API Django. O roteiro cobre conteúdo publicado, rascunho, salvar com URLs para normalizar, revisão, publicação, aprovação pedagógica, pesquisa e arquivos recusados. No fim, restaura de novo. Também faz 4 leituras cruzadas do Estúdio inteiro pelas duas APIs ao mesmo tempo. Em 30/11/2026 os 39 passos e as 8 leituras cruzadas deram iguais, com os UUIDs no formato canônico. Arquivos aceitos não são enviados nesse teste porque a configuração local aponta para o bucket real.
 - Observação: o PGlite do emulador às vezes recusa uma consulta (`idle in transaction`) quando várias conexões chegam juntas. Uma comparação que falha só por um 500 isolado deve ser repetida antes de investigar.
 - Para regenerar os dados e os casos depois de mudar o motor JS: `node backend/django-api/scripts/export_engine_data.mjs` e `node backend/django-api/scripts/generate_engine_golden.mjs`.
@@ -193,11 +193,44 @@ No Docker, o serviço `api-django` sobe em http://localhost:8000. O proxy do con
 | 3 | `/api/teacher/workshops*`, `/api/workshop/*` | **concluída em 29/11/2026** (menos `/api/workshop/activities/*`, que foi para a fase 4) |
 | 4 | `/api/activity/sessions/*`, `/api/workshop/activities/*`, `/api/me/trail/*`, `/api/me/progress`, `/api/me/transactions` | **concluída em 29/11/2026** |
 | 5 | `/api/actions/:action`, `/api/teacher/test-mode/*`, `/api/teacher/diagnostics`, Estúdio | **concluída em 30/11/2026** (períodos, modo de teste, diagnóstico e Estúdio editorial) |
-| 6 | troca de dono do esquema | `inspectdb` para comparar, primeira migração com `--fake-initial`, desligar SQL Connect e API Node |
+| 6 | troca de dono do esquema | preparação **concluída em 30/11/2026** (veja abaixo); a troca em produção depende da sua decisão |
 
-Antes da fase 6, o `frontend/src/services/studentDataService.js` precisa parar de usar o SDK do SQL Connect direto do navegador (`frontend/src/lib/dataConnectClient.js`) e passar a chamar a API.
+### Fase 6: troca de dono do esquema (preparação concluída em 30/11/2026)
 
-**Como o frontend passa a usar o Django:** hoje existe uma única `VITE_API_URL`. A forma recomendada é colocar um proxy na frente (por exemplo, um serviço web no Render ou um Caddy/Nginx) que manda os caminhos já portados para o Django e o resto para o Node. Assim o frontend não muda e cada rota vira um item de configuração.
+**Esquema no Django**
+
+- `core/migrations/baseline_schema.sql` é o DDL exato do esquema criado pelo SQL Connect. Ele tem a extensão `uuid-ossp`, 19 tipos enum, 22 tabelas, 263 colunas com os padrões, 40 restrições e 70 índices. É gerado do catálogo do PostgreSQL por `scripts/dump_schema.py`, que também confere se o DDL, aplicado num schema vazio, recria o mesmo esquema.
+- `core/migrations/0001_baseline.py` é a migração de base. Ela leva o estado dos 22 modelos, e a operação `BaselineSchema` (`core/migration_ops.py`) cria o banco:
+  - no PostgreSQL, pelo DDL de base;
+  - nos testes (SQLite), pelos modelos.
+  Ela não pode ser desfeita.
+- Os modelos agora são `managed = True`, e a configuração `MONEYRANK_MANAGED_TABLES` foi removida. As colunas enum usam `PgEnumField`, com o nome do tipo do PostgreSQL, e `join_code` usa `FixedCharField` (`character(8)`). Com isso, as próximas migrações geradas pelo Django usam os tipos certos.
+- `makemigrations --check` não aponta mudanças: o estado dos modelos é igual ao da migração.
+- `scripts/check_schema_ownership.py` faz duas conferências no PostgreSQL. A primeira compara cada campo de cada modelo com a coluna do banco (nome, tipo, tamanho, nulidade), nos dois sentidos. A segunda roda `migrate` num schema vazio e compara a assinatura com a do schema `public`. Em 30/11/2026 as duas deram iguais. Ela aborta se o `migrate` criar qualquer tabela em `public`. Isso aconteceu uma vez durante o desenvolvimento, porque o PGlite ignora o `search_path` da conexão; as 8 tabelas vazias do Django criadas no emulador local foram removidas, e hoje o `search_path` é definido logo depois de conectar (`MONEYRANK_DB_SEARCH_PATH`, só para conferências locais).
+
+**SQL Connect fora do navegador**
+
+- O frontend não usa mais o SDK do SQL Connect. As duas funções que ainda o usavam (`registerPhaseAttempt` e `completePhaseActivity` em `studentDataService.js`) chamavam mutações bloqueadas para o navegador (`@auth(level: NO_ACCESS)`) e só eram usadas por `SimpleTrailActivity.jsx`, que nenhuma tela importava. Além disso, a produção já tinha `VITE_DATA_CONNECT_ENABLED=false`.
+- Removidos:
+  - as duas funções e `SimpleTrailActivity.jsx`;
+  - `frontend/src/lib/dataConnectClient.js` e o SDK gerado (`frontend/src/lib/dataconnect-sdk/`);
+  - o pacote `@money-rank/dataconnect`;
+  - as variáveis `VITE_DATA_CONNECT_*` (exemplos de `.env`, `validate-production-env.mjs`, `render.yaml`);
+  - a geração do SDK em `dataconnect/connector/connector.yaml`.
+- O frontend passa no lint, no build e nos 13 testes.
+- `core/tests/test_frontend_routes.py` lê todos os caminhos `/api/...` do frontend (40 hoje) e confere que cada um existe nas rotas do Django.
+
+**Troca em produção (`DECISION_REQUIRED`: quando e onde hospedar)**
+
+Nada disto foi feito: depende da sua decisão e mexe em produção.
+
+1. Conferir o esquema de produção, só com leitura: `DATABASE_URL=<produção> python scripts/dump_schema.py --check`. Se divergir do DDL de base, gere de novo a partir da produção antes de continuar.
+2. Publicar a API Django (por exemplo, um serviço Python no Render: `gunicorn moneyrank.wsgi`) com as variáveis do README, inclusive `FIREBASE_STORAGE_BUCKET`.
+3. Registrar a migração de base como aplicada, sem rodar o DDL: `python manage.py migrate core 0001 --fake`. Depois, `python manage.py migrate`, que cria as tabelas `django_*` e `auth_*` do próprio Django.
+4. Apontar `VITE_API_URL` do site para a API Django. Todas as rotas usadas pelo site já existem nela. Como as duas APIs usam o mesmo banco e o mesmo esquema, voltar é só apontar `VITE_API_URL` de novo para a API Node.
+5. Depois de um período de observação, desligar a API Node e o serviço SQL Connect. A partir daí, mudanças no esquema passam a ser migrações do Django, e `dataconnect/` vira histórico.
+
+Até o passo 5, não rode `migrate` no banco de produção fora desta sequência. Também não mude o esquema pelo SQL Connect sem gerar de novo o DDL de base (`scripts/dump_schema.py`) e conferir com `scripts/check_schema_ownership.py`.
 
 ## 5. Power BI
 
@@ -228,7 +261,7 @@ Sugestões de painéis para o professor:
 ## 6. Decisões pendentes (`DECISION_REQUIRED`)
 
 - **Hospedagem da API Django:** serviço Python no Render (`gunicorn moneyrank.wsgi`) ao lado da API Node durante a transição?
-- **Proxy de rotas:** qual serviço faz a divisão Node/Django em produção.
+- **Proxy de rotas:** deixou de ser necessário. Todas as rotas usadas pelo site estão no Django, e a troca pode ser feita só pela `VITE_API_URL` (fase 6).
 - **Acesso do Power BI ao Cloud SQL:** IP público com redes autorizadas ou gateway com o Cloud SQL Auth Proxy. Tem custo e impacto de segurança, então a escolha é sua.
-- **Manter ou sair do SQL Connect no fim:** sair simplifica (só Django e PostgreSQL), mas exige reescrever as consultas do navegador (`studentDataService.js`).
+- **Data da troca em produção e do desligamento da API Node e do SQL Connect** (passos 2 a 5 da fase 6). O navegador já não usa o SQL Connect.
 - **Defeito anterior de `DeleteTeacherCompetitionPeriod`:** corrigido no Django (fase 5); na API Node, reescrever a mutação ou esperar a troca da rota.
