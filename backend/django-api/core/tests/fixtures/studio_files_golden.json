@@ -1,0 +1,1502 @@
+{
+ "upload": "9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d",
+ "token": "1b9d6bcd-bbfd-4b2d-9b5d-ab8dfbbd4bed",
+ "cases": [
+  {
+   "label": "ok",
+   "input": {
+    "actorUid": "prof-1",
+    "entityType": "learning_module",
+    "entityId": "3F2A9C1E-5B7D-4E8F-9A0B-1C2D3E4F5A6B",
+    "fileName": "Aula 1 - Introdução.pdf",
+    "mimeType": "application/pdf",
+    "base64": "JVBERi0xLjQKBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBw=="
+   },
+   "normalized": {
+    "ok": {
+     "actorUid": "prof-1",
+     "entityType": "LEARNING_MODULE",
+     "entityId": "3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b",
+     "assetType": "DOCUMENT",
+     "displayName": "Aula 1 - Introdução.pdf",
+     "safeFileName": "aula-1-introducao.pdf",
+     "mimeType": "application/pdf",
+     "sizeBytes": 49,
+     "sha256": "108caf4c1b84757393bad96acaecfd8809a61ccbfea30c302e6d86fdc8cd0b6e",
+     "contentSha": "108caf4c1b84757393bad96acaecfd8809a61ccbfea30c302e6d86fdc8cd0b6e"
+    }
+   },
+   "path": {
+    "ok": "teacher-studio/learning-module/3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b/108caf4c1b847573-9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d-aula-1-introducao.pdf"
+   },
+   "upload": {
+    "ok": {
+     "entityType": "LEARNING_MODULE",
+     "entityId": "3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b",
+     "assetType": "DOCUMENT",
+     "displayName": "Aula 1 - Introdução.pdf",
+     "url": "https://firebasestorage.googleapis.com/v0/b/money-rank.firebasestorage.app/o/teacher-studio%2Flearning-module%2F3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b%2F108caf4c1b847573-9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d-aula-1-introducao.pdf?alt=media&token=1b9d6bcd-bbfd-4b2d-9b5d-ab8dfbbd4bed",
+     "storagePath": "teacher-studio/learning-module/3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b/108caf4c1b847573-9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d-aula-1-introducao.pdf",
+     "mimeType": "application/pdf",
+     "sizeBytes": 49,
+     "sha256": "108caf4c1b84757393bad96acaecfd8809a61ccbfea30c302e6d86fdc8cd0b6e"
+    }
+   },
+   "saved": {
+    "storagePath": "teacher-studio/learning-module/3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b/108caf4c1b847573-9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d-aula-1-introducao.pdf",
+    "size": 49,
+    "options": {
+     "resumable": false,
+     "metadata": {
+      "contentType": "application/pdf",
+      "cacheControl": "private, max-age=0, no-transform",
+      "metadata": {
+       "firebaseStorageDownloadTokens": "1b9d6bcd-bbfd-4b2d-9b5d-ab8dfbbd4bed",
+       "sha256": "108caf4c1b84757393bad96acaecfd8809a61ccbfea30c302e6d86fdc8cd0b6e",
+       "actorUid": "prof-1",
+       "entityType": "LEARNING_MODULE",
+       "entityId": "3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b"
+      }
+     }
+    }
+   }
+  },
+  {
+   "label": "dataUrl",
+   "input": {
+    "actorUid": "prof-1",
+    "entityType": "learning_module",
+    "entityId": "3F2A9C1E-5B7D-4E8F-9A0B-1C2D3E4F5A6B",
+    "fileName": "Aula 1 - Introdução.pdf",
+    "mimeType": "application/pdf",
+    "base64": "data:application/pdf;base64,JVBERi0xLjQKBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBw=="
+   },
+   "normalized": {
+    "ok": {
+     "actorUid": "prof-1",
+     "entityType": "LEARNING_MODULE",
+     "entityId": "3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b",
+     "assetType": "DOCUMENT",
+     "displayName": "Aula 1 - Introdução.pdf",
+     "safeFileName": "aula-1-introducao.pdf",
+     "mimeType": "application/pdf",
+     "sizeBytes": 49,
+     "sha256": "108caf4c1b84757393bad96acaecfd8809a61ccbfea30c302e6d86fdc8cd0b6e",
+     "contentSha": "108caf4c1b84757393bad96acaecfd8809a61ccbfea30c302e6d86fdc8cd0b6e"
+    }
+   },
+   "path": {
+    "ok": "teacher-studio/learning-module/3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b/108caf4c1b847573-9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d-aula-1-introducao.pdf"
+   },
+   "upload": {
+    "ok": {
+     "entityType": "LEARNING_MODULE",
+     "entityId": "3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b",
+     "assetType": "DOCUMENT",
+     "displayName": "Aula 1 - Introdução.pdf",
+     "url": "https://firebasestorage.googleapis.com/v0/b/money-rank.firebasestorage.app/o/teacher-studio%2Flearning-module%2F3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b%2F108caf4c1b847573-9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d-aula-1-introducao.pdf?alt=media&token=1b9d6bcd-bbfd-4b2d-9b5d-ab8dfbbd4bed",
+     "storagePath": "teacher-studio/learning-module/3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b/108caf4c1b847573-9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d-aula-1-introducao.pdf",
+     "mimeType": "application/pdf",
+     "sizeBytes": 49,
+     "sha256": "108caf4c1b84757393bad96acaecfd8809a61ccbfea30c302e6d86fdc8cd0b6e"
+    }
+   },
+   "saved": {
+    "storagePath": "teacher-studio/learning-module/3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b/108caf4c1b847573-9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d-aula-1-introducao.pdf",
+    "size": 49,
+    "options": {
+     "resumable": false,
+     "metadata": {
+      "contentType": "application/pdf",
+      "cacheControl": "private, max-age=0, no-transform",
+      "metadata": {
+       "firebaseStorageDownloadTokens": "1b9d6bcd-bbfd-4b2d-9b5d-ab8dfbbd4bed",
+       "sha256": "108caf4c1b84757393bad96acaecfd8809a61ccbfea30c302e6d86fdc8cd0b6e",
+       "actorUid": "prof-1",
+       "entityType": "LEARNING_MODULE",
+       "entityId": "3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b"
+      }
+     }
+    }
+   }
+  },
+  {
+   "label": "dataUrlUpper",
+   "input": {
+    "actorUid": "prof-1",
+    "entityType": "learning_module",
+    "entityId": "3F2A9C1E-5B7D-4E8F-9A0B-1C2D3E4F5A6B",
+    "fileName": "Aula 1 - Introdução.pdf",
+    "mimeType": "application/pdf",
+    "base64": "DATA:APPLICATION/PDF;BASE64,JVBERi0xLjQKBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBw=="
+   },
+   "normalized": {
+    "ok": {
+     "actorUid": "prof-1",
+     "entityType": "LEARNING_MODULE",
+     "entityId": "3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b",
+     "assetType": "DOCUMENT",
+     "displayName": "Aula 1 - Introdução.pdf",
+     "safeFileName": "aula-1-introducao.pdf",
+     "mimeType": "application/pdf",
+     "sizeBytes": 49,
+     "sha256": "108caf4c1b84757393bad96acaecfd8809a61ccbfea30c302e6d86fdc8cd0b6e",
+     "contentSha": "108caf4c1b84757393bad96acaecfd8809a61ccbfea30c302e6d86fdc8cd0b6e"
+    }
+   },
+   "path": {
+    "ok": "teacher-studio/learning-module/3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b/108caf4c1b847573-9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d-aula-1-introducao.pdf"
+   },
+   "upload": {
+    "ok": {
+     "entityType": "LEARNING_MODULE",
+     "entityId": "3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b",
+     "assetType": "DOCUMENT",
+     "displayName": "Aula 1 - Introdução.pdf",
+     "url": "https://firebasestorage.googleapis.com/v0/b/money-rank.firebasestorage.app/o/teacher-studio%2Flearning-module%2F3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b%2F108caf4c1b847573-9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d-aula-1-introducao.pdf?alt=media&token=1b9d6bcd-bbfd-4b2d-9b5d-ab8dfbbd4bed",
+     "storagePath": "teacher-studio/learning-module/3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b/108caf4c1b847573-9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d-aula-1-introducao.pdf",
+     "mimeType": "application/pdf",
+     "sizeBytes": 49,
+     "sha256": "108caf4c1b84757393bad96acaecfd8809a61ccbfea30c302e6d86fdc8cd0b6e"
+    }
+   },
+   "saved": {
+    "storagePath": "teacher-studio/learning-module/3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b/108caf4c1b847573-9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d-aula-1-introducao.pdf",
+    "size": 49,
+    "options": {
+     "resumable": false,
+     "metadata": {
+      "contentType": "application/pdf",
+      "cacheControl": "private, max-age=0, no-transform",
+      "metadata": {
+       "firebaseStorageDownloadTokens": "1b9d6bcd-bbfd-4b2d-9b5d-ab8dfbbd4bed",
+       "sha256": "108caf4c1b84757393bad96acaecfd8809a61ccbfea30c302e6d86fdc8cd0b6e",
+       "actorUid": "prof-1",
+       "entityType": "LEARNING_MODULE",
+       "entityId": "3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b"
+      }
+     }
+    }
+   }
+  },
+  {
+   "label": "dataUrlOtherMime",
+   "input": {
+    "actorUid": "prof-1",
+    "entityType": "learning_module",
+    "entityId": "3F2A9C1E-5B7D-4E8F-9A0B-1C2D3E4F5A6B",
+    "fileName": "Aula 1 - Introdução.pdf",
+    "mimeType": "application/pdf",
+    "base64": "data:application/msword;base64,JVBERi0xLjQKBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBw=="
+   },
+   "normalized": {
+    "error": "O tipo MIME do Base64 não corresponde ao arquivo."
+   },
+   "path": null,
+   "upload": null,
+   "saved": null
+  },
+  {
+   "label": "dataUrlBroken",
+   "input": {
+    "actorUid": "prof-1",
+    "entityType": "learning_module",
+    "entityId": "3F2A9C1E-5B7D-4E8F-9A0B-1C2D3E4F5A6B",
+    "fileName": "Aula 1 - Introdução.pdf",
+    "mimeType": "application/pdf",
+    "base64": "data:application/pdf,JVBERi0xLjQKBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBw=="
+   },
+   "normalized": {
+    "error": "Conteúdo Base64 inválido."
+   },
+   "path": null,
+   "upload": null,
+   "saved": null
+  },
+  {
+   "label": "spacedBase64",
+   "input": {
+    "actorUid": "prof-1",
+    "entityType": "learning_module",
+    "entityId": "3F2A9C1E-5B7D-4E8F-9A0B-1C2D3E4F5A6B",
+    "fileName": "Aula 1 - Introdução.pdf",
+    "mimeType": "application/pdf",
+    "base64": " JVBERi0xLjQKBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBw== "
+   },
+   "normalized": {
+    "ok": {
+     "actorUid": "prof-1",
+     "entityType": "LEARNING_MODULE",
+     "entityId": "3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b",
+     "assetType": "DOCUMENT",
+     "displayName": "Aula 1 - Introdução.pdf",
+     "safeFileName": "aula-1-introducao.pdf",
+     "mimeType": "application/pdf",
+     "sizeBytes": 49,
+     "sha256": "108caf4c1b84757393bad96acaecfd8809a61ccbfea30c302e6d86fdc8cd0b6e",
+     "contentSha": "108caf4c1b84757393bad96acaecfd8809a61ccbfea30c302e6d86fdc8cd0b6e"
+    }
+   },
+   "path": {
+    "ok": "teacher-studio/learning-module/3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b/108caf4c1b847573-9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d-aula-1-introducao.pdf"
+   },
+   "upload": {
+    "ok": {
+     "entityType": "LEARNING_MODULE",
+     "entityId": "3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b",
+     "assetType": "DOCUMENT",
+     "displayName": "Aula 1 - Introdução.pdf",
+     "url": "https://firebasestorage.googleapis.com/v0/b/money-rank.firebasestorage.app/o/teacher-studio%2Flearning-module%2F3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b%2F108caf4c1b847573-9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d-aula-1-introducao.pdf?alt=media&token=1b9d6bcd-bbfd-4b2d-9b5d-ab8dfbbd4bed",
+     "storagePath": "teacher-studio/learning-module/3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b/108caf4c1b847573-9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d-aula-1-introducao.pdf",
+     "mimeType": "application/pdf",
+     "sizeBytes": 49,
+     "sha256": "108caf4c1b84757393bad96acaecfd8809a61ccbfea30c302e6d86fdc8cd0b6e"
+    }
+   },
+   "saved": {
+    "storagePath": "teacher-studio/learning-module/3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b/108caf4c1b847573-9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d-aula-1-introducao.pdf",
+    "size": 49,
+    "options": {
+     "resumable": false,
+     "metadata": {
+      "contentType": "application/pdf",
+      "cacheControl": "private, max-age=0, no-transform",
+      "metadata": {
+       "firebaseStorageDownloadTokens": "1b9d6bcd-bbfd-4b2d-9b5d-ab8dfbbd4bed",
+       "sha256": "108caf4c1b84757393bad96acaecfd8809a61ccbfea30c302e6d86fdc8cd0b6e",
+       "actorUid": "prof-1",
+       "entityType": "LEARNING_MODULE",
+       "entityId": "3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b"
+      }
+     }
+    }
+   }
+  },
+  {
+   "label": "innerSpace",
+   "input": {
+    "actorUid": "prof-1",
+    "entityType": "learning_module",
+    "entityId": "3F2A9C1E-5B7D-4E8F-9A0B-1C2D3E4F5A6B",
+    "fileName": "Aula 1 - Introdução.pdf",
+    "mimeType": "application/pdf",
+    "base64": "JVBERi0x LjQKBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBw=="
+   },
+   "normalized": {
+    "error": "Conteúdo Base64 inválido ou acima do limite permitido."
+   },
+   "path": null,
+   "upload": null,
+   "saved": null
+  },
+  {
+   "label": "badPadding",
+   "input": {
+    "actorUid": "prof-1",
+    "entityType": "learning_module",
+    "entityId": "3F2A9C1E-5B7D-4E8F-9A0B-1C2D3E4F5A6B",
+    "fileName": "Aula 1 - Introdução.pdf",
+    "mimeType": "application/pdf",
+    "base64": "JVBERi0xLjQKBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwA="
+   },
+   "normalized": {
+    "ok": {
+     "actorUid": "prof-1",
+     "entityType": "LEARNING_MODULE",
+     "entityId": "3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b",
+     "assetType": "DOCUMENT",
+     "displayName": "Aula 1 - Introdução.pdf",
+     "safeFileName": "aula-1-introducao.pdf",
+     "mimeType": "application/pdf",
+     "sizeBytes": 50,
+     "sha256": "1c7d3ccde2a3ae0445ec449cbff2a957888e2764d4c79de16a60a984b3dbcc7c",
+     "contentSha": "1c7d3ccde2a3ae0445ec449cbff2a957888e2764d4c79de16a60a984b3dbcc7c"
+    }
+   },
+   "path": {
+    "ok": "teacher-studio/learning-module/3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b/1c7d3ccde2a3ae04-9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d-aula-1-introducao.pdf"
+   },
+   "upload": {
+    "ok": {
+     "entityType": "LEARNING_MODULE",
+     "entityId": "3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b",
+     "assetType": "DOCUMENT",
+     "displayName": "Aula 1 - Introdução.pdf",
+     "url": "https://firebasestorage.googleapis.com/v0/b/money-rank.firebasestorage.app/o/teacher-studio%2Flearning-module%2F3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b%2F1c7d3ccde2a3ae04-9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d-aula-1-introducao.pdf?alt=media&token=1b9d6bcd-bbfd-4b2d-9b5d-ab8dfbbd4bed",
+     "storagePath": "teacher-studio/learning-module/3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b/1c7d3ccde2a3ae04-9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d-aula-1-introducao.pdf",
+     "mimeType": "application/pdf",
+     "sizeBytes": 50,
+     "sha256": "1c7d3ccde2a3ae0445ec449cbff2a957888e2764d4c79de16a60a984b3dbcc7c"
+    }
+   },
+   "saved": {
+    "storagePath": "teacher-studio/learning-module/3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b/1c7d3ccde2a3ae04-9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d-aula-1-introducao.pdf",
+    "size": 50,
+    "options": {
+     "resumable": false,
+     "metadata": {
+      "contentType": "application/pdf",
+      "cacheControl": "private, max-age=0, no-transform",
+      "metadata": {
+       "firebaseStorageDownloadTokens": "1b9d6bcd-bbfd-4b2d-9b5d-ab8dfbbd4bed",
+       "sha256": "1c7d3ccde2a3ae0445ec449cbff2a957888e2764d4c79de16a60a984b3dbcc7c",
+       "actorUid": "prof-1",
+       "entityType": "LEARNING_MODULE",
+       "entityId": "3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b"
+      }
+     }
+    }
+   }
+  },
+  {
+   "label": "nonCanonical",
+   "input": {
+    "actorUid": "prof-1",
+    "entityType": "learning_module",
+    "entityId": "3F2A9C1E-5B7D-4E8F-9A0B-1C2D3E4F5A6B",
+    "fileName": "Aula 1 - Introdução.pdf",
+    "mimeType": "application/pdf",
+    "base64": "QR=="
+   },
+   "normalized": {
+    "error": "Conteúdo Base64 inválido ou acima do limite permitido."
+   },
+   "path": null,
+   "upload": null,
+   "saved": null
+  },
+  {
+   "label": "emptyBase64",
+   "input": {
+    "actorUid": "prof-1",
+    "entityType": "learning_module",
+    "entityId": "3F2A9C1E-5B7D-4E8F-9A0B-1C2D3E4F5A6B",
+    "fileName": "Aula 1 - Introdução.pdf",
+    "mimeType": "application/pdf",
+    "base64": ""
+   },
+   "normalized": {
+    "error": "Conteúdo Base64 inválido ou acima do limite permitido."
+   },
+   "path": null,
+   "upload": null,
+   "saved": null
+  },
+  {
+   "label": "notPdf",
+   "input": {
+    "actorUid": "prof-1",
+    "entityType": "learning_module",
+    "entityId": "3F2A9C1E-5B7D-4E8F-9A0B-1C2D3E4F5A6B",
+    "fileName": "Aula 1 - Introdução.pdf",
+    "mimeType": "application/pdf",
+    "base64": "0M8R4KGxGuEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQE="
+   },
+   "normalized": {
+    "error": "O conteúdo não corresponde ao formato informado."
+   },
+   "path": null,
+   "upload": null,
+   "saved": null
+  },
+  {
+   "label": "mimeUpper",
+   "input": {
+    "actorUid": "prof-1",
+    "entityType": "learning_module",
+    "entityId": "3F2A9C1E-5B7D-4E8F-9A0B-1C2D3E4F5A6B",
+    "fileName": "Aula 1 - Introdução.pdf",
+    "mimeType": " APPLICATION/PDF ",
+    "base64": "JVBERi0xLjQKBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBw=="
+   },
+   "normalized": {
+    "ok": {
+     "actorUid": "prof-1",
+     "entityType": "LEARNING_MODULE",
+     "entityId": "3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b",
+     "assetType": "DOCUMENT",
+     "displayName": "Aula 1 - Introdução.pdf",
+     "safeFileName": "aula-1-introducao.pdf",
+     "mimeType": "application/pdf",
+     "sizeBytes": 49,
+     "sha256": "108caf4c1b84757393bad96acaecfd8809a61ccbfea30c302e6d86fdc8cd0b6e",
+     "contentSha": "108caf4c1b84757393bad96acaecfd8809a61ccbfea30c302e6d86fdc8cd0b6e"
+    }
+   },
+   "path": {
+    "ok": "teacher-studio/learning-module/3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b/108caf4c1b847573-9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d-aula-1-introducao.pdf"
+   },
+   "upload": {
+    "ok": {
+     "entityType": "LEARNING_MODULE",
+     "entityId": "3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b",
+     "assetType": "DOCUMENT",
+     "displayName": "Aula 1 - Introdução.pdf",
+     "url": "https://firebasestorage.googleapis.com/v0/b/money-rank.firebasestorage.app/o/teacher-studio%2Flearning-module%2F3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b%2F108caf4c1b847573-9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d-aula-1-introducao.pdf?alt=media&token=1b9d6bcd-bbfd-4b2d-9b5d-ab8dfbbd4bed",
+     "storagePath": "teacher-studio/learning-module/3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b/108caf4c1b847573-9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d-aula-1-introducao.pdf",
+     "mimeType": "application/pdf",
+     "sizeBytes": 49,
+     "sha256": "108caf4c1b84757393bad96acaecfd8809a61ccbfea30c302e6d86fdc8cd0b6e"
+    }
+   },
+   "saved": {
+    "storagePath": "teacher-studio/learning-module/3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b/108caf4c1b847573-9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d-aula-1-introducao.pdf",
+    "size": 49,
+    "options": {
+     "resumable": false,
+     "metadata": {
+      "contentType": "application/pdf",
+      "cacheControl": "private, max-age=0, no-transform",
+      "metadata": {
+       "firebaseStorageDownloadTokens": "1b9d6bcd-bbfd-4b2d-9b5d-ab8dfbbd4bed",
+       "sha256": "108caf4c1b84757393bad96acaecfd8809a61ccbfea30c302e6d86fdc8cd0b6e",
+       "actorUid": "prof-1",
+       "entityType": "LEARNING_MODULE",
+       "entityId": "3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b"
+      }
+     }
+    }
+   }
+  },
+  {
+   "label": "mimeWrong",
+   "input": {
+    "actorUid": "prof-1",
+    "entityType": "learning_module",
+    "entityId": "3F2A9C1E-5B7D-4E8F-9A0B-1C2D3E4F5A6B",
+    "fileName": "Aula 1 - Introdução.pdf",
+    "mimeType": "application/msword",
+    "base64": "JVBERi0xLjQKBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBw=="
+   },
+   "normalized": {
+    "error": "O tipo MIME não corresponde à extensão do arquivo."
+   },
+   "path": null,
+   "upload": null,
+   "saved": null
+  },
+  {
+   "label": "doc",
+   "input": {
+    "actorUid": "prof-1",
+    "entityType": "learning_module",
+    "entityId": "3F2A9C1E-5B7D-4E8F-9A0B-1C2D3E4F5A6B",
+    "fileName": "Plano.DOC",
+    "mimeType": "application/msword",
+    "base64": "0M8R4KGxGuEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQE="
+   },
+   "normalized": {
+    "ok": {
+     "actorUid": "prof-1",
+     "entityType": "LEARNING_MODULE",
+     "entityId": "3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b",
+     "assetType": "DOCUMENT",
+     "displayName": "Plano.DOC",
+     "safeFileName": "plano.doc",
+     "mimeType": "application/msword",
+     "sizeBytes": 38,
+     "sha256": "0cee0bacdd2cb117be5d68fc90ce7ef288cae748745e3370aeb69e7fa7bbc979",
+     "contentSha": "0cee0bacdd2cb117be5d68fc90ce7ef288cae748745e3370aeb69e7fa7bbc979"
+    }
+   },
+   "path": {
+    "ok": "teacher-studio/learning-module/3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b/0cee0bacdd2cb117-9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d-plano.doc"
+   },
+   "upload": {
+    "ok": {
+     "entityType": "LEARNING_MODULE",
+     "entityId": "3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b",
+     "assetType": "DOCUMENT",
+     "displayName": "Plano.DOC",
+     "url": "https://firebasestorage.googleapis.com/v0/b/money-rank.firebasestorage.app/o/teacher-studio%2Flearning-module%2F3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b%2F0cee0bacdd2cb117-9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d-plano.doc?alt=media&token=1b9d6bcd-bbfd-4b2d-9b5d-ab8dfbbd4bed",
+     "storagePath": "teacher-studio/learning-module/3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b/0cee0bacdd2cb117-9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d-plano.doc",
+     "mimeType": "application/msword",
+     "sizeBytes": 38,
+     "sha256": "0cee0bacdd2cb117be5d68fc90ce7ef288cae748745e3370aeb69e7fa7bbc979"
+    }
+   },
+   "saved": {
+    "storagePath": "teacher-studio/learning-module/3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b/0cee0bacdd2cb117-9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d-plano.doc",
+    "size": 38,
+    "options": {
+     "resumable": false,
+     "metadata": {
+      "contentType": "application/msword",
+      "cacheControl": "private, max-age=0, no-transform",
+      "metadata": {
+       "firebaseStorageDownloadTokens": "1b9d6bcd-bbfd-4b2d-9b5d-ab8dfbbd4bed",
+       "sha256": "0cee0bacdd2cb117be5d68fc90ce7ef288cae748745e3370aeb69e7fa7bbc979",
+       "actorUid": "prof-1",
+       "entityType": "LEARNING_MODULE",
+       "entityId": "3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b"
+      }
+     }
+    }
+   }
+  },
+  {
+   "label": "ppt",
+   "input": {
+    "actorUid": "prof-1",
+    "entityType": "learning_module",
+    "entityId": "3F2A9C1E-5B7D-4E8F-9A0B-1C2D3E4F5A6B",
+    "fileName": "slides.ppt",
+    "mimeType": "application/vnd.ms-powerpoint",
+    "base64": "0M8R4KGxGuEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQE="
+   },
+   "normalized": {
+    "ok": {
+     "actorUid": "prof-1",
+     "entityType": "LEARNING_MODULE",
+     "entityId": "3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b",
+     "assetType": "SLIDES",
+     "displayName": "slides.ppt",
+     "safeFileName": "slides.ppt",
+     "mimeType": "application/vnd.ms-powerpoint",
+     "sizeBytes": 38,
+     "sha256": "0cee0bacdd2cb117be5d68fc90ce7ef288cae748745e3370aeb69e7fa7bbc979",
+     "contentSha": "0cee0bacdd2cb117be5d68fc90ce7ef288cae748745e3370aeb69e7fa7bbc979"
+    }
+   },
+   "path": {
+    "ok": "teacher-studio/learning-module/3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b/0cee0bacdd2cb117-9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d-slides.ppt"
+   },
+   "upload": {
+    "ok": {
+     "entityType": "LEARNING_MODULE",
+     "entityId": "3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b",
+     "assetType": "SLIDES",
+     "displayName": "slides.ppt",
+     "url": "https://firebasestorage.googleapis.com/v0/b/money-rank.firebasestorage.app/o/teacher-studio%2Flearning-module%2F3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b%2F0cee0bacdd2cb117-9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d-slides.ppt?alt=media&token=1b9d6bcd-bbfd-4b2d-9b5d-ab8dfbbd4bed",
+     "storagePath": "teacher-studio/learning-module/3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b/0cee0bacdd2cb117-9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d-slides.ppt",
+     "mimeType": "application/vnd.ms-powerpoint",
+     "sizeBytes": 38,
+     "sha256": "0cee0bacdd2cb117be5d68fc90ce7ef288cae748745e3370aeb69e7fa7bbc979"
+    }
+   },
+   "saved": {
+    "storagePath": "teacher-studio/learning-module/3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b/0cee0bacdd2cb117-9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d-slides.ppt",
+    "size": 38,
+    "options": {
+     "resumable": false,
+     "metadata": {
+      "contentType": "application/vnd.ms-powerpoint",
+      "cacheControl": "private, max-age=0, no-transform",
+      "metadata": {
+       "firebaseStorageDownloadTokens": "1b9d6bcd-bbfd-4b2d-9b5d-ab8dfbbd4bed",
+       "sha256": "0cee0bacdd2cb117be5d68fc90ce7ef288cae748745e3370aeb69e7fa7bbc979",
+       "actorUid": "prof-1",
+       "entityType": "LEARNING_MODULE",
+       "entityId": "3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b"
+      }
+     }
+    }
+   }
+  },
+  {
+   "label": "docx",
+   "input": {
+    "actorUid": "prof-1",
+    "entityType": "learning_module",
+    "entityId": "3F2A9C1E-5B7D-4E8F-9A0B-1C2D3E4F5A6B",
+    "fileName": "Relatório Final (v2).docx",
+    "mimeType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "base64": "UEsDBC4uLi53b3JkL2RvY3VtZW50LnhtbA=="
+   },
+   "normalized": {
+    "ok": {
+     "actorUid": "prof-1",
+     "entityType": "LEARNING_MODULE",
+     "entityId": "3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b",
+     "assetType": "DOCUMENT",
+     "displayName": "Relatório Final (v2).docx",
+     "safeFileName": "relatorio-final-v2.docx",
+     "mimeType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+     "sizeBytes": 25,
+     "sha256": "16c0f1132d444d1ec2de84515772c905b43ecfd0a64bacce8ee8b411a4d22cd2",
+     "contentSha": "16c0f1132d444d1ec2de84515772c905b43ecfd0a64bacce8ee8b411a4d22cd2"
+    }
+   },
+   "path": {
+    "ok": "teacher-studio/learning-module/3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b/16c0f1132d444d1e-9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d-relatorio-final-v2.docx"
+   },
+   "upload": {
+    "ok": {
+     "entityType": "LEARNING_MODULE",
+     "entityId": "3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b",
+     "assetType": "DOCUMENT",
+     "displayName": "Relatório Final (v2).docx",
+     "url": "https://firebasestorage.googleapis.com/v0/b/money-rank.firebasestorage.app/o/teacher-studio%2Flearning-module%2F3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b%2F16c0f1132d444d1e-9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d-relatorio-final-v2.docx?alt=media&token=1b9d6bcd-bbfd-4b2d-9b5d-ab8dfbbd4bed",
+     "storagePath": "teacher-studio/learning-module/3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b/16c0f1132d444d1e-9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d-relatorio-final-v2.docx",
+     "mimeType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+     "sizeBytes": 25,
+     "sha256": "16c0f1132d444d1ec2de84515772c905b43ecfd0a64bacce8ee8b411a4d22cd2"
+    }
+   },
+   "saved": {
+    "storagePath": "teacher-studio/learning-module/3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b/16c0f1132d444d1e-9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d-relatorio-final-v2.docx",
+    "size": 25,
+    "options": {
+     "resumable": false,
+     "metadata": {
+      "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "cacheControl": "private, max-age=0, no-transform",
+      "metadata": {
+       "firebaseStorageDownloadTokens": "1b9d6bcd-bbfd-4b2d-9b5d-ab8dfbbd4bed",
+       "sha256": "16c0f1132d444d1ec2de84515772c905b43ecfd0a64bacce8ee8b411a4d22cd2",
+       "actorUid": "prof-1",
+       "entityType": "LEARNING_MODULE",
+       "entityId": "3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b"
+      }
+     }
+    }
+   }
+  },
+  {
+   "label": "pptx",
+   "input": {
+    "actorUid": "prof-1",
+    "entityType": "learning_module",
+    "entityId": "3F2A9C1E-5B7D-4E8F-9A0B-1C2D3E4F5A6B",
+    "fileName": "Apresentação.pptx",
+    "mimeType": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+    "base64": "UEsFBnBwdC9zbGlkZXMvc2xpZGUxLnhtbA=="
+   },
+   "normalized": {
+    "ok": {
+     "actorUid": "prof-1",
+     "entityType": "LEARNING_MODULE",
+     "entityId": "3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b",
+     "assetType": "SLIDES",
+     "displayName": "Apresentação.pptx",
+     "safeFileName": "apresentacao.pptx",
+     "mimeType": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+     "sizeBytes": 25,
+     "sha256": "633d3dae34919cb6bef22ba18f3dbe0dd65eced253f65911f01b26480a5885fe",
+     "contentSha": "633d3dae34919cb6bef22ba18f3dbe0dd65eced253f65911f01b26480a5885fe"
+    }
+   },
+   "path": {
+    "ok": "teacher-studio/learning-module/3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b/633d3dae34919cb6-9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d-apresentacao.pptx"
+   },
+   "upload": {
+    "ok": {
+     "entityType": "LEARNING_MODULE",
+     "entityId": "3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b",
+     "assetType": "SLIDES",
+     "displayName": "Apresentação.pptx",
+     "url": "https://firebasestorage.googleapis.com/v0/b/money-rank.firebasestorage.app/o/teacher-studio%2Flearning-module%2F3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b%2F633d3dae34919cb6-9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d-apresentacao.pptx?alt=media&token=1b9d6bcd-bbfd-4b2d-9b5d-ab8dfbbd4bed",
+     "storagePath": "teacher-studio/learning-module/3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b/633d3dae34919cb6-9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d-apresentacao.pptx",
+     "mimeType": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+     "sizeBytes": 25,
+     "sha256": "633d3dae34919cb6bef22ba18f3dbe0dd65eced253f65911f01b26480a5885fe"
+    }
+   },
+   "saved": {
+    "storagePath": "teacher-studio/learning-module/3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b/633d3dae34919cb6-9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d-apresentacao.pptx",
+    "size": 25,
+    "options": {
+     "resumable": false,
+     "metadata": {
+      "contentType": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+      "cacheControl": "private, max-age=0, no-transform",
+      "metadata": {
+       "firebaseStorageDownloadTokens": "1b9d6bcd-bbfd-4b2d-9b5d-ab8dfbbd4bed",
+       "sha256": "633d3dae34919cb6bef22ba18f3dbe0dd65eced253f65911f01b26480a5885fe",
+       "actorUid": "prof-1",
+       "entityType": "LEARNING_MODULE",
+       "entityId": "3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b"
+      }
+     }
+    }
+   }
+  },
+  {
+   "label": "docxAsPptx",
+   "input": {
+    "actorUid": "prof-1",
+    "entityType": "learning_module",
+    "entityId": "3F2A9C1E-5B7D-4E8F-9A0B-1C2D3E4F5A6B",
+    "fileName": "a.pptx",
+    "mimeType": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+    "base64": "UEsDBC4uLi53b3JkL2RvY3VtZW50LnhtbA=="
+   },
+   "normalized": {
+    "error": "O conteúdo não corresponde ao formato informado."
+   },
+   "path": null,
+   "upload": null,
+   "saved": null
+  },
+  {
+   "label": "zipWithoutDir",
+   "input": {
+    "actorUid": "prof-1",
+    "entityType": "learning_module",
+    "entityId": "3F2A9C1E-5B7D-4E8F-9A0B-1C2D3E4F5A6B",
+    "fileName": "a.docx",
+    "mimeType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "base64": "UEsDBHhsL3dvcmtib29rLnhtbA=="
+   },
+   "normalized": {
+    "error": "O conteúdo não corresponde ao formato informado."
+   },
+   "path": null,
+   "upload": null,
+   "saved": null
+  },
+  {
+   "label": "noExtension",
+   "input": {
+    "actorUid": "prof-1",
+    "entityType": "learning_module",
+    "entityId": "3F2A9C1E-5B7D-4E8F-9A0B-1C2D3E4F5A6B",
+    "fileName": "arquivo",
+    "mimeType": "application/pdf",
+    "base64": "JVBERi0xLjQKBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBw=="
+   },
+   "normalized": {
+    "error": "Formato não permitido. Use PDF, PPT, PPTX, DOC ou DOCX."
+   },
+   "path": null,
+   "upload": null,
+   "saved": null
+  },
+  {
+   "label": "xlsx",
+   "input": {
+    "actorUid": "prof-1",
+    "entityType": "learning_module",
+    "entityId": "3F2A9C1E-5B7D-4E8F-9A0B-1C2D3E4F5A6B",
+    "fileName": "tabela.xlsx",
+    "mimeType": "application/pdf",
+    "base64": "JVBERi0xLjQKBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBw=="
+   },
+   "normalized": {
+    "error": "Formato não permitido. Use PDF, PPT, PPTX, DOC ou DOCX."
+   },
+   "path": null,
+   "upload": null,
+   "saved": null
+  },
+  {
+   "label": "constructorExt",
+   "input": {
+    "actorUid": "prof-1",
+    "entityType": "learning_module",
+    "entityId": "3F2A9C1E-5B7D-4E8F-9A0B-1C2D3E4F5A6B",
+    "fileName": "arquivo.constructor",
+    "mimeType": "application/pdf",
+    "base64": "JVBERi0xLjQKBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBw=="
+   },
+   "normalized": {
+    "error": "O tipo MIME não corresponde à extensão do arquivo."
+   },
+   "path": null,
+   "upload": null,
+   "saved": null
+  },
+  {
+   "label": "shortName",
+   "input": {
+    "actorUid": "prof-1",
+    "entityType": "learning_module",
+    "entityId": "3F2A9C1E-5B7D-4E8F-9A0B-1C2D3E4F5A6B",
+    "fileName": "a.",
+    "mimeType": "application/pdf",
+    "base64": "JVBERi0xLjQKBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBw=="
+   },
+   "normalized": {
+    "error": "Nome do arquivo inválido."
+   },
+   "path": null,
+   "upload": null,
+   "saved": null
+  },
+  {
+   "label": "slash",
+   "input": {
+    "actorUid": "prof-1",
+    "entityType": "learning_module",
+    "entityId": "3F2A9C1E-5B7D-4E8F-9A0B-1C2D3E4F5A6B",
+    "fileName": "pasta/a.pdf",
+    "mimeType": "application/pdf",
+    "base64": "JVBERi0xLjQKBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBw=="
+   },
+   "normalized": {
+    "error": "Nome do arquivo inválido."
+   },
+   "path": null,
+   "upload": null,
+   "saved": null
+  },
+  {
+   "label": "backslash",
+   "input": {
+    "actorUid": "prof-1",
+    "entityType": "learning_module",
+    "entityId": "3F2A9C1E-5B7D-4E8F-9A0B-1C2D3E4F5A6B",
+    "fileName": "pasta\\a.pdf",
+    "mimeType": "application/pdf",
+    "base64": "JVBERi0xLjQKBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBw=="
+   },
+   "normalized": {
+    "error": "Nome do arquivo inválido."
+   },
+   "path": null,
+   "upload": null,
+   "saved": null
+  },
+  {
+   "label": "control",
+   "input": {
+    "actorUid": "prof-1",
+    "entityType": "learning_module",
+    "entityId": "3F2A9C1E-5B7D-4E8F-9A0B-1C2D3E4F5A6B",
+    "fileName": "a\u0007b.pdf",
+    "mimeType": "application/pdf",
+    "base64": "JVBERi0xLjQKBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBw=="
+   },
+   "normalized": {
+    "error": "Nome do arquivo inválido."
+   },
+   "path": null,
+   "upload": null,
+   "saved": null
+  },
+  {
+   "label": "delChar",
+   "input": {
+    "actorUid": "prof-1",
+    "entityType": "learning_module",
+    "entityId": "3F2A9C1E-5B7D-4E8F-9A0B-1C2D3E4F5A6B",
+    "fileName": "ab.pdf",
+    "mimeType": "application/pdf",
+    "base64": "JVBERi0xLjQKBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBw=="
+   },
+   "normalized": {
+    "error": "Nome do arquivo inválido."
+   },
+   "path": null,
+   "upload": null,
+   "saved": null
+  },
+  {
+   "label": "longName",
+   "input": {
+    "actorUid": "prof-1",
+    "entityType": "learning_module",
+    "entityId": "3F2A9C1E-5B7D-4E8F-9A0B-1C2D3E4F5A6B",
+    "fileName": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.pdf",
+    "mimeType": "application/pdf",
+    "base64": "JVBERi0xLjQKBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBw=="
+   },
+   "normalized": {
+    "error": "Nome do arquivo inválido."
+   },
+   "path": null,
+   "upload": null,
+   "saved": null
+  },
+  {
+   "label": "tooLong",
+   "input": {
+    "actorUid": "prof-1",
+    "entityType": "learning_module",
+    "entityId": "3F2A9C1E-5B7D-4E8F-9A0B-1C2D3E4F5A6B",
+    "fileName": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.pdf",
+    "mimeType": "application/pdf",
+    "base64": "JVBERi0xLjQKBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBw=="
+   },
+   "normalized": {
+    "error": "Nome do arquivo inválido."
+   },
+   "path": null,
+   "upload": null,
+   "saved": null
+  },
+  {
+   "label": "symbols",
+   "input": {
+    "actorUid": "prof-1",
+    "entityType": "learning_module",
+    "entityId": "3F2A9C1E-5B7D-4E8F-9A0B-1C2D3E4F5A6B",
+    "fileName": "---Ç@#$%---.pdf",
+    "mimeType": "application/pdf",
+    "base64": "JVBERi0xLjQKBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBw=="
+   },
+   "normalized": {
+    "ok": {
+     "actorUid": "prof-1",
+     "entityType": "LEARNING_MODULE",
+     "entityId": "3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b",
+     "assetType": "DOCUMENT",
+     "displayName": "---Ç@#$%---.pdf",
+     "safeFileName": "c.pdf",
+     "mimeType": "application/pdf",
+     "sizeBytes": 49,
+     "sha256": "108caf4c1b84757393bad96acaecfd8809a61ccbfea30c302e6d86fdc8cd0b6e",
+     "contentSha": "108caf4c1b84757393bad96acaecfd8809a61ccbfea30c302e6d86fdc8cd0b6e"
+    }
+   },
+   "path": {
+    "ok": "teacher-studio/learning-module/3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b/108caf4c1b847573-9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d-c.pdf"
+   },
+   "upload": {
+    "ok": {
+     "entityType": "LEARNING_MODULE",
+     "entityId": "3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b",
+     "assetType": "DOCUMENT",
+     "displayName": "---Ç@#$%---.pdf",
+     "url": "https://firebasestorage.googleapis.com/v0/b/money-rank.firebasestorage.app/o/teacher-studio%2Flearning-module%2F3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b%2F108caf4c1b847573-9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d-c.pdf?alt=media&token=1b9d6bcd-bbfd-4b2d-9b5d-ab8dfbbd4bed",
+     "storagePath": "teacher-studio/learning-module/3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b/108caf4c1b847573-9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d-c.pdf",
+     "mimeType": "application/pdf",
+     "sizeBytes": 49,
+     "sha256": "108caf4c1b84757393bad96acaecfd8809a61ccbfea30c302e6d86fdc8cd0b6e"
+    }
+   },
+   "saved": {
+    "storagePath": "teacher-studio/learning-module/3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b/108caf4c1b847573-9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d-c.pdf",
+    "size": 49,
+    "options": {
+     "resumable": false,
+     "metadata": {
+      "contentType": "application/pdf",
+      "cacheControl": "private, max-age=0, no-transform",
+      "metadata": {
+       "firebaseStorageDownloadTokens": "1b9d6bcd-bbfd-4b2d-9b5d-ab8dfbbd4bed",
+       "sha256": "108caf4c1b84757393bad96acaecfd8809a61ccbfea30c302e6d86fdc8cd0b6e",
+       "actorUid": "prof-1",
+       "entityType": "LEARNING_MODULE",
+       "entityId": "3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b"
+      }
+     }
+    }
+   }
+  },
+  {
+   "label": "onlySymbols",
+   "input": {
+    "actorUid": "prof-1",
+    "entityType": "learning_module",
+    "entityId": "3F2A9C1E-5B7D-4E8F-9A0B-1C2D3E4F5A6B",
+    "fileName": "@@@.pdf",
+    "mimeType": "application/pdf",
+    "base64": "JVBERi0xLjQKBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBw=="
+   },
+   "normalized": {
+    "ok": {
+     "actorUid": "prof-1",
+     "entityType": "LEARNING_MODULE",
+     "entityId": "3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b",
+     "assetType": "DOCUMENT",
+     "displayName": "@@@.pdf",
+     "safeFileName": "material.pdf",
+     "mimeType": "application/pdf",
+     "sizeBytes": 49,
+     "sha256": "108caf4c1b84757393bad96acaecfd8809a61ccbfea30c302e6d86fdc8cd0b6e",
+     "contentSha": "108caf4c1b84757393bad96acaecfd8809a61ccbfea30c302e6d86fdc8cd0b6e"
+    }
+   },
+   "path": {
+    "ok": "teacher-studio/learning-module/3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b/108caf4c1b847573-9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d-material.pdf"
+   },
+   "upload": {
+    "ok": {
+     "entityType": "LEARNING_MODULE",
+     "entityId": "3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b",
+     "assetType": "DOCUMENT",
+     "displayName": "@@@.pdf",
+     "url": "https://firebasestorage.googleapis.com/v0/b/money-rank.firebasestorage.app/o/teacher-studio%2Flearning-module%2F3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b%2F108caf4c1b847573-9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d-material.pdf?alt=media&token=1b9d6bcd-bbfd-4b2d-9b5d-ab8dfbbd4bed",
+     "storagePath": "teacher-studio/learning-module/3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b/108caf4c1b847573-9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d-material.pdf",
+     "mimeType": "application/pdf",
+     "sizeBytes": 49,
+     "sha256": "108caf4c1b84757393bad96acaecfd8809a61ccbfea30c302e6d86fdc8cd0b6e"
+    }
+   },
+   "saved": {
+    "storagePath": "teacher-studio/learning-module/3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b/108caf4c1b847573-9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d-material.pdf",
+    "size": 49,
+    "options": {
+     "resumable": false,
+     "metadata": {
+      "contentType": "application/pdf",
+      "cacheControl": "private, max-age=0, no-transform",
+      "metadata": {
+       "firebaseStorageDownloadTokens": "1b9d6bcd-bbfd-4b2d-9b5d-ab8dfbbd4bed",
+       "sha256": "108caf4c1b84757393bad96acaecfd8809a61ccbfea30c302e6d86fdc8cd0b6e",
+       "actorUid": "prof-1",
+       "entityType": "LEARNING_MODULE",
+       "entityId": "3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b"
+      }
+     }
+    }
+   }
+  },
+  {
+   "label": "ligature",
+   "input": {
+    "actorUid": "prof-1",
+    "entityType": "learning_module",
+    "entityId": "3F2A9C1E-5B7D-4E8F-9A0B-1C2D3E4F5A6B",
+    "fileName": "ﬁnal ŒUVRE İstanbul.pdf",
+    "mimeType": "application/pdf",
+    "base64": "JVBERi0xLjQKBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBw=="
+   },
+   "normalized": {
+    "ok": {
+     "actorUid": "prof-1",
+     "entityType": "LEARNING_MODULE",
+     "entityId": "3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b",
+     "assetType": "DOCUMENT",
+     "displayName": "ﬁnal ŒUVRE İstanbul.pdf",
+     "safeFileName": "final-uvre-istanbul.pdf",
+     "mimeType": "application/pdf",
+     "sizeBytes": 49,
+     "sha256": "108caf4c1b84757393bad96acaecfd8809a61ccbfea30c302e6d86fdc8cd0b6e",
+     "contentSha": "108caf4c1b84757393bad96acaecfd8809a61ccbfea30c302e6d86fdc8cd0b6e"
+    }
+   },
+   "path": {
+    "ok": "teacher-studio/learning-module/3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b/108caf4c1b847573-9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d-final-uvre-istanbul.pdf"
+   },
+   "upload": {
+    "ok": {
+     "entityType": "LEARNING_MODULE",
+     "entityId": "3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b",
+     "assetType": "DOCUMENT",
+     "displayName": "ﬁnal ŒUVRE İstanbul.pdf",
+     "url": "https://firebasestorage.googleapis.com/v0/b/money-rank.firebasestorage.app/o/teacher-studio%2Flearning-module%2F3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b%2F108caf4c1b847573-9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d-final-uvre-istanbul.pdf?alt=media&token=1b9d6bcd-bbfd-4b2d-9b5d-ab8dfbbd4bed",
+     "storagePath": "teacher-studio/learning-module/3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b/108caf4c1b847573-9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d-final-uvre-istanbul.pdf",
+     "mimeType": "application/pdf",
+     "sizeBytes": 49,
+     "sha256": "108caf4c1b84757393bad96acaecfd8809a61ccbfea30c302e6d86fdc8cd0b6e"
+    }
+   },
+   "saved": {
+    "storagePath": "teacher-studio/learning-module/3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b/108caf4c1b847573-9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d-final-uvre-istanbul.pdf",
+    "size": 49,
+    "options": {
+     "resumable": false,
+     "metadata": {
+      "contentType": "application/pdf",
+      "cacheControl": "private, max-age=0, no-transform",
+      "metadata": {
+       "firebaseStorageDownloadTokens": "1b9d6bcd-bbfd-4b2d-9b5d-ab8dfbbd4bed",
+       "sha256": "108caf4c1b84757393bad96acaecfd8809a61ccbfea30c302e6d86fdc8cd0b6e",
+       "actorUid": "prof-1",
+       "entityType": "LEARNING_MODULE",
+       "entityId": "3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b"
+      }
+     }
+    }
+   }
+  },
+  {
+   "label": "longStem",
+   "input": {
+    "actorUid": "prof-1",
+    "entityType": "learning_module",
+    "entityId": "3F2A9C1E-5B7D-4E8F-9A0B-1C2D3E4F5A6B",
+    "fileName": "ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-.pdf",
+    "mimeType": "application/pdf",
+    "base64": "JVBERi0xLjQKBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBw=="
+   },
+   "normalized": {
+    "ok": {
+     "actorUid": "prof-1",
+     "entityType": "LEARNING_MODULE",
+     "entityId": "3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b",
+     "assetType": "DOCUMENT",
+     "displayName": "ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-.pdf",
+     "safeFileName": "ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab.pdf",
+     "mimeType": "application/pdf",
+     "sizeBytes": 49,
+     "sha256": "108caf4c1b84757393bad96acaecfd8809a61ccbfea30c302e6d86fdc8cd0b6e",
+     "contentSha": "108caf4c1b84757393bad96acaecfd8809a61ccbfea30c302e6d86fdc8cd0b6e"
+    }
+   },
+   "path": {
+    "ok": "teacher-studio/learning-module/3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b/108caf4c1b847573-9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab.pdf"
+   },
+   "upload": {
+    "ok": {
+     "entityType": "LEARNING_MODULE",
+     "entityId": "3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b",
+     "assetType": "DOCUMENT",
+     "displayName": "ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-.pdf",
+     "url": "https://firebasestorage.googleapis.com/v0/b/money-rank.firebasestorage.app/o/teacher-studio%2Flearning-module%2F3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b%2F108caf4c1b847573-9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab.pdf?alt=media&token=1b9d6bcd-bbfd-4b2d-9b5d-ab8dfbbd4bed",
+     "storagePath": "teacher-studio/learning-module/3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b/108caf4c1b847573-9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab.pdf",
+     "mimeType": "application/pdf",
+     "sizeBytes": 49,
+     "sha256": "108caf4c1b84757393bad96acaecfd8809a61ccbfea30c302e6d86fdc8cd0b6e"
+    }
+   },
+   "saved": {
+    "storagePath": "teacher-studio/learning-module/3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b/108caf4c1b847573-9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab.pdf",
+    "size": 49,
+    "options": {
+     "resumable": false,
+     "metadata": {
+      "contentType": "application/pdf",
+      "cacheControl": "private, max-age=0, no-transform",
+      "metadata": {
+       "firebaseStorageDownloadTokens": "1b9d6bcd-bbfd-4b2d-9b5d-ab8dfbbd4bed",
+       "sha256": "108caf4c1b84757393bad96acaecfd8809a61ccbfea30c302e6d86fdc8cd0b6e",
+       "actorUid": "prof-1",
+       "entityType": "LEARNING_MODULE",
+       "entityId": "3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b"
+      }
+     }
+    }
+   }
+  },
+  {
+   "label": "emoji",
+   "input": {
+    "actorUid": "prof-1",
+    "entityType": "learning_module",
+    "entityId": "3F2A9C1E-5B7D-4E8F-9A0B-1C2D3E4F5A6B",
+    "fileName": "😀 aula.pdf",
+    "mimeType": "application/pdf",
+    "base64": "JVBERi0xLjQKBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBw=="
+   },
+   "normalized": {
+    "ok": {
+     "actorUid": "prof-1",
+     "entityType": "LEARNING_MODULE",
+     "entityId": "3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b",
+     "assetType": "DOCUMENT",
+     "displayName": "😀 aula.pdf",
+     "safeFileName": "aula.pdf",
+     "mimeType": "application/pdf",
+     "sizeBytes": 49,
+     "sha256": "108caf4c1b84757393bad96acaecfd8809a61ccbfea30c302e6d86fdc8cd0b6e",
+     "contentSha": "108caf4c1b84757393bad96acaecfd8809a61ccbfea30c302e6d86fdc8cd0b6e"
+    }
+   },
+   "path": {
+    "ok": "teacher-studio/learning-module/3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b/108caf4c1b847573-9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d-aula.pdf"
+   },
+   "upload": {
+    "ok": {
+     "entityType": "LEARNING_MODULE",
+     "entityId": "3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b",
+     "assetType": "DOCUMENT",
+     "displayName": "😀 aula.pdf",
+     "url": "https://firebasestorage.googleapis.com/v0/b/money-rank.firebasestorage.app/o/teacher-studio%2Flearning-module%2F3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b%2F108caf4c1b847573-9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d-aula.pdf?alt=media&token=1b9d6bcd-bbfd-4b2d-9b5d-ab8dfbbd4bed",
+     "storagePath": "teacher-studio/learning-module/3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b/108caf4c1b847573-9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d-aula.pdf",
+     "mimeType": "application/pdf",
+     "sizeBytes": 49,
+     "sha256": "108caf4c1b84757393bad96acaecfd8809a61ccbfea30c302e6d86fdc8cd0b6e"
+    }
+   },
+   "saved": {
+    "storagePath": "teacher-studio/learning-module/3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b/108caf4c1b847573-9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d-aula.pdf",
+    "size": 49,
+    "options": {
+     "resumable": false,
+     "metadata": {
+      "contentType": "application/pdf",
+      "cacheControl": "private, max-age=0, no-transform",
+      "metadata": {
+       "firebaseStorageDownloadTokens": "1b9d6bcd-bbfd-4b2d-9b5d-ab8dfbbd4bed",
+       "sha256": "108caf4c1b84757393bad96acaecfd8809a61ccbfea30c302e6d86fdc8cd0b6e",
+       "actorUid": "prof-1",
+       "entityType": "LEARNING_MODULE",
+       "entityId": "3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b"
+      }
+     }
+    }
+   }
+  },
+  {
+   "label": "spacedName",
+   "input": {
+    "actorUid": "prof-1",
+    "entityType": "learning_module",
+    "entityId": "3F2A9C1E-5B7D-4E8F-9A0B-1C2D3E4F5A6B",
+    "fileName": "  nome.pdf ﻿",
+    "mimeType": "application/pdf",
+    "base64": "JVBERi0xLjQKBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBw=="
+   },
+   "normalized": {
+    "ok": {
+     "actorUid": "prof-1",
+     "entityType": "LEARNING_MODULE",
+     "entityId": "3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b",
+     "assetType": "DOCUMENT",
+     "displayName": "nome.pdf",
+     "safeFileName": "nome.pdf",
+     "mimeType": "application/pdf",
+     "sizeBytes": 49,
+     "sha256": "108caf4c1b84757393bad96acaecfd8809a61ccbfea30c302e6d86fdc8cd0b6e",
+     "contentSha": "108caf4c1b84757393bad96acaecfd8809a61ccbfea30c302e6d86fdc8cd0b6e"
+    }
+   },
+   "path": {
+    "ok": "teacher-studio/learning-module/3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b/108caf4c1b847573-9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d-nome.pdf"
+   },
+   "upload": {
+    "ok": {
+     "entityType": "LEARNING_MODULE",
+     "entityId": "3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b",
+     "assetType": "DOCUMENT",
+     "displayName": "nome.pdf",
+     "url": "https://firebasestorage.googleapis.com/v0/b/money-rank.firebasestorage.app/o/teacher-studio%2Flearning-module%2F3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b%2F108caf4c1b847573-9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d-nome.pdf?alt=media&token=1b9d6bcd-bbfd-4b2d-9b5d-ab8dfbbd4bed",
+     "storagePath": "teacher-studio/learning-module/3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b/108caf4c1b847573-9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d-nome.pdf",
+     "mimeType": "application/pdf",
+     "sizeBytes": 49,
+     "sha256": "108caf4c1b84757393bad96acaecfd8809a61ccbfea30c302e6d86fdc8cd0b6e"
+    }
+   },
+   "saved": {
+    "storagePath": "teacher-studio/learning-module/3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b/108caf4c1b847573-9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d-nome.pdf",
+    "size": 49,
+    "options": {
+     "resumable": false,
+     "metadata": {
+      "contentType": "application/pdf",
+      "cacheControl": "private, max-age=0, no-transform",
+      "metadata": {
+       "firebaseStorageDownloadTokens": "1b9d6bcd-bbfd-4b2d-9b5d-ab8dfbbd4bed",
+       "sha256": "108caf4c1b84757393bad96acaecfd8809a61ccbfea30c302e6d86fdc8cd0b6e",
+       "actorUid": "prof-1",
+       "entityType": "LEARNING_MODULE",
+       "entityId": "3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b"
+      }
+     }
+    }
+   }
+  },
+  {
+   "label": "badActor",
+   "input": {
+    "actorUid": "prof 1",
+    "entityType": "learning_module",
+    "entityId": "3F2A9C1E-5B7D-4E8F-9A0B-1C2D3E4F5A6B",
+    "fileName": "Aula 1 - Introdução.pdf",
+    "mimeType": "application/pdf",
+    "base64": "JVBERi0xLjQKBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBw=="
+   },
+   "normalized": {
+    "error": "Professor responsável pelo arquivo inválido."
+   },
+   "path": null,
+   "upload": null,
+   "saved": null
+  },
+  {
+   "label": "emptyActor",
+   "input": {
+    "entityType": "learning_module",
+    "entityId": "3F2A9C1E-5B7D-4E8F-9A0B-1C2D3E4F5A6B",
+    "fileName": "Aula 1 - Introdução.pdf",
+    "mimeType": "application/pdf",
+    "base64": "JVBERi0xLjQKBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBw=="
+   },
+   "normalized": {
+    "error": "Professor responsável pelo arquivo inválido."
+   },
+   "path": null,
+   "upload": null,
+   "saved": null
+  },
+  {
+   "label": "numberActor",
+   "input": {
+    "actorUid": 12345,
+    "entityType": "learning_module",
+    "entityId": "3F2A9C1E-5B7D-4E8F-9A0B-1C2D3E4F5A6B",
+    "fileName": "Aula 1 - Introdução.pdf",
+    "mimeType": "application/pdf",
+    "base64": "JVBERi0xLjQKBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBw=="
+   },
+   "normalized": {
+    "ok": {
+     "actorUid": "12345",
+     "entityType": "LEARNING_MODULE",
+     "entityId": "3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b",
+     "assetType": "DOCUMENT",
+     "displayName": "Aula 1 - Introdução.pdf",
+     "safeFileName": "aula-1-introducao.pdf",
+     "mimeType": "application/pdf",
+     "sizeBytes": 49,
+     "sha256": "108caf4c1b84757393bad96acaecfd8809a61ccbfea30c302e6d86fdc8cd0b6e",
+     "contentSha": "108caf4c1b84757393bad96acaecfd8809a61ccbfea30c302e6d86fdc8cd0b6e"
+    }
+   },
+   "path": {
+    "ok": "teacher-studio/learning-module/3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b/108caf4c1b847573-9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d-aula-1-introducao.pdf"
+   },
+   "upload": {
+    "ok": {
+     "entityType": "LEARNING_MODULE",
+     "entityId": "3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b",
+     "assetType": "DOCUMENT",
+     "displayName": "Aula 1 - Introdução.pdf",
+     "url": "https://firebasestorage.googleapis.com/v0/b/money-rank.firebasestorage.app/o/teacher-studio%2Flearning-module%2F3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b%2F108caf4c1b847573-9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d-aula-1-introducao.pdf?alt=media&token=1b9d6bcd-bbfd-4b2d-9b5d-ab8dfbbd4bed",
+     "storagePath": "teacher-studio/learning-module/3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b/108caf4c1b847573-9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d-aula-1-introducao.pdf",
+     "mimeType": "application/pdf",
+     "sizeBytes": 49,
+     "sha256": "108caf4c1b84757393bad96acaecfd8809a61ccbfea30c302e6d86fdc8cd0b6e"
+    }
+   },
+   "saved": {
+    "storagePath": "teacher-studio/learning-module/3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b/108caf4c1b847573-9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d-aula-1-introducao.pdf",
+    "size": 49,
+    "options": {
+     "resumable": false,
+     "metadata": {
+      "contentType": "application/pdf",
+      "cacheControl": "private, max-age=0, no-transform",
+      "metadata": {
+       "firebaseStorageDownloadTokens": "1b9d6bcd-bbfd-4b2d-9b5d-ab8dfbbd4bed",
+       "sha256": "108caf4c1b84757393bad96acaecfd8809a61ccbfea30c302e6d86fdc8cd0b6e",
+       "actorUid": "12345",
+       "entityType": "LEARNING_MODULE",
+       "entityId": "3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b"
+      }
+     }
+    }
+   }
+  },
+  {
+   "label": "badType",
+   "input": {
+    "actorUid": "prof-1",
+    "entityType": "other",
+    "entityId": "3F2A9C1E-5B7D-4E8F-9A0B-1C2D3E4F5A6B",
+    "fileName": "Aula 1 - Introdução.pdf",
+    "mimeType": "application/pdf",
+    "base64": "JVBERi0xLjQKBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBw=="
+   },
+   "normalized": {
+    "error": "Tipo editorial do arquivo inválido."
+   },
+   "path": null,
+   "upload": null,
+   "saved": null
+  },
+  {
+   "label": "badEntity",
+   "input": {
+    "actorUid": "prof-1",
+    "entityType": "learning_module",
+    "entityId": "3f2a9c1e-5b7d-0e8f-9a0b-1c2d3e4f5a6b",
+    "fileName": "Aula 1 - Introdução.pdf",
+    "mimeType": "application/pdf",
+    "base64": "JVBERi0xLjQKBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBw=="
+   },
+   "normalized": {
+    "error": "Versão editorial do arquivo inválida."
+   },
+   "path": null,
+   "upload": null,
+   "saved": null
+  },
+  {
+   "label": "badVariant",
+   "input": {
+    "actorUid": "prof-1",
+    "entityType": "learning_module",
+    "entityId": "3f2a9c1e-5b7d-4e8f-7a0b-1c2d3e4f5a6b",
+    "fileName": "Aula 1 - Introdução.pdf",
+    "mimeType": "application/pdf",
+    "base64": "JVBERi0xLjQKBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBw=="
+   },
+   "normalized": {
+    "error": "Versão editorial do arquivo inválida."
+   },
+   "path": null,
+   "upload": null,
+   "saved": null
+  },
+  {
+   "label": "activity",
+   "input": {
+    "actorUid": "prof-1",
+    "entityType": "ACTIVITY_DEFINITION",
+    "entityId": "3F2A9C1E-5B7D-4E8F-9A0B-1C2D3E4F5A6B",
+    "fileName": "Aula 1 - Introdução.pdf",
+    "mimeType": "application/pdf",
+    "base64": "JVBERi0xLjQKBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBw=="
+   },
+   "normalized": {
+    "ok": {
+     "actorUid": "prof-1",
+     "entityType": "ACTIVITY_DEFINITION",
+     "entityId": "3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b",
+     "assetType": "DOCUMENT",
+     "displayName": "Aula 1 - Introdução.pdf",
+     "safeFileName": "aula-1-introducao.pdf",
+     "mimeType": "application/pdf",
+     "sizeBytes": 49,
+     "sha256": "108caf4c1b84757393bad96acaecfd8809a61ccbfea30c302e6d86fdc8cd0b6e",
+     "contentSha": "108caf4c1b84757393bad96acaecfd8809a61ccbfea30c302e6d86fdc8cd0b6e"
+    }
+   },
+   "path": {
+    "ok": "teacher-studio/activity-definition/3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b/108caf4c1b847573-9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d-aula-1-introducao.pdf"
+   },
+   "upload": {
+    "ok": {
+     "entityType": "ACTIVITY_DEFINITION",
+     "entityId": "3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b",
+     "assetType": "DOCUMENT",
+     "displayName": "Aula 1 - Introdução.pdf",
+     "url": "https://firebasestorage.googleapis.com/v0/b/money-rank.firebasestorage.app/o/teacher-studio%2Factivity-definition%2F3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b%2F108caf4c1b847573-9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d-aula-1-introducao.pdf?alt=media&token=1b9d6bcd-bbfd-4b2d-9b5d-ab8dfbbd4bed",
+     "storagePath": "teacher-studio/activity-definition/3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b/108caf4c1b847573-9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d-aula-1-introducao.pdf",
+     "mimeType": "application/pdf",
+     "sizeBytes": 49,
+     "sha256": "108caf4c1b84757393bad96acaecfd8809a61ccbfea30c302e6d86fdc8cd0b6e"
+    }
+   },
+   "saved": {
+    "storagePath": "teacher-studio/activity-definition/3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b/108caf4c1b847573-9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d-aula-1-introducao.pdf",
+    "size": 49,
+    "options": {
+     "resumable": false,
+     "metadata": {
+      "contentType": "application/pdf",
+      "cacheControl": "private, max-age=0, no-transform",
+      "metadata": {
+       "firebaseStorageDownloadTokens": "1b9d6bcd-bbfd-4b2d-9b5d-ab8dfbbd4bed",
+       "sha256": "108caf4c1b84757393bad96acaecfd8809a61ccbfea30c302e6d86fdc8cd0b6e",
+       "actorUid": "prof-1",
+       "entityType": "ACTIVITY_DEFINITION",
+       "entityId": "3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b"
+      }
+     }
+    }
+   }
+  },
+  {
+   "label": "notObject",
+   "input": null,
+   "normalized": {
+    "error": "Arquivo do material inválido."
+   },
+   "path": null,
+   "upload": null,
+   "saved": null
+  },
+  {
+   "label": "badUpload",
+   "input": {
+    "actorUid": "prof-1",
+    "entityType": "learning_module",
+    "entityId": "3F2A9C1E-5B7D-4E8F-9A0B-1C2D3E4F5A6B",
+    "fileName": "Aula 1 - Introdução.pdf",
+    "mimeType": "application/pdf",
+    "base64": "JVBERi0xLjQKBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBw=="
+   },
+   "normalized": null,
+   "path": {
+    "error": "Identificador do upload inválido."
+   },
+   "upload": null,
+   "saved": null
+  }
+ ]
+}

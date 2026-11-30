@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import http from 'node:http';
 process.env.NODE_ENV = 'test';
 process.env.TEACHER_EMAILS = 'teacher@example.com';
-const { app, allowedFrontendOrigins, configureFirebaseProjectEnvironment, isFrontendOriginAllowed, periodStateFromPeriods, shouldEnforceAppCheck } = await import('../server.mjs');
+const { app, allowedFrontendOrigins, canonicalUuid, configureFirebaseProjectEnvironment, isFrontendOriginAllowed, periodStateFromPeriods, shouldEnforceAppCheck } = await import('../server.mjs');
+const { canAccessActivity } = await import('../../../functions/src/activityAccess.js');
 let server; let base;
 test.before(async () => { server = http.createServer(app); await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve)); base = `http://127.0.0.1:${server.address().port}`; });
 test.after(() => server.close());
@@ -103,4 +104,18 @@ test('explicit PAUSED blocks access and explicit ACTIVE is recognized inside the
     periodStateFromPeriods([{ ...base, status: 'ACTIVE' }], new Date('2026-08-11T09:00:00-03:00')).state,
     'ACTIVE',
   );
+});
+test('test-mode session is accepted although its testRunId comes without hyphens', () => {
+  // GetAuthoritativeActivitySession (consulta tipada) devolve o UUID sem hífens;
+  // GetActiveTestRunForUser (SQL) devolve com hífens.
+  const grant = { id: '3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b', status: 'ACTIVE', createdByUid: 'prof', endsAt: new Date(Date.now() + 60_000).toISOString() };
+  const compact = grant.id.replaceAll('-', '');
+  const check = (testRunId) => canAccessActivity({
+    user: { uid: 'prof' }, currentPeriod: null, testGrant: grant, operation: 'SUBMIT',
+    session: { isTest: true, testRunId },
+  });
+  assert.equal(check(compact).allowed, false);
+  assert.equal(check(canonicalUuid(compact)).allowed, true);
+  assert.equal(canonicalUuid(compact.toUpperCase()), grant.id);
+  assert.equal(canonicalUuid(null), null);
 });

@@ -1,6 +1,8 @@
 from django.urls import path
 
 from . import views
+from . import views_activities as activities
+from . import views_teacher as teacher
 from . import views_workshops as workshops
 
 # Mesmos caminhos da API Node. Rotas ainda não portadas continuam no Node
@@ -18,6 +20,24 @@ urlpatterns = [
     path('api/workshop/team', workshops.workshop_team),
     path('api/workshop/join', workshops.workshop_join),
     path('api/workshop/ranking', workshops.workshop_ranking),
+    path('api/workshop/activities/sessions/<str:session_id>/submit', activities.submit_workshop_session),
+    path('api/workshop/activities/<str:activity_key>/sessions', activities.start_workshop_session),
+    path('api/activity/sessions/start', activities.start_session),
+    path('api/activity/sessions/<str:session_id>/step', activities.step_session),
+    path('api/activity/sessions/<str:session_id>/submit', activities.submit_session),
+    path('api/me/progress', activities.my_progress),
+    path('api/me/transactions', activities.my_transactions),
+    path('api/me/trail/initialize', activities.initialize_trail),
+    path('api/me/trail/introduction/complete', activities.complete_introduction),
+    path('api/me/trail/content/complete', activities.complete_content),
+    path('api/actions/<str:action>', teacher.actions),
+    path('api/teacher/test-mode', teacher.test_mode),
+    path('api/teacher/test-mode/start', teacher.test_mode_start),
+    path('api/teacher/test-mode/end', teacher.test_mode_end),
+    path('api/teacher/test-mode/data', teacher.test_mode_data),
+    path('api/teacher/test-mode/workshop/activities/sessions/<str:session_id>/submit', teacher.test_mode_workshop_submit),
+    path('api/teacher/test-mode/workshop/activities/<str:activity_key>/sessions', teacher.test_mode_workshop_start),
+    path('api/teacher/diagnostics', teacher.diagnostics),
     path('api/teacher/workshops', workshops.teacher_workshops),
     path('api/teacher/workshops/standalone', workshops.teacher_standalone_workshop),
     path('api/teacher/workshops/<str:event_id>/teams', workshops.teacher_workshop_teams),

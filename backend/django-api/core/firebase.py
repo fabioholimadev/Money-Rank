@@ -1,4 +1,4 @@
-"""Inicialização preguiçosa do Firebase Admin (Auth e App Check)."""
+"""Inicialização preguiçosa do Firebase Admin (Auth, App Check e Storage)."""
 from functools import lru_cache
 
 from django.conf import settings
@@ -10,7 +10,11 @@ def firebase_app():
     from firebase_admin import credentials
 
     config = settings.MONEYRANK
-    options = {'projectId': config['FIREBASE_PROJECT_ID']} if config['FIREBASE_PROJECT_ID'] else None
+    options = {}
+    if config['FIREBASE_PROJECT_ID']:
+        options['projectId'] = config['FIREBASE_PROJECT_ID']
+    if config['FIREBASE_STORAGE_BUCKET']:
+        options['storageBucket'] = config['FIREBASE_STORAGE_BUCKET']
     if config['FIREBASE_CLIENT_EMAIL'] and config['FIREBASE_PRIVATE_KEY']:
         credential = credentials.Certificate({
             'type': 'service_account',
@@ -21,7 +25,7 @@ def firebase_app():
         })
     else:
         credential = credentials.ApplicationDefault()
-    return firebase_admin.initialize_app(credential, options)
+    return firebase_admin.initialize_app(credential, options or None)
 
 
 def verify_id_token(token):
@@ -34,3 +38,9 @@ def verify_app_check(token):
     from firebase_admin import app_check
 
     return app_check.verify_token(token, app=firebase_app())
+
+
+def storage_bucket():
+    from firebase_admin import storage
+
+    return storage.bucket(app=firebase_app())

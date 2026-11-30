@@ -1,0 +1,4290 @@
+[
+ {
+  "input": "https://www.youtube.com/embed/LKXPRhJjOpQ",
+  "url": {
+   "href": "https://www.youtube.com/embed/LKXPRhJjOpQ",
+   "protocol": "https:",
+   "hostname": "www.youtube.com",
+   "pathname": "/embed/LKXPRhJjOpQ",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://www.youtube.com/embed/LKXPRhJjOpQ"
+  },
+  "video": {
+   "ok": "https://www.youtube-nocookie.com/embed/LKXPRhJjOpQ"
+  }
+ },
+ {
+  "input": "https://youtu.be/LKXPRhJjOpQ",
+  "url": {
+   "href": "https://youtu.be/LKXPRhJjOpQ",
+   "protocol": "https:",
+   "hostname": "youtu.be",
+   "pathname": "/LKXPRhJjOpQ",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://youtu.be/LKXPRhJjOpQ"
+  },
+  "video": {
+   "ok": "https://www.youtube-nocookie.com/embed/LKXPRhJjOpQ"
+  }
+ },
+ {
+  "input": "https://www.youtube.com/embed/cDsiBieI51A",
+  "url": {
+   "href": "https://www.youtube.com/embed/cDsiBieI51A",
+   "protocol": "https:",
+   "hostname": "www.youtube.com",
+   "pathname": "/embed/cDsiBieI51A",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://www.youtube.com/embed/cDsiBieI51A"
+  },
+  "video": {
+   "ok": "https://www.youtube-nocookie.com/embed/cDsiBieI51A"
+  }
+ },
+ {
+  "input": "https://youtu.be/cDsiBieI51A",
+  "url": {
+   "href": "https://youtu.be/cDsiBieI51A",
+   "protocol": "https:",
+   "hostname": "youtu.be",
+   "pathname": "/cDsiBieI51A",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://youtu.be/cDsiBieI51A"
+  },
+  "video": {
+   "ok": "https://www.youtube-nocookie.com/embed/cDsiBieI51A"
+  }
+ },
+ {
+  "input": "https://docs.google.com/presentation/d/e/2PACX-1vSIyWrjISGHq781i0JeVy4rJMw2chATeHHYWL_RvjNpocCsS4iyVC3gUZxEJw1UURrQa_xuUxJ-jFNZ/pubembed?start=false&loop=false&delayms=3000",
+  "url": {
+   "href": "https://docs.google.com/presentation/d/e/2PACX-1vSIyWrjISGHq781i0JeVy4rJMw2chATeHHYWL_RvjNpocCsS4iyVC3gUZxEJw1UURrQa_xuUxJ-jFNZ/pubembed?start=false&loop=false&delayms=3000",
+   "protocol": "https:",
+   "hostname": "docs.google.com",
+   "pathname": "/presentation/d/e/2PACX-1vSIyWrjISGHq781i0JeVy4rJMw2chATeHHYWL_RvjNpocCsS4iyVC3gUZxEJw1UURrQa_xuUxJ-jFNZ/pubembed",
+   "v": null,
+   "start": "false"
+  },
+  "https": {
+   "ok": "https://docs.google.com/presentation/d/e/2PACX-1vSIyWrjISGHq781i0JeVy4rJMw2chATeHHYWL_RvjNpocCsS4iyVC3gUZxEJw1UURrQa_xuUxJ-jFNZ/pubembed?start=false&loop=false&delayms=3000"
+  },
+  "video": {
+   "ok": "https://docs.google.com/presentation/d/e/2PACX-1vSIyWrjISGHq781i0JeVy4rJMw2chATeHHYWL_RvjNpocCsS4iyVC3gUZxEJw1UURrQa_xuUxJ-jFNZ/pubembed?start=false&loop=false&delayms=3000"
+  }
+ },
+ {
+  "input": "https://www.youtube.com/embed/tsCgmv6ZtSU",
+  "url": {
+   "href": "https://www.youtube.com/embed/tsCgmv6ZtSU",
+   "protocol": "https:",
+   "hostname": "www.youtube.com",
+   "pathname": "/embed/tsCgmv6ZtSU",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://www.youtube.com/embed/tsCgmv6ZtSU"
+  },
+  "video": {
+   "ok": "https://www.youtube-nocookie.com/embed/tsCgmv6ZtSU"
+  }
+ },
+ {
+  "input": "https://youtu.be/tsCgmv6ZtSU",
+  "url": {
+   "href": "https://youtu.be/tsCgmv6ZtSU",
+   "protocol": "https:",
+   "hostname": "youtu.be",
+   "pathname": "/tsCgmv6ZtSU",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://youtu.be/tsCgmv6ZtSU"
+  },
+  "video": {
+   "ok": "https://www.youtube-nocookie.com/embed/tsCgmv6ZtSU"
+  }
+ },
+ {
+  "input": "https://www.youtube.com/embed/4nl0aqqYObM",
+  "url": {
+   "href": "https://www.youtube.com/embed/4nl0aqqYObM",
+   "protocol": "https:",
+   "hostname": "www.youtube.com",
+   "pathname": "/embed/4nl0aqqYObM",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://www.youtube.com/embed/4nl0aqqYObM"
+  },
+  "video": {
+   "ok": "https://www.youtube-nocookie.com/embed/4nl0aqqYObM"
+  }
+ },
+ {
+  "input": "https://youtu.be/4nl0aqqYObM",
+  "url": {
+   "href": "https://youtu.be/4nl0aqqYObM",
+   "protocol": "https:",
+   "hostname": "youtu.be",
+   "pathname": "/4nl0aqqYObM",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://youtu.be/4nl0aqqYObM"
+  },
+  "video": {
+   "ok": "https://www.youtube-nocookie.com/embed/4nl0aqqYObM"
+  }
+ },
+ {
+  "input": "https://www.youtube.com/embed/6CKM8M6rsyI",
+  "url": {
+   "href": "https://www.youtube.com/embed/6CKM8M6rsyI",
+   "protocol": "https:",
+   "hostname": "www.youtube.com",
+   "pathname": "/embed/6CKM8M6rsyI",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://www.youtube.com/embed/6CKM8M6rsyI"
+  },
+  "video": {
+   "ok": "https://www.youtube-nocookie.com/embed/6CKM8M6rsyI"
+  }
+ },
+ {
+  "input": "https://youtu.be/6CKM8M6rsyI",
+  "url": {
+   "href": "https://youtu.be/6CKM8M6rsyI",
+   "protocol": "https:",
+   "hostname": "youtu.be",
+   "pathname": "/6CKM8M6rsyI",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://youtu.be/6CKM8M6rsyI"
+  },
+  "video": {
+   "ok": "https://www.youtube-nocookie.com/embed/6CKM8M6rsyI"
+  }
+ },
+ {
+  "input": "https://www.who.int/publications-detail-redirect/WHO-NMH-NHD-15.3",
+  "url": {
+   "href": "https://www.who.int/publications-detail-redirect/WHO-NMH-NHD-15.3",
+   "protocol": "https:",
+   "hostname": "www.who.int",
+   "pathname": "/publications-detail-redirect/WHO-NMH-NHD-15.3",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://www.who.int/publications-detail-redirect/WHO-NMH-NHD-15.3"
+  },
+  "video": {
+   "ok": "https://www.who.int/publications-detail-redirect/WHO-NMH-NHD-15.3"
+  }
+ },
+ {
+  "input": "https://www.gov.br/anvisa/pt-br/assuntos/alimentos/rotulagem/rotulagem-nutricional",
+  "url": {
+   "href": "https://www.gov.br/anvisa/pt-br/assuntos/alimentos/rotulagem/rotulagem-nutricional",
+   "protocol": "https:",
+   "hostname": "www.gov.br",
+   "pathname": "/anvisa/pt-br/assuntos/alimentos/rotulagem/rotulagem-nutricional",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://www.gov.br/anvisa/pt-br/assuntos/alimentos/rotulagem/rotulagem-nutricional"
+  },
+  "video": {
+   "ok": "https://www.gov.br/anvisa/pt-br/assuntos/alimentos/rotulagem/rotulagem-nutricional"
+  }
+ },
+ {
+  "input": "https://www.gov.br/saude/pt-br/assuntos/saude-brasil/publicacoes-para-promocao-a-saude/guia_alimentar_populacao_brasileira_2ed.pdf/@@download/file/guia_alimentar_populacao_brasileira_2ed.pdf",
+  "url": {
+   "href": "https://www.gov.br/saude/pt-br/assuntos/saude-brasil/publicacoes-para-promocao-a-saude/guia_alimentar_populacao_brasileira_2ed.pdf/@@download/file/guia_alimentar_populacao_brasileira_2ed.pdf",
+   "protocol": "https:",
+   "hostname": "www.gov.br",
+   "pathname": "/saude/pt-br/assuntos/saude-brasil/publicacoes-para-promocao-a-saude/guia_alimentar_populacao_brasileira_2ed.pdf/@@download/file/guia_alimentar_populacao_brasileira_2ed.pdf",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://www.gov.br/saude/pt-br/assuntos/saude-brasil/publicacoes-para-promocao-a-saude/guia_alimentar_populacao_brasileira_2ed.pdf/@@download/file/guia_alimentar_populacao_brasileira_2ed.pdf"
+  },
+  "video": {
+   "ok": "https://www.gov.br/saude/pt-br/assuntos/saude-brasil/publicacoes-para-promocao-a-saude/guia_alimentar_populacao_brasileira_2ed.pdf/@@download/file/guia_alimentar_populacao_brasileira_2ed.pdf"
+  }
+ },
+ {
+  "input": "https://www2.camara.leg.br/legin/fed/leicom/2025/leicomplementar-214-16-janeiro-2025-796905-normaatualizada-pl.html",
+  "url": {
+   "href": "https://www2.camara.leg.br/legin/fed/leicom/2025/leicomplementar-214-16-janeiro-2025-796905-normaatualizada-pl.html",
+   "protocol": "https:",
+   "hostname": "www2.camara.leg.br",
+   "pathname": "/legin/fed/leicom/2025/leicomplementar-214-16-janeiro-2025-796905-normaatualizada-pl.html",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://www2.camara.leg.br/legin/fed/leicom/2025/leicomplementar-214-16-janeiro-2025-796905-normaatualizada-pl.html"
+  },
+  "video": {
+   "ok": "https://www2.camara.leg.br/legin/fed/leicom/2025/leicomplementar-214-16-janeiro-2025-796905-normaatualizada-pl.html"
+  }
+ },
+ {
+  "input": "https://www.who.int/news/item/14-06-2024-who-launches-new-guideline-on-fiscal-policies-to-promote-healthy-diets",
+  "url": {
+   "href": "https://www.who.int/news/item/14-06-2024-who-launches-new-guideline-on-fiscal-policies-to-promote-healthy-diets",
+   "protocol": "https:",
+   "hostname": "www.who.int",
+   "pathname": "/news/item/14-06-2024-who-launches-new-guideline-on-fiscal-policies-to-promote-healthy-diets",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://www.who.int/news/item/14-06-2024-who-launches-new-guideline-on-fiscal-policies-to-promote-healthy-diets"
+  },
+  "video": {
+   "ok": "https://www.who.int/news/item/14-06-2024-who-launches-new-guideline-on-fiscal-policies-to-promote-healthy-diets"
+  }
+ },
+ {
+  "input": "https://www.paho.org/en/node/78468",
+  "url": {
+   "href": "https://www.paho.org/en/node/78468",
+   "protocol": "https:",
+   "hostname": "www.paho.org",
+   "pathname": "/en/node/78468",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://www.paho.org/en/node/78468"
+  },
+  "video": {
+   "ok": "https://www.paho.org/en/node/78468"
+  }
+ },
+ {
+  "input": "https://documents.worldbank.org/en/publication/documents-reports/documentdetail/099131211272311932",
+  "url": {
+   "href": "https://documents.worldbank.org/en/publication/documents-reports/documentdetail/099131211272311932",
+   "protocol": "https:",
+   "hostname": "documents.worldbank.org",
+   "pathname": "/en/publication/documents-reports/documentdetail/099131211272311932",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://documents.worldbank.org/en/publication/documents-reports/documentdetail/099131211272311932"
+  },
+  "video": {
+   "ok": "https://documents.worldbank.org/en/publication/documents-reports/documentdetail/099131211272311932"
+  }
+ },
+ {
+  "input": "https://www.asa.org.uk/rulings/ppb-counterparty-services-ltd-g22-1149460-ppb-counterparty-services-ltd.html",
+  "url": {
+   "href": "https://www.asa.org.uk/rulings/ppb-counterparty-services-ltd-g22-1149460-ppb-counterparty-services-ltd.html",
+   "protocol": "https:",
+   "hostname": "www.asa.org.uk",
+   "pathname": "/rulings/ppb-counterparty-services-ltd-g22-1149460-ppb-counterparty-services-ltd.html",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://www.asa.org.uk/rulings/ppb-counterparty-services-ltd-g22-1149460-ppb-counterparty-services-ltd.html"
+  },
+  "video": {
+   "ok": "https://www.asa.org.uk/rulings/ppb-counterparty-services-ltd-g22-1149460-ppb-counterparty-services-ltd.html"
+  }
+ },
+ {
+  "input": "https://www.asa.org.uk/rulings/skill-on-net-ltd-g22-1151443-skill-on-net-ltd.html",
+  "url": {
+   "href": "https://www.asa.org.uk/rulings/skill-on-net-ltd-g22-1151443-skill-on-net-ltd.html",
+   "protocol": "https:",
+   "hostname": "www.asa.org.uk",
+   "pathname": "/rulings/skill-on-net-ltd-g22-1151443-skill-on-net-ltd.html",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://www.asa.org.uk/rulings/skill-on-net-ltd-g22-1151443-skill-on-net-ltd.html"
+  },
+  "video": {
+   "ok": "https://www.asa.org.uk/rulings/skill-on-net-ltd-g22-1151443-skill-on-net-ltd.html"
+  }
+ },
+ {
+  "input": "https://www.asa.org.uk/rulings/bv-gaming-ltd-a23-1183713-bv-gaming-ltd.html",
+  "url": {
+   "href": "https://www.asa.org.uk/rulings/bv-gaming-ltd-a23-1183713-bv-gaming-ltd.html",
+   "protocol": "https:",
+   "hostname": "www.asa.org.uk",
+   "pathname": "/rulings/bv-gaming-ltd-a23-1183713-bv-gaming-ltd.html",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://www.asa.org.uk/rulings/bv-gaming-ltd-a23-1183713-bv-gaming-ltd.html"
+  },
+  "video": {
+   "ok": "https://www.asa.org.uk/rulings/bv-gaming-ltd-a23-1183713-bv-gaming-ltd.html"
+  }
+ },
+ {
+  "input": "https://www.asa.org.uk/rulings/eaton-gate-gaming-ltd-a24-1252292-eaton-gate-gaming-ltd.html",
+  "url": {
+   "href": "https://www.asa.org.uk/rulings/eaton-gate-gaming-ltd-a24-1252292-eaton-gate-gaming-ltd.html",
+   "protocol": "https:",
+   "hostname": "www.asa.org.uk",
+   "pathname": "/rulings/eaton-gate-gaming-ltd-a24-1252292-eaton-gate-gaming-ltd.html",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://www.asa.org.uk/rulings/eaton-gate-gaming-ltd-a24-1252292-eaton-gate-gaming-ltd.html"
+  },
+  "video": {
+   "ok": "https://www.asa.org.uk/rulings/eaton-gate-gaming-ltd-a24-1252292-eaton-gate-gaming-ltd.html"
+  }
+ },
+ {
+  "input": "https://www.asa.org.uk/rulings/xlmedia-plc-g23-1205202-xlmedia-plc.html",
+  "url": {
+   "href": "https://www.asa.org.uk/rulings/xlmedia-plc-g23-1205202-xlmedia-plc.html",
+   "protocol": "https:",
+   "hostname": "www.asa.org.uk",
+   "pathname": "/rulings/xlmedia-plc-g23-1205202-xlmedia-plc.html",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://www.asa.org.uk/rulings/xlmedia-plc-g23-1205202-xlmedia-plc.html"
+  },
+  "video": {
+   "ok": "https://www.asa.org.uk/rulings/xlmedia-plc-g23-1205202-xlmedia-plc.html"
+  }
+ },
+ {
+  "input": "https://www.asa.org.uk/rulings/sp-graham-retail-ltd.html",
+  "url": {
+   "href": "https://www.asa.org.uk/rulings/sp-graham-retail-ltd.html",
+   "protocol": "https:",
+   "hostname": "www.asa.org.uk",
+   "pathname": "/rulings/sp-graham-retail-ltd.html",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://www.asa.org.uk/rulings/sp-graham-retail-ltd.html"
+  },
+  "video": {
+   "ok": "https://www.asa.org.uk/rulings/sp-graham-retail-ltd.html"
+  }
+ },
+ {
+  "input": "https://example.com",
+  "url": {
+   "href": "https://example.com/",
+   "protocol": "https:",
+   "hostname": "example.com",
+   "pathname": "/",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://example.com/"
+  },
+  "video": {
+   "ok": "https://example.com/"
+  }
+ },
+ {
+  "input": "https://example.com/",
+  "url": {
+   "href": "https://example.com/",
+   "protocol": "https:",
+   "hostname": "example.com",
+   "pathname": "/",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://example.com/"
+  },
+  "video": {
+   "ok": "https://example.com/"
+  }
+ },
+ {
+  "input": "https://example.com/a/b/../c?x=1#f",
+  "url": {
+   "href": "https://example.com/a/c?x=1#f",
+   "protocol": "https:",
+   "hostname": "example.com",
+   "pathname": "/a/c",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://example.com/a/c?x=1#f"
+  },
+  "video": {
+   "ok": "https://example.com/a/c?x=1#f"
+  }
+ },
+ {
+  "input": "https://EXAMPLE.com",
+  "url": {
+   "href": "https://example.com/",
+   "protocol": "https:",
+   "hostname": "example.com",
+   "pathname": "/",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://example.com/"
+  },
+  "video": {
+   "ok": "https://example.com/"
+  }
+ },
+ {
+  "input": "https://EXAMPLE.com/",
+  "url": {
+   "href": "https://example.com/",
+   "protocol": "https:",
+   "hostname": "example.com",
+   "pathname": "/",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://example.com/"
+  },
+  "video": {
+   "ok": "https://example.com/"
+  }
+ },
+ {
+  "input": "https://EXAMPLE.com/a/b/../c?x=1#f",
+  "url": {
+   "href": "https://example.com/a/c?x=1#f",
+   "protocol": "https:",
+   "hostname": "example.com",
+   "pathname": "/a/c",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://example.com/a/c?x=1#f"
+  },
+  "video": {
+   "ok": "https://example.com/a/c?x=1#f"
+  }
+ },
+ {
+  "input": "https://www.Gov.BR",
+  "url": {
+   "href": "https://www.gov.br/",
+   "protocol": "https:",
+   "hostname": "www.gov.br",
+   "pathname": "/",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://www.gov.br/"
+  },
+  "video": {
+   "ok": "https://www.gov.br/"
+  }
+ },
+ {
+  "input": "https://www.Gov.BR/",
+  "url": {
+   "href": "https://www.gov.br/",
+   "protocol": "https:",
+   "hostname": "www.gov.br",
+   "pathname": "/",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://www.gov.br/"
+  },
+  "video": {
+   "ok": "https://www.gov.br/"
+  }
+ },
+ {
+  "input": "https://www.Gov.BR/a/b/../c?x=1#f",
+  "url": {
+   "href": "https://www.gov.br/a/c?x=1#f",
+   "protocol": "https:",
+   "hostname": "www.gov.br",
+   "pathname": "/a/c",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://www.gov.br/a/c?x=1#f"
+  },
+  "video": {
+   "ok": "https://www.gov.br/a/c?x=1#f"
+  }
+ },
+ {
+  "input": "https://exa%41mple.com",
+  "url": {
+   "href": "https://exaample.com/",
+   "protocol": "https:",
+   "hostname": "exaample.com",
+   "pathname": "/",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://exaample.com/"
+  },
+  "video": {
+   "ok": "https://exaample.com/"
+  }
+ },
+ {
+  "input": "https://exa%41mple.com/",
+  "url": {
+   "href": "https://exaample.com/",
+   "protocol": "https:",
+   "hostname": "exaample.com",
+   "pathname": "/",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://exaample.com/"
+  },
+  "video": {
+   "ok": "https://exaample.com/"
+  }
+ },
+ {
+  "input": "https://exa%41mple.com/a/b/../c?x=1#f",
+  "url": {
+   "href": "https://exaample.com/a/c?x=1#f",
+   "protocol": "https:",
+   "hostname": "exaample.com",
+   "pathname": "/a/c",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://exaample.com/a/c?x=1#f"
+  },
+  "video": {
+   "ok": "https://exaample.com/a/c?x=1#f"
+  }
+ },
+ {
+  "input": "https://xn--nxasmq6b.com",
+  "url": {
+   "href": "https://xn--nxasmq6b.com/",
+   "protocol": "https:",
+   "hostname": "xn--nxasmq6b.com",
+   "pathname": "/",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://xn--nxasmq6b.com/"
+  },
+  "video": {
+   "ok": "https://xn--nxasmq6b.com/"
+  }
+ },
+ {
+  "input": "https://xn--nxasmq6b.com/",
+  "url": {
+   "href": "https://xn--nxasmq6b.com/",
+   "protocol": "https:",
+   "hostname": "xn--nxasmq6b.com",
+   "pathname": "/",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://xn--nxasmq6b.com/"
+  },
+  "video": {
+   "ok": "https://xn--nxasmq6b.com/"
+  }
+ },
+ {
+  "input": "https://xn--nxasmq6b.com/a/b/../c?x=1#f",
+  "url": {
+   "href": "https://xn--nxasmq6b.com/a/c?x=1#f",
+   "protocol": "https:",
+   "hostname": "xn--nxasmq6b.com",
+   "pathname": "/a/c",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://xn--nxasmq6b.com/a/c?x=1#f"
+  },
+  "video": {
+   "ok": "https://xn--nxasmq6b.com/a/c?x=1#f"
+  }
+ },
+ {
+  "input": "https://bücher.de",
+  "url": {
+   "href": "https://xn--bcher-kva.de/",
+   "protocol": "https:",
+   "hostname": "xn--bcher-kva.de",
+   "pathname": "/",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://xn--bcher-kva.de/"
+  },
+  "video": {
+   "ok": "https://xn--bcher-kva.de/"
+  }
+ },
+ {
+  "input": "https://bücher.de/",
+  "url": {
+   "href": "https://xn--bcher-kva.de/",
+   "protocol": "https:",
+   "hostname": "xn--bcher-kva.de",
+   "pathname": "/",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://xn--bcher-kva.de/"
+  },
+  "video": {
+   "ok": "https://xn--bcher-kva.de/"
+  }
+ },
+ {
+  "input": "https://bücher.de/a/b/../c?x=1#f",
+  "url": {
+   "href": "https://xn--bcher-kva.de/a/c?x=1#f",
+   "protocol": "https:",
+   "hostname": "xn--bcher-kva.de",
+   "pathname": "/a/c",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://xn--bcher-kva.de/a/c?x=1#f"
+  },
+  "video": {
+   "ok": "https://xn--bcher-kva.de/a/c?x=1#f"
+  }
+ },
+ {
+  "input": "https://BÜCHER.de",
+  "url": {
+   "href": "https://xn--bcher-kva.de/",
+   "protocol": "https:",
+   "hostname": "xn--bcher-kva.de",
+   "pathname": "/",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://xn--bcher-kva.de/"
+  },
+  "video": {
+   "ok": "https://xn--bcher-kva.de/"
+  }
+ },
+ {
+  "input": "https://BÜCHER.de/",
+  "url": {
+   "href": "https://xn--bcher-kva.de/",
+   "protocol": "https:",
+   "hostname": "xn--bcher-kva.de",
+   "pathname": "/",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://xn--bcher-kva.de/"
+  },
+  "video": {
+   "ok": "https://xn--bcher-kva.de/"
+  }
+ },
+ {
+  "input": "https://BÜCHER.de/a/b/../c?x=1#f",
+  "url": {
+   "href": "https://xn--bcher-kva.de/a/c?x=1#f",
+   "protocol": "https:",
+   "hostname": "xn--bcher-kva.de",
+   "pathname": "/a/c",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://xn--bcher-kva.de/a/c?x=1#f"
+  },
+  "video": {
+   "ok": "https://xn--bcher-kva.de/a/c?x=1#f"
+  }
+ },
+ {
+  "input": "https://faß.de",
+  "url": {
+   "href": "https://xn--fa-hia.de/",
+   "protocol": "https:",
+   "hostname": "xn--fa-hia.de",
+   "pathname": "/",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://xn--fa-hia.de/"
+  },
+  "video": {
+   "ok": "https://xn--fa-hia.de/"
+  }
+ },
+ {
+  "input": "https://faß.de/",
+  "url": {
+   "href": "https://xn--fa-hia.de/",
+   "protocol": "https:",
+   "hostname": "xn--fa-hia.de",
+   "pathname": "/",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://xn--fa-hia.de/"
+  },
+  "video": {
+   "ok": "https://xn--fa-hia.de/"
+  }
+ },
+ {
+  "input": "https://faß.de/a/b/../c?x=1#f",
+  "url": {
+   "href": "https://xn--fa-hia.de/a/c?x=1#f",
+   "protocol": "https:",
+   "hostname": "xn--fa-hia.de",
+   "pathname": "/a/c",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://xn--fa-hia.de/a/c?x=1#f"
+  },
+  "video": {
+   "ok": "https://xn--fa-hia.de/a/c?x=1#f"
+  }
+ },
+ {
+  "input": "https://ＥＸＡＭＰＬＥ．com",
+  "url": {
+   "href": "https://example.com/",
+   "protocol": "https:",
+   "hostname": "example.com",
+   "pathname": "/",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://example.com/"
+  },
+  "video": {
+   "ok": "https://example.com/"
+  }
+ },
+ {
+  "input": "https://ＥＸＡＭＰＬＥ．com/",
+  "url": {
+   "href": "https://example.com/",
+   "protocol": "https:",
+   "hostname": "example.com",
+   "pathname": "/",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://example.com/"
+  },
+  "video": {
+   "ok": "https://example.com/"
+  }
+ },
+ {
+  "input": "https://ＥＸＡＭＰＬＥ．com/a/b/../c?x=1#f",
+  "url": {
+   "href": "https://example.com/a/c?x=1#f",
+   "protocol": "https:",
+   "hostname": "example.com",
+   "pathname": "/a/c",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://example.com/a/c?x=1#f"
+  },
+  "video": {
+   "ok": "https://example.com/a/c?x=1#f"
+  }
+ },
+ {
+  "input": "https://a..b",
+  "url": {
+   "href": "https://a..b/",
+   "protocol": "https:",
+   "hostname": "a..b",
+   "pathname": "/",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://a..b/"
+  },
+  "video": {
+   "ok": "https://a..b/"
+  }
+ },
+ {
+  "input": "https://a..b/",
+  "url": {
+   "href": "https://a..b/",
+   "protocol": "https:",
+   "hostname": "a..b",
+   "pathname": "/",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://a..b/"
+  },
+  "video": {
+   "ok": "https://a..b/"
+  }
+ },
+ {
+  "input": "https://a..b/a/b/../c?x=1#f",
+  "url": {
+   "href": "https://a..b/a/c?x=1#f",
+   "protocol": "https:",
+   "hostname": "a..b",
+   "pathname": "/a/c",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://a..b/a/c?x=1#f"
+  },
+  "video": {
+   "ok": "https://a..b/a/c?x=1#f"
+  }
+ },
+ {
+  "input": "https://.example.com",
+  "url": {
+   "href": "https://.example.com/",
+   "protocol": "https:",
+   "hostname": ".example.com",
+   "pathname": "/",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://.example.com/"
+  },
+  "video": {
+   "ok": "https://.example.com/"
+  }
+ },
+ {
+  "input": "https://.example.com/",
+  "url": {
+   "href": "https://.example.com/",
+   "protocol": "https:",
+   "hostname": ".example.com",
+   "pathname": "/",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://.example.com/"
+  },
+  "video": {
+   "ok": "https://.example.com/"
+  }
+ },
+ {
+  "input": "https://.example.com/a/b/../c?x=1#f",
+  "url": {
+   "href": "https://.example.com/a/c?x=1#f",
+   "protocol": "https:",
+   "hostname": ".example.com",
+   "pathname": "/a/c",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://.example.com/a/c?x=1#f"
+  },
+  "video": {
+   "ok": "https://.example.com/a/c?x=1#f"
+  }
+ },
+ {
+  "input": "https://example.com.",
+  "url": {
+   "href": "https://example.com./",
+   "protocol": "https:",
+   "hostname": "example.com.",
+   "pathname": "/",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://example.com./"
+  },
+  "video": {
+   "ok": "https://example.com./"
+  }
+ },
+ {
+  "input": "https://example.com./",
+  "url": {
+   "href": "https://example.com./",
+   "protocol": "https:",
+   "hostname": "example.com.",
+   "pathname": "/",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://example.com./"
+  },
+  "video": {
+   "ok": "https://example.com./"
+  }
+ },
+ {
+  "input": "https://example.com./a/b/../c?x=1#f",
+  "url": {
+   "href": "https://example.com./a/c?x=1#f",
+   "protocol": "https:",
+   "hostname": "example.com.",
+   "pathname": "/a/c",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://example.com./a/c?x=1#f"
+  },
+  "video": {
+   "ok": "https://example.com./a/c?x=1#f"
+  }
+ },
+ {
+  "input": "https://ex ample.com",
+  "url": null,
+  "https": {
+   "error": "URL precisa ser uma URL válida."
+  },
+  "video": {
+   "error": "vídeo.embedUrl precisa ser uma URL válida."
+  }
+ },
+ {
+  "input": "https://ex ample.com/",
+  "url": null,
+  "https": {
+   "error": "URL precisa ser uma URL válida."
+  },
+  "video": {
+   "error": "vídeo.embedUrl precisa ser uma URL válida."
+  }
+ },
+ {
+  "input": "https://ex ample.com/a/b/../c?x=1#f",
+  "url": null,
+  "https": {
+   "error": "URL precisa ser uma URL válida."
+  },
+  "video": {
+   "error": "vídeo.embedUrl precisa ser uma URL válida."
+  }
+ },
+ {
+  "input": "https://ex<ample.com",
+  "url": null,
+  "https": {
+   "error": "URL precisa ser uma URL válida."
+  },
+  "video": {
+   "error": "vídeo.embedUrl precisa ser uma URL válida."
+  }
+ },
+ {
+  "input": "https://ex<ample.com/",
+  "url": null,
+  "https": {
+   "error": "URL precisa ser uma URL válida."
+  },
+  "video": {
+   "error": "vídeo.embedUrl precisa ser uma URL válida."
+  }
+ },
+ {
+  "input": "https://ex<ample.com/a/b/../c?x=1#f",
+  "url": null,
+  "https": {
+   "error": "URL precisa ser uma URL válida."
+  },
+  "video": {
+   "error": "vídeo.embedUrl precisa ser uma URL válida."
+  }
+ },
+ {
+  "input": "https://ex%20ample.com",
+  "url": null,
+  "https": {
+   "error": "URL precisa ser uma URL válida."
+  },
+  "video": {
+   "error": "vídeo.embedUrl precisa ser uma URL válida."
+  }
+ },
+ {
+  "input": "https://ex%20ample.com/",
+  "url": null,
+  "https": {
+   "error": "URL precisa ser uma URL válida."
+  },
+  "video": {
+   "error": "vídeo.embedUrl precisa ser uma URL válida."
+  }
+ },
+ {
+  "input": "https://ex%20ample.com/a/b/../c?x=1#f",
+  "url": null,
+  "https": {
+   "error": "URL precisa ser uma URL válida."
+  },
+  "video": {
+   "error": "vídeo.embedUrl precisa ser uma URL válida."
+  }
+ },
+ {
+  "input": "https://127.0.0.1",
+  "url": {
+   "href": "https://127.0.0.1/",
+   "protocol": "https:",
+   "hostname": "127.0.0.1",
+   "pathname": "/",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://127.0.0.1/"
+  },
+  "video": {
+   "ok": "https://127.0.0.1/"
+  }
+ },
+ {
+  "input": "https://127.0.0.1/",
+  "url": {
+   "href": "https://127.0.0.1/",
+   "protocol": "https:",
+   "hostname": "127.0.0.1",
+   "pathname": "/",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://127.0.0.1/"
+  },
+  "video": {
+   "ok": "https://127.0.0.1/"
+  }
+ },
+ {
+  "input": "https://127.0.0.1/a/b/../c?x=1#f",
+  "url": {
+   "href": "https://127.0.0.1/a/c?x=1#f",
+   "protocol": "https:",
+   "hostname": "127.0.0.1",
+   "pathname": "/a/c",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://127.0.0.1/a/c?x=1#f"
+  },
+  "video": {
+   "ok": "https://127.0.0.1/a/c?x=1#f"
+  }
+ },
+ {
+  "input": "https://0x7f.1",
+  "url": {
+   "href": "https://127.0.0.1/",
+   "protocol": "https:",
+   "hostname": "127.0.0.1",
+   "pathname": "/",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://127.0.0.1/"
+  },
+  "video": {
+   "ok": "https://127.0.0.1/"
+  }
+ },
+ {
+  "input": "https://0x7f.1/",
+  "url": {
+   "href": "https://127.0.0.1/",
+   "protocol": "https:",
+   "hostname": "127.0.0.1",
+   "pathname": "/",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://127.0.0.1/"
+  },
+  "video": {
+   "ok": "https://127.0.0.1/"
+  }
+ },
+ {
+  "input": "https://0x7f.1/a/b/../c?x=1#f",
+  "url": {
+   "href": "https://127.0.0.1/a/c?x=1#f",
+   "protocol": "https:",
+   "hostname": "127.0.0.1",
+   "pathname": "/a/c",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://127.0.0.1/a/c?x=1#f"
+  },
+  "video": {
+   "ok": "https://127.0.0.1/a/c?x=1#f"
+  }
+ },
+ {
+  "input": "https://0177.0.0.1",
+  "url": {
+   "href": "https://127.0.0.1/",
+   "protocol": "https:",
+   "hostname": "127.0.0.1",
+   "pathname": "/",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://127.0.0.1/"
+  },
+  "video": {
+   "ok": "https://127.0.0.1/"
+  }
+ },
+ {
+  "input": "https://0177.0.0.1/",
+  "url": {
+   "href": "https://127.0.0.1/",
+   "protocol": "https:",
+   "hostname": "127.0.0.1",
+   "pathname": "/",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://127.0.0.1/"
+  },
+  "video": {
+   "ok": "https://127.0.0.1/"
+  }
+ },
+ {
+  "input": "https://0177.0.0.1/a/b/../c?x=1#f",
+  "url": {
+   "href": "https://127.0.0.1/a/c?x=1#f",
+   "protocol": "https:",
+   "hostname": "127.0.0.1",
+   "pathname": "/a/c",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://127.0.0.1/a/c?x=1#f"
+  },
+  "video": {
+   "ok": "https://127.0.0.1/a/c?x=1#f"
+  }
+ },
+ {
+  "input": "https://2130706433",
+  "url": {
+   "href": "https://127.0.0.1/",
+   "protocol": "https:",
+   "hostname": "127.0.0.1",
+   "pathname": "/",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://127.0.0.1/"
+  },
+  "video": {
+   "ok": "https://127.0.0.1/"
+  }
+ },
+ {
+  "input": "https://2130706433/",
+  "url": {
+   "href": "https://127.0.0.1/",
+   "protocol": "https:",
+   "hostname": "127.0.0.1",
+   "pathname": "/",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://127.0.0.1/"
+  },
+  "video": {
+   "ok": "https://127.0.0.1/"
+  }
+ },
+ {
+  "input": "https://2130706433/a/b/../c?x=1#f",
+  "url": {
+   "href": "https://127.0.0.1/a/c?x=1#f",
+   "protocol": "https:",
+   "hostname": "127.0.0.1",
+   "pathname": "/a/c",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://127.0.0.1/a/c?x=1#f"
+  },
+  "video": {
+   "ok": "https://127.0.0.1/a/c?x=1#f"
+  }
+ },
+ {
+  "input": "https://1.2.3.4.5",
+  "url": null,
+  "https": {
+   "error": "URL precisa ser uma URL válida."
+  },
+  "video": {
+   "error": "vídeo.embedUrl precisa ser uma URL válida."
+  }
+ },
+ {
+  "input": "https://1.2.3.4.5/",
+  "url": null,
+  "https": {
+   "error": "URL precisa ser uma URL válida."
+  },
+  "video": {
+   "error": "vídeo.embedUrl precisa ser uma URL válida."
+  }
+ },
+ {
+  "input": "https://1.2.3.4.5/a/b/../c?x=1#f",
+  "url": null,
+  "https": {
+   "error": "URL precisa ser uma URL válida."
+  },
+  "video": {
+   "error": "vídeo.embedUrl precisa ser uma URL válida."
+  }
+ },
+ {
+  "input": "https://256.1.1.1",
+  "url": null,
+  "https": {
+   "error": "URL precisa ser uma URL válida."
+  },
+  "video": {
+   "error": "vídeo.embedUrl precisa ser uma URL válida."
+  }
+ },
+ {
+  "input": "https://256.1.1.1/",
+  "url": null,
+  "https": {
+   "error": "URL precisa ser uma URL válida."
+  },
+  "video": {
+   "error": "vídeo.embedUrl precisa ser uma URL válida."
+  }
+ },
+ {
+  "input": "https://256.1.1.1/a/b/../c?x=1#f",
+  "url": null,
+  "https": {
+   "error": "URL precisa ser uma URL válida."
+  },
+  "video": {
+   "error": "vídeo.embedUrl precisa ser uma URL válida."
+  }
+ },
+ {
+  "input": "https://1.2.3.09",
+  "url": null,
+  "https": {
+   "error": "URL precisa ser uma URL válida."
+  },
+  "video": {
+   "error": "vídeo.embedUrl precisa ser uma URL válida."
+  }
+ },
+ {
+  "input": "https://1.2.3.09/",
+  "url": null,
+  "https": {
+   "error": "URL precisa ser uma URL válida."
+  },
+  "video": {
+   "error": "vídeo.embedUrl precisa ser uma URL válida."
+  }
+ },
+ {
+  "input": "https://1.2.3.09/a/b/../c?x=1#f",
+  "url": null,
+  "https": {
+   "error": "URL precisa ser uma URL válida."
+  },
+  "video": {
+   "error": "vídeo.embedUrl precisa ser uma URL válida."
+  }
+ },
+ {
+  "input": "https://999999999999",
+  "url": null,
+  "https": {
+   "error": "URL precisa ser uma URL válida."
+  },
+  "video": {
+   "error": "vídeo.embedUrl precisa ser uma URL válida."
+  }
+ },
+ {
+  "input": "https://999999999999/",
+  "url": null,
+  "https": {
+   "error": "URL precisa ser uma URL válida."
+  },
+  "video": {
+   "error": "vídeo.embedUrl precisa ser uma URL válida."
+  }
+ },
+ {
+  "input": "https://999999999999/a/b/../c?x=1#f",
+  "url": null,
+  "https": {
+   "error": "URL precisa ser uma URL válida."
+  },
+  "video": {
+   "error": "vídeo.embedUrl precisa ser uma URL válida."
+  }
+ },
+ {
+  "input": "https://1.2.3",
+  "url": {
+   "href": "https://1.2.0.3/",
+   "protocol": "https:",
+   "hostname": "1.2.0.3",
+   "pathname": "/",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://1.2.0.3/"
+  },
+  "video": {
+   "ok": "https://1.2.0.3/"
+  }
+ },
+ {
+  "input": "https://1.2.3/",
+  "url": {
+   "href": "https://1.2.0.3/",
+   "protocol": "https:",
+   "hostname": "1.2.0.3",
+   "pathname": "/",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://1.2.0.3/"
+  },
+  "video": {
+   "ok": "https://1.2.0.3/"
+  }
+ },
+ {
+  "input": "https://1.2.3/a/b/../c?x=1#f",
+  "url": {
+   "href": "https://1.2.0.3/a/c?x=1#f",
+   "protocol": "https:",
+   "hostname": "1.2.0.3",
+   "pathname": "/a/c",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://1.2.0.3/a/c?x=1#f"
+  },
+  "video": {
+   "ok": "https://1.2.0.3/a/c?x=1#f"
+  }
+ },
+ {
+  "input": "https://[::1]",
+  "url": {
+   "href": "https://[::1]/",
+   "protocol": "https:",
+   "hostname": "[::1]",
+   "pathname": "/",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://[::1]/"
+  },
+  "video": {
+   "ok": "https://[::1]/"
+  }
+ },
+ {
+  "input": "https://[::1]/",
+  "url": {
+   "href": "https://[::1]/",
+   "protocol": "https:",
+   "hostname": "[::1]",
+   "pathname": "/",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://[::1]/"
+  },
+  "video": {
+   "ok": "https://[::1]/"
+  }
+ },
+ {
+  "input": "https://[::1]/a/b/../c?x=1#f",
+  "url": {
+   "href": "https://[::1]/a/c?x=1#f",
+   "protocol": "https:",
+   "hostname": "[::1]",
+   "pathname": "/a/c",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://[::1]/a/c?x=1#f"
+  },
+  "video": {
+   "ok": "https://[::1]/a/c?x=1#f"
+  }
+ },
+ {
+  "input": "https://[2001:DB8::1]",
+  "url": {
+   "href": "https://[2001:db8::1]/",
+   "protocol": "https:",
+   "hostname": "[2001:db8::1]",
+   "pathname": "/",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://[2001:db8::1]/"
+  },
+  "video": {
+   "ok": "https://[2001:db8::1]/"
+  }
+ },
+ {
+  "input": "https://[2001:DB8::1]/",
+  "url": {
+   "href": "https://[2001:db8::1]/",
+   "protocol": "https:",
+   "hostname": "[2001:db8::1]",
+   "pathname": "/",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://[2001:db8::1]/"
+  },
+  "video": {
+   "ok": "https://[2001:db8::1]/"
+  }
+ },
+ {
+  "input": "https://[2001:DB8::1]/a/b/../c?x=1#f",
+  "url": {
+   "href": "https://[2001:db8::1]/a/c?x=1#f",
+   "protocol": "https:",
+   "hostname": "[2001:db8::1]",
+   "pathname": "/a/c",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://[2001:db8::1]/a/c?x=1#f"
+  },
+  "video": {
+   "ok": "https://[2001:db8::1]/a/c?x=1#f"
+  }
+ },
+ {
+  "input": "https://[::ffff:192.168.0.1]",
+  "url": {
+   "href": "https://[::ffff:c0a8:1]/",
+   "protocol": "https:",
+   "hostname": "[::ffff:c0a8:1]",
+   "pathname": "/",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://[::ffff:c0a8:1]/"
+  },
+  "video": {
+   "ok": "https://[::ffff:c0a8:1]/"
+  }
+ },
+ {
+  "input": "https://[::ffff:192.168.0.1]/",
+  "url": {
+   "href": "https://[::ffff:c0a8:1]/",
+   "protocol": "https:",
+   "hostname": "[::ffff:c0a8:1]",
+   "pathname": "/",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://[::ffff:c0a8:1]/"
+  },
+  "video": {
+   "ok": "https://[::ffff:c0a8:1]/"
+  }
+ },
+ {
+  "input": "https://[::ffff:192.168.0.1]/a/b/../c?x=1#f",
+  "url": {
+   "href": "https://[::ffff:c0a8:1]/a/c?x=1#f",
+   "protocol": "https:",
+   "hostname": "[::ffff:c0a8:1]",
+   "pathname": "/a/c",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://[::ffff:c0a8:1]/a/c?x=1#f"
+  },
+  "video": {
+   "ok": "https://[::ffff:c0a8:1]/a/c?x=1#f"
+  }
+ },
+ {
+  "input": "https://[1:2:3:4:5:6:7:8]",
+  "url": {
+   "href": "https://[1:2:3:4:5:6:7:8]/",
+   "protocol": "https:",
+   "hostname": "[1:2:3:4:5:6:7:8]",
+   "pathname": "/",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://[1:2:3:4:5:6:7:8]/"
+  },
+  "video": {
+   "ok": "https://[1:2:3:4:5:6:7:8]/"
+  }
+ },
+ {
+  "input": "https://[1:2:3:4:5:6:7:8]/",
+  "url": {
+   "href": "https://[1:2:3:4:5:6:7:8]/",
+   "protocol": "https:",
+   "hostname": "[1:2:3:4:5:6:7:8]",
+   "pathname": "/",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://[1:2:3:4:5:6:7:8]/"
+  },
+  "video": {
+   "ok": "https://[1:2:3:4:5:6:7:8]/"
+  }
+ },
+ {
+  "input": "https://[1:2:3:4:5:6:7:8]/a/b/../c?x=1#f",
+  "url": {
+   "href": "https://[1:2:3:4:5:6:7:8]/a/c?x=1#f",
+   "protocol": "https:",
+   "hostname": "[1:2:3:4:5:6:7:8]",
+   "pathname": "/a/c",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://[1:2:3:4:5:6:7:8]/a/c?x=1#f"
+  },
+  "video": {
+   "ok": "https://[1:2:3:4:5:6:7:8]/a/c?x=1#f"
+  }
+ },
+ {
+  "input": "https://[::1",
+  "url": null,
+  "https": {
+   "error": "URL precisa ser uma URL válida."
+  },
+  "video": {
+   "error": "vídeo.embedUrl precisa ser uma URL válida."
+  }
+ },
+ {
+  "input": "https://[::1/",
+  "url": null,
+  "https": {
+   "error": "URL precisa ser uma URL válida."
+  },
+  "video": {
+   "error": "vídeo.embedUrl precisa ser uma URL válida."
+  }
+ },
+ {
+  "input": "https://[::1/a/b/../c?x=1#f",
+  "url": null,
+  "https": {
+   "error": "URL precisa ser uma URL válida."
+  },
+  "video": {
+   "error": "vídeo.embedUrl precisa ser uma URL válida."
+  }
+ },
+ {
+  "input": "https://[gg::1]",
+  "url": null,
+  "https": {
+   "error": "URL precisa ser uma URL válida."
+  },
+  "video": {
+   "error": "vídeo.embedUrl precisa ser uma URL válida."
+  }
+ },
+ {
+  "input": "https://[gg::1]/",
+  "url": null,
+  "https": {
+   "error": "URL precisa ser uma URL válida."
+  },
+  "video": {
+   "error": "vídeo.embedUrl precisa ser uma URL válida."
+  }
+ },
+ {
+  "input": "https://[gg::1]/a/b/../c?x=1#f",
+  "url": null,
+  "https": {
+   "error": "URL precisa ser uma URL válida."
+  },
+  "video": {
+   "error": "vídeo.embedUrl precisa ser uma URL válida."
+  }
+ },
+ {
+  "input": "https://example.com:443",
+  "url": {
+   "href": "https://example.com/",
+   "protocol": "https:",
+   "hostname": "example.com",
+   "pathname": "/",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://example.com/"
+  },
+  "video": {
+   "ok": "https://example.com/"
+  }
+ },
+ {
+  "input": "https://example.com:443/",
+  "url": {
+   "href": "https://example.com/",
+   "protocol": "https:",
+   "hostname": "example.com",
+   "pathname": "/",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://example.com/"
+  },
+  "video": {
+   "ok": "https://example.com/"
+  }
+ },
+ {
+  "input": "https://example.com:443/a/b/../c?x=1#f",
+  "url": {
+   "href": "https://example.com/a/c?x=1#f",
+   "protocol": "https:",
+   "hostname": "example.com",
+   "pathname": "/a/c",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://example.com/a/c?x=1#f"
+  },
+  "video": {
+   "ok": "https://example.com/a/c?x=1#f"
+  }
+ },
+ {
+  "input": "https://example.com:8443",
+  "url": {
+   "href": "https://example.com:8443/",
+   "protocol": "https:",
+   "hostname": "example.com",
+   "pathname": "/",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://example.com:8443/"
+  },
+  "video": {
+   "ok": "https://example.com:8443/"
+  }
+ },
+ {
+  "input": "https://example.com:8443/",
+  "url": {
+   "href": "https://example.com:8443/",
+   "protocol": "https:",
+   "hostname": "example.com",
+   "pathname": "/",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://example.com:8443/"
+  },
+  "video": {
+   "ok": "https://example.com:8443/"
+  }
+ },
+ {
+  "input": "https://example.com:8443/a/b/../c?x=1#f",
+  "url": {
+   "href": "https://example.com:8443/a/c?x=1#f",
+   "protocol": "https:",
+   "hostname": "example.com",
+   "pathname": "/a/c",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://example.com:8443/a/c?x=1#f"
+  },
+  "video": {
+   "ok": "https://example.com:8443/a/c?x=1#f"
+  }
+ },
+ {
+  "input": "https://example.com:0443",
+  "url": {
+   "href": "https://example.com/",
+   "protocol": "https:",
+   "hostname": "example.com",
+   "pathname": "/",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://example.com/"
+  },
+  "video": {
+   "ok": "https://example.com/"
+  }
+ },
+ {
+  "input": "https://example.com:0443/",
+  "url": {
+   "href": "https://example.com/",
+   "protocol": "https:",
+   "hostname": "example.com",
+   "pathname": "/",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://example.com/"
+  },
+  "video": {
+   "ok": "https://example.com/"
+  }
+ },
+ {
+  "input": "https://example.com:0443/a/b/../c?x=1#f",
+  "url": {
+   "href": "https://example.com/a/c?x=1#f",
+   "protocol": "https:",
+   "hostname": "example.com",
+   "pathname": "/a/c",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://example.com/a/c?x=1#f"
+  },
+  "video": {
+   "ok": "https://example.com/a/c?x=1#f"
+  }
+ },
+ {
+  "input": "https://example.com:",
+  "url": {
+   "href": "https://example.com/",
+   "protocol": "https:",
+   "hostname": "example.com",
+   "pathname": "/",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://example.com/"
+  },
+  "video": {
+   "ok": "https://example.com/"
+  }
+ },
+ {
+  "input": "https://example.com:/",
+  "url": {
+   "href": "https://example.com/",
+   "protocol": "https:",
+   "hostname": "example.com",
+   "pathname": "/",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://example.com/"
+  },
+  "video": {
+   "ok": "https://example.com/"
+  }
+ },
+ {
+  "input": "https://example.com:/a/b/../c?x=1#f",
+  "url": {
+   "href": "https://example.com/a/c?x=1#f",
+   "protocol": "https:",
+   "hostname": "example.com",
+   "pathname": "/a/c",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://example.com/a/c?x=1#f"
+  },
+  "video": {
+   "ok": "https://example.com/a/c?x=1#f"
+  }
+ },
+ {
+  "input": "https://example.com:99999",
+  "url": null,
+  "https": {
+   "error": "URL precisa ser uma URL válida."
+  },
+  "video": {
+   "error": "vídeo.embedUrl precisa ser uma URL válida."
+  }
+ },
+ {
+  "input": "https://example.com:99999/",
+  "url": null,
+  "https": {
+   "error": "URL precisa ser uma URL válida."
+  },
+  "video": {
+   "error": "vídeo.embedUrl precisa ser uma URL válida."
+  }
+ },
+ {
+  "input": "https://example.com:99999/a/b/../c?x=1#f",
+  "url": null,
+  "https": {
+   "error": "URL precisa ser uma URL válida."
+  },
+  "video": {
+   "error": "vídeo.embedUrl precisa ser uma URL válida."
+  }
+ },
+ {
+  "input": "https://example.com:12a",
+  "url": null,
+  "https": {
+   "error": "URL precisa ser uma URL válida."
+  },
+  "video": {
+   "error": "vídeo.embedUrl precisa ser uma URL válida."
+  }
+ },
+ {
+  "input": "https://example.com:12a/",
+  "url": null,
+  "https": {
+   "error": "URL precisa ser uma URL válida."
+  },
+  "video": {
+   "error": "vídeo.embedUrl precisa ser uma URL válida."
+  }
+ },
+ {
+  "input": "https://example.com:12a/a/b/../c?x=1#f",
+  "url": null,
+  "https": {
+   "error": "URL precisa ser uma URL válida."
+  },
+  "video": {
+   "error": "vídeo.embedUrl precisa ser uma URL válida."
+  }
+ },
+ {
+  "input": "https://user:pa ss@example.com",
+  "url": {
+   "href": "https://user:pa%20ss@example.com/",
+   "protocol": "https:",
+   "hostname": "example.com",
+   "pathname": "/",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://user:pa%20ss@example.com/"
+  },
+  "video": {
+   "ok": "https://user:pa%20ss@example.com/"
+  }
+ },
+ {
+  "input": "https://user:pa ss@example.com/",
+  "url": {
+   "href": "https://user:pa%20ss@example.com/",
+   "protocol": "https:",
+   "hostname": "example.com",
+   "pathname": "/",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://user:pa%20ss@example.com/"
+  },
+  "video": {
+   "ok": "https://user:pa%20ss@example.com/"
+  }
+ },
+ {
+  "input": "https://user:pa ss@example.com/a/b/../c?x=1#f",
+  "url": {
+   "href": "https://user:pa%20ss@example.com/a/c?x=1#f",
+   "protocol": "https:",
+   "hostname": "example.com",
+   "pathname": "/a/c",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://user:pa%20ss@example.com/a/c?x=1#f"
+  },
+  "video": {
+   "ok": "https://user:pa%20ss@example.com/a/c?x=1#f"
+  }
+ },
+ {
+  "input": "https://user@example.com",
+  "url": {
+   "href": "https://user@example.com/",
+   "protocol": "https:",
+   "hostname": "example.com",
+   "pathname": "/",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://user@example.com/"
+  },
+  "video": {
+   "ok": "https://user@example.com/"
+  }
+ },
+ {
+  "input": "https://user@example.com/",
+  "url": {
+   "href": "https://user@example.com/",
+   "protocol": "https:",
+   "hostname": "example.com",
+   "pathname": "/",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://user@example.com/"
+  },
+  "video": {
+   "ok": "https://user@example.com/"
+  }
+ },
+ {
+  "input": "https://user@example.com/a/b/../c?x=1#f",
+  "url": {
+   "href": "https://user@example.com/a/c?x=1#f",
+   "protocol": "https:",
+   "hostname": "example.com",
+   "pathname": "/a/c",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://user@example.com/a/c?x=1#f"
+  },
+  "video": {
+   "ok": "https://user@example.com/a/c?x=1#f"
+  }
+ },
+ {
+  "input": "https://@example.com",
+  "url": {
+   "href": "https://example.com/",
+   "protocol": "https:",
+   "hostname": "example.com",
+   "pathname": "/",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://example.com/"
+  },
+  "video": {
+   "ok": "https://example.com/"
+  }
+ },
+ {
+  "input": "https://@example.com/",
+  "url": {
+   "href": "https://example.com/",
+   "protocol": "https:",
+   "hostname": "example.com",
+   "pathname": "/",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://example.com/"
+  },
+  "video": {
+   "ok": "https://example.com/"
+  }
+ },
+ {
+  "input": "https://@example.com/a/b/../c?x=1#f",
+  "url": {
+   "href": "https://example.com/a/c?x=1#f",
+   "protocol": "https:",
+   "hostname": "example.com",
+   "pathname": "/a/c",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://example.com/a/c?x=1#f"
+  },
+  "video": {
+   "ok": "https://example.com/a/c?x=1#f"
+  }
+ },
+ {
+  "input": "https://a@b@example.com",
+  "url": {
+   "href": "https://a%40b@example.com/",
+   "protocol": "https:",
+   "hostname": "example.com",
+   "pathname": "/",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://a%40b@example.com/"
+  },
+  "video": {
+   "ok": "https://a%40b@example.com/"
+  }
+ },
+ {
+  "input": "https://a@b@example.com/",
+  "url": {
+   "href": "https://a%40b@example.com/",
+   "protocol": "https:",
+   "hostname": "example.com",
+   "pathname": "/",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://a%40b@example.com/"
+  },
+  "video": {
+   "ok": "https://a%40b@example.com/"
+  }
+ },
+ {
+  "input": "https://a@b@example.com/a/b/../c?x=1#f",
+  "url": {
+   "href": "https://a%40b@example.com/a/c?x=1#f",
+   "protocol": "https:",
+   "hostname": "example.com",
+   "pathname": "/a/c",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://a%40b@example.com/a/c?x=1#f"
+  },
+  "video": {
+   "ok": "https://a%40b@example.com/a/c?x=1#f"
+  }
+ },
+ {
+  "input": "https://xn--a.com",
+  "url": null,
+  "https": {
+   "error": "URL precisa ser uma URL válida."
+  },
+  "video": {
+   "error": "vídeo.embedUrl precisa ser uma URL válida."
+  }
+ },
+ {
+  "input": "https://xn--a.com/",
+  "url": null,
+  "https": {
+   "error": "URL precisa ser uma URL válida."
+  },
+  "video": {
+   "error": "vídeo.embedUrl precisa ser uma URL válida."
+  }
+ },
+ {
+  "input": "https://xn--a.com/a/b/../c?x=1#f",
+  "url": null,
+  "https": {
+   "error": "URL precisa ser uma URL válida."
+  },
+  "video": {
+   "error": "vídeo.embedUrl precisa ser uma URL válida."
+  }
+ },
+ {
+  "input": "https://xn--ls8h.la",
+  "url": {
+   "href": "https://xn--ls8h.la/",
+   "protocol": "https:",
+   "hostname": "xn--ls8h.la",
+   "pathname": "/",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://xn--ls8h.la/"
+  },
+  "video": {
+   "ok": "https://xn--ls8h.la/"
+  }
+ },
+ {
+  "input": "https://xn--ls8h.la/",
+  "url": {
+   "href": "https://xn--ls8h.la/",
+   "protocol": "https:",
+   "hostname": "xn--ls8h.la",
+   "pathname": "/",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://xn--ls8h.la/"
+  },
+  "video": {
+   "ok": "https://xn--ls8h.la/"
+  }
+ },
+ {
+  "input": "https://xn--ls8h.la/a/b/../c?x=1#f",
+  "url": {
+   "href": "https://xn--ls8h.la/a/c?x=1#f",
+   "protocol": "https:",
+   "hostname": "xn--ls8h.la",
+   "pathname": "/a/c",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://xn--ls8h.la/a/c?x=1#f"
+  },
+  "video": {
+   "ok": "https://xn--ls8h.la/a/c?x=1#f"
+  }
+ },
+ {
+  "input": "https://éxample.com",
+  "url": {
+   "href": "https://xn--xample-9ua.com/",
+   "protocol": "https:",
+   "hostname": "xn--xample-9ua.com",
+   "pathname": "/",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://xn--xample-9ua.com/"
+  },
+  "video": {
+   "ok": "https://xn--xample-9ua.com/"
+  }
+ },
+ {
+  "input": "https://éxample.com/",
+  "url": {
+   "href": "https://xn--xample-9ua.com/",
+   "protocol": "https:",
+   "hostname": "xn--xample-9ua.com",
+   "pathname": "/",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://xn--xample-9ua.com/"
+  },
+  "video": {
+   "ok": "https://xn--xample-9ua.com/"
+  }
+ },
+ {
+  "input": "https://éxample.com/a/b/../c?x=1#f",
+  "url": {
+   "href": "https://xn--xample-9ua.com/a/c?x=1#f",
+   "protocol": "https:",
+   "hostname": "xn--xample-9ua.com",
+   "pathname": "/a/c",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://xn--xample-9ua.com/a/c?x=1#f"
+  },
+  "video": {
+   "ok": "https://xn--xample-9ua.com/a/c?x=1#f"
+  }
+ },
+ {
+  "input": "https://ex­ample.com",
+  "url": {
+   "href": "https://example.com/",
+   "protocol": "https:",
+   "hostname": "example.com",
+   "pathname": "/",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://example.com/"
+  },
+  "video": {
+   "ok": "https://example.com/"
+  }
+ },
+ {
+  "input": "https://ex­ample.com/",
+  "url": {
+   "href": "https://example.com/",
+   "protocol": "https:",
+   "hostname": "example.com",
+   "pathname": "/",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://example.com/"
+  },
+  "video": {
+   "ok": "https://example.com/"
+  }
+ },
+ {
+  "input": "https://ex­ample.com/a/b/../c?x=1#f",
+  "url": {
+   "href": "https://example.com/a/c?x=1#f",
+   "protocol": "https:",
+   "hostname": "example.com",
+   "pathname": "/a/c",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://example.com/a/c?x=1#f"
+  },
+  "video": {
+   "ok": "https://example.com/a/c?x=1#f"
+  }
+ },
+ {
+  "input": "https://example。com",
+  "url": {
+   "href": "https://example.com/",
+   "protocol": "https:",
+   "hostname": "example.com",
+   "pathname": "/",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://example.com/"
+  },
+  "video": {
+   "ok": "https://example.com/"
+  }
+ },
+ {
+  "input": "https://example。com/",
+  "url": {
+   "href": "https://example.com/",
+   "protocol": "https:",
+   "hostname": "example.com",
+   "pathname": "/",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://example.com/"
+  },
+  "video": {
+   "ok": "https://example.com/"
+  }
+ },
+ {
+  "input": "https://example。com/a/b/../c?x=1#f",
+  "url": {
+   "href": "https://example.com/a/c?x=1#f",
+   "protocol": "https:",
+   "hostname": "example.com",
+   "pathname": "/a/c",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://example.com/a/c?x=1#f"
+  },
+  "video": {
+   "ok": "https://example.com/a/c?x=1#f"
+  }
+ },
+ {
+  "input": "https://localhost",
+  "url": {
+   "href": "https://localhost/",
+   "protocol": "https:",
+   "hostname": "localhost",
+   "pathname": "/",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://localhost/"
+  },
+  "video": {
+   "ok": "https://localhost/"
+  }
+ },
+ {
+  "input": "https://localhost/",
+  "url": {
+   "href": "https://localhost/",
+   "protocol": "https:",
+   "hostname": "localhost",
+   "pathname": "/",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://localhost/"
+  },
+  "video": {
+   "ok": "https://localhost/"
+  }
+ },
+ {
+  "input": "https://localhost/a/b/../c?x=1#f",
+  "url": {
+   "href": "https://localhost/a/c?x=1#f",
+   "protocol": "https:",
+   "hostname": "localhost",
+   "pathname": "/a/c",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://localhost/a/c?x=1#f"
+  },
+  "video": {
+   "ok": "https://localhost/a/c?x=1#f"
+  }
+ },
+ {
+  "input": "https://LOCALHOST",
+  "url": {
+   "href": "https://localhost/",
+   "protocol": "https:",
+   "hostname": "localhost",
+   "pathname": "/",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://localhost/"
+  },
+  "video": {
+   "ok": "https://localhost/"
+  }
+ },
+ {
+  "input": "https://LOCALHOST/",
+  "url": {
+   "href": "https://localhost/",
+   "protocol": "https:",
+   "hostname": "localhost",
+   "pathname": "/",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://localhost/"
+  },
+  "video": {
+   "ok": "https://localhost/"
+  }
+ },
+ {
+  "input": "https://LOCALHOST/a/b/../c?x=1#f",
+  "url": {
+   "href": "https://localhost/a/c?x=1#f",
+   "protocol": "https:",
+   "hostname": "localhost",
+   "pathname": "/a/c",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://localhost/a/c?x=1#f"
+  },
+  "video": {
+   "ok": "https://localhost/a/c?x=1#f"
+  }
+ },
+ {
+  "input": "https://1.2.3.4.",
+  "url": {
+   "href": "https://1.2.3.4/",
+   "protocol": "https:",
+   "hostname": "1.2.3.4",
+   "pathname": "/",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://1.2.3.4/"
+  },
+  "video": {
+   "ok": "https://1.2.3.4/"
+  }
+ },
+ {
+  "input": "https://1.2.3.4./",
+  "url": {
+   "href": "https://1.2.3.4/",
+   "protocol": "https:",
+   "hostname": "1.2.3.4",
+   "pathname": "/",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://1.2.3.4/"
+  },
+  "video": {
+   "ok": "https://1.2.3.4/"
+  }
+ },
+ {
+  "input": "https://1.2.3.4./a/b/../c?x=1#f",
+  "url": {
+   "href": "https://1.2.3.4/a/c?x=1#f",
+   "protocol": "https:",
+   "hostname": "1.2.3.4",
+   "pathname": "/a/c",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://1.2.3.4/a/c?x=1#f"
+  },
+  "video": {
+   "ok": "https://1.2.3.4/a/c?x=1#f"
+  }
+ },
+ {
+  "input": "https://0x",
+  "url": {
+   "href": "https://0.0.0.0/",
+   "protocol": "https:",
+   "hostname": "0.0.0.0",
+   "pathname": "/",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "error": "URL deve ter entre 12 e 2048 caracteres."
+  },
+  "video": {
+   "error": "vídeo.embedUrl deve ter entre 12 e 2048 caracteres."
+  }
+ },
+ {
+  "input": "https://0x/",
+  "url": {
+   "href": "https://0.0.0.0/",
+   "protocol": "https:",
+   "hostname": "0.0.0.0",
+   "pathname": "/",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "error": "URL deve ter entre 12 e 2048 caracteres."
+  },
+  "video": {
+   "error": "vídeo.embedUrl deve ter entre 12 e 2048 caracteres."
+  }
+ },
+ {
+  "input": "https://0x/a/b/../c?x=1#f",
+  "url": {
+   "href": "https://0.0.0.0/a/c?x=1#f",
+   "protocol": "https:",
+   "hostname": "0.0.0.0",
+   "pathname": "/a/c",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://0.0.0.0/a/c?x=1#f"
+  },
+  "video": {
+   "ok": "https://0.0.0.0/a/c?x=1#f"
+  }
+ },
+ {
+  "input": "https://foo.0x7f",
+  "url": null,
+  "https": {
+   "error": "URL precisa ser uma URL válida."
+  },
+  "video": {
+   "error": "vídeo.embedUrl precisa ser uma URL válida."
+  }
+ },
+ {
+  "input": "https://foo.0x7f/",
+  "url": null,
+  "https": {
+   "error": "URL precisa ser uma URL válida."
+  },
+  "video": {
+   "error": "vídeo.embedUrl precisa ser uma URL válida."
+  }
+ },
+ {
+  "input": "https://foo.0x7f/a/b/../c?x=1#f",
+  "url": null,
+  "https": {
+   "error": "URL precisa ser uma URL válida."
+  },
+  "video": {
+   "error": "vídeo.embedUrl precisa ser uma URL válida."
+  }
+ },
+ {
+  "input": "https://foo.09",
+  "url": null,
+  "https": {
+   "error": "URL precisa ser uma URL válida."
+  },
+  "video": {
+   "error": "vídeo.embedUrl precisa ser uma URL válida."
+  }
+ },
+ {
+  "input": "https://foo.09/",
+  "url": null,
+  "https": {
+   "error": "URL precisa ser uma URL válida."
+  },
+  "video": {
+   "error": "vídeo.embedUrl precisa ser uma URL válida."
+  }
+ },
+ {
+  "input": "https://foo.09/a/b/../c?x=1#f",
+  "url": null,
+  "https": {
+   "error": "URL precisa ser uma URL válida."
+  },
+  "video": {
+   "error": "vídeo.embedUrl precisa ser uma URL válida."
+  }
+ },
+ {
+  "input": "https://a.b.c.1e1",
+  "url": {
+   "href": "https://a.b.c.1e1/",
+   "protocol": "https:",
+   "hostname": "a.b.c.1e1",
+   "pathname": "/",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://a.b.c.1e1/"
+  },
+  "video": {
+   "ok": "https://a.b.c.1e1/"
+  }
+ },
+ {
+  "input": "https://a.b.c.1e1/",
+  "url": {
+   "href": "https://a.b.c.1e1/",
+   "protocol": "https:",
+   "hostname": "a.b.c.1e1",
+   "pathname": "/",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://a.b.c.1e1/"
+  },
+  "video": {
+   "ok": "https://a.b.c.1e1/"
+  }
+ },
+ {
+  "input": "https://a.b.c.1e1/a/b/../c?x=1#f",
+  "url": {
+   "href": "https://a.b.c.1e1/a/c?x=1#f",
+   "protocol": "https:",
+   "hostname": "a.b.c.1e1",
+   "pathname": "/a/c",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://a.b.c.1e1/a/c?x=1#f"
+  },
+  "video": {
+   "ok": "https://a.b.c.1e1/a/c?x=1#f"
+  }
+ },
+ {
+  "input": "https://-example-.com",
+  "url": {
+   "href": "https://-example-.com/",
+   "protocol": "https:",
+   "hostname": "-example-.com",
+   "pathname": "/",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://-example-.com/"
+  },
+  "video": {
+   "ok": "https://-example-.com/"
+  }
+ },
+ {
+  "input": "https://-example-.com/",
+  "url": {
+   "href": "https://-example-.com/",
+   "protocol": "https:",
+   "hostname": "-example-.com",
+   "pathname": "/",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://-example-.com/"
+  },
+  "video": {
+   "ok": "https://-example-.com/"
+  }
+ },
+ {
+  "input": "https://-example-.com/a/b/../c?x=1#f",
+  "url": {
+   "href": "https://-example-.com/a/c?x=1#f",
+   "protocol": "https:",
+   "hostname": "-example-.com",
+   "pathname": "/a/c",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://-example-.com/a/c?x=1#f"
+  },
+  "video": {
+   "ok": "https://-example-.com/a/c?x=1#f"
+  }
+ },
+ {
+  "input": "https://ex_ample.com",
+  "url": {
+   "href": "https://ex_ample.com/",
+   "protocol": "https:",
+   "hostname": "ex_ample.com",
+   "pathname": "/",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://ex_ample.com/"
+  },
+  "video": {
+   "ok": "https://ex_ample.com/"
+  }
+ },
+ {
+  "input": "https://ex_ample.com/",
+  "url": {
+   "href": "https://ex_ample.com/",
+   "protocol": "https:",
+   "hostname": "ex_ample.com",
+   "pathname": "/",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://ex_ample.com/"
+  },
+  "video": {
+   "ok": "https://ex_ample.com/"
+  }
+ },
+ {
+  "input": "https://ex_ample.com/a/b/../c?x=1#f",
+  "url": {
+   "href": "https://ex_ample.com/a/c?x=1#f",
+   "protocol": "https:",
+   "hostname": "ex_ample.com",
+   "pathname": "/a/c",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://ex_ample.com/a/c?x=1#f"
+  },
+  "video": {
+   "ok": "https://ex_ample.com/a/c?x=1#f"
+  }
+ },
+ {
+  "input": "https://ex|ample.com",
+  "url": null,
+  "https": {
+   "error": "URL precisa ser uma URL válida."
+  },
+  "video": {
+   "error": "vídeo.embedUrl precisa ser uma URL válida."
+  }
+ },
+ {
+  "input": "https://ex|ample.com/",
+  "url": null,
+  "https": {
+   "error": "URL precisa ser uma URL válida."
+  },
+  "video": {
+   "error": "vídeo.embedUrl precisa ser uma URL válida."
+  }
+ },
+ {
+  "input": "https://ex|ample.com/a/b/../c?x=1#f",
+  "url": null,
+  "https": {
+   "error": "URL precisa ser uma URL válida."
+  },
+  "video": {
+   "error": "vídeo.embedUrl precisa ser uma URL válida."
+  }
+ },
+ {
+  "input": "https://%zz.com",
+  "url": null,
+  "https": {
+   "error": "URL precisa ser uma URL válida."
+  },
+  "video": {
+   "error": "vídeo.embedUrl precisa ser uma URL válida."
+  }
+ },
+ {
+  "input": "https://%zz.com/",
+  "url": null,
+  "https": {
+   "error": "URL precisa ser uma URL válida."
+  },
+  "video": {
+   "error": "vídeo.embedUrl precisa ser uma URL válida."
+  }
+ },
+ {
+  "input": "https://%zz.com/a/b/../c?x=1#f",
+  "url": null,
+  "https": {
+   "error": "URL precisa ser uma URL válida."
+  },
+  "video": {
+   "error": "vídeo.embedUrl precisa ser uma URL válida."
+  }
+ },
+ {
+  "input": "https://ex%2Fample.com",
+  "url": null,
+  "https": {
+   "error": "URL precisa ser uma URL válida."
+  },
+  "video": {
+   "error": "vídeo.embedUrl precisa ser uma URL válida."
+  }
+ },
+ {
+  "input": "https://ex%2Fample.com/",
+  "url": null,
+  "https": {
+   "error": "URL precisa ser uma URL válida."
+  },
+  "video": {
+   "error": "vídeo.embedUrl precisa ser uma URL válida."
+  }
+ },
+ {
+  "input": "https://ex%2Fample.com/a/b/../c?x=1#f",
+  "url": null,
+  "https": {
+   "error": "URL precisa ser uma URL válida."
+  },
+  "video": {
+   "error": "vídeo.embedUrl precisa ser uma URL válida."
+  }
+ },
+ {
+  "input": "https://example.com/a/b/../c",
+  "url": {
+   "href": "https://example.com/a/c",
+   "protocol": "https:",
+   "hostname": "example.com",
+   "pathname": "/a/c",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://example.com/a/c"
+  },
+  "video": {
+   "ok": "https://example.com/a/c"
+  }
+ },
+ {
+  "input": "https://example.com/a/./b/",
+  "url": {
+   "href": "https://example.com/a/b/",
+   "protocol": "https:",
+   "hostname": "example.com",
+   "pathname": "/a/b/",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://example.com/a/b/"
+  },
+  "video": {
+   "ok": "https://example.com/a/b/"
+  }
+ },
+ {
+  "input": "https://example.com/%2e%2E/x",
+  "url": {
+   "href": "https://example.com/x",
+   "protocol": "https:",
+   "hostname": "example.com",
+   "pathname": "/x",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://example.com/x"
+  },
+  "video": {
+   "ok": "https://example.com/x"
+  }
+ },
+ {
+  "input": "https://example.com/a/%2e/b",
+  "url": {
+   "href": "https://example.com/a/b",
+   "protocol": "https:",
+   "hostname": "example.com",
+   "pathname": "/a/b",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://example.com/a/b"
+  },
+  "video": {
+   "ok": "https://example.com/a/b"
+  }
+ },
+ {
+  "input": "https://example.com/../../x",
+  "url": {
+   "href": "https://example.com/x",
+   "protocol": "https:",
+   "hostname": "example.com",
+   "pathname": "/x",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://example.com/x"
+  },
+  "video": {
+   "ok": "https://example.com/x"
+  }
+ },
+ {
+  "input": "https://example.com/a b",
+  "url": {
+   "href": "https://example.com/a%20b",
+   "protocol": "https:",
+   "hostname": "example.com",
+   "pathname": "/a%20b",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://example.com/a%20b"
+  },
+  "video": {
+   "ok": "https://example.com/a%20b"
+  }
+ },
+ {
+  "input": "https://example.com/ç",
+  "url": {
+   "href": "https://example.com/%C3%A7",
+   "protocol": "https:",
+   "hostname": "example.com",
+   "pathname": "/%C3%A7",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://example.com/%C3%A7"
+  },
+  "video": {
+   "ok": "https://example.com/%C3%A7"
+  }
+ },
+ {
+  "input": "https://example.com/a%2fb",
+  "url": {
+   "href": "https://example.com/a%2fb",
+   "protocol": "https:",
+   "hostname": "example.com",
+   "pathname": "/a%2fb",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://example.com/a%2fb"
+  },
+  "video": {
+   "ok": "https://example.com/a%2fb"
+  }
+ },
+ {
+  "input": "https://example.com/A?B#C",
+  "url": {
+   "href": "https://example.com/A?B#C",
+   "protocol": "https:",
+   "hostname": "example.com",
+   "pathname": "/A",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://example.com/A?B#C"
+  },
+  "video": {
+   "ok": "https://example.com/A?B#C"
+  }
+ },
+ {
+  "input": "https://example.com/p?q=1&r=a b&s='x'",
+  "url": {
+   "href": "https://example.com/p?q=1&r=a%20b&s=%27x%27",
+   "protocol": "https:",
+   "hostname": "example.com",
+   "pathname": "/p",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://example.com/p?q=1&r=a%20b&s=%27x%27"
+  },
+  "video": {
+   "ok": "https://example.com/p?q=1&r=a%20b&s=%27x%27"
+  }
+ },
+ {
+  "input": "https://example.com/p?q=ç&r=%zz",
+  "url": {
+   "href": "https://example.com/p?q=%C3%A7&r=%zz",
+   "protocol": "https:",
+   "hostname": "example.com",
+   "pathname": "/p",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://example.com/p?q=%C3%A7&r=%zz"
+  },
+  "video": {
+   "ok": "https://example.com/p?q=%C3%A7&r=%zz"
+  }
+ },
+ {
+  "input": "https://example.com/p#frag ment`",
+  "url": {
+   "href": "https://example.com/p#frag%20ment%60",
+   "protocol": "https:",
+   "hostname": "example.com",
+   "pathname": "/p",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://example.com/p#frag%20ment%60"
+  },
+  "video": {
+   "ok": "https://example.com/p#frag%20ment%60"
+  }
+ },
+ {
+  "input": "https://example.com/p?x=1#y=2",
+  "url": {
+   "href": "https://example.com/p?x=1#y=2",
+   "protocol": "https:",
+   "hostname": "example.com",
+   "pathname": "/p",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://example.com/p?x=1#y=2"
+  },
+  "video": {
+   "ok": "https://example.com/p?x=1#y=2"
+  }
+ },
+ {
+  "input": "https://example.com\\back\\slash",
+  "url": {
+   "href": "https://example.com/back/slash",
+   "protocol": "https:",
+   "hostname": "example.com",
+   "pathname": "/back/slash",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://example.com/back/slash"
+  },
+  "video": {
+   "ok": "https://example.com/back/slash"
+  }
+ },
+ {
+  "input": "https://example.com/a\tb\nc",
+  "url": {
+   "href": "https://example.com/abc",
+   "protocol": "https:",
+   "hostname": "example.com",
+   "pathname": "/abc",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://example.com/a%20bc"
+  },
+  "video": {
+   "ok": "https://example.com/a%20bc"
+  }
+ },
+ {
+  "input": "https://example.com//double",
+  "url": {
+   "href": "https://example.com//double",
+   "protocol": "https:",
+   "hostname": "example.com",
+   "pathname": "//double",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://example.com//double"
+  },
+  "video": {
+   "ok": "https://example.com//double"
+  }
+ },
+ {
+  "input": "https://example.com/p?",
+  "url": {
+   "href": "https://example.com/p?",
+   "protocol": "https:",
+   "hostname": "example.com",
+   "pathname": "/p",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://example.com/p?"
+  },
+  "video": {
+   "ok": "https://example.com/p?"
+  }
+ },
+ {
+  "input": "https://example.com/p#",
+  "url": {
+   "href": "https://example.com/p#",
+   "protocol": "https:",
+   "hostname": "example.com",
+   "pathname": "/p",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://example.com/p#"
+  },
+  "video": {
+   "ok": "https://example.com/p#"
+  }
+ },
+ {
+  "input": "https://example.com/~user/[x]",
+  "url": {
+   "href": "https://example.com/~user/[x]",
+   "protocol": "https:",
+   "hostname": "example.com",
+   "pathname": "/~user/[x]",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://example.com/~user/[x]"
+  },
+  "video": {
+   "ok": "https://example.com/~user/[x]"
+  }
+ },
+ {
+  "input": "https://example.com/a{b}|c^d",
+  "url": {
+   "href": "https://example.com/a%7Bb%7D|c%5Ed",
+   "protocol": "https:",
+   "hostname": "example.com",
+   "pathname": "/a%7Bb%7D|c%5Ed",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://example.com/a%7Bb%7D|c%5Ed"
+  },
+  "video": {
+   "ok": "https://example.com/a%7Bb%7D|c%5Ed"
+  }
+ },
+ {
+  "input": "https://example.com/%",
+  "url": {
+   "href": "https://example.com/%",
+   "protocol": "https:",
+   "hostname": "example.com",
+   "pathname": "/%",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://example.com/%"
+  },
+  "video": {
+   "ok": "https://example.com/%"
+  }
+ },
+ {
+  "input": "https://example.com/a%2",
+  "url": {
+   "href": "https://example.com/a%2",
+   "protocol": "https:",
+   "hostname": "example.com",
+   "pathname": "/a%2",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://example.com/a%2"
+  },
+  "video": {
+   "ok": "https://example.com/a%2"
+  }
+ },
+ {
+  "input": "  https://example.com  ",
+  "url": {
+   "href": "https://example.com/",
+   "protocol": "https:",
+   "hostname": "example.com",
+   "pathname": "/",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://example.com/"
+  },
+  "video": {
+   "ok": "https://example.com/"
+  }
+ },
+ {
+  "input": "\thttps://exa\tmple.com/a\nb",
+  "url": {
+   "href": "https://example.com/ab",
+   "protocol": "https:",
+   "hostname": "example.com",
+   "pathname": "/ab",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "error": "URL precisa ser uma URL válida."
+  },
+  "video": {
+   "error": "vídeo.embedUrl precisa ser uma URL válida."
+  }
+ },
+ {
+  "input": "HTTPS://EXAMPLE.COM/A",
+  "url": {
+   "href": "https://example.com/A",
+   "protocol": "https:",
+   "hostname": "example.com",
+   "pathname": "/A",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://example.com/A"
+  },
+  "video": {
+   "ok": "https://example.com/A"
+  }
+ },
+ {
+  "input": "HtTpS://x.com",
+  "url": {
+   "href": "https://x.com/",
+   "protocol": "https:",
+   "hostname": "x.com",
+   "pathname": "/",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://x.com/"
+  },
+  "video": {
+   "ok": "https://x.com/"
+  }
+ },
+ {
+  "input": "https:example.com",
+  "url": {
+   "href": "https://example.com/",
+   "protocol": "https:",
+   "hostname": "example.com",
+   "pathname": "/",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://example.com/"
+  },
+  "video": {
+   "ok": "https://example.com/"
+  }
+ },
+ {
+  "input": "https:/example.com",
+  "url": {
+   "href": "https://example.com/",
+   "protocol": "https:",
+   "hostname": "example.com",
+   "pathname": "/",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://example.com/"
+  },
+  "video": {
+   "ok": "https://example.com/"
+  }
+ },
+ {
+  "input": "https:///example.com",
+  "url": {
+   "href": "https://example.com/",
+   "protocol": "https:",
+   "hostname": "example.com",
+   "pathname": "/",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://example.com/"
+  },
+  "video": {
+   "ok": "https://example.com/"
+  }
+ },
+ {
+  "input": "https://",
+  "url": null,
+  "https": {
+   "error": "URL deve ter entre 12 e 2048 caracteres."
+  },
+  "video": {
+   "error": "vídeo.embedUrl deve ter entre 12 e 2048 caracteres."
+  }
+ },
+ {
+  "input": "https:",
+  "url": null,
+  "https": {
+   "error": "URL deve ter entre 12 e 2048 caracteres."
+  },
+  "video": {
+   "error": "vídeo.embedUrl deve ter entre 12 e 2048 caracteres."
+  }
+ },
+ {
+  "input": "https://:443",
+  "url": null,
+  "https": {
+   "error": "URL precisa ser uma URL válida."
+  },
+  "video": {
+   "error": "vídeo.embedUrl precisa ser uma URL válida."
+  }
+ },
+ {
+  "input": "https://user@",
+  "url": null,
+  "https": {
+   "error": "URL precisa ser uma URL válida."
+  },
+  "video": {
+   "error": "vídeo.embedUrl precisa ser uma URL válida."
+  }
+ },
+ {
+  "input": "http://example.com",
+  "url": {
+   "href": "http://example.com/",
+   "protocol": "http:",
+   "hostname": "example.com",
+   "pathname": "/",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "error": "URL precisa usar HTTPS."
+  },
+  "video": {
+   "error": "vídeo.embedUrl precisa usar HTTPS."
+  }
+ },
+ {
+  "input": "HTTP://example.com:80/",
+  "url": {
+   "href": "http://example.com/",
+   "protocol": "http:",
+   "hostname": "example.com",
+   "pathname": "/",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "error": "URL precisa usar HTTPS."
+  },
+  "video": {
+   "error": "vídeo.embedUrl precisa usar HTTPS."
+  }
+ },
+ {
+  "input": "ftp://example.com",
+  "url": {
+   "href": "ftp://example.com/",
+   "protocol": "ftp:",
+   "hostname": "example.com",
+   "pathname": "/",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "error": "URL precisa usar HTTPS."
+  },
+  "video": {
+   "error": "vídeo.embedUrl precisa usar HTTPS."
+  }
+ },
+ {
+  "input": "ws://example.com",
+  "url": {
+   "href": "ws://example.com/",
+   "protocol": "ws:",
+   "hostname": "example.com",
+   "pathname": "/",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "error": "URL precisa usar HTTPS."
+  },
+  "video": {
+   "error": "vídeo.embedUrl precisa usar HTTPS."
+  }
+ },
+ {
+  "input": "file:///etc/passwd",
+  "url": {
+   "href": "file:///etc/passwd",
+   "protocol": "file:",
+   "hostname": "",
+   "pathname": "/etc/passwd",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "error": "URL precisa usar HTTPS."
+  },
+  "video": {
+   "error": "vídeo.embedUrl precisa usar HTTPS."
+  }
+ },
+ {
+  "input": "mailto:a@b.com",
+  "url": {
+   "href": "mailto:a@b.com",
+   "protocol": "mailto:",
+   "hostname": "",
+   "pathname": "a@b.com",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "error": "URL precisa usar HTTPS."
+  },
+  "video": {
+   "error": "vídeo.embedUrl precisa usar HTTPS."
+  }
+ },
+ {
+  "input": "javascript:alert(1)",
+  "url": {
+   "href": "javascript:alert(1)",
+   "protocol": "javascript:",
+   "hostname": "",
+   "pathname": "alert(1)",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "error": "URL precisa usar HTTPS."
+  },
+  "video": {
+   "error": "vídeo.embedUrl precisa usar HTTPS."
+  }
+ },
+ {
+  "input": "data:text/html,hi",
+  "url": {
+   "href": "data:text/html,hi",
+   "protocol": "data:",
+   "hostname": "",
+   "pathname": "text/html,hi",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "error": "URL precisa usar HTTPS."
+  },
+  "video": {
+   "error": "vídeo.embedUrl precisa usar HTTPS."
+  }
+ },
+ {
+  "input": "example.com",
+  "url": null,
+  "https": {
+   "error": "URL deve ter entre 12 e 2048 caracteres."
+  },
+  "video": {
+   "error": "vídeo.embedUrl deve ter entre 12 e 2048 caracteres."
+  }
+ },
+ {
+  "input": "//example.com",
+  "url": null,
+  "https": {
+   "error": "URL precisa ser uma URL válida."
+  },
+  "video": {
+   "error": "vídeo.embedUrl precisa ser uma URL válida."
+  }
+ },
+ {
+  "input": "/relative",
+  "url": null,
+  "https": {
+   "error": "URL deve ter entre 12 e 2048 caracteres."
+  },
+  "video": {
+   "error": "vídeo.embedUrl deve ter entre 12 e 2048 caracteres."
+  }
+ },
+ {
+  "input": "https//example.com",
+  "url": null,
+  "https": {
+   "error": "URL precisa ser uma URL válida."
+  },
+  "video": {
+   "error": "vídeo.embedUrl precisa ser uma URL válida."
+  }
+ },
+ {
+  "input": "git+ssh://example.com/x",
+  "url": {
+   "href": "git+ssh://example.com/x",
+   "protocol": "git+ssh:",
+   "hostname": "example.com",
+   "pathname": "/x",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "error": "URL precisa usar HTTPS."
+  },
+  "video": {
+   "error": "vídeo.embedUrl precisa usar HTTPS."
+  }
+ },
+ {
+  "input": "foo://bar baz",
+  "url": null,
+  "https": {
+   "error": "URL precisa ser uma URL válida."
+  },
+  "video": {
+   "error": "vídeo.embedUrl precisa ser uma URL válida."
+  }
+ },
+ {
+  "input": "foo://[::1",
+  "url": null,
+  "https": {
+   "error": "URL deve ter entre 12 e 2048 caracteres."
+  },
+  "video": {
+   "error": "vídeo.embedUrl deve ter entre 12 e 2048 caracteres."
+  }
+ },
+ {
+  "input": "foo://ex ample",
+  "url": null,
+  "https": {
+   "error": "URL precisa ser uma URL válida."
+  },
+  "video": {
+   "error": "vídeo.embedUrl precisa ser uma URL válida."
+  }
+ },
+ {
+  "input": "urn:isbn:123",
+  "url": {
+   "href": "urn:isbn:123",
+   "protocol": "urn:",
+   "hostname": "",
+   "pathname": "isbn:123",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "error": "URL precisa usar HTTPS."
+  },
+  "video": {
+   "error": "vídeo.embedUrl precisa usar HTTPS."
+  }
+ },
+ {
+  "input": "a:",
+  "url": {
+   "href": "a:",
+   "protocol": "a:",
+   "hostname": "",
+   "pathname": "",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "error": "URL deve ter entre 12 e 2048 caracteres."
+  },
+  "video": {
+   "error": "vídeo.embedUrl deve ter entre 12 e 2048 caracteres."
+  }
+ },
+ {
+  "input": "1http://x.com",
+  "url": null,
+  "https": {
+   "error": "URL precisa ser uma URL válida."
+  },
+  "video": {
+   "error": "vídeo.embedUrl precisa ser uma URL válida."
+  }
+ },
+ {
+  "input": "https://example.com\\a\\..\\b",
+  "url": {
+   "href": "https://example.com/b",
+   "protocol": "https:",
+   "hostname": "example.com",
+   "pathname": "/b",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://example.com/b"
+  },
+  "video": {
+   "ok": "https://example.com/b"
+  }
+ },
+ {
+  "input": "https://example.com/\u0000",
+  "url": {
+   "href": "https://example.com/",
+   "protocol": "https:",
+   "hostname": "example.com",
+   "pathname": "/",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://example.com/"
+  },
+  "video": {
+   "ok": "https://example.com/"
+  }
+ },
+ {
+  "input": "https://exa\u0000mple.com",
+  "url": null,
+  "https": {
+   "error": "URL precisa ser uma URL válida."
+  },
+  "video": {
+   "error": "vídeo.embedUrl precisa ser uma URL válida."
+  }
+ },
+ {
+  "input": "https://example.com/?a= ",
+  "url": {
+   "href": "https://example.com/?a=%E2%80%A8",
+   "protocol": "https:",
+   "hostname": "example.com",
+   "pathname": "/",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://example.com/?a="
+  },
+  "video": {
+   "ok": "https://example.com/?a="
+  }
+ },
+ {
+  "input": "https://www.youtube.com/watch?v=LKXPRhJjOpQ",
+  "url": {
+   "href": "https://www.youtube.com/watch?v=LKXPRhJjOpQ",
+   "protocol": "https:",
+   "hostname": "www.youtube.com",
+   "pathname": "/watch",
+   "v": "LKXPRhJjOpQ",
+   "start": null
+  },
+  "https": {
+   "ok": "https://www.youtube.com/watch?v=LKXPRhJjOpQ"
+  },
+  "video": {
+   "ok": "https://www.youtube-nocookie.com/embed/LKXPRhJjOpQ"
+  }
+ },
+ {
+  "input": "https://youtube.com/watch?v=LKXPRhJjOpQ&t=10s&start=42",
+  "url": {
+   "href": "https://youtube.com/watch?v=LKXPRhJjOpQ&t=10s&start=42",
+   "protocol": "https:",
+   "hostname": "youtube.com",
+   "pathname": "/watch",
+   "v": "LKXPRhJjOpQ",
+   "start": "42"
+  },
+  "https": {
+   "ok": "https://youtube.com/watch?v=LKXPRhJjOpQ&t=10s&start=42"
+  },
+  "video": {
+   "ok": "https://www.youtube-nocookie.com/embed/LKXPRhJjOpQ?start=42"
+  }
+ },
+ {
+  "input": "https://m.youtube.com/watch?v=abc_DEF-123&start=7a",
+  "url": {
+   "href": "https://m.youtube.com/watch?v=abc_DEF-123&start=7a",
+   "protocol": "https:",
+   "hostname": "m.youtube.com",
+   "pathname": "/watch",
+   "v": "abc_DEF-123",
+   "start": "7a"
+  },
+  "https": {
+   "ok": "https://m.youtube.com/watch?v=abc_DEF-123&start=7a"
+  },
+  "video": {
+   "ok": "https://www.youtube-nocookie.com/embed/abc_DEF-123"
+  }
+ },
+ {
+  "input": "https://www.youtube.com/shorts/abcdefghijk",
+  "url": {
+   "href": "https://www.youtube.com/shorts/abcdefghijk",
+   "protocol": "https:",
+   "hostname": "www.youtube.com",
+   "pathname": "/shorts/abcdefghijk",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://www.youtube.com/shorts/abcdefghijk"
+  },
+  "video": {
+   "ok": "https://www.youtube-nocookie.com/embed/abcdefghijk"
+  }
+ },
+ {
+  "input": "https://www.youtube.com/live/abcdefghijk?start=999999",
+  "url": {
+   "href": "https://www.youtube.com/live/abcdefghijk?start=999999",
+   "protocol": "https:",
+   "hostname": "www.youtube.com",
+   "pathname": "/live/abcdefghijk",
+   "v": null,
+   "start": "999999"
+  },
+  "https": {
+   "ok": "https://www.youtube.com/live/abcdefghijk?start=999999"
+  },
+  "video": {
+   "ok": "https://www.youtube-nocookie.com/embed/abcdefghijk?start=999999"
+  }
+ },
+ {
+  "input": "https://www.youtube.com/embed/abcdefghijk?start=1234567",
+  "url": {
+   "href": "https://www.youtube.com/embed/abcdefghijk?start=1234567",
+   "protocol": "https:",
+   "hostname": "www.youtube.com",
+   "pathname": "/embed/abcdefghijk",
+   "v": null,
+   "start": "1234567"
+  },
+  "https": {
+   "ok": "https://www.youtube.com/embed/abcdefghijk?start=1234567"
+  },
+  "video": {
+   "ok": "https://www.youtube-nocookie.com/embed/abcdefghijk"
+  }
+ },
+ {
+  "input": "https://www.youtube.com/channel/UCabcdefghijk",
+  "url": {
+   "href": "https://www.youtube.com/channel/UCabcdefghijk",
+   "protocol": "https:",
+   "hostname": "www.youtube.com",
+   "pathname": "/channel/UCabcdefghijk",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://www.youtube.com/channel/UCabcdefghijk"
+  },
+  "video": {
+   "error": "URL do vídeo do YouTube inválida. Cole o link de um vídeo, não de um canal ou playlist."
+  }
+ },
+ {
+  "input": "https://www.youtube.com/playlist?list=PL123456",
+  "url": {
+   "href": "https://www.youtube.com/playlist?list=PL123456",
+   "protocol": "https:",
+   "hostname": "www.youtube.com",
+   "pathname": "/playlist",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://www.youtube.com/playlist?list=PL123456"
+  },
+  "video": {
+   "error": "URL do vídeo do YouTube inválida. Cole o link de um vídeo, não de um canal ou playlist."
+  }
+ },
+ {
+  "input": "https://youtu.be/",
+  "url": {
+   "href": "https://youtu.be/",
+   "protocol": "https:",
+   "hostname": "youtu.be",
+   "pathname": "/",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://youtu.be/"
+  },
+  "video": {
+   "error": "URL do vídeo do YouTube inválida. Cole o link de um vídeo, não de um canal ou playlist."
+  }
+ },
+ {
+  "input": "https://youtu.be/abc",
+  "url": {
+   "href": "https://youtu.be/abc",
+   "protocol": "https:",
+   "hostname": "youtu.be",
+   "pathname": "/abc",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://youtu.be/abc"
+  },
+  "video": {
+   "error": "URL do vídeo do YouTube inválida. Cole o link de um vídeo, não de um canal ou playlist."
+  }
+ },
+ {
+  "input": "https://youtu.be/abcdefghijk?start=5",
+  "url": {
+   "href": "https://youtu.be/abcdefghijk?start=5",
+   "protocol": "https:",
+   "hostname": "youtu.be",
+   "pathname": "/abcdefghijk",
+   "v": null,
+   "start": "5"
+  },
+  "https": {
+   "ok": "https://youtu.be/abcdefghijk?start=5"
+  },
+  "video": {
+   "ok": "https://www.youtube-nocookie.com/embed/abcdefghijk?start=5"
+  }
+ },
+ {
+  "input": "https://YOUTU.BE/abcdefghijk/extra",
+  "url": {
+   "href": "https://youtu.be/abcdefghijk/extra",
+   "protocol": "https:",
+   "hostname": "youtu.be",
+   "pathname": "/abcdefghijk/extra",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://youtu.be/abcdefghijk/extra"
+  },
+  "video": {
+   "ok": "https://www.youtube-nocookie.com/embed/abcdefghijk"
+  }
+ },
+ {
+  "input": "https://www.youtube-nocookie.com/embed/abcdefghijk",
+  "url": {
+   "href": "https://www.youtube-nocookie.com/embed/abcdefghijk",
+   "protocol": "https:",
+   "hostname": "www.youtube-nocookie.com",
+   "pathname": "/embed/abcdefghijk",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://www.youtube-nocookie.com/embed/abcdefghijk"
+  },
+  "video": {
+   "ok": "https://www.youtube-nocookie.com/embed/abcdefghijk"
+  }
+ },
+ {
+  "input": "https://youtube.com/watch?v=abc%20def",
+  "url": {
+   "href": "https://youtube.com/watch?v=abc%20def",
+   "protocol": "https:",
+   "hostname": "youtube.com",
+   "pathname": "/watch",
+   "v": "abc def",
+   "start": null
+  },
+  "https": {
+   "ok": "https://youtube.com/watch?v=abc%20def"
+  },
+  "video": {
+   "error": "URL do vídeo do YouTube inválida. Cole o link de um vídeo, não de um canal ou playlist."
+  }
+ },
+ {
+  "input": "https://youtube.com/watch?v=abc+defghij",
+  "url": {
+   "href": "https://youtube.com/watch?v=abc+defghij",
+   "protocol": "https:",
+   "hostname": "youtube.com",
+   "pathname": "/watch",
+   "v": "abc defghij",
+   "start": null
+  },
+  "https": {
+   "ok": "https://youtube.com/watch?v=abc+defghij"
+  },
+  "video": {
+   "error": "URL do vídeo do YouTube inválida. Cole o link de um vídeo, não de um canal ou playlist."
+  }
+ },
+ {
+  "input": "https://youtube.com/watch?v=&v=abcdefghijk",
+  "url": {
+   "href": "https://youtube.com/watch?v=&v=abcdefghijk",
+   "protocol": "https:",
+   "hostname": "youtube.com",
+   "pathname": "/watch",
+   "v": "",
+   "start": null
+  },
+  "https": {
+   "ok": "https://youtube.com/watch?v=&v=abcdefghijk"
+  },
+  "video": {
+   "error": "URL do vídeo do YouTube inválida. Cole o link de um vídeo, não de um canal ou playlist."
+  }
+ },
+ {
+  "input": "https://youtube.com/watch?vv=abcdefghijk",
+  "url": {
+   "href": "https://youtube.com/watch?vv=abcdefghijk",
+   "protocol": "https:",
+   "hostname": "youtube.com",
+   "pathname": "/watch",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://youtube.com/watch?vv=abcdefghijk"
+  },
+  "video": {
+   "error": "URL do vídeo do YouTube inválida. Cole o link de um vídeo, não de um canal ou playlist."
+  }
+ },
+ {
+  "input": "https://www.youtube.com/watch/?v=abcdefghijk",
+  "url": {
+   "href": "https://www.youtube.com/watch/?v=abcdefghijk",
+   "protocol": "https:",
+   "hostname": "www.youtube.com",
+   "pathname": "/watch/",
+   "v": "abcdefghijk",
+   "start": null
+  },
+  "https": {
+   "ok": "https://www.youtube.com/watch/?v=abcdefghijk"
+  },
+  "video": {
+   "error": "URL do vídeo do YouTube inválida. Cole o link de um vídeo, não de um canal ou playlist."
+  }
+ },
+ {
+  "input": "https://vimeo.com/123456",
+  "url": {
+   "href": "https://vimeo.com/123456",
+   "protocol": "https:",
+   "hostname": "vimeo.com",
+   "pathname": "/123456",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://vimeo.com/123456"
+  },
+  "video": {
+   "ok": "https://vimeo.com/123456"
+  }
+ },
+ {
+  "input": "https://www.youtube.com.evil.com/watch?v=abcdefghijk",
+  "url": {
+   "href": "https://www.youtube.com.evil.com/watch?v=abcdefghijk",
+   "protocol": "https:",
+   "hostname": "www.youtube.com.evil.com",
+   "pathname": "/watch",
+   "v": "abcdefghijk",
+   "start": null
+  },
+  "https": {
+   "ok": "https://www.youtube.com.evil.com/watch?v=abcdefghijk"
+  },
+  "video": {
+   "ok": "https://www.youtube.com.evil.com/watch?v=abcdefghijk"
+  }
+ },
+ {
+  "input": "https://notyoutube.com/watch?v=abcdefghijk",
+  "url": {
+   "href": "https://notyoutube.com/watch?v=abcdefghijk",
+   "protocol": "https:",
+   "hostname": "notyoutube.com",
+   "pathname": "/watch",
+   "v": "abcdefghijk",
+   "start": null
+  },
+  "https": {
+   "ok": "https://notyoutube.com/watch?v=abcdefghijk"
+  },
+  "video": {
+   "ok": "https://notyoutube.com/watch?v=abcdefghijk"
+  }
+ },
+ {
+  "input": "https://www.www.youtube.com/watch?v=abcdefghijk",
+  "url": {
+   "href": "https://www.www.youtube.com/watch?v=abcdefghijk",
+   "protocol": "https:",
+   "hostname": "www.www.youtube.com",
+   "pathname": "/watch",
+   "v": "abcdefghijk",
+   "start": null
+  },
+  "https": {
+   "ok": "https://www.www.youtube.com/watch?v=abcdefghijk"
+  },
+  "video": {
+   "ok": "https://www.www.youtube.com/watch?v=abcdefghijk"
+  }
+ },
+ {
+  "input": "https://youtube.com:443/embed/abcdefghijk",
+  "url": {
+   "href": "https://youtube.com/embed/abcdefghijk",
+   "protocol": "https:",
+   "hostname": "youtube.com",
+   "pathname": "/embed/abcdefghijk",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://youtube.com/embed/abcdefghijk"
+  },
+  "video": {
+   "ok": "https://www.youtube-nocookie.com/embed/abcdefghijk"
+  }
+ },
+ {
+  "input": "https://youtube.com/embed/abcdefghijk%3F",
+  "url": {
+   "href": "https://youtube.com/embed/abcdefghijk%3F",
+   "protocol": "https:",
+   "hostname": "youtube.com",
+   "pathname": "/embed/abcdefghijk%3F",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "ok": "https://youtube.com/embed/abcdefghijk%3F"
+  },
+  "video": {
+   "error": "URL do vídeo do YouTube inválida. Cole o link de um vídeo, não de um canal ou playlist."
+  }
+ },
+ {
+  "input": "https://youtu.be/abcdefghijk?start=00012",
+  "url": {
+   "href": "https://youtu.be/abcdefghijk?start=00012",
+   "protocol": "https:",
+   "hostname": "youtu.be",
+   "pathname": "/abcdefghijk",
+   "v": null,
+   "start": "00012"
+  },
+  "https": {
+   "ok": "https://youtu.be/abcdefghijk?start=00012"
+  },
+  "video": {
+   "ok": "https://www.youtube-nocookie.com/embed/abcdefghijk?start=00012"
+  }
+ },
+ {
+  "input": "https://youtube.com/watch?start=3&v=abcdefghijk&start=4",
+  "url": {
+   "href": "https://youtube.com/watch?start=3&v=abcdefghijk&start=4",
+   "protocol": "https:",
+   "hostname": "youtube.com",
+   "pathname": "/watch",
+   "v": "abcdefghijk",
+   "start": "3"
+  },
+  "https": {
+   "ok": "https://youtube.com/watch?start=3&v=abcdefghijk&start=4"
+  },
+  "video": {
+   "ok": "https://www.youtube-nocookie.com/embed/abcdefghijk?start=3"
+  }
+ },
+ {
+  "input": "xxxxx",
+  "url": null,
+  "https": {
+   "error": "URL deve ter entre 12 e 2048 caracteres."
+  },
+  "video": {
+   "error": "vídeo.embedUrl deve ter entre 12 e 2048 caracteres."
+  }
+ },
+ {
+  "input": "https://example.com/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "url": {
+   "href": "https://example.com/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "protocol": "https:",
+   "hostname": "example.com",
+   "pathname": "/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "v": null,
+   "start": null
+  },
+  "https": {
+   "error": "URL deve ter entre 12 e 2048 caracteres."
+  },
+  "video": {
+   "error": "vídeo.embedUrl deve ter entre 12 e 2048 caracteres."
+  }
+ }
+]

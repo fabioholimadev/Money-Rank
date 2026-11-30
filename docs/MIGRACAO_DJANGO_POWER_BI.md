@@ -67,6 +67,79 @@ Como foi feito:
 - `core/services/sql.py` ganhou `execute` (equivale a `_execute`) e `execute_returning_first` (equivale a `_executeReturningFirst`).
 - As escritas não usam transação única, igual à API Node: entrar na equipe e herdar a escola são dois comandos.
 
+**Fase 4 (29/11/2026):**
+
+| Rota | Situação |
+| --- | --- |
+| `POST /api/activity/sessions/start` | portada: sorteio das questões (fases 1 a 4), sessão normal ou de modo de teste |
+| `POST /api/activity/sessions/:id/step` | portada: missão da fase 3 etapa por etapa |
+| `POST /api/activity/sessions/:id/submit` | portada: correção, recompensa, sequência, progresso e repetição idempotente |
+| `POST /api/workshop/activities/:key/sessions`, `POST /api/workshop/activities/sessions/:id/submit` | portadas |
+| `POST /api/me/trail/initialize`, `.../introduction/complete`, `.../content/complete` | portadas |
+| `GET /api/me/progress`, `GET /api/me/transactions` | portadas |
+
+Como foi feito:
+
+- `core/engine/activity.py` e `core/engine/workshop.py`: porte de `functions/src/activityEngine.js` e `workshopActivityEngine.js`, com as mesmas mensagens e a mesma ordem de sorteios.
+- `core/engine/js.py`: a semântica do JavaScript que o motor usa. Inclui `Math.round` (empate para cima, ao contrário do `round` do Python), `Number()`, `String()`, `Number.isInteger`, verdadeiro e falso (lista vazia é verdadeira) e `undefined` (a chave some do JSON).
+- `core/engine/data/`: banco de questões da oficina e versão do banco pedagógico, gerados de `functions/src` por `scripts/export_engine_data.mjs`.
+- `core/services/activity_sql.py`: SQL de 11 operações (pontuação, sequência, recompensa, trilha, modo de teste), **copiado sem alteração** e gerado por script, com o nome de cada parâmetro (`PARAMS`), porque a ordem dos `$N` não segue a declaração.
+- `core/services/activities.py` e `core/views_activities.py`: leituras e criação de sessão pelo ORM; o resto pelo SQL copiado.
+- Erros do motor seguem a regra da API Node: mensagem que começa com "O ", "A " ou "Um " vira 409 `operation_refused`; as outras viram 500.
+
+**Defeito encontrado na API Node (corrigido nas duas em 29/11/2026):** um professor em modo de teste não conseguia enviar a atividade que acabou de iniciar. A API Node comparava o `testRunId` da sessão, que vem da consulta tipada sem hífens, com o da execução de teste, que vem do SQL com hífens. Os dois nunca eram iguais, a resposta era 409 `test_run_expired_or_mismatched` e a tentativa não era gravada. O mesmo acontecia no envio da atividade de oficina em modo de teste (`teacher_test_mode_required`). A API Node agora normaliza os dois lados com `canonicalUuid` em `server.mjs` (etapa, envio e envio da oficina em modo de teste), com teste em `backend/render-api/test/server.test.mjs`. O Django já usava o mesmo formato nos dois lados.
+
+**Fase 5, parte 1 (30/11/2026): ações de período, modo de teste e diagnóstico.**
+
+| Rota | Situação |
+| --- | --- |
+| `POST /api/actions/teacher-period-create`, `-update`, `-status`, `-delete` | portadas (a compensação de pontos no encerramento roda na mesma transação) |
+| `GET /api/teacher/test-mode`, `POST .../start`, `POST .../end`, `DELETE .../data` | portadas |
+| `POST /api/teacher/test-mode/workshop/activities/:key/sessions`, `.../sessions/:id/submit` | portadas |
+| `GET /api/teacher/diagnostics` | portada |
+| `POST /api/actions/teacher-studio-*`, `published-learning-content`, `published-activity-catalog` | portadas na parte 2 (abaixo) |
+
+Como foi feito:
+
+- `core/period_validation.py`: porte de `functions/src/competitionPeriod.js` e de `normalizeTestDuration`, com as mesmas mensagens; elas viram 409 `operation_refused` pela mesma regra da API Node.
+- `core/services/teacher_sql.py`: SQL de 9 operações, **copiado sem alteração** e gerado por script.
+- `core/services/teacher_tools.py` e `core/views_teacher.py`: o serviço e as rotas.
+- `core/services/sql.py`: `execute_returning_first` agora roda o SQL como está e monta o JSON no formato do PostgreSQL. Antes ele embrulhava o SQL numa CTE, como o SQL Connect faz. Isso também guarda o último sucesso e a última falha de SQL para o diagnóstico.
+- Diagnóstico: os campos do painel continuam os mesmos. `render.nodeVersion` vem `null` e há `render.runtime = "django"` e `render.pythonVersion`. `render.apiUrl` vem de `RENDER_EXTERNAL_URL` (sem o endereço fixo da API Node).
+
+**Defeito anterior corrigido no Django:** `DeleteTeacherCompetitionPeriod` sempre falha na API Node (500 `data-connect/query-error`). O SQL Connect embrulha `_executeReturningFirst` numa CTE, e o PostgreSQL não aceita um `WITH` com alteração dentro de outro `WITH`. O Django roda o mesmo SQL sem embrulhar, então a regra funciona como foi escrita: apaga rascunhos e períodos encerrados e recusa os demais com 409. Na API Node continua quebrado (`DECISION_REQUIRED`: reescrever a mutação em `mutations.gql` ou esperar a troca da rota para o Django).
+
+**Fase 5, parte 2 (30/11/2026): Estúdio editorial.**
+
+| Rota | Situação |
+| --- | --- |
+| `POST /api/actions/published-learning-content`, `published-activity-catalog` | portadas (criam o seed editorial na primeira chamada, como na API Node) |
+| `POST /api/actions/teacher-studio-load`, `-create-draft`, `-save-draft`, `-submit-review`, `-publish` | portadas |
+| `POST /api/actions/teacher-studio-create-research`, `-review-research` | portadas |
+| `POST /api/actions/teacher-studio-upload-asset` | portada (Firebase Storage pelo firebase-admin, com os mesmos metadados e o mesmo link de download) |
+
+Como foi feito:
+
+- `core/engine/whatwg_url.py`: o parser de URL da especificação WHATWG (o `new URL()` do JavaScript). **Decisão: reimplementar exatamente.** O Estúdio grava no conteúdo a URL normalizada, então ela precisa sair idêntica. O porte segue a máquina de estados da especificação:
+  - esquema e autoridade;
+  - host: IPv4 em hexadecimal e octal, IPv6, domínios internacionais por UTS #46 e punycode (pacote `idna`, que já vinha com o firebase-admin);
+  - porta padrão;
+  - segmentos `.` e `..`;
+  - conjuntos de codificação percentual de caminho, consulta e fragmento;
+  - `searchParams`.
+- `core/engine/editorial.py`: porte de `editorialValidation.js`, com o `trim` e o `length` (UTF-16) do JavaScript e a ordenação de texto do `sort()`.
+- `core/engine/studio_files.py`: porte de `teacherStudioStorage.js`. Inclui a peculiaridade de `FILE_TYPES['constructor']` no JS: a extensão `.constructor` passa da checagem de formato e é recusada no MIME.
+- `core/services/editorial_sql.py`: SQL de 8 operações, **copiado sem alteração** e gerado por script. As consultas e inserções tipadas usam o ORM, com a versão e o registro de auditoria na mesma transação.
+- `core/services/studio.py`: porte de `editorialRepository.js` e `teacherStudio.js`. O seed editorial vem de `core/engine/data/editorial_seed.json`, gerado por `scripts/export_engine_data.mjs`.
+- Novas variáveis: `FIREBASE_STORAGE_BUCKET` (a mesma da API Node).
+
+Testes golden (saídas gravadas do JS):
+
+- `test_url_golden.py`: 279 entradas de URL (`new URL`, `requireHttpsUrl` e `normalizeVideoEmbedUrl`), geradas por `scripts/generate_url_golden.mjs`.
+- `test_editorial_golden.py`: 3.243 validações, 72 aprovações pedagógicas e 9 textos. Partem dos 9 conteúdos do seed com mutações sistemáticas e foram geradas por `scripts/generate_editorial_golden.mjs`.
+- `test_studio_files_golden.py`: 44 arquivos (nomes, extensões, MIME, Base64, assinaturas). O envio vai para um bucket falso e o teste confere o caminho, os metadados e o link. Os casos são gerados por `scripts/generate_studio_files_golden.mjs`.
+- Para conferir que os testes detectam diferenças, alterei de propósito o conjunto de codificação do caminho, a validação de punycode e o tratamento de tabulação: os testes falharam e voltaram ao normal depois.
+
 Estrutura:
 
 - `moneyrank/settings.py`: configuração por variáveis de ambiente (`DATABASE_URL`, `FIREBASE_*`, `TEACHER_EMAILS`, `ADMIN_EMAILS`, `FRONTEND_ORIGIN`, `DJANGO_SECRET_KEY`, `MONEYRANK_ENV`).
@@ -92,6 +165,14 @@ py -3.14 -m venv .venv
 - 47 testes no total depois da fase 2 (regras de período, ações permitidas, acesso a atividades, formatos de data, planilha e rotas).
 - `scripts/compare_phase2.py`: chama a API Node e a API Django, as duas em modo de teste no mesmo banco, e compara o JSON e as células das planilhas. São 20 casos: aluno, professor, filtros de turma, limites, IDs inválidos, acesso negado e exportação sem período. Com `--open-window`, abre por alguns segundos um período DRAFT e repete tudo. Em 29/11/2026 os 40 casos deram iguais. Para rodar, suba a API Node com `NODE_ENV=test` e o Django com `MONEYRANK_ENV=test` e `DATABASE_URL` do emulador (instruções no topo do script).
 - 64 testes no total depois da fase 3 (validações de oficina e rotas com o SQL substituído por dados fixos).
+- 85 testes no total depois da fase 4. `test_engine_golden.py` repete 328 casos gravados do motor JS por `scripts/generate_engine_golden.mjs`: montagem das fases 1 a 4, correção com respostas certas, erradas, intermediárias e inválidas, 8 missões completas da fase 3 e as atividades da oficina. Os sorteios usam um LCG exato nos dois lados. Para conferir que o teste detecta diferenças, troquei uma mensagem e o arredondamento de propósito: o teste falhou e depois voltou ao normal.
+- `scripts/compare_phase4.py <uid-professor>`: dois alunos novos, um em cada API, recebem as mesmas sessões gravadas no banco (motor Python com semente fixa) e seguem o mesmo roteiro: trilha, envio certo e errado, repetição, missão da fase 3, erros, progresso, extrato e oficina. O início de sessão, que é sorteado, é comparado pela estrutura. Também testa o modo de teste do professor. Em 29/11/2026 os 68 casos deram iguais, depois da correção do defeito acima na API Node.
+- 94 testes no total depois da fase 5, parte 1.
+- `scripts/compare_phase5.py`: um professor novo em cada API passa pelo modo de teste, pelo diagnóstico e pelo ciclo de um período regular (criar, sobrepor, editar, mudar de status, encerrar, apagar). As janelas ficam em anos distantes para as duas execuções não se sobreporem. Em 30/11/2026 os 42 casos deram iguais, mais as 2 diferenças esperadas do defeito de `DeleteTeacherCompetitionPeriod`.
+- 107 testes no total depois da fase 5.
+- `scripts/compare_phase5_studio.py`: fotografa as 5 tabelas editoriais, roda o roteiro do Estúdio na API Node, restaura a foto e roda o mesmo roteiro na API Django. O roteiro cobre conteúdo publicado, rascunho, salvar com URLs para normalizar, revisão, publicação, aprovação pedagógica, pesquisa e arquivos recusados. No fim, restaura de novo. Também faz 4 leituras cruzadas do Estúdio inteiro pelas duas APIs ao mesmo tempo. Em 30/11/2026 os 39 passos e as 8 leituras cruzadas deram iguais, com os UUIDs no formato canônico. Arquivos aceitos não são enviados nesse teste porque a configuração local aponta para o bucket real.
+- Observação: o PGlite do emulador às vezes recusa uma consulta (`idle in transaction`) quando várias conexões chegam juntas. Uma comparação que falha só por um 500 isolado deve ser repetida antes de investigar.
+- Para regenerar os dados e os casos depois de mudar o motor JS: `node backend/django-api/scripts/export_engine_data.mjs` e `node backend/django-api/scripts/generate_engine_golden.mjs`.
 - `scripts/compare_phase3.py <uid-professor>`: roda o mesmo fluxo de oficina nas duas APIs. São 30 passos: criação, equipes, exclusão, código, inscrição, rankings, painel, renomeação e erros. IDs e códigos gerados viram marcadores. Depois faz a leitura cruzada: a oficina de cada API é lida pelas duas, 10 casos que precisam dar idênticos. No fim, encerra os períodos criados. Em 29/11/2026 os 40 casos deram iguais.
 
 Rodar localmente contra o emulador (o PGlite escuta em `127.0.0.1:5432`):
@@ -110,8 +191,8 @@ No Docker, o serviço `api-django` sobe em http://localhost:8000. O proxy do con
 | --- | --- | --- |
 | 2 | `/api/teacher/periods`, `/api/period`, `/api/ranking`, `/api/teacher/dashboard`, `/api/export.xlsx` | **concluída em 29/11/2026** |
 | 3 | `/api/teacher/workshops*`, `/api/workshop/*` | **concluída em 29/11/2026** (menos `/api/workshop/activities/*`, que foi para a fase 4) |
-| 4 | `/api/activity/sessions/*`, `/api/workshop/activities/*`, `/api/me/trail/*`, `/api/me/progress`, `/api/me/transactions` | motor de atividades e economia (`functions/src/activityEngine.js`, `workshopActivityEngine.js`); exige testes de equivalência com a versão Node |
-| 5 | `/api/actions/:action`, `/api/teacher/test-mode/*`, `/api/teacher/diagnostics`, Estúdio | ações de professor, modo de teste e conteúdo editorial |
+| 4 | `/api/activity/sessions/*`, `/api/workshop/activities/*`, `/api/me/trail/*`, `/api/me/progress`, `/api/me/transactions` | **concluída em 29/11/2026** |
+| 5 | `/api/actions/:action`, `/api/teacher/test-mode/*`, `/api/teacher/diagnostics`, Estúdio | **concluída em 30/11/2026** (períodos, modo de teste, diagnóstico e Estúdio editorial) |
 | 6 | troca de dono do esquema | `inspectdb` para comparar, primeira migração com `--fake-initial`, desligar SQL Connect e API Node |
 
 Antes da fase 6, o `frontend/src/services/studentDataService.js` precisa parar de usar o SDK do SQL Connect direto do navegador (`frontend/src/lib/dataConnectClient.js`) e passar a chamar a API.
@@ -150,4 +231,4 @@ Sugestões de painéis para o professor:
 - **Proxy de rotas:** qual serviço faz a divisão Node/Django em produção.
 - **Acesso do Power BI ao Cloud SQL:** IP público com redes autorizadas ou gateway com o Cloud SQL Auth Proxy. Tem custo e impacto de segurança, então a escolha é sua.
 - **Manter ou sair do SQL Connect no fim:** sair simplifica (só Django e PostgreSQL), mas exige reescrever as consultas do navegador (`studentDataService.js`).
-- **Defeito anterior de `DeleteTeacherCompetitionPeriod`:** será corrigido naturalmente quando a fase 2/5 portar os períodos para o ORM.
+- **Defeito anterior de `DeleteTeacherCompetitionPeriod`:** corrigido no Django (fase 5); na API Node, reescrever a mutação ou esperar a troca da rota.

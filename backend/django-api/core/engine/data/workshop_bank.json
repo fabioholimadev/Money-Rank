@@ -1,0 +1,1422 @@
+{
+ "activityKeys": {
+  "verdadeiro-falso": {
+   "activityId": "workshop-true-false-v1",
+   "phaseNumber": 1
+  },
+  "ligar-colunas": {
+   "activityId": "workshop-matching-v1",
+   "phaseNumber": 2
+  },
+  "completar-frases": {
+   "activityId": "workshop-fill-blank-v1",
+   "phaseNumber": 3
+  },
+  "quiz": {
+   "activityId": "workshop-quiz-v1",
+   "phaseNumber": 4
+  }
+ },
+ "questionBank": {
+  "verdadeiro-falso": [
+   {
+    "itemId": "wf-tf-01",
+    "prompt": "Os tributos ajudam a financiar políticas e serviços públicos.",
+    "options": [
+     "Verdadeiro",
+     "Falso"
+    ],
+    "correctIndex": 0,
+    "explanation": "Recursos que ajudam a financiar políticas e serviços públicos.",
+    "sourceId": "RFB_EDUCACAO_FISCAL",
+    "title": "Educação Fiscal: Estado, Tributos e Sociedade",
+    "url": "https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/acoes-e-programas/cidadania-fiscal/cidadania-fiscal-no-curriculo-escolar/videos/professores/educacao-fiscal"
+   },
+   {
+    "itemId": "wf-tf-02",
+    "prompt": "O orçamento público mostra prioridades e destina recursos a diferentes áreas.",
+    "options": [
+     "Verdadeiro",
+     "Falso"
+    ],
+    "correctIndex": 0,
+    "explanation": "Instrumento que organiza receitas e define a alocação das despesas públicas.",
+    "sourceId": "ORCAMENTO_CIDADAO",
+    "title": "Orçamento Cidadão",
+    "url": "https://www.gov.br/planejamento/pt-br/assuntos/orcamento/orcamento-cidadao"
+   },
+   {
+    "itemId": "wf-tf-03",
+    "prompt": "Controle social significa deixar somente o governo fiscalizar o uso do dinheiro público.",
+    "options": [
+     "Verdadeiro",
+     "Falso"
+    ],
+    "correctIndex": 1,
+    "explanation": "Acompanhamento da gestão pública feito pela sociedade.",
+    "sourceId": "PORTAL_TRANSPARENCIA",
+    "title": "Portal da Transparência do Governo Federal",
+    "url": "https://www.gov.br/fnde/pt-br/acesso-a-informacao/transparencia-e-prestacao-de-contas/portal-da-transparencia"
+   },
+   {
+    "itemId": "wf-tf-04",
+    "prompt": "O Portal da Transparência é um instrumento de transparência ativa.",
+    "options": [
+     "Verdadeiro",
+     "Falso"
+    ],
+    "correctIndex": 0,
+    "explanation": "Divulgação de informações públicas sem depender de um pedido individual.",
+    "sourceId": "PORTAL_TRANSPARENCIA",
+    "title": "Portal da Transparência do Governo Federal",
+    "url": "https://www.gov.br/fnde/pt-br/acesso-a-informacao/transparencia-e-prestacao-de-contas/portal-da-transparencia"
+   },
+   {
+    "itemId": "wf-tf-05",
+    "prompt": "O Portal da Transparência pode ser usado apenas por servidoras e servidores públicos.",
+    "options": [
+     "Verdadeiro",
+     "Falso"
+    ],
+    "correctIndex": 1,
+    "explanation": "Site de acesso livre com dados como orçamento, licitações e benefícios sociais.",
+    "sourceId": "PORTAL_TRANSPARENCIA",
+    "title": "Portal da Transparência do Governo Federal",
+    "url": "https://www.gov.br/fnde/pt-br/acesso-a-informacao/transparencia-e-prestacao-de-contas/portal-da-transparencia"
+   },
+   {
+    "itemId": "wf-tf-06",
+    "prompt": "Pedir nota fiscal é também uma atitude de cidadania fiscal.",
+    "options": [
+     "Verdadeiro",
+     "Falso"
+    ],
+    "correctIndex": 0,
+    "explanation": "Documento que registra a operação e apoia direitos do consumidor e fiscalização tributária.",
+    "sourceId": "RFB_NOTA_FISCAL",
+    "title": "Nota Fiscal e Cupom Fiscal, aliados da sociedade",
+    "url": "https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/publicacoes/materiais-didaticos/cidadania-fiscal/curriculo-escolar/quem-ensina/planos-de-aula/modelos-aulas/modelos-aulas-01"
+   },
+   {
+    "itemId": "wf-tf-07",
+    "prompt": "Guardar o comprovante não ajuda quando surge um problema com o produto.",
+    "options": [
+     "Verdadeiro",
+     "Falso"
+    ],
+    "correctIndex": 1,
+    "explanation": "Registro que ajuda a demonstrar quando, onde e o que foi adquirido.",
+    "sourceId": "RFB_NOTA_FISCAL",
+    "title": "Nota Fiscal e Cupom Fiscal, aliados da sociedade",
+    "url": "https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/publicacoes/materiais-didaticos/cidadania-fiscal/curriculo-escolar/quem-ensina/planos-de-aula/modelos-aulas/modelos-aulas-01"
+   },
+   {
+    "itemId": "wf-tf-08",
+    "prompt": "O Orçamento Cidadão busca tornar informações orçamentárias mais acessíveis.",
+    "options": [
+     "Verdadeiro",
+     "Falso"
+    ],
+    "correctIndex": 0,
+    "explanation": "Versão acessível que explica os principais temas e números do projeto orçamentário.",
+    "sourceId": "ORCAMENTO_CIDADAO",
+    "title": "Orçamento Cidadão",
+    "url": "https://www.gov.br/planejamento/pt-br/assuntos/orcamento/orcamento-cidadao"
+   },
+   {
+    "itemId": "wf-tf-09",
+    "prompt": "A formalização oficial como MEI exige pagamento a uma associação privada.",
+    "options": [
+     "Verdadeiro",
+     "Falso"
+    ],
+    "correctIndex": 1,
+    "explanation": "Processo oficial que cria um CNPJ para atividade individual enquadrada nas regras do MEI.",
+    "sourceId": "MEI_DIREITOS_OBRIGACOES",
+    "title": "MEI — Direitos e Obrigações",
+    "url": "https://www.gov.br/empresas-e-negocios/pt-br/empreendedor/quero-ser-mei/direitos-e-obrigacoes/"
+   },
+   {
+    "itemId": "wf-tf-10",
+    "prompt": "Pagar mensalmente o DAS é uma obrigação do MEI.",
+    "options": [
+     "Verdadeiro",
+     "Falso"
+    ],
+    "correctIndex": 0,
+    "explanation": "Guia mensal usada pelo MEI para recolher sua contribuição.",
+    "sourceId": "MEI_DIREITOS_OBRIGACOES",
+    "title": "MEI — Direitos e Obrigações",
+    "url": "https://www.gov.br/empresas-e-negocios/pt-br/empreendedor/quero-ser-mei/direitos-e-obrigacoes/"
+   },
+   {
+    "itemId": "wf-tf-11",
+    "prompt": "O MEI deve entregar a declaração anual de faturamento.",
+    "options": [
+     "Verdadeiro",
+     "Falso"
+    ],
+    "correctIndex": 0,
+    "explanation": "Declaração anual em que o MEI informa seu faturamento.",
+    "sourceId": "MEI_DIREITOS_OBRIGACOES",
+    "title": "MEI — Direitos e Obrigações",
+    "url": "https://www.gov.br/empresas-e-negocios/pt-br/empreendedor/quero-ser-mei/direitos-e-obrigacoes/"
+   },
+   {
+    "itemId": "wf-tf-12",
+    "prompt": "O MEI nunca precisa emitir nota fiscal quando vende para outra empresa.",
+    "options": [
+     "Verdadeiro",
+     "Falso"
+    ],
+    "correctIndex": 1,
+    "explanation": "Documento que o MEI deve emitir, em regra, quando negocia com outra empresa.",
+    "sourceId": "MEI_DIREITOS_OBRIGACOES",
+    "title": "MEI — Direitos e Obrigações",
+    "url": "https://www.gov.br/empresas-e-negocios/pt-br/empreendedor/quero-ser-mei/direitos-e-obrigacoes/"
+   },
+   {
+    "itemId": "wf-tf-13",
+    "prompt": "Preencher o relatório mensal está entre as obrigações listadas para o MEI.",
+    "options": [
+     "Verdadeiro",
+     "Falso"
+    ],
+    "correctIndex": 0,
+    "explanation": "Registro de receitas que integra a organização das obrigações do MEI.",
+    "sourceId": "MEI_DIREITOS_OBRIGACOES",
+    "title": "MEI — Direitos e Obrigações",
+    "url": "https://www.gov.br/empresas-e-negocios/pt-br/empreendedor/quero-ser-mei/direitos-e-obrigacoes/"
+   },
+   {
+    "itemId": "wf-tf-14",
+    "prompt": "A orientação oficial manda o MEI guardar notas fiscais de compra e venda por cinco anos.",
+    "options": [
+     "Verdadeiro",
+     "Falso"
+    ],
+    "correctIndex": 0,
+    "explanation": "Conjunto de notas de compra e venda que o MEI deve conservar pelo prazo indicado na orientação oficial.",
+    "sourceId": "MEI_DIREITOS_OBRIGACOES",
+    "title": "MEI — Direitos e Obrigações",
+    "url": "https://www.gov.br/empresas-e-negocios/pt-br/empreendedor/quero-ser-mei/direitos-e-obrigacoes/"
+   },
+   {
+    "itemId": "wf-tf-15",
+    "prompt": "Faturamento e lucro representam sempre o mesmo valor.",
+    "options": [
+     "Verdadeiro",
+     "Falso"
+    ],
+    "correctIndex": 1,
+    "explanation": "Total das receitas de vendas e serviços antes de descontar despesas.",
+    "sourceId": "MEI_DIREITOS_OBRIGACOES",
+    "title": "MEI — Direitos e Obrigações",
+    "url": "https://www.gov.br/empresas-e-negocios/pt-br/empreendedor/quero-ser-mei/direitos-e-obrigacoes/"
+   },
+   {
+    "itemId": "wf-tf-16",
+    "prompt": "DAS e declaração anual fazem parte da rotina de regularidade do MEI.",
+    "options": [
+     "Verdadeiro",
+     "Falso"
+    ],
+    "correctIndex": 0,
+    "explanation": "Cumprimento de pagamentos e declarações necessários para manter as obrigações organizadas.",
+    "sourceId": "MEI_DIREITOS_OBRIGACOES",
+    "title": "MEI — Direitos e Obrigações",
+    "url": "https://www.gov.br/empresas-e-negocios/pt-br/empreendedor/quero-ser-mei/direitos-e-obrigacoes/"
+   },
+   {
+    "itemId": "wf-tf-17",
+    "prompt": "Dados públicos recentes registram milhões de empresas brasileiras lideradas por mulheres.",
+    "options": [
+     "Verdadeiro",
+     "Falso"
+    ],
+    "correctIndex": 0,
+    "explanation": "Participação de mulheres na condução de empresas e na geração de renda.",
+    "sourceId": "EMPREENDEDORISMO_FEMININO",
+    "title": "O Empreendedorismo Feminino no Brasil",
+    "url": "https://www.gov.br/empresas-e-negocios/pt-br/drei/novos-paineis-do-mapa-de-empresas-e-observatorio-do-empreendedorismo-feminino/mapa-de-empresas-especial-mulheres-1.pdf"
+   },
+   {
+    "itemId": "wf-tf-18",
+    "prompt": "Dados sobre liderança feminina nas empresas não podem apoiar políticas públicas.",
+    "options": [
+     "Verdadeiro",
+     "Falso"
+    ],
+    "correctIndex": 1,
+    "explanation": "Base pública usada para observar porte, setor, território e liderança empresarial.",
+    "sourceId": "EMPREENDEDORISMO_FEMININO",
+    "title": "O Empreendedorismo Feminino no Brasil",
+    "url": "https://www.gov.br/empresas-e-negocios/pt-br/drei/novos-paineis-do-mapa-de-empresas-e-observatorio-do-empreendedorismo-feminino/mapa-de-empresas-especial-mulheres-1.pdf"
+   },
+   {
+    "itemId": "wf-tf-19",
+    "prompt": "O empreendedorismo feminino pode contribuir para renda e inclusão produtiva.",
+    "options": [
+     "Verdadeiro",
+     "Falso"
+    ],
+    "correctIndex": 0,
+    "explanation": "Ampliação de oportunidades de trabalho, renda e participação econômica.",
+    "sourceId": "EMPREENDEDORISMO_FEMININO",
+    "title": "O Empreendedorismo Feminino no Brasil",
+    "url": "https://www.gov.br/empresas-e-negocios/pt-br/drei/novos-paineis-do-mapa-de-empresas-e-observatorio-do-empreendedorismo-feminino/mapa-de-empresas-especial-mulheres-1.pdf"
+   },
+   {
+    "itemId": "wf-tf-20",
+    "prompt": "A iniciação científica busca despertar e formar jovens talentos para ciência e tecnologia.",
+    "options": [
+     "Verdadeiro",
+     "Falso"
+    ],
+    "correctIndex": 0,
+    "explanation": "Experiência formativa que aproxima jovens da pesquisa e de carreiras científicas.",
+    "sourceId": "CNPQ_INICIACAO",
+    "title": "Programas Institucionais de Iniciação Científica e Tecnológica",
+    "url": "https://www.gov.br/cnpq/pt-br/acesso-a-informacao/acoes-e-programas/programas/programas-ict/programas-de-iniciacao-cientifica-teste-Proposta-ACS/"
+   },
+   {
+    "itemId": "wf-tf-21",
+    "prompt": "O PIBIC-EM é destinado exclusivamente a pessoas que já concluíram doutorado.",
+    "options": [
+     "Verdadeiro",
+     "Falso"
+    ],
+    "correctIndex": 1,
+    "explanation": "Modalidade de iniciação científica destinada a estudantes do ensino médio.",
+    "sourceId": "CNPQ_INICIACAO",
+    "title": "Programas Institucionais de Iniciação Científica e Tecnológica",
+    "url": "https://www.gov.br/cnpq/pt-br/acesso-a-informacao/acoes-e-programas/programas/programas-ict/programas-de-iniciacao-cientifica-teste-Proposta-ACS/"
+   },
+   {
+    "itemId": "wf-tf-22",
+    "prompt": "Bolsas públicas podem apoiar a formação de jovens pesquisadoras.",
+    "options": [
+     "Verdadeiro",
+     "Falso"
+    ],
+    "correctIndex": 0,
+    "explanation": "Apoio que contribui para formação e permanência em atividades científicas.",
+    "sourceId": "CNPQ_INICIACAO",
+    "title": "Programas Institucionais de Iniciação Científica e Tecnológica",
+    "url": "https://www.gov.br/cnpq/pt-br/acesso-a-informacao/acoes-e-programas/programas/programas-ict/programas-de-iniciacao-cientifica-teste-Proposta-ACS/"
+   },
+   {
+    "itemId": "wf-tf-23",
+    "prompt": "Dados do CNPq mostram sub-representação feminina em áreas como Computação.",
+    "options": [
+     "Verdadeiro",
+     "Falso"
+    ],
+    "correctIndex": 0,
+    "explanation": "Participação proporcionalmente baixa de mulheres em determinadas áreas ou níveis científicos.",
+    "sourceId": "CNPQ_MULHERES_CIENCIA",
+    "title": "Painel de Fomento em Ciência, Tecnologia e Inovação",
+    "url": "https://www.gov.br/cnpq/pt-br/assuntos/noticias/cnpq-em-acao/2023.09.20PainelolhareseperspectivasCNPq.pdf"
+   },
+   {
+    "itemId": "wf-tf-24",
+    "prompt": "Promover equidade de gênero reduz necessariamente a excelência científica.",
+    "options": [
+     "Verdadeiro",
+     "Falso"
+    ],
+    "correctIndex": 1,
+    "explanation": "Conjunto de condições e ações para ampliar oportunidades e participação de mulheres na ciência e tecnologia.",
+    "sourceId": "CNPQ_MULHERES_CIENCIA",
+    "title": "Painel de Fomento em Ciência, Tecnologia e Inovação",
+    "url": "https://www.gov.br/cnpq/pt-br/assuntos/noticias/cnpq-em-acao/2023.09.20PainelolhareseperspectivasCNPq.pdf"
+   }
+  ],
+  "ligar-colunas": [
+   {
+    "itemId": "wf-match-01",
+    "prompt": "Tributos",
+    "options": [
+     "Recursos que ajudam a financiar políticas e serviços públicos.",
+     "Instrumento que organiza receitas e define a alocação das despesas públicas.",
+     "Versão acessível que explica os principais temas e números do projeto orçamentário.",
+     "Conjunto de notas de compra e venda que o MEI deve conservar pelo prazo indicado na orientação oficial."
+    ],
+    "correctIndex": 0,
+    "explanation": "Tributos: Recursos que ajudam a financiar políticas e serviços públicos.",
+    "sourceId": "RFB_EDUCACAO_FISCAL",
+    "title": "Educação Fiscal: Estado, Tributos e Sociedade",
+    "url": "https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/acoes-e-programas/cidadania-fiscal/cidadania-fiscal-no-curriculo-escolar/videos/professores/educacao-fiscal"
+   },
+   {
+    "itemId": "wf-match-02",
+    "prompt": "Orçamento público",
+    "options": [
+     "Instrumento que organiza receitas e define a alocação das despesas públicas.",
+     "Acompanhamento da gestão pública feito pela sociedade.",
+     "Processo oficial que cria um CNPJ para atividade individual enquadrada nas regras do MEI.",
+     "Total das receitas de vendas e serviços antes de descontar despesas."
+    ],
+    "correctIndex": 0,
+    "explanation": "Orçamento público: Instrumento que organiza receitas e define a alocação das despesas públicas.",
+    "sourceId": "ORCAMENTO_CIDADAO",
+    "title": "Orçamento Cidadão",
+    "url": "https://www.gov.br/planejamento/pt-br/assuntos/orcamento/orcamento-cidadao"
+   },
+   {
+    "itemId": "wf-match-03",
+    "prompt": "Controle social",
+    "options": [
+     "Acompanhamento da gestão pública feito pela sociedade.",
+     "Divulgação de informações públicas sem depender de um pedido individual.",
+     "Guia mensal usada pelo MEI para recolher sua contribuição.",
+     "Cumprimento de pagamentos e declarações necessários para manter as obrigações organizadas."
+    ],
+    "correctIndex": 0,
+    "explanation": "Controle social: Acompanhamento da gestão pública feito pela sociedade.",
+    "sourceId": "PORTAL_TRANSPARENCIA",
+    "title": "Portal da Transparência do Governo Federal",
+    "url": "https://www.gov.br/fnde/pt-br/acesso-a-informacao/transparencia-e-prestacao-de-contas/portal-da-transparencia"
+   },
+   {
+    "itemId": "wf-match-04",
+    "prompt": "Transparência ativa",
+    "options": [
+     "Divulgação de informações públicas sem depender de um pedido individual.",
+     "Site de acesso livre com dados como orçamento, licitações e benefícios sociais.",
+     "Declaração anual em que o MEI informa seu faturamento.",
+     "Participação de mulheres na condução de empresas e na geração de renda."
+    ],
+    "correctIndex": 0,
+    "explanation": "Transparência ativa: Divulgação de informações públicas sem depender de um pedido individual.",
+    "sourceId": "PORTAL_TRANSPARENCIA",
+    "title": "Portal da Transparência do Governo Federal",
+    "url": "https://www.gov.br/fnde/pt-br/acesso-a-informacao/transparencia-e-prestacao-de-contas/portal-da-transparencia"
+   },
+   {
+    "itemId": "wf-match-05",
+    "prompt": "Portal da Transparência",
+    "options": [
+     "Site de acesso livre com dados como orçamento, licitações e benefícios sociais.",
+     "Documento que registra a operação e apoia direitos do consumidor e fiscalização tributária.",
+     "Documento que o MEI deve emitir, em regra, quando negocia com outra empresa.",
+     "Base pública usada para observar porte, setor, território e liderança empresarial."
+    ],
+    "correctIndex": 0,
+    "explanation": "Portal da Transparência: Site de acesso livre com dados como orçamento, licitações e benefícios sociais.",
+    "sourceId": "PORTAL_TRANSPARENCIA",
+    "title": "Portal da Transparência do Governo Federal",
+    "url": "https://www.gov.br/fnde/pt-br/acesso-a-informacao/transparencia-e-prestacao-de-contas/portal-da-transparencia"
+   },
+   {
+    "itemId": "wf-match-06",
+    "prompt": "Nota fiscal",
+    "options": [
+     "Documento que registra a operação e apoia direitos do consumidor e fiscalização tributária.",
+     "Registro que ajuda a demonstrar quando, onde e o que foi adquirido.",
+     "Registro de receitas que integra a organização das obrigações do MEI.",
+     "Ampliação de oportunidades de trabalho, renda e participação econômica."
+    ],
+    "correctIndex": 0,
+    "explanation": "Nota fiscal: Documento que registra a operação e apoia direitos do consumidor e fiscalização tributária.",
+    "sourceId": "RFB_NOTA_FISCAL",
+    "title": "Nota Fiscal e Cupom Fiscal, aliados da sociedade",
+    "url": "https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/publicacoes/materiais-didaticos/cidadania-fiscal/curriculo-escolar/quem-ensina/planos-de-aula/modelos-aulas/modelos-aulas-01"
+   },
+   {
+    "itemId": "wf-match-07",
+    "prompt": "Comprovante de compra",
+    "options": [
+     "Registro que ajuda a demonstrar quando, onde e o que foi adquirido.",
+     "Versão acessível que explica os principais temas e números do projeto orçamentário.",
+     "Conjunto de notas de compra e venda que o MEI deve conservar pelo prazo indicado na orientação oficial.",
+     "Experiência formativa que aproxima jovens da pesquisa e de carreiras científicas."
+    ],
+    "correctIndex": 0,
+    "explanation": "Comprovante de compra: Registro que ajuda a demonstrar quando, onde e o que foi adquirido.",
+    "sourceId": "RFB_NOTA_FISCAL",
+    "title": "Nota Fiscal e Cupom Fiscal, aliados da sociedade",
+    "url": "https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/publicacoes/materiais-didaticos/cidadania-fiscal/curriculo-escolar/quem-ensina/planos-de-aula/modelos-aulas/modelos-aulas-01"
+   },
+   {
+    "itemId": "wf-match-08",
+    "prompt": "Orçamento Cidadão",
+    "options": [
+     "Versão acessível que explica os principais temas e números do projeto orçamentário.",
+     "Processo oficial que cria um CNPJ para atividade individual enquadrada nas regras do MEI.",
+     "Total das receitas de vendas e serviços antes de descontar despesas.",
+     "Modalidade de iniciação científica destinada a estudantes do ensino médio."
+    ],
+    "correctIndex": 0,
+    "explanation": "Orçamento Cidadão: Versão acessível que explica os principais temas e números do projeto orçamentário.",
+    "sourceId": "ORCAMENTO_CIDADAO",
+    "title": "Orçamento Cidadão",
+    "url": "https://www.gov.br/planejamento/pt-br/assuntos/orcamento/orcamento-cidadao"
+   },
+   {
+    "itemId": "wf-match-09",
+    "prompt": "Formalização como MEI",
+    "options": [
+     "Processo oficial que cria um CNPJ para atividade individual enquadrada nas regras do MEI.",
+     "Guia mensal usada pelo MEI para recolher sua contribuição.",
+     "Cumprimento de pagamentos e declarações necessários para manter as obrigações organizadas.",
+     "Apoio que contribui para formação e permanência em atividades científicas."
+    ],
+    "correctIndex": 0,
+    "explanation": "Formalização como MEI: Processo oficial que cria um CNPJ para atividade individual enquadrada nas regras do MEI.",
+    "sourceId": "MEI_DIREITOS_OBRIGACOES",
+    "title": "MEI — Direitos e Obrigações",
+    "url": "https://www.gov.br/empresas-e-negocios/pt-br/empreendedor/quero-ser-mei/direitos-e-obrigacoes/"
+   },
+   {
+    "itemId": "wf-match-10",
+    "prompt": "DAS",
+    "options": [
+     "Guia mensal usada pelo MEI para recolher sua contribuição.",
+     "Declaração anual em que o MEI informa seu faturamento.",
+     "Participação de mulheres na condução de empresas e na geração de renda.",
+     "Participação proporcionalmente baixa de mulheres em determinadas áreas ou níveis científicos."
+    ],
+    "correctIndex": 0,
+    "explanation": "DAS: Guia mensal usada pelo MEI para recolher sua contribuição.",
+    "sourceId": "MEI_DIREITOS_OBRIGACOES",
+    "title": "MEI — Direitos e Obrigações",
+    "url": "https://www.gov.br/empresas-e-negocios/pt-br/empreendedor/quero-ser-mei/direitos-e-obrigacoes/"
+   },
+   {
+    "itemId": "wf-match-11",
+    "prompt": "DASN-SIMEI",
+    "options": [
+     "Declaração anual em que o MEI informa seu faturamento.",
+     "Documento que o MEI deve emitir, em regra, quando negocia com outra empresa.",
+     "Base pública usada para observar porte, setor, território e liderança empresarial.",
+     "Conjunto de condições e ações para ampliar oportunidades e participação de mulheres na ciência e tecnologia."
+    ],
+    "correctIndex": 0,
+    "explanation": "DASN-SIMEI: Declaração anual em que o MEI informa seu faturamento.",
+    "sourceId": "MEI_DIREITOS_OBRIGACOES",
+    "title": "MEI — Direitos e Obrigações",
+    "url": "https://www.gov.br/empresas-e-negocios/pt-br/empreendedor/quero-ser-mei/direitos-e-obrigacoes/"
+   },
+   {
+    "itemId": "wf-match-12",
+    "prompt": "Nota fiscal para pessoa jurídica",
+    "options": [
+     "Documento que o MEI deve emitir, em regra, quando negocia com outra empresa.",
+     "Registro de receitas que integra a organização das obrigações do MEI.",
+     "Ampliação de oportunidades de trabalho, renda e participação econômica.",
+     "Recursos que ajudam a financiar políticas e serviços públicos."
+    ],
+    "correctIndex": 0,
+    "explanation": "Nota fiscal para pessoa jurídica: Documento que o MEI deve emitir, em regra, quando negocia com outra empresa.",
+    "sourceId": "MEI_DIREITOS_OBRIGACOES",
+    "title": "MEI — Direitos e Obrigações",
+    "url": "https://www.gov.br/empresas-e-negocios/pt-br/empreendedor/quero-ser-mei/direitos-e-obrigacoes/"
+   },
+   {
+    "itemId": "wf-match-13",
+    "prompt": "Relatório mensal",
+    "options": [
+     "Registro de receitas que integra a organização das obrigações do MEI.",
+     "Conjunto de notas de compra e venda que o MEI deve conservar pelo prazo indicado na orientação oficial.",
+     "Experiência formativa que aproxima jovens da pesquisa e de carreiras científicas.",
+     "Instrumento que organiza receitas e define a alocação das despesas públicas."
+    ],
+    "correctIndex": 0,
+    "explanation": "Relatório mensal: Registro de receitas que integra a organização das obrigações do MEI.",
+    "sourceId": "MEI_DIREITOS_OBRIGACOES",
+    "title": "MEI — Direitos e Obrigações",
+    "url": "https://www.gov.br/empresas-e-negocios/pt-br/empreendedor/quero-ser-mei/direitos-e-obrigacoes/"
+   },
+   {
+    "itemId": "wf-match-14",
+    "prompt": "Arquivo de notas fiscais",
+    "options": [
+     "Conjunto de notas de compra e venda que o MEI deve conservar pelo prazo indicado na orientação oficial.",
+     "Total das receitas de vendas e serviços antes de descontar despesas.",
+     "Modalidade de iniciação científica destinada a estudantes do ensino médio.",
+     "Acompanhamento da gestão pública feito pela sociedade."
+    ],
+    "correctIndex": 0,
+    "explanation": "Arquivo de notas fiscais: Conjunto de notas de compra e venda que o MEI deve conservar pelo prazo indicado na orientação oficial.",
+    "sourceId": "MEI_DIREITOS_OBRIGACOES",
+    "title": "MEI — Direitos e Obrigações",
+    "url": "https://www.gov.br/empresas-e-negocios/pt-br/empreendedor/quero-ser-mei/direitos-e-obrigacoes/"
+   },
+   {
+    "itemId": "wf-match-15",
+    "prompt": "Faturamento",
+    "options": [
+     "Total das receitas de vendas e serviços antes de descontar despesas.",
+     "Cumprimento de pagamentos e declarações necessários para manter as obrigações organizadas.",
+     "Apoio que contribui para formação e permanência em atividades científicas.",
+     "Divulgação de informações públicas sem depender de um pedido individual."
+    ],
+    "correctIndex": 0,
+    "explanation": "Faturamento: Total das receitas de vendas e serviços antes de descontar despesas.",
+    "sourceId": "MEI_DIREITOS_OBRIGACOES",
+    "title": "MEI — Direitos e Obrigações",
+    "url": "https://www.gov.br/empresas-e-negocios/pt-br/empreendedor/quero-ser-mei/direitos-e-obrigacoes/"
+   },
+   {
+    "itemId": "wf-match-16",
+    "prompt": "Regularidade do MEI",
+    "options": [
+     "Cumprimento de pagamentos e declarações necessários para manter as obrigações organizadas.",
+     "Participação de mulheres na condução de empresas e na geração de renda.",
+     "Participação proporcionalmente baixa de mulheres em determinadas áreas ou níveis científicos.",
+     "Site de acesso livre com dados como orçamento, licitações e benefícios sociais."
+    ],
+    "correctIndex": 0,
+    "explanation": "Regularidade do MEI: Cumprimento de pagamentos e declarações necessários para manter as obrigações organizadas.",
+    "sourceId": "MEI_DIREITOS_OBRIGACOES",
+    "title": "MEI — Direitos e Obrigações",
+    "url": "https://www.gov.br/empresas-e-negocios/pt-br/empreendedor/quero-ser-mei/direitos-e-obrigacoes/"
+   },
+   {
+    "itemId": "wf-match-17",
+    "prompt": "Liderança feminina",
+    "options": [
+     "Participação de mulheres na condução de empresas e na geração de renda.",
+     "Base pública usada para observar porte, setor, território e liderança empresarial.",
+     "Conjunto de condições e ações para ampliar oportunidades e participação de mulheres na ciência e tecnologia.",
+     "Documento que registra a operação e apoia direitos do consumidor e fiscalização tributária."
+    ],
+    "correctIndex": 0,
+    "explanation": "Liderança feminina: Participação de mulheres na condução de empresas e na geração de renda.",
+    "sourceId": "EMPREENDEDORISMO_FEMININO",
+    "title": "O Empreendedorismo Feminino no Brasil",
+    "url": "https://www.gov.br/empresas-e-negocios/pt-br/drei/novos-paineis-do-mapa-de-empresas-e-observatorio-do-empreendedorismo-feminino/mapa-de-empresas-especial-mulheres-1.pdf"
+   },
+   {
+    "itemId": "wf-match-18",
+    "prompt": "Mapa de Empresas",
+    "options": [
+     "Base pública usada para observar porte, setor, território e liderança empresarial.",
+     "Ampliação de oportunidades de trabalho, renda e participação econômica.",
+     "Recursos que ajudam a financiar políticas e serviços públicos.",
+     "Registro que ajuda a demonstrar quando, onde e o que foi adquirido."
+    ],
+    "correctIndex": 0,
+    "explanation": "Mapa de Empresas: Base pública usada para observar porte, setor, território e liderança empresarial.",
+    "sourceId": "EMPREENDEDORISMO_FEMININO",
+    "title": "O Empreendedorismo Feminino no Brasil",
+    "url": "https://www.gov.br/empresas-e-negocios/pt-br/drei/novos-paineis-do-mapa-de-empresas-e-observatorio-do-empreendedorismo-feminino/mapa-de-empresas-especial-mulheres-1.pdf"
+   },
+   {
+    "itemId": "wf-match-19",
+    "prompt": "Inclusão produtiva",
+    "options": [
+     "Ampliação de oportunidades de trabalho, renda e participação econômica.",
+     "Experiência formativa que aproxima jovens da pesquisa e de carreiras científicas.",
+     "Instrumento que organiza receitas e define a alocação das despesas públicas.",
+     "Versão acessível que explica os principais temas e números do projeto orçamentário."
+    ],
+    "correctIndex": 0,
+    "explanation": "Inclusão produtiva: Ampliação de oportunidades de trabalho, renda e participação econômica.",
+    "sourceId": "EMPREENDEDORISMO_FEMININO",
+    "title": "O Empreendedorismo Feminino no Brasil",
+    "url": "https://www.gov.br/empresas-e-negocios/pt-br/drei/novos-paineis-do-mapa-de-empresas-e-observatorio-do-empreendedorismo-feminino/mapa-de-empresas-especial-mulheres-1.pdf"
+   },
+   {
+    "itemId": "wf-match-20",
+    "prompt": "Iniciação científica",
+    "options": [
+     "Experiência formativa que aproxima jovens da pesquisa e de carreiras científicas.",
+     "Modalidade de iniciação científica destinada a estudantes do ensino médio.",
+     "Acompanhamento da gestão pública feito pela sociedade.",
+     "Processo oficial que cria um CNPJ para atividade individual enquadrada nas regras do MEI."
+    ],
+    "correctIndex": 0,
+    "explanation": "Iniciação científica: Experiência formativa que aproxima jovens da pesquisa e de carreiras científicas.",
+    "sourceId": "CNPQ_INICIACAO",
+    "title": "Programas Institucionais de Iniciação Científica e Tecnológica",
+    "url": "https://www.gov.br/cnpq/pt-br/acesso-a-informacao/acoes-e-programas/programas/programas-ict/programas-de-iniciacao-cientifica-teste-Proposta-ACS/"
+   },
+   {
+    "itemId": "wf-match-21",
+    "prompt": "PIBIC-EM",
+    "options": [
+     "Modalidade de iniciação científica destinada a estudantes do ensino médio.",
+     "Apoio que contribui para formação e permanência em atividades científicas.",
+     "Divulgação de informações públicas sem depender de um pedido individual.",
+     "Guia mensal usada pelo MEI para recolher sua contribuição."
+    ],
+    "correctIndex": 0,
+    "explanation": "PIBIC-EM: Modalidade de iniciação científica destinada a estudantes do ensino médio.",
+    "sourceId": "CNPQ_INICIACAO",
+    "title": "Programas Institucionais de Iniciação Científica e Tecnológica",
+    "url": "https://www.gov.br/cnpq/pt-br/acesso-a-informacao/acoes-e-programas/programas/programas-ict/programas-de-iniciacao-cientifica-teste-Proposta-ACS/"
+   },
+   {
+    "itemId": "wf-match-22",
+    "prompt": "Bolsa de pesquisa",
+    "options": [
+     "Apoio que contribui para formação e permanência em atividades científicas.",
+     "Participação proporcionalmente baixa de mulheres em determinadas áreas ou níveis científicos.",
+     "Site de acesso livre com dados como orçamento, licitações e benefícios sociais.",
+     "Declaração anual em que o MEI informa seu faturamento."
+    ],
+    "correctIndex": 0,
+    "explanation": "Bolsa de pesquisa: Apoio que contribui para formação e permanência em atividades científicas.",
+    "sourceId": "CNPQ_INICIACAO",
+    "title": "Programas Institucionais de Iniciação Científica e Tecnológica",
+    "url": "https://www.gov.br/cnpq/pt-br/acesso-a-informacao/acoes-e-programas/programas/programas-ict/programas-de-iniciacao-cientifica-teste-Proposta-ACS/"
+   },
+   {
+    "itemId": "wf-match-23",
+    "prompt": "Sub-representação feminina",
+    "options": [
+     "Participação proporcionalmente baixa de mulheres em determinadas áreas ou níveis científicos.",
+     "Conjunto de condições e ações para ampliar oportunidades e participação de mulheres na ciência e tecnologia.",
+     "Documento que registra a operação e apoia direitos do consumidor e fiscalização tributária.",
+     "Documento que o MEI deve emitir, em regra, quando negocia com outra empresa."
+    ],
+    "correctIndex": 0,
+    "explanation": "Sub-representação feminina: Participação proporcionalmente baixa de mulheres em determinadas áreas ou níveis científicos.",
+    "sourceId": "CNPQ_MULHERES_CIENCIA",
+    "title": "Painel de Fomento em Ciência, Tecnologia e Inovação",
+    "url": "https://www.gov.br/cnpq/pt-br/assuntos/noticias/cnpq-em-acao/2023.09.20PainelolhareseperspectivasCNPq.pdf"
+   },
+   {
+    "itemId": "wf-match-24",
+    "prompt": "Equidade de gênero na ciência",
+    "options": [
+     "Conjunto de condições e ações para ampliar oportunidades e participação de mulheres na ciência e tecnologia.",
+     "Recursos que ajudam a financiar políticas e serviços públicos.",
+     "Registro que ajuda a demonstrar quando, onde e o que foi adquirido.",
+     "Registro de receitas que integra a organização das obrigações do MEI."
+    ],
+    "correctIndex": 0,
+    "explanation": "Equidade de gênero na ciência: Conjunto de condições e ações para ampliar oportunidades e participação de mulheres na ciência e tecnologia.",
+    "sourceId": "CNPQ_MULHERES_CIENCIA",
+    "title": "Painel de Fomento em Ciência, Tecnologia e Inovação",
+    "url": "https://www.gov.br/cnpq/pt-br/assuntos/noticias/cnpq-em-acao/2023.09.20PainelolhareseperspectivasCNPq.pdf"
+   }
+  ],
+  "completar-frases": [
+   {
+    "itemId": "wf-fill-01",
+    "prompt": "Recursos que ajudam a financiar saúde, educação e outros serviços públicos são chamados de ____.",
+    "options": [
+     "Tributos",
+     "Orçamento público",
+     "Orçamento Cidadão",
+     "Arquivo de notas fiscais"
+    ],
+    "correctIndex": 0,
+    "explanation": "Tributos — Recursos que ajudam a financiar políticas e serviços públicos.",
+    "sourceId": "RFB_EDUCACAO_FISCAL",
+    "title": "Educação Fiscal: Estado, Tributos e Sociedade",
+    "url": "https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/acoes-e-programas/cidadania-fiscal/cidadania-fiscal-no-curriculo-escolar/videos/professores/educacao-fiscal"
+   },
+   {
+    "itemId": "wf-fill-02",
+    "prompt": "O instrumento que organiza receitas e despesas do governo é o ____.",
+    "options": [
+     "Orçamento público",
+     "Controle social",
+     "Formalização como MEI",
+     "Faturamento"
+    ],
+    "correctIndex": 0,
+    "explanation": "Orçamento público — Instrumento que organiza receitas e define a alocação das despesas públicas.",
+    "sourceId": "ORCAMENTO_CIDADAO",
+    "title": "Orçamento Cidadão",
+    "url": "https://www.gov.br/planejamento/pt-br/assuntos/orcamento/orcamento-cidadao"
+   },
+   {
+    "itemId": "wf-fill-03",
+    "prompt": "Quando a sociedade acompanha e fiscaliza a gestão pública, pratica ____.",
+    "options": [
+     "Controle social",
+     "Transparência ativa",
+     "DAS",
+     "Regularidade do MEI"
+    ],
+    "correctIndex": 0,
+    "explanation": "Controle social — Acompanhamento da gestão pública feito pela sociedade.",
+    "sourceId": "PORTAL_TRANSPARENCIA",
+    "title": "Portal da Transparência do Governo Federal",
+    "url": "https://www.gov.br/fnde/pt-br/acesso-a-informacao/transparencia-e-prestacao-de-contas/portal-da-transparencia"
+   },
+   {
+    "itemId": "wf-fill-04",
+    "prompt": "A divulgação espontânea de dados públicos é chamada de ____.",
+    "options": [
+     "Transparência ativa",
+     "Portal da Transparência",
+     "DASN-SIMEI",
+     "Liderança feminina"
+    ],
+    "correctIndex": 0,
+    "explanation": "Transparência ativa — Divulgação de informações públicas sem depender de um pedido individual.",
+    "sourceId": "PORTAL_TRANSPARENCIA",
+    "title": "Portal da Transparência do Governo Federal",
+    "url": "https://www.gov.br/fnde/pt-br/acesso-a-informacao/transparencia-e-prestacao-de-contas/portal-da-transparencia"
+   },
+   {
+    "itemId": "wf-fill-05",
+    "prompt": "Orçamento, licitações e benefícios podem ser consultados no ____.",
+    "options": [
+     "Portal da Transparência",
+     "Nota fiscal",
+     "Nota fiscal para pessoa jurídica",
+     "Mapa de Empresas"
+    ],
+    "correctIndex": 0,
+    "explanation": "Portal da Transparência — Site de acesso livre com dados como orçamento, licitações e benefícios sociais.",
+    "sourceId": "PORTAL_TRANSPARENCIA",
+    "title": "Portal da Transparência do Governo Federal",
+    "url": "https://www.gov.br/fnde/pt-br/acesso-a-informacao/transparencia-e-prestacao-de-contas/portal-da-transparencia"
+   },
+   {
+    "itemId": "wf-fill-06",
+    "prompt": "O documento que registra a compra e pode apoiar uma reclamação é a ____.",
+    "options": [
+     "Nota fiscal",
+     "Comprovante de compra",
+     "Relatório mensal",
+     "Inclusão produtiva"
+    ],
+    "correctIndex": 0,
+    "explanation": "Nota fiscal — Documento que registra a operação e apoia direitos do consumidor e fiscalização tributária.",
+    "sourceId": "RFB_NOTA_FISCAL",
+    "title": "Nota Fiscal e Cupom Fiscal, aliados da sociedade",
+    "url": "https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/publicacoes/materiais-didaticos/cidadania-fiscal/curriculo-escolar/quem-ensina/planos-de-aula/modelos-aulas/modelos-aulas-01"
+   },
+   {
+    "itemId": "wf-fill-07",
+    "prompt": "Para demonstrar uma compra em caso de problema, é útil guardar o ____.",
+    "options": [
+     "Comprovante de compra",
+     "Orçamento Cidadão",
+     "Arquivo de notas fiscais",
+     "Iniciação científica"
+    ],
+    "correctIndex": 0,
+    "explanation": "Comprovante de compra — Registro que ajuda a demonstrar quando, onde e o que foi adquirido.",
+    "sourceId": "RFB_NOTA_FISCAL",
+    "title": "Nota Fiscal e Cupom Fiscal, aliados da sociedade",
+    "url": "https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/publicacoes/materiais-didaticos/cidadania-fiscal/curriculo-escolar/quem-ensina/planos-de-aula/modelos-aulas/modelos-aulas-01"
+   },
+   {
+    "itemId": "wf-fill-08",
+    "prompt": "A publicação anual que traduz o projeto orçamentário em linguagem acessível é o ____.",
+    "options": [
+     "Orçamento Cidadão",
+     "Formalização como MEI",
+     "Faturamento",
+     "PIBIC-EM"
+    ],
+    "correctIndex": 0,
+    "explanation": "Orçamento Cidadão — Versão acessível que explica os principais temas e números do projeto orçamentário.",
+    "sourceId": "ORCAMENTO_CIDADAO",
+    "title": "Orçamento Cidadão",
+    "url": "https://www.gov.br/planejamento/pt-br/assuntos/orcamento/orcamento-cidadao"
+   },
+   {
+    "itemId": "wf-fill-09",
+    "prompt": "A criação oficial e gratuita de um pequeno negócio individual pode ocorrer pela ____.",
+    "options": [
+     "Formalização como MEI",
+     "DAS",
+     "Regularidade do MEI",
+     "Bolsa de pesquisa"
+    ],
+    "correctIndex": 0,
+    "explanation": "Formalização como MEI — Processo oficial que cria um CNPJ para atividade individual enquadrada nas regras do MEI.",
+    "sourceId": "MEI_DIREITOS_OBRIGACOES",
+    "title": "MEI — Direitos e Obrigações",
+    "url": "https://www.gov.br/empresas-e-negocios/pt-br/empreendedor/quero-ser-mei/direitos-e-obrigacoes/"
+   },
+   {
+    "itemId": "wf-fill-10",
+    "prompt": "A guia mensal de contribuição do MEI é chamada de ____.",
+    "options": [
+     "DAS",
+     "DASN-SIMEI",
+     "Liderança feminina",
+     "Sub-representação feminina"
+    ],
+    "correctIndex": 0,
+    "explanation": "DAS — Guia mensal usada pelo MEI para recolher sua contribuição.",
+    "sourceId": "MEI_DIREITOS_OBRIGACOES",
+    "title": "MEI — Direitos e Obrigações",
+    "url": "https://www.gov.br/empresas-e-negocios/pt-br/empreendedor/quero-ser-mei/direitos-e-obrigacoes/"
+   },
+   {
+    "itemId": "wf-fill-11",
+    "prompt": "A declaração anual de faturamento do MEI é a ____.",
+    "options": [
+     "DASN-SIMEI",
+     "Nota fiscal para pessoa jurídica",
+     "Mapa de Empresas",
+     "Equidade de gênero na ciência"
+    ],
+    "correctIndex": 0,
+    "explanation": "DASN-SIMEI — Declaração anual em que o MEI informa seu faturamento.",
+    "sourceId": "MEI_DIREITOS_OBRIGACOES",
+    "title": "MEI — Direitos e Obrigações",
+    "url": "https://www.gov.br/empresas-e-negocios/pt-br/empreendedor/quero-ser-mei/direitos-e-obrigacoes/"
+   },
+   {
+    "itemId": "wf-fill-12",
+    "prompt": "Ao negociar com uma empresa, o MEI deve observar a obrigação de emitir ____.",
+    "options": [
+     "Nota fiscal para pessoa jurídica",
+     "Relatório mensal",
+     "Inclusão produtiva",
+     "Tributos"
+    ],
+    "correctIndex": 0,
+    "explanation": "Nota fiscal para pessoa jurídica — Documento que o MEI deve emitir, em regra, quando negocia com outra empresa.",
+    "sourceId": "MEI_DIREITOS_OBRIGACOES",
+    "title": "MEI — Direitos e Obrigações",
+    "url": "https://www.gov.br/empresas-e-negocios/pt-br/empreendedor/quero-ser-mei/direitos-e-obrigacoes/"
+   },
+   {
+    "itemId": "wf-fill-13",
+    "prompt": "Para acompanhar as receitas do negócio, o MEI deve preencher o ____.",
+    "options": [
+     "Relatório mensal",
+     "Arquivo de notas fiscais",
+     "Iniciação científica",
+     "Orçamento público"
+    ],
+    "correctIndex": 0,
+    "explanation": "Relatório mensal — Registro de receitas que integra a organização das obrigações do MEI.",
+    "sourceId": "MEI_DIREITOS_OBRIGACOES",
+    "title": "MEI — Direitos e Obrigações",
+    "url": "https://www.gov.br/empresas-e-negocios/pt-br/empreendedor/quero-ser-mei/direitos-e-obrigacoes/"
+   },
+   {
+    "itemId": "wf-fill-14",
+    "prompt": "Documentos de compra e venda devem compor o ____ do negócio.",
+    "options": [
+     "Arquivo de notas fiscais",
+     "Faturamento",
+     "PIBIC-EM",
+     "Controle social"
+    ],
+    "correctIndex": 0,
+    "explanation": "Arquivo de notas fiscais — Conjunto de notas de compra e venda que o MEI deve conservar pelo prazo indicado na orientação oficial.",
+    "sourceId": "MEI_DIREITOS_OBRIGACOES",
+    "title": "MEI — Direitos e Obrigações",
+    "url": "https://www.gov.br/empresas-e-negocios/pt-br/empreendedor/quero-ser-mei/direitos-e-obrigacoes/"
+   },
+   {
+    "itemId": "wf-fill-15",
+    "prompt": "O total obtido com vendas e serviços antes das despesas é o ____.",
+    "options": [
+     "Faturamento",
+     "Regularidade do MEI",
+     "Bolsa de pesquisa",
+     "Transparência ativa"
+    ],
+    "correctIndex": 0,
+    "explanation": "Faturamento — Total das receitas de vendas e serviços antes de descontar despesas.",
+    "sourceId": "MEI_DIREITOS_OBRIGACOES",
+    "title": "MEI — Direitos e Obrigações",
+    "url": "https://www.gov.br/empresas-e-negocios/pt-br/empreendedor/quero-ser-mei/direitos-e-obrigacoes/"
+   },
+   {
+    "itemId": "wf-fill-16",
+    "prompt": "Manter pagamentos e declarações em dia contribui para a ____.",
+    "options": [
+     "Regularidade do MEI",
+     "Liderança feminina",
+     "Sub-representação feminina",
+     "Portal da Transparência"
+    ],
+    "correctIndex": 0,
+    "explanation": "Regularidade do MEI — Cumprimento de pagamentos e declarações necessários para manter as obrigações organizadas.",
+    "sourceId": "MEI_DIREITOS_OBRIGACOES",
+    "title": "MEI — Direitos e Obrigações",
+    "url": "https://www.gov.br/empresas-e-negocios/pt-br/empreendedor/quero-ser-mei/direitos-e-obrigacoes/"
+   },
+   {
+    "itemId": "wf-fill-17",
+    "prompt": "A presença de mulheres na condução de negócios é chamada de ____.",
+    "options": [
+     "Liderança feminina",
+     "Mapa de Empresas",
+     "Equidade de gênero na ciência",
+     "Nota fiscal"
+    ],
+    "correctIndex": 0,
+    "explanation": "Liderança feminina — Participação de mulheres na condução de empresas e na geração de renda.",
+    "sourceId": "EMPREENDEDORISMO_FEMININO",
+    "title": "O Empreendedorismo Feminino no Brasil",
+    "url": "https://www.gov.br/empresas-e-negocios/pt-br/drei/novos-paineis-do-mapa-de-empresas-e-observatorio-do-empreendedorismo-feminino/mapa-de-empresas-especial-mulheres-1.pdf"
+   },
+   {
+    "itemId": "wf-fill-18",
+    "prompt": "A base que amplia a transparência sobre a dinâmica empresarial é o ____.",
+    "options": [
+     "Mapa de Empresas",
+     "Inclusão produtiva",
+     "Tributos",
+     "Comprovante de compra"
+    ],
+    "correctIndex": 0,
+    "explanation": "Mapa de Empresas — Base pública usada para observar porte, setor, território e liderança empresarial.",
+    "sourceId": "EMPREENDEDORISMO_FEMININO",
+    "title": "O Empreendedorismo Feminino no Brasil",
+    "url": "https://www.gov.br/empresas-e-negocios/pt-br/drei/novos-paineis-do-mapa-de-empresas-e-observatorio-do-empreendedorismo-feminino/mapa-de-empresas-especial-mulheres-1.pdf"
+   },
+   {
+    "itemId": "wf-fill-19",
+    "prompt": "A ampliação de oportunidades de trabalho e renda favorece a ____.",
+    "options": [
+     "Inclusão produtiva",
+     "Iniciação científica",
+     "Orçamento público",
+     "Orçamento Cidadão"
+    ],
+    "correctIndex": 0,
+    "explanation": "Inclusão produtiva — Ampliação de oportunidades de trabalho, renda e participação econômica.",
+    "sourceId": "EMPREENDEDORISMO_FEMININO",
+    "title": "O Empreendedorismo Feminino no Brasil",
+    "url": "https://www.gov.br/empresas-e-negocios/pt-br/drei/novos-paineis-do-mapa-de-empresas-e-observatorio-do-empreendedorismo-feminino/mapa-de-empresas-especial-mulheres-1.pdf"
+   },
+   {
+    "itemId": "wf-fill-20",
+    "prompt": "O primeiro contato estruturado de estudantes com pesquisa pode ocorrer na ____.",
+    "options": [
+     "Iniciação científica",
+     "PIBIC-EM",
+     "Controle social",
+     "Formalização como MEI"
+    ],
+    "correctIndex": 0,
+    "explanation": "Iniciação científica — Experiência formativa que aproxima jovens da pesquisa e de carreiras científicas.",
+    "sourceId": "CNPQ_INICIACAO",
+    "title": "Programas Institucionais de Iniciação Científica e Tecnológica",
+    "url": "https://www.gov.br/cnpq/pt-br/acesso-a-informacao/acoes-e-programas/programas/programas-ict/programas-de-iniciacao-cientifica-teste-Proposta-ACS/"
+   },
+   {
+    "itemId": "wf-fill-21",
+    "prompt": "A modalidade de iniciação científica para o ensino médio é o ____.",
+    "options": [
+     "PIBIC-EM",
+     "Bolsa de pesquisa",
+     "Transparência ativa",
+     "DAS"
+    ],
+    "correctIndex": 0,
+    "explanation": "PIBIC-EM — Modalidade de iniciação científica destinada a estudantes do ensino médio.",
+    "sourceId": "CNPQ_INICIACAO",
+    "title": "Programas Institucionais de Iniciação Científica e Tecnológica",
+    "url": "https://www.gov.br/cnpq/pt-br/acesso-a-informacao/acoes-e-programas/programas/programas-ict/programas-de-iniciacao-cientifica-teste-Proposta-ACS/"
+   },
+   {
+    "itemId": "wf-fill-22",
+    "prompt": "O apoio financeiro à formação em pesquisa pode ocorrer por meio de ____.",
+    "options": [
+     "Bolsa de pesquisa",
+     "Sub-representação feminina",
+     "Portal da Transparência",
+     "DASN-SIMEI"
+    ],
+    "correctIndex": 0,
+    "explanation": "Bolsa de pesquisa — Apoio que contribui para formação e permanência em atividades científicas.",
+    "sourceId": "CNPQ_INICIACAO",
+    "title": "Programas Institucionais de Iniciação Científica e Tecnológica",
+    "url": "https://www.gov.br/cnpq/pt-br/acesso-a-informacao/acoes-e-programas/programas/programas-ict/programas-de-iniciacao-cientifica-teste-Proposta-ACS/"
+   },
+   {
+    "itemId": "wf-fill-23",
+    "prompt": "A presença proporcionalmente baixa de mulheres em uma área é uma ____.",
+    "options": [
+     "Sub-representação feminina",
+     "Equidade de gênero na ciência",
+     "Nota fiscal",
+     "Nota fiscal para pessoa jurídica"
+    ],
+    "correctIndex": 0,
+    "explanation": "Sub-representação feminina — Participação proporcionalmente baixa de mulheres em determinadas áreas ou níveis científicos.",
+    "sourceId": "CNPQ_MULHERES_CIENCIA",
+    "title": "Painel de Fomento em Ciência, Tecnologia e Inovação",
+    "url": "https://www.gov.br/cnpq/pt-br/assuntos/noticias/cnpq-em-acao/2023.09.20PainelolhareseperspectivasCNPq.pdf"
+   },
+   {
+    "itemId": "wf-fill-24",
+    "prompt": "Ampliar oportunidades e participação de mulheres fortalece a ____.",
+    "options": [
+     "Equidade de gênero na ciência",
+     "Tributos",
+     "Comprovante de compra",
+     "Relatório mensal"
+    ],
+    "correctIndex": 0,
+    "explanation": "Equidade de gênero na ciência — Conjunto de condições e ações para ampliar oportunidades e participação de mulheres na ciência e tecnologia.",
+    "sourceId": "CNPQ_MULHERES_CIENCIA",
+    "title": "Painel de Fomento em Ciência, Tecnologia e Inovação",
+    "url": "https://www.gov.br/cnpq/pt-br/assuntos/noticias/cnpq-em-acao/2023.09.20PainelolhareseperspectivasCNPq.pdf"
+   }
+  ],
+  "quiz": [
+   {
+    "itemId": "wf-quiz-01",
+    "prompt": "O que conecta arrecadação à oferta de políticas públicas?",
+    "options": [
+     "Tributos",
+     "Orçamento público",
+     "Orçamento Cidadão",
+     "Arquivo de notas fiscais"
+    ],
+    "correctIndex": 0,
+    "explanation": "Recursos que ajudam a financiar políticas e serviços públicos.",
+    "sourceId": "RFB_EDUCACAO_FISCAL",
+    "title": "Educação Fiscal: Estado, Tributos e Sociedade",
+    "url": "https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/acoes-e-programas/cidadania-fiscal/cidadania-fiscal-no-curriculo-escolar/videos/professores/educacao-fiscal"
+   },
+   {
+    "itemId": "wf-quiz-02",
+    "prompt": "Onde a sociedade pode observar como recursos públicos serão distribuídos?",
+    "options": [
+     "Orçamento público",
+     "Controle social",
+     "Formalização como MEI",
+     "Faturamento"
+    ],
+    "correctIndex": 0,
+    "explanation": "Instrumento que organiza receitas e define a alocação das despesas públicas.",
+    "sourceId": "ORCAMENTO_CIDADAO",
+    "title": "Orçamento Cidadão",
+    "url": "https://www.gov.br/planejamento/pt-br/assuntos/orcamento/orcamento-cidadao"
+   },
+   {
+    "itemId": "wf-quiz-03",
+    "prompt": "Como se chama a participação cidadã no acompanhamento da gestão pública?",
+    "options": [
+     "Controle social",
+     "Transparência ativa",
+     "DAS",
+     "Regularidade do MEI"
+    ],
+    "correctIndex": 0,
+    "explanation": "Acompanhamento da gestão pública feito pela sociedade.",
+    "sourceId": "PORTAL_TRANSPARENCIA",
+    "title": "Portal da Transparência do Governo Federal",
+    "url": "https://www.gov.br/fnde/pt-br/acesso-a-informacao/transparencia-e-prestacao-de-contas/portal-da-transparencia"
+   },
+   {
+    "itemId": "wf-quiz-04",
+    "prompt": "Que prática permite consultar informações governamentais já publicadas?",
+    "options": [
+     "Transparência ativa",
+     "Portal da Transparência",
+     "DASN-SIMEI",
+     "Liderança feminina"
+    ],
+    "correctIndex": 0,
+    "explanation": "Divulgação de informações públicas sem depender de um pedido individual.",
+    "sourceId": "PORTAL_TRANSPARENCIA",
+    "title": "Portal da Transparência do Governo Federal",
+    "url": "https://www.gov.br/fnde/pt-br/acesso-a-informacao/transparencia-e-prestacao-de-contas/portal-da-transparencia"
+   },
+   {
+    "itemId": "wf-quiz-05",
+    "prompt": "Qual ferramenta pública permite acompanhar gastos e transferências federais?",
+    "options": [
+     "Portal da Transparência",
+     "Nota fiscal",
+     "Nota fiscal para pessoa jurídica",
+     "Mapa de Empresas"
+    ],
+    "correctIndex": 0,
+    "explanation": "Site de acesso livre com dados como orçamento, licitações e benefícios sociais.",
+    "sourceId": "PORTAL_TRANSPARENCIA",
+    "title": "Portal da Transparência do Governo Federal",
+    "url": "https://www.gov.br/fnde/pt-br/acesso-a-informacao/transparencia-e-prestacao-de-contas/portal-da-transparencia"
+   },
+   {
+    "itemId": "wf-quiz-06",
+    "prompt": "Qual documento deve ser solicitado em uma compra para registrar a operação?",
+    "options": [
+     "Nota fiscal",
+     "Comprovante de compra",
+     "Relatório mensal",
+     "Inclusão produtiva"
+    ],
+    "correctIndex": 0,
+    "explanation": "Documento que registra a operação e apoia direitos do consumidor e fiscalização tributária.",
+    "sourceId": "RFB_NOTA_FISCAL",
+    "title": "Nota Fiscal e Cupom Fiscal, aliados da sociedade",
+    "url": "https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/publicacoes/materiais-didaticos/cidadania-fiscal/curriculo-escolar/quem-ensina/planos-de-aula/modelos-aulas/modelos-aulas-01"
+   },
+   {
+    "itemId": "wf-quiz-07",
+    "prompt": "O que ajuda a comprovar uma relação de consumo?",
+    "options": [
+     "Comprovante de compra",
+     "Orçamento Cidadão",
+     "Arquivo de notas fiscais",
+     "Iniciação científica"
+    ],
+    "correctIndex": 0,
+    "explanation": "Registro que ajuda a demonstrar quando, onde e o que foi adquirido.",
+    "sourceId": "RFB_NOTA_FISCAL",
+    "title": "Nota Fiscal e Cupom Fiscal, aliados da sociedade",
+    "url": "https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/publicacoes/materiais-didaticos/cidadania-fiscal/curriculo-escolar/quem-ensina/planos-de-aula/modelos-aulas/modelos-aulas-01"
+   },
+   {
+    "itemId": "wf-quiz-08",
+    "prompt": "Qual publicação facilita a compreensão do orçamento pela população?",
+    "options": [
+     "Orçamento Cidadão",
+     "Formalização como MEI",
+     "Faturamento",
+     "PIBIC-EM"
+    ],
+    "correctIndex": 0,
+    "explanation": "Versão acessível que explica os principais temas e números do projeto orçamentário.",
+    "sourceId": "ORCAMENTO_CIDADAO",
+    "title": "Orçamento Cidadão",
+    "url": "https://www.gov.br/planejamento/pt-br/assuntos/orcamento/orcamento-cidadao"
+   },
+   {
+    "itemId": "wf-quiz-09",
+    "prompt": "Qual caminho oficial pode dar CNPJ a uma empreendedora individual elegível?",
+    "options": [
+     "Formalização como MEI",
+     "DAS",
+     "Regularidade do MEI",
+     "Bolsa de pesquisa"
+    ],
+    "correctIndex": 0,
+    "explanation": "Processo oficial que cria um CNPJ para atividade individual enquadrada nas regras do MEI.",
+    "sourceId": "MEI_DIREITOS_OBRIGACOES",
+    "title": "MEI — Direitos e Obrigações",
+    "url": "https://www.gov.br/empresas-e-negocios/pt-br/empreendedor/quero-ser-mei/direitos-e-obrigacoes/"
+   },
+   {
+    "itemId": "wf-quiz-10",
+    "prompt": "Qual documento reúne o pagamento mensal devido pelo MEI?",
+    "options": [
+     "DAS",
+     "DASN-SIMEI",
+     "Liderança feminina",
+     "Sub-representação feminina"
+    ],
+    "correctIndex": 0,
+    "explanation": "Guia mensal usada pelo MEI para recolher sua contribuição.",
+    "sourceId": "MEI_DIREITOS_OBRIGACOES",
+    "title": "MEI — Direitos e Obrigações",
+    "url": "https://www.gov.br/empresas-e-negocios/pt-br/empreendedor/quero-ser-mei/direitos-e-obrigacoes/"
+   },
+   {
+    "itemId": "wf-quiz-11",
+    "prompt": "Qual obrigação anual informa o faturamento do MEI?",
+    "options": [
+     "DASN-SIMEI",
+     "Nota fiscal para pessoa jurídica",
+     "Mapa de Empresas",
+     "Equidade de gênero na ciência"
+    ],
+    "correctIndex": 0,
+    "explanation": "Declaração anual em que o MEI informa seu faturamento.",
+    "sourceId": "MEI_DIREITOS_OBRIGACOES",
+    "title": "MEI — Direitos e Obrigações",
+    "url": "https://www.gov.br/empresas-e-negocios/pt-br/empreendedor/quero-ser-mei/direitos-e-obrigacoes/"
+   },
+   {
+    "itemId": "wf-quiz-12",
+    "prompt": "Em uma venda do MEI para outra empresa, qual documento fiscal normalmente é exigido?",
+    "options": [
+     "Nota fiscal para pessoa jurídica",
+     "Relatório mensal",
+     "Inclusão produtiva",
+     "Tributos"
+    ],
+    "correctIndex": 0,
+    "explanation": "Documento que o MEI deve emitir, em regra, quando negocia com outra empresa.",
+    "sourceId": "MEI_DIREITOS_OBRIGACOES",
+    "title": "MEI — Direitos e Obrigações",
+    "url": "https://www.gov.br/empresas-e-negocios/pt-br/empreendedor/quero-ser-mei/direitos-e-obrigacoes/"
+   },
+   {
+    "itemId": "wf-quiz-13",
+    "prompt": "Que registro periódico ajuda o MEI a organizar suas receitas?",
+    "options": [
+     "Relatório mensal",
+     "Arquivo de notas fiscais",
+     "Iniciação científica",
+     "Orçamento público"
+    ],
+    "correctIndex": 0,
+    "explanation": "Registro de receitas que integra a organização das obrigações do MEI.",
+    "sourceId": "MEI_DIREITOS_OBRIGACOES",
+    "title": "MEI — Direitos e Obrigações",
+    "url": "https://www.gov.br/empresas-e-negocios/pt-br/empreendedor/quero-ser-mei/direitos-e-obrigacoes/"
+   },
+   {
+    "itemId": "wf-quiz-14",
+    "prompt": "O que a empreendedora deve manter organizado para comprovar operações do negócio?",
+    "options": [
+     "Arquivo de notas fiscais",
+     "Faturamento",
+     "PIBIC-EM",
+     "Controle social"
+    ],
+    "correctIndex": 0,
+    "explanation": "Conjunto de notas de compra e venda que o MEI deve conservar pelo prazo indicado na orientação oficial.",
+    "sourceId": "MEI_DIREITOS_OBRIGACOES",
+    "title": "MEI — Direitos e Obrigações",
+    "url": "https://www.gov.br/empresas-e-negocios/pt-br/empreendedor/quero-ser-mei/direitos-e-obrigacoes/"
+   },
+   {
+    "itemId": "wf-quiz-15",
+    "prompt": "Qual medida registra a receita bruta do negócio, e não o resultado após custos?",
+    "options": [
+     "Faturamento",
+     "Regularidade do MEI",
+     "Bolsa de pesquisa",
+     "Transparência ativa"
+    ],
+    "correctIndex": 0,
+    "explanation": "Total das receitas de vendas e serviços antes de descontar despesas.",
+    "sourceId": "MEI_DIREITOS_OBRIGACOES",
+    "title": "MEI — Direitos e Obrigações",
+    "url": "https://www.gov.br/empresas-e-negocios/pt-br/empreendedor/quero-ser-mei/direitos-e-obrigacoes/"
+   },
+   {
+    "itemId": "wf-quiz-16",
+    "prompt": "O que resulta do cumprimento contínuo das obrigações formais do MEI?",
+    "options": [
+     "Regularidade do MEI",
+     "Liderança feminina",
+     "Sub-representação feminina",
+     "Portal da Transparência"
+    ],
+    "correctIndex": 0,
+    "explanation": "Cumprimento de pagamentos e declarações necessários para manter as obrigações organizadas.",
+    "sourceId": "MEI_DIREITOS_OBRIGACOES",
+    "title": "MEI — Direitos e Obrigações",
+    "url": "https://www.gov.br/empresas-e-negocios/pt-br/empreendedor/quero-ser-mei/direitos-e-obrigacoes/"
+   },
+   {
+    "itemId": "wf-quiz-17",
+    "prompt": "Qual expressão descreve empresas conduzidas por mulheres?",
+    "options": [
+     "Liderança feminina",
+     "Mapa de Empresas",
+     "Equidade de gênero na ciência",
+     "Nota fiscal"
+    ],
+    "correctIndex": 0,
+    "explanation": "Participação de mulheres na condução de empresas e na geração de renda.",
+    "sourceId": "EMPREENDEDORISMO_FEMININO",
+    "title": "O Empreendedorismo Feminino no Brasil",
+    "url": "https://www.gov.br/empresas-e-negocios/pt-br/drei/novos-paineis-do-mapa-de-empresas-e-observatorio-do-empreendedorismo-feminino/mapa-de-empresas-especial-mulheres-1.pdf"
+   },
+   {
+    "itemId": "wf-quiz-18",
+    "prompt": "Qual fonte pública ajuda a analisar a presença de mulheres nos negócios?",
+    "options": [
+     "Mapa de Empresas",
+     "Inclusão produtiva",
+     "Tributos",
+     "Comprovante de compra"
+    ],
+    "correctIndex": 0,
+    "explanation": "Base pública usada para observar porte, setor, território e liderança empresarial.",
+    "sourceId": "EMPREENDEDORISMO_FEMININO",
+    "title": "O Empreendedorismo Feminino no Brasil",
+    "url": "https://www.gov.br/empresas-e-negocios/pt-br/drei/novos-paineis-do-mapa-de-empresas-e-observatorio-do-empreendedorismo-feminino/mapa-de-empresas-especial-mulheres-1.pdf"
+   },
+   {
+    "itemId": "wf-quiz-19",
+    "prompt": "Que resultado social pode ser fortalecido por negócios liderados por mulheres?",
+    "options": [
+     "Inclusão produtiva",
+     "Iniciação científica",
+     "Orçamento público",
+     "Orçamento Cidadão"
+    ],
+    "correctIndex": 0,
+    "explanation": "Ampliação de oportunidades de trabalho, renda e participação econômica.",
+    "sourceId": "EMPREENDEDORISMO_FEMININO",
+    "title": "O Empreendedorismo Feminino no Brasil",
+    "url": "https://www.gov.br/empresas-e-negocios/pt-br/drei/novos-paineis-do-mapa-de-empresas-e-observatorio-do-empreendedorismo-feminino/mapa-de-empresas-especial-mulheres-1.pdf"
+   },
+   {
+    "itemId": "wf-quiz-20",
+    "prompt": "Qual programa formativo aproxima jovens da prática de pesquisa?",
+    "options": [
+     "Iniciação científica",
+     "PIBIC-EM",
+     "Controle social",
+     "Formalização como MEI"
+    ],
+    "correctIndex": 0,
+    "explanation": "Experiência formativa que aproxima jovens da pesquisa e de carreiras científicas.",
+    "sourceId": "CNPQ_INICIACAO",
+    "title": "Programas Institucionais de Iniciação Científica e Tecnológica",
+    "url": "https://www.gov.br/cnpq/pt-br/acesso-a-informacao/acoes-e-programas/programas/programas-ict/programas-de-iniciacao-cientifica-teste-Proposta-ACS/"
+   },
+   {
+    "itemId": "wf-quiz-21",
+    "prompt": "Qual programa permite a estudantes do ensino médio participar de pesquisas?",
+    "options": [
+     "PIBIC-EM",
+     "Bolsa de pesquisa",
+     "Transparência ativa",
+     "DAS"
+    ],
+    "correctIndex": 0,
+    "explanation": "Modalidade de iniciação científica destinada a estudantes do ensino médio.",
+    "sourceId": "CNPQ_INICIACAO",
+    "title": "Programas Institucionais de Iniciação Científica e Tecnológica",
+    "url": "https://www.gov.br/cnpq/pt-br/acesso-a-informacao/acoes-e-programas/programas/programas-ict/programas-de-iniciacao-cientifica-teste-Proposta-ACS/"
+   },
+   {
+    "itemId": "wf-quiz-22",
+    "prompt": "Que instrumento de fomento ajuda estudantes a permanecer em atividades científicas?",
+    "options": [
+     "Bolsa de pesquisa",
+     "Sub-representação feminina",
+     "Portal da Transparência",
+     "DASN-SIMEI"
+    ],
+    "correctIndex": 0,
+    "explanation": "Apoio que contribui para formação e permanência em atividades científicas.",
+    "sourceId": "CNPQ_INICIACAO",
+    "title": "Programas Institucionais de Iniciação Científica e Tecnológica",
+    "url": "https://www.gov.br/cnpq/pt-br/acesso-a-informacao/acoes-e-programas/programas/programas-ict/programas-de-iniciacao-cientifica-teste-Proposta-ACS/"
+   },
+   {
+    "itemId": "wf-quiz-23",
+    "prompt": "Como se chama a baixa participação proporcional de mulheres em um campo científico?",
+    "options": [
+     "Sub-representação feminina",
+     "Equidade de gênero na ciência",
+     "Nota fiscal",
+     "Nota fiscal para pessoa jurídica"
+    ],
+    "correctIndex": 0,
+    "explanation": "Participação proporcionalmente baixa de mulheres em determinadas áreas ou níveis científicos.",
+    "sourceId": "CNPQ_MULHERES_CIENCIA",
+    "title": "Painel de Fomento em Ciência, Tecnologia e Inovação",
+    "url": "https://www.gov.br/cnpq/pt-br/assuntos/noticias/cnpq-em-acao/2023.09.20PainelolhareseperspectivasCNPq.pdf"
+   },
+   {
+    "itemId": "wf-quiz-24",
+    "prompt": "Que objetivo orienta ações para reduzir barreiras enfrentadas por mulheres na ciência?",
+    "options": [
+     "Equidade de gênero na ciência",
+     "Tributos",
+     "Comprovante de compra",
+     "Relatório mensal"
+    ],
+    "correctIndex": 0,
+    "explanation": "Conjunto de condições e ações para ampliar oportunidades e participação de mulheres na ciência e tecnologia.",
+    "sourceId": "CNPQ_MULHERES_CIENCIA",
+    "title": "Painel de Fomento em Ciência, Tecnologia e Inovação",
+    "url": "https://www.gov.br/cnpq/pt-br/assuntos/noticias/cnpq-em-acao/2023.09.20PainelolhareseperspectivasCNPq.pdf"
+   }
+  ]
+ }
+}

@@ -407,7 +407,7 @@ async function ensureTeacherRole(authClaims) {
   return data.updatedUser || null;
 }
 
-function canonicalUuid(value) {
+export function canonicalUuid(value) {
   const compact = String(value || '').replaceAll('-', '').toLowerCase();
   if (!/^[0-9a-f]{32}$/.test(compact)) return value || null;
   return `${compact.slice(0, 8)}-${compact.slice(8, 12)}-${compact.slice(12, 16)}-${compact.slice(16, 20)}-${compact.slice(20)}`;
@@ -884,7 +884,7 @@ app.post('/api/activity/sessions/:sessionId/step', ...protectedRoute(), async (r
     if (!session || session.userUid !== req.auth.uid || Number(session.phaseNumber) !== 3) return res.status(404).json({ error: 'session_not_found' });
     const [{ current }, testGrant] = await Promise.all([resolveRuntimePeriod(req.auth.uid), resolveActiveTestRun(req.auth.uid)]);
     const binding = await ensurePilotClass(req.auth.uid, current);
-    const access = canAccessActivity({ user: { uid: req.auth.uid, classId: binding.classId }, currentPeriod: current, testGrant, session: { classId: binding.classId, isTest: session.isTest, testRunId: session.testRunId, competitionPeriodId: session.answerKey?.runtime?.competitionPeriodId }, operation: 'SUBMIT' });
+    const access = canAccessActivity({ user: { uid: req.auth.uid, classId: binding.classId }, currentPeriod: current, testGrant, session: { classId: binding.classId, isTest: session.isTest, testRunId: canonicalUuid(session.testRunId), competitionPeriodId: session.answerKey?.runtime?.competitionPeriodId }, operation: 'SUBMIT' });
     if (!access.allowed) return res.status(409).json({ error: 'activity_access_blocked', reason: access.reason, current, requestId: req.requestId });
     const engine = await import('../../functions/src/activityEngine.js');
     const advanced = engine.advanceIlusaoDinheiroSession(session.answerKey, req.body, secureRandom);
@@ -933,7 +933,9 @@ app.post('/api/activity/sessions/:sessionId/submit', ...protectedRoute(), async 
       session: {
         classId: binding.classId,
         isTest: session.isTest,
-        testRunId: session.testRunId,
+        // A consulta tipada devolve o UUID sem hífens; a execução de teste vem
+        // do SQL com hífens. Sem normalizar, os dois nunca são iguais.
+        testRunId: canonicalUuid(session.testRunId),
         competitionPeriodId: session.answerKey?.runtime?.competitionPeriodId,
       },
       operation: 'SUBMIT',
@@ -1374,7 +1376,7 @@ app.post('/api/teacher/test-mode/workshop/activities/sessions/:sessionId/submit'
       return res.status(404).json({ error: 'session_not_found', requestId: req.requestId });
     }
     if (prior) return res.json({ ...prior, rewardAmount: 0, testMode: true, idempotentReplay: true });
-    if (!testRun || session.testRunId !== testRun.id) {
+    if (!testRun || canonicalUuid(session.testRunId) !== canonicalUuid(testRun.id)) {
       return res.status(409).json({ error: 'teacher_test_mode_required', requestId: req.requestId });
     }
     const engine = await import('../../functions/src/workshopActivityEngine.js');

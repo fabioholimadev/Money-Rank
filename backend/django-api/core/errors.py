@@ -5,6 +5,8 @@ import logging
 from rest_framework import exceptions, status as http_status
 from rest_framework.response import Response
 
+from .engine.js import REFUSAL_PREFIXES, EngineError
+
 logger = logging.getLogger('moneyrank.error')
 
 DEFAULT_MESSAGE = 'O servidor não conseguiu concluir a operação.'
@@ -70,6 +72,18 @@ def exception_handler(exc, context):
         return Response({'error': 'method_not_allowed', 'requestId': request_id}, status=405)
     if isinstance(exc, exceptions.APIException):
         return Response({'error': 'request_refused', 'requestId': request_id}, status=exc.status_code)
+    if isinstance(exc, EngineError) and exc.message.startswith(REFUSAL_PREFIXES):
+        # Mesma regra da API Node: recusa explicada ao usuário ("A atividade...",
+        # "O personagem...", "Um ..."); as demais mensagens do motor viram 500.
+        return Response(
+            {
+                'error': 'operation_refused',
+                'message': exc.message,
+                'diagnosticCode': request_id,
+                'requestId': request_id,
+            },
+            status=409,
+        )
     logger.exception(json.dumps({'event': 'request_error', 'requestId': request_id}))
     return Response(
         {

@@ -74,7 +74,8 @@ services:
         condition: service_healthy
 
   # API Django em migração (rotas portadas: perfil, administração, períodos,
-  # ranking, painel do professor, export.xlsx e oficinas).
+  # ranking, painel do professor, export.xlsx, oficinas, atividades,
+  # períodos do professor, modo de teste, diagnóstico e Estúdio editorial).
   # Usa o mesmo PostgreSQL do emulador, exposto pelo proxy na porta 5433.
   api-django:
     image: python:3.14-slim

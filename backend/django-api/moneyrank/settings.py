@@ -111,6 +111,7 @@ CACHES = {'default': {'BACKEND': 'django.core.cache.backends.locmem.LocMemCache'
 MONEYRANK = {
     'FIREBASE_PROJECT_ID': os.environ.get('FIREBASE_PROJECT_ID', ''),
     'FIREBASE_CLIENT_EMAIL': os.environ.get('FIREBASE_CLIENT_EMAIL', ''),
+    'FIREBASE_STORAGE_BUCKET': os.environ.get('FIREBASE_STORAGE_BUCKET', ''),
     'FIREBASE_PRIVATE_KEY': os.environ.get('FIREBASE_PRIVATE_KEY', '').replace('\\n', '\n'),
     'TEACHER_EMAILS': {email.lower() for email in env_list('TEACHER_EMAILS')},
     'ADMIN_EMAILS': {email.lower() for email in env_list('ADMIN_EMAILS')},
