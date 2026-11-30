@@ -37,6 +37,9 @@ if not SECRET_KEY:
     SECRET_KEY = 'dev-only-not-secret'
 
 ALLOWED_HOSTS = env_list('DJANGO_ALLOWED_HOSTS') or (['*'] if not IS_PRODUCTION else [])
+# O Render informa o endereço público do serviço.
+if os.environ.get('RENDER_EXTERNAL_HOSTNAME'):
+    ALLOWED_HOSTS.append(os.environ['RENDER_EXTERNAL_HOSTNAME'])
 
 INSTALLED_APPS = [
     'django.contrib.contenttypes',

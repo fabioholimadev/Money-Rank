@@ -32,6 +32,48 @@ services:
         value: money-rank-service
       - key: SQL_CONNECT_CONNECTOR
         value: money-rank-connector
+  # API Django (migração da API Node; mesmas rotas e respostas). Liga-se ao
+  # Cloud SQL pelo Cloud SQL Auth Proxy dentro do contêiner, com a conta de
+  # serviço do Firebase. Veja a fase 6 em docs/MIGRACAO_DJANGO_POWER_BI.md.
+  - type: web
+    runtime: docker
+    name: money-rank-api-django
+    plan: free
+    dockerfilePath: ./backend/django-api/Dockerfile
+    dockerContext: ./backend/django-api
+    autoDeployTrigger: off
+    healthCheckPath: /healthz
+    envVars:
+      - key: MONEYRANK_ENV
+        value: production
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: APP_CHECK_ENFORCEMENT
+        value: "true"
+      - key: FRONTEND_ORIGIN
+        sync: false
+      - key: TEACHER_EMAILS
+        value: fabiooliveiral2020@gmail.com
+      - key: ADMIN_EMAILS
+        value: fabiooliveiral2020@gmail.com
+      - key: FIREBASE_PROJECT_ID
+        value: money-rank
+      - key: FIREBASE_CLIENT_EMAIL
+        sync: false
+      - key: FIREBASE_PRIVATE_KEY
+        sync: false
+      - key: FIREBASE_STORAGE_BUCKET
+        value: money-rank.firebasestorage.app
+      - key: CLOUD_SQL_INSTANCE
+        value: money-rank:southamerica-east1:money-rank-sql
+      - key: CLOUD_SQL_DATABASE
+        value: money-rank-db
+      # true: login no banco pela própria conta de serviço (IAM), sem senha.
+      # false: defina DATABASE_URL com usuário e senha do banco no painel.
+      - key: CLOUD_SQL_IAM_AUTH
+        value: "true"
+      - key: DATABASE_URL
+        sync: false
   - type: web
     runtime: static
     name: money-rank-web
