@@ -30,6 +30,13 @@ sys.exit('cloud-sql-proxy não respondeu em 30 s')
 PY
 fi
 
+# Só para um banco NOVO (vazio ou já criado por este comando): o plano grátis do
+# Render não tem terminal. Não ative em um banco criado pelo SQL Connect.
+if [ "${MIGRATE_ON_START:-false}" = "true" ]; then
+  python manage.py migrate --noinput
+  python manage.py seed_initial_data
+fi
+
 exec gunicorn moneyrank.wsgi \
   --bind "0.0.0.0:${PORT:-8000}" \
   --workers "${WEB_CONCURRENCY:-2}" \
