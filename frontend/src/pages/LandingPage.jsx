@@ -32,16 +32,22 @@ const LEARNING_TOPICS = [
   ['Riscos e informação', 'Apostas, produtos nocivos, falsas promessas financeiras e verificação de informações.'],
 ];
 
-// As fotos ficam em public/landing/equipe/<arquivo>.webp. Enquanto o arquivo
-// não existir, o cartão mostra as iniciais no lugar da foto.
+const portraits = import.meta.glob('../assets/landing/equipe/*.webp', {
+  eager: true,
+  import: 'default',
+  query: '?url',
+});
 const TEAM = [
-  ['SN', 'Syllas Nascimento de Melo', 'Professor orientador', '/landing/equipe/syllas.webp'],
-  ['FL', 'Fabio de Lima', 'Desenvolvimento e pesquisa', '/landing/equipe/fabio-de-lima.webp'],
-  ['MV', 'Maria Vitória', 'Design e pesquisa', '/landing/equipe/maria-vitoria.webp'],
-  ['DM', 'Diógenes Melo', 'Programador', '/landing/equipe/diogenes-melo.webp'],
-  ['LN', 'Laura Nislyne', 'Designer', '/landing/equipe/laura-nislyne.webp'],
-  ['GH', 'Gabriel Holanda', 'Designer', '/landing/equipe/gabriel-holanda.webp'],
-  ['VG', 'Vitor Gabriel', 'Designer', '/landing/equipe/vitor-gabriel.webp'],
+  ['SN', 'Syllas Nascimento de Melo', 'Professor orientador', 'syllas'],
+  ['FL', 'Fábio de Lima', 'Desenvolvimento e pesquisa', 'fabio-de-lima'],
+  ['MV', 'Maria Vitória', 'Design e pesquisa', 'maria-vitoria'],
+  ['DM', 'Diógenes Melo', 'Programador', 'diogenes-melo'],
+  ['LN', 'Laura Nislyne', 'Designer', 'laura-nislyne'],
+  ['GH', 'Gabriel Holanda', 'Designer', 'gabriel-holanda'],
+  ['VG', 'Vitor Gabriel', 'Designer', 'vitor-gabriel'],
+  ['D', 'Danilo', 'Colaboração no projeto', 'danilo'],
+  ['C', 'Cíntia', 'Colaboração no projeto', 'cintia'],
+  ['A', 'Anderson', 'Colaboração no projeto', 'anderson'],
 ];
 
 const FAQ = [
@@ -77,14 +83,16 @@ function SectionTitle({ eyebrow, title, description, centered = false }) {
   );
 }
 
-function Portrait({ initials, name, src }) {
+function Portrait({ initials, src }) {
   const [imageUnavailable, setImageUnavailable] = useState(false);
-  if (src && !imageUnavailable) {
-    return <img src={src} alt={`Retrato de ${name}`} className="mx-auto aspect-square w-24 rounded-full border-4 border-(--mr-accent)/60 object-cover" onError={() => setImageUnavailable(true)} />;
-  }
+
   return (
-    <div className="mx-auto flex aspect-square w-24 items-center justify-center rounded-full border-2 border-dashed border-(--mr-accent)/50 bg-(--mr-accent-soft) text-xl font-black text-(--mr-accent-ink)" role="img" aria-label={`Foto de ${name} em breve`}>
-      {initials}
+    <div aria-hidden="true" className="mx-auto grid size-20 place-items-center overflow-hidden rounded-full border-2 border-(--mr-accent)/45 bg-(--mr-accent-soft) text-lg font-black text-(--mr-accent-ink) sm:size-24">
+      {src && !imageUnavailable ? (
+        <img src={src} alt="" width="192" height="192" loading="lazy" decoding="async" className="size-full object-cover" onError={() => setImageUnavailable(true)} />
+      ) : (
+        initials
+      )}
     </div>
   );
 }
@@ -237,12 +245,12 @@ export default function LandingPage() {
 
         <Section id="equipe">
           <SectionTitle centered eyebrow="Equipe" title="Quem constrói a Money Rank" description="Estudantes e educadores reunindo programação, design e pesquisa para aproximar finanças e cidadania da realidade escolar." />
-          <div className="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
-            {TEAM.map(([initials, name, role, src]) => (
-              <article key={name} className="rounded-3xl border border-(--mr-border) bg-(--mr-surface) p-6 text-center">
-                <Portrait initials={initials} name={name} src={src} />
-                <h3 className="mt-4 font-black text-(--mr-text)">{name}</h3>
-                <p className="mt-1 text-xs font-bold uppercase tracking-wider text-(--mr-accent-ink)">{role}</p>
+          <div className="mt-10 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-5">
+            {TEAM.map(([initials, name, role, slug]) => (
+              <article key={slug} className="min-w-0 rounded-2xl border border-(--mr-border) bg-(--mr-surface) px-3 py-5 text-center sm:px-4 sm:py-6">
+                <Portrait initials={initials} src={portraits[`../assets/landing/equipe/${slug}.webp`]} />
+                <h3 className="mt-3 text-sm font-black leading-snug text-(--mr-text) sm:text-base">{name}</h3>
+                <p className="mt-1 text-xs font-semibold leading-snug text-(--mr-text-muted)">{role}</p>
               </article>
             ))}
           </div>
