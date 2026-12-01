@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: money-rank-api-django
+    runtime: python
+    plan: free
+    region: oregon
+    branch: feat/django-api
+    autoDeployTrigger: 'off'
+    buildCommand: pip install -r backend/django-api/requirements.txt
+    startCommand: cd backend/django-api && sh docker/start.sh
+    healthCheckPath: /readyz
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: money-rank-db-demo
+          property: connectionString
+      - key: MIGRATE_ON_START
+        value: 'true'
+      - key: FIREBASE_CLIENT_EMAIL
+        fromService:
+          name: money-rank-api
+          type: web
+          envVarKey: FIREBASE_CLIENT_EMAIL
+      - key: FIREBASE_PRIVATE_KEY
+        fromService:
+          name: money-rank-api
+          type: web
+          envVarKey: FIREBASE_PRIVATE_KEY
