@@ -13,6 +13,8 @@ import SchoolRounded from '@mui/icons-material/SchoolRounded';
 import TaskAltRounded from '@mui/icons-material/TaskAltRounded';
 import { BrandMark, BrandWordmark } from '../components/BrandIdentity';
 import ThemeToggle from '../components/ThemeToggle';
+import CardFanCarousel from '../components/ui/card-fan-carousel';
+import { CRIA_CARDS, JOURNEY, JOURNEY_PHOTOS } from './landingJourney';
 
 const NAV_ITEMS = [
   ['Como funciona', '#como-funciona'],
@@ -30,21 +32,12 @@ const LEARNING_TOPICS = [
   ['Riscos e informação', 'Apostas, produtos nocivos, falsas promessas financeiras e verificação de informações.'],
 ];
 
-const JOURNEY = [
-  ['Ponto de partida', 'Oficinas de educação financeira e experiências em desafios de economia inspiram a proposta inicial.'],
-  ['Diagnóstico e roda de conversa', 'Estudantes discutem consumo, riscos, tributos, fiscalização e transparência.'],
-  ['Oficina O Perigo Doce', 'Atividades orientadas conectam escolhas de consumo, saúde pública e efeitos coletivos.'],
-  ['Oficina O Custo do Vício', 'Um estudo de caso leva os grupos a ler, argumentar e socializar conclusões sobre riscos e impactos.'],
-  ['Plataforma Money Rank', 'As aprendizagens se transformam em trilhas, vídeos, desafios, simulações e progressão.'],
-  ['Protótipos físico-digitais', 'O projeto avança para tabuleiro em MDF, peças 3D e estudos de integração com o sistema digital.'],
-];
-
 // As fotos ficam em public/landing/equipe/<arquivo>.webp. Enquanto o arquivo
 // não existir, o cartão mostra as iniciais no lugar da foto.
 const TEAM = [
-  ['S', 'Syllas', 'Professor coordenador', '/landing/equipe/syllas.webp'],
-  ['FL', 'Fabio de Lima', 'Programador', '/landing/equipe/fabio-de-lima.webp'],
-  ['MV', 'Maria Vitória', 'Programadora', '/landing/equipe/maria-vitoria.webp'],
+  ['SN', 'Syllas Nascimento de Melo', 'Professor orientador', '/landing/equipe/syllas.webp'],
+  ['FL', 'Fabio de Lima', 'Desenvolvimento e pesquisa', '/landing/equipe/fabio-de-lima.webp'],
+  ['MV', 'Maria Vitória', 'Design e pesquisa', '/landing/equipe/maria-vitoria.webp'],
   ['DM', 'Diógenes Melo', 'Programador', '/landing/equipe/diogenes-melo.webp'],
   ['LN', 'Laura Nislyne', 'Designer', '/landing/equipe/laura-nislyne.webp'],
   ['GH', 'Gabriel Holanda', 'Designer', '/landing/equipe/gabriel-holanda.webp'],
@@ -211,18 +204,30 @@ export default function LandingPage() {
         </Section>
 
         <Section id="trajetoria" muted>
-          <SectionTitle eyebrow="Nossa trajetória" title="Do primeiro debate à construção da Money Rank" description="A Money Rank nasceu dentro da escola e evolui com pesquisa, oficinas, protótipos e testes. As etapas abaixo não inventam datas ou resultados ainda não publicados." />
-          <ol className="relative mt-12 ml-4 space-y-5 border-l-2 border-(--mr-accent)/40 pl-8">
-            {JOURNEY.map(([title, text], index) => (
-              <li key={title} className="relative">
-                <span className="absolute -left-[3.15rem] top-4 flex h-9 w-9 items-center justify-center rounded-full border-2 border-(--mr-accent) bg-(--mr-canvas) text-sm font-black text-(--mr-accent-ink)">{index + 1}</span>
-                <article className="rounded-2xl border border-(--mr-border) bg-(--mr-surface) p-5">
-                  <h3 className="text-lg font-black text-(--mr-text)">{title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-(--mr-text-muted)">{text}</p>
+          <SectionTitle eyebrow="Nossa trajetória" title="Da sala de aula ao jogo Money Rank" description="Na ETE Jurandir Bezerra Lins, em Igarassu, uma ação sobre consumo, saúde e cidadania deu origem a uma trilha digital e a um jogo de tabuleiro." />
+          <ol className="mt-10 space-y-5 border-l border-(--mr-accent)/50 pl-5 sm:pl-8">
+            {JOURNEY.map(([date, label, title, description]) => (
+              <li key={date} className="relative">
+                <span aria-hidden="true" className="absolute -left-[1.6rem] top-7 size-3 rounded-full border-2 border-(--mr-accent) bg-(--mr-canvas) sm:-left-[2.35rem]" />
+                <article className="grid overflow-hidden rounded-2xl border border-(--mr-border) bg-(--mr-surface)">
+                  <div className="p-5 sm:p-6">
+                    <time dateTime={date} className="text-xs font-bold tracking-wide text-(--mr-accent-ink)">{label}</time>
+                    <h3 className="mt-2 text-lg font-black text-(--mr-text)">{title}</h3>
+                    <p className="mt-2 max-w-3xl text-sm leading-relaxed text-(--mr-text-muted)">{description}</p>
+                  </div>
+                  {JOURNEY_PHOTOS[date] && <img src={JOURNEY_PHOTOS[date]} alt={`Registro da etapa: ${title}`} loading="lazy" className="max-h-64 w-full object-cover" />}
                 </article>
               </li>
             ))}
           </ol>
+          <p className="mt-4 text-xs text-(--mr-text-muted)">Fonte: Diário de Bordo Científico da Money Rank, versão 2.0, consolidado em 21 de novembro de 2026.</p>
+          {CRIA_CARDS.length > 0 && (
+            <div className="mt-12">
+              <h3 className="text-2xl font-black text-(--mr-text)">Registros do Espaço CRIA</h3>
+              <p className="mb-5 mt-2 text-sm text-(--mr-text-muted)">Da discussão do tabuleiro à fabricação das peças.</p>
+              <CardFanCarousel cards={CRIA_CARDS} />
+            </div>
+          )}
           <div className="mt-12 rounded-3xl border border-(--mr-accent)/40 bg-gradient-to-br from-(--mr-surface) to-(--mr-accent-soft) p-8">
             <p className="mr-eyebrow">Pesquisa e fundamento</p>
             <h3 className="mt-2 text-2xl font-black text-(--mr-text)">Educação financeira e fiscal conectada à vida cidadã</h3>

@@ -34,6 +34,7 @@
     "@tailwindcss/postcss": "^4.3.0",
     "@zxing/browser": "^0.2.1",
     "firebase": "^12.17.0",
+    "gsap": "3.13.0",
     "lucide-react": "^1.17.0",
     "qrcode.react": "^4.2.0",
     "react": "^19.2.6",
