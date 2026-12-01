@@ -50,15 +50,15 @@ export const JOURNEY = [
   ]
 ];
 
-const photos = import.meta.glob('../assets/landing/*.webp', {
+const photos = import.meta.glob('../assets/landing/*.jpg', {
   eager: true, query: '?url', import: 'default',
 });
 
-const asset = (name) => photos[`../assets/landing/${name}.webp`];
+const asset = (name) => photos[`../assets/landing/${name}.jpg`];
 
 export const CRIA_CARDS = [
   ['cria-reuniao-tabuleiro', 'Primeiros esboços do tabuleiro', 'Equipe reunida ao redor de um tabuleiro impresso em papel', 'Discussão de regras e percursos do jogo no Espaço CRIA.'],
-  ['cria-oficina-mdf', 'Trabalho na bancada', 'Estudantes organizando ferramentas diante de uma placa de MDF', 'Preparação do protótipo físico no Espaço CRIA.'],
+  ['cria-oficina-mdf', 'Trabalho na bancada', 'Trabalho de prototipagem com ferramentas e componentes sobre uma bancada', 'Registro de 14 de outubro no Espaço CRIA. Diário de Bordo, figura 4.'],
   ['cria-eletronica', 'Experimentação com eletrônica', 'Componentes eletrônicos sobre a bancada', 'Experimentos de 14 de outubro. Diário de Bordo, figura 3.'],
   ['cria-impressao-3d', 'Impressão 3D', 'Impressora 3D produzindo componentes azuis', 'Impressão de componentes em 18 de novembro. Diário de Bordo, figura 7.'],
   ['cria-peoes', 'Peões e montagem', 'Peões de quatro cores separados para montagem', 'O diário documenta 16 peões em quatro cores. Figura 8.'],
