@@ -6,6 +6,7 @@ import CloseRounded from '@mui/icons-material/CloseRounded';
 import GroupsRounded from '@mui/icons-material/GroupsRounded';
 import Instagram from '@mui/icons-material/Instagram';
 import LinkedIn from '@mui/icons-material/LinkedIn';
+import MailOutlineRounded from '@mui/icons-material/MailOutlineRounded';
 import MenuRounded from '@mui/icons-material/MenuRounded';
 import SchoolRounded from '@mui/icons-material/SchoolRounded';
 import { BrandMark, BrandWordmark } from '../components/BrandIdentity';
@@ -27,6 +28,11 @@ const NAV_ITEMS = [
   ['Conquistas', '#conquistas'],
   ['Para escolas', '#escolas'],
   ['Equipe', '#equipe'],
+];
+
+const CONTACTS = [
+  ['Instagram', '@money.rank', 'https://www.instagram.com/money.rank/', Instagram],
+  ['E-mail', 'startup.moneyrank@gmail.com', 'mailto:startup.moneyrank@gmail.com', MailOutlineRounded],
 ];
 
 const HUD = [
@@ -538,14 +544,43 @@ export default function LandingPage() {
             <p className="mx-auto mt-4 max-w-xl text-lg text-[#e0d8c8]">Entre com a conta Google da escola e comece pela primeira trilha.</p>
             <Link to="/login" className="mr-button-primary lp-start mt-8 min-h-14 px-8 text-base"><span className="lp-blink" aria-hidden="true">▶</span> Começar a jogar</Link>
           </div>
-          <PixelGround className="mt-16" height={48} />
+          <PixelGround className="-mx-5 mt-16 sm:-mx-8" height={48} />
         </section>
       </main>
 
-      <footer className="border-t-[3px] border-(--mr-line) bg-[#3f2716] px-5 py-10 text-[#f4efe4] sm:px-8">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-5 text-center text-sm sm:flex-row sm:text-left">
-          <BrandWordmark className="h-10" />
-          <p className="max-w-xl text-[#e8d9c0]">ETE Jurandir Bezerra Lins · Igarassu, PE. Projeto do Espaço CRIA, com apoio da FACEPE (Edital nº 19/2026).</p>
+      <footer className="border-t-[3px] border-(--mr-line) bg-[#3f2716] text-[#f4efe4]">
+        <div className="mx-auto grid max-w-7xl gap-10 px-5 py-12 sm:px-8 md:grid-cols-[1.4fr_1fr_1fr]">
+          <div>
+            <img src="/brand/money-rank-wordmark-dark.png" alt="Money Rank" className="h-12 w-auto" />
+            <p className="mt-4 max-w-sm text-sm leading-relaxed text-[#e8d9c0]">Educação financeira e fiscal em jogo: tabuleiro físico, cofre eletrônico e plataforma digital, feitos por professores e estudantes da escola pública.</p>
+          </div>
+          <nav aria-label="Rodapé">
+            <h2 className="lp-foot-title">Navegação</h2>
+            <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2 text-sm md:grid-cols-1">
+              {NAV_ITEMS.map(([label, href]) => <li key={href}><a href={href} className="lp-foot-link">{label}</a></li>)}
+              <li><a href="#faq" className="lp-foot-link">Perguntas frequentes</a></li>
+              <li><Link to="/login" className="lp-foot-link">Entrar na plataforma</Link></li>
+            </ul>
+          </nav>
+          <div>
+            <h2 className="lp-foot-title">Contato</h2>
+            <ul className="mt-4 space-y-3 text-sm">
+              {CONTACTS.map(([label, value, href, SvgIcon]) => (
+                <li key={label}>
+                  <a href={href} target={href.startsWith('http') ? '_blank' : undefined} rel="noreferrer" className="lp-foot-contact" aria-label={`${label}: ${value}`}>
+                    <span className="lp-social w-9" aria-hidden="true"><SvgIcon sx={{ fontSize: 18 }} /></span>
+                    <span className="break-all">{value}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+        <div className="border-t-2 border-[#5a3a22]">
+          <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-5 py-5 text-xs text-[#cdb89a] sm:flex-row sm:px-8">
+            <p>© {new Date().getFullYear()} Money Rank. Todos os direitos reservados.</p>
+            <a href="#inicio" className="lp-foot-link" style={{ fontFamily: 'var(--font-pixel)' }}>▲ Voltar ao topo</a>
+          </div>
         </div>
       </footer>
     </div>
@@ -590,6 +625,13 @@ const LANDING_CSS = `
 .lp-founder .lp-portrait{width:120px;border-color:var(--mr-accent)}
 .lp-founder{border-color:var(--mr-accent)}
 .lp-social{display:inline-flex;align-items:center;justify-content:center;height:36px;border:2px solid var(--mr-line);background:var(--mr-surface);color:var(--mr-text);box-shadow:2px 2px 0 var(--mr-pixel-shadow);transition:transform .15s,background .15s}
+.lp-foot-title{font-family:var(--font-pixel);font-size:1rem;color:#f2c14e;letter-spacing:.04em}
+.lp-foot-link{color:#f4efe4;text-decoration:none;transition:color .15s}
+.lp-foot-link:hover{color:#f2c14e}
+.lp-foot-contact{display:flex;align-items:center;gap:.75rem;color:#f4efe4;text-decoration:none}
+.lp-foot-contact .lp-social{background:#2c1a0e;color:#f2c14e;border-color:#6b4527;box-shadow:2px 2px 0 #1d1108}
+.lp-foot-contact:hover .lp-social{background:#f2c14e;color:#111;transform:translate(-1px,-1px)}
+.lp-foot-contact:hover{color:#f2c14e}
 a.lp-social:hover{transform:translate(-1px,-1px);background:var(--mr-accent);color:#111}
 .lp-social.is-off{opacity:.35;box-shadow:none}
 .lp-final{border:3px solid #0f0e0c;background-color:#141019;background-size:cover;background-position:center;box-shadow:inset 0 0 0 3px #a87c14,8px 8px 0 rgba(0,0,0,.45)}
