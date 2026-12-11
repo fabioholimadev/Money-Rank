@@ -538,6 +538,9 @@ def student_overview(school, *, class_id=None):
         season_totals = {row['user_id']: row['points']
                          for row in season_points(school.id, season.starts_at, season.ends_at)}
 
+    from . import consent as consent_service
+    consented = consent_service.accepted_uids(uids)
+
     rows = []
     for student in students:
         info = progress.get(student.uid, {})
@@ -555,6 +558,7 @@ def student_overview(school, *, class_id=None):
             'seasonPoints': int(season_totals.get(student.uid, 0)),
             'currentStreak': student.current_streak,
             'lastActivityAt': iso(last_activity.get(student.uid)),
+            'consentAccepted': student.uid in consented,
         })
     return {
         'school': {'id': str(school.id), 'name': school.name},

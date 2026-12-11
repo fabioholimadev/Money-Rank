@@ -821,3 +821,26 @@ class GameLink(models.Model):
 
     class Meta:
         db_table = 'game_links'
+
+
+class ConsentRecord(models.Model):
+    """Aceite do termo de consentimento (LGPD) por aluno e versão do termo.
+
+    Os alunos são menores: o responsável consente e o aluno assente. Guardamos
+    quem declarou, a versão do texto e quando. Revogar não apaga o registro
+    (fica a data), para manter a prova do que foi aceito e até quando.
+    """
+    id = uuid_pk()
+    user_uid = models.CharField(max_length=128, db_index=True)
+    term_version = models.CharField(max_length=40)
+    guardian_name = models.CharField(max_length=120)
+    guardian_relationship = models.CharField(max_length=40)
+    guardian_consent = models.BooleanField(default=False)
+    student_assent = models.BooleanField(default=False)
+    research_use = models.BooleanField(default=False)
+    accepted_at = models.DateTimeField(default=timezone.now)
+    revoked_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        db_table = 'consent_records'
+        indexes = [models.Index(fields=['user_uid', 'term_version'], name='consent_user_version_idx')]
