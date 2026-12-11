@@ -1,21 +1,54 @@
+# Blueprint da demonstração (Plano A de docs/HANDOFF_CHATGPT_PUBLICACAO.md):
+# API Django com um PostgreSQL do próprio Render, sem Cloud SQL.
+#
+# Render → New → Blueprint → este repositório → Blueprint Path: render.demo.yaml.
+# Os valores com `sync: false` são pedidos pelo painel na criação; nenhum
+# segredo ou e-mail fica no Git. O banco grátis expira em 30 dias; para a
+# implantação de fevereiro, use um plano pago (veja
+# docs/PLANO_IMPLANTACAO_FEVEREIRO_2027.md).
+databases:
+  - name: money-rank-db-demo
+    databaseName: money_rank_db
+    plan: free
+    region: oregon
+
 services:
   - type: web
     name: money-rank-api-django
-    runtime: python
+    runtime: docker
     plan: free
     region: oregon
     branch: feat/django-api
+    dockerfilePath: ./backend/django-api/Dockerfile
+    dockerContext: ./backend/django-api
     autoDeployTrigger: 'off'
-    buildCommand: pip install -r backend/django-api/requirements.txt
-    startCommand: cd backend/django-api && sh docker/start.sh
-    healthCheckPath: /readyz
+    healthCheckPath: /healthz
     envVars:
+      - key: MONEYRANK_ENV
+        value: production
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
       - key: DATABASE_URL
         fromDatabase:
           name: money-rank-db-demo
           property: connectionString
+      # Banco novo: cria o esquema e a carga inicial a cada início (pode repetir).
+      # Nunca ative num banco criado pelo SQL Connect.
       - key: MIGRATE_ON_START
         value: 'true'
+      # O plano grátis tem pouca memória: um processo só.
+      - key: WEB_CONCURRENCY
+        value: '1'
+      - key: FRONTEND_ORIGIN
+        value: https://money-rank-frontend.onrender.com
+      - key: ADMIN_EMAILS
+        sync: false
+      - key: TEACHER_EMAILS
+        sync: false
+      - key: FIREBASE_PROJECT_ID
+        value: money-rank
+      - key: FIREBASE_STORAGE_BUCKET
+        value: money-rank.firebasestorage.app
       - key: FIREBASE_CLIENT_EMAIL
         fromService:
           name: money-rank-api
