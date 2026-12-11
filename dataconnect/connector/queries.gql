@@ -1,0 +1,2051 @@
+# Retorna apenas o perfil associado ao token Firebase Auth atual.
+query GetMyProfile @auth(level: USER_EMAIL_VERIFIED) {
+  user(key: { uid_expr: "auth.uid" }) {
+    uid
+    email
+    preferredName
+    classGroup
+    role
+    isAdmin
+    schoolId
+    school { id name city state }
+    avatarId
+    avatarUrl
+    profileCompleted
+    capiCoins
+    currentPhase
+    currentStreak
+    lastStreakDate
+    createdAt
+    updatedAt
+  }
+}
+
+# Consulta leve usada pelo backend para verificar se o catálogo editorial
+# inicial já foi importado. Evita transferir todos os payloads a cada sessão.
+query GetEditorialSeedState @auth(level: NO_ACCESS) {
+  learningModules: learningModuleVersions(limit: 100) {
+    moduleKey
+  }
+  activities: activityDefinitionVersions(limit: 100) {
+    activityKey
+  }
+}
+
+# Estado editorial completo. Estas operações são exclusivas do backend;
+# a Function valida o papel TEACHER antes de devolver qualquer rascunho.
+query ListEditorialStudioData @auth(level: NO_ACCESS) {
+  learningModules: learningModuleVersions(
+    orderBy: [{ moduleKey: ASC }, { version: DESC }]
+    limit: 100
+  ) {
+    id
+    moduleKey
+    phaseNumber
+    version
+    status
+    title
+    changeSummary
+    payload
+    createdByUid
+    publishedByUid
+    publishedAt
+    createdAt
+    updatedAt
+  }
+  activities: activityDefinitionVersions(
+    orderBy: [{ activityKey: ASC }, { version: DESC }]
+    limit: 100
+  ) {
+    id
+    activityKey
+    phaseNumber
+    version
+    status
+    title
+    changeSummary
+    payload
+    createdByUid
+    publishedByUid
+    publishedAt
+    createdAt
+    updatedAt
+  }
+  research: researchReviews(
+    orderBy: [{ status: ASC }, { createdAt: DESC }]
+    limit: 100
+  ) {
+    id
+    activityKey
+    factKey
+    title
+    claim
+    sourceUrl
+    proposedBy
+    status
+    reviewNotes
+    createdByUid
+    reviewedByUid
+    reviewedAt
+    createdAt
+    updatedAt
+  }
+  assets: contentAssets(orderBy: [{ createdAt: DESC }], limit: 100) {
+    id
+    entityType
+    entityId
+    assetType
+    displayName
+    url
+    storagePath
+    mimeType
+    sizeBytes
+    sha256
+    createdByUid
+    createdAt
+  }
+  audit: editorialAuditLogs(
+    orderBy: [{ createdAt: DESC }]
+    limit: 50
+  ) {
+    id
+    entityType
+    entityId
+    entityKey
+    version
+    action
+    actorUid
+    summary
+    details
+    createdAt
+  }
+}
+
+query GetLearningModuleVersionForEditorial($versionId: UUID!)
+  @auth(level: NO_ACCESS) {
+  learningModuleVersion(id: $versionId) {
+    id
+    moduleKey
+    phaseNumber
+    version
+    status
+    title
+    changeSummary
+    payload
+    createdByUid
+    publishedByUid
+    publishedAt
+    createdAt
+    updatedAt
+  }
+}
+
+query GetActivityDefinitionVersionForEditorial($versionId: UUID!)
+  @auth(level: NO_ACCESS) {
+  activityDefinitionVersion(id: $versionId) {
+    id
+    activityKey
+    phaseNumber
+    version
+    status
+    title
+    changeSummary
+    payload
+    createdByUid
+    publishedByUid
+    publishedAt
+    createdAt
+    updatedAt
+  }
+}
+
+query GetPublishedLearningModuleForStudent($moduleKey: String!)
+  @auth(level: NO_ACCESS) {
+  learningModuleVersions(
+    where: {
+      moduleKey: { eq: $moduleKey }
+      status: { eq: PUBLISHED }
+    }
+    limit: 1
+  ) {
+    id
+    moduleKey
+    phaseNumber
+    version
+    title
+    payload
+    publishedAt
+  }
+}
+
+query GetPublishedActivityDefinitionForSession($activityKey: String!)
+  @auth(level: NO_ACCESS) {
+  activityDefinitionVersions(
+    where: {
+      activityKey: { eq: $activityKey }
+      status: { eq: PUBLISHED }
+    }
+    limit: 1
+  ) {
+    id
+    activityKey
+    phaseNumber
+    version
+    title
+    payload
+    publishedAt
+  }
+}
+
+# O uid não é recebido do cliente: o filtro sempre usa auth.uid.
+query ListMyProgress @auth(level: USER_EMAIL_VERIFIED) {
+  studentProgressEntries(
+    where: { userUid: { eq_expr: "auth.uid" } }
+    orderBy: [{ phaseNumber: ASC }]
+  ) {
+    phaseNumber
+    status
+    score
+    attempts
+    correctAnswers
+    wrongAnswers
+    startedAt
+    completedAt
+    updatedAt
+  }
+}
+
+# Histórico paginado, ordenado do lançamento mais recente para o mais antigo.
+query ListMyCapiCoinTransactions($offset: Int = 0)
+  @auth(level: USER_EMAIL_VERIFIED) {
+  capiCoinTransactions(
+    where: { userUid: { eq_expr: "auth.uid" } }
+    orderBy: [{ createdAt: DESC }]
+    limit: 50
+    offset: $offset
+  ) {
+    id
+    attemptId
+    amount
+    baseAmount
+    streakMultiplierPercent
+    streakBonus
+    transactionType
+    reason
+    sourceId
+    phaseNumber
+    classGroup
+    competitionPeriodId
+    competitionWeek
+    createdAt
+  }
+}
+
+# Retorna o lançamento de uma etapa única, como o Passo 0 ou o conteúdo de
+# uma fase. Assim, o frontend exibe o valor real já multiplicado pelo streak.
+query GetMyCapiCoinTransactionBySource($sourceId: String!)
+  @auth(level: USER_EMAIL_VERIFIED) {
+  capiCoinTransactions(
+    where: {
+      userUid: { eq_expr: "auth.uid" }
+      sourceId: { eq: $sourceId }
+    }
+    orderBy: [{ createdAt: DESC }]
+    limit: 1
+  ) {
+    id
+    amount
+    baseAmount
+    streakMultiplierPercent
+    streakBonus
+    transactionType
+    sourceId
+    phaseNumber
+    competitionPeriodId
+    createdAt
+  }
+}
+
+# Recupera o resultado autoritativo de uma tentativa pelo identificador de
+# idempotência. O filtro por auth.uid impede a leitura de tentativas de outro
+# aluno, mesmo que o UUID seja conhecido.
+query GetMyActivityAttempt($attemptId: UUID!)
+  @auth(level: USER_EMAIL_VERIFIED) {
+  activityAttempts(
+    where: {
+      id: { eq: $attemptId }
+      userUid: { eq_expr: "auth.uid" }
+    }
+    limit: 1
+  ) {
+    id
+    activityId
+    phaseNumber
+    score
+    correctAnswers
+    wrongAnswers
+    passed
+    firstCompletion
+    rewardBase
+    streakMultiplierPercent
+    streakBonus
+    rewardAmount
+    rewardLimitReached
+    rewardSuppressionReason
+    createdAt
+  }
+}
+
+# As duas consultas abaixo contêm gabarito e resultados coletivos da operação
+# confiável. Somente Firebase Admin SDK pode executá-las.
+query GetAuthoritativeActivitySession($sessionId: UUID!)
+  @auth(level: NO_ACCESS) {
+  activitySession(id: $sessionId) {
+    id
+    userUid
+    activityId
+    phaseNumber
+    variantId
+    contentVersion
+    publicPayload
+    answerKey
+    status
+    isTest
+    testRunId
+    expiresAt
+    submittedAt
+    createdAt
+  }
+}
+
+query GetAuthoritativeActivityResult($sessionId: UUID!)
+  @auth(level: NO_ACCESS) {
+  activityAttempts(
+    where: { activitySessionId: { eq: $sessionId } }
+    limit: 1
+  ) {
+    id
+    activityId
+    phaseNumber
+    score
+    correctAnswers
+    wrongAnswers
+    passed
+    firstCompletion
+    rewardBase
+    streakMultiplierPercent
+    streakBonus
+    rewardAmount
+    rewardLimitReached
+    rewardSuppressionReason
+    isTest
+    testRunId
+    createdAt
+    user {
+      capiCoins
+      currentStreak
+    }
+  }
+}
+
+# Histórico paginado de tentativas do aluno. Será usado nas atividades e,
+# futuramente, nos relatórios pedagógicos.
+query ListMyActivityAttempts($phaseNumber: Int!, $offset: Int = 0)
+  @auth(level: USER_EMAIL_VERIFIED) {
+  activityAttempts(
+    where: {
+      userUid: { eq_expr: "auth.uid" }
+      phaseNumber: { eq: $phaseNumber }
+    }
+    orderBy: [{ createdAt: DESC }]
+    limit: 50
+    offset: $offset
+  ) {
+    id
+    activityId
+    phaseNumber
+    score
+    correctAnswers
+    wrongAnswers
+    passed
+    firstCompletion
+    rewardBase
+    streakMultiplierPercent
+    streakBonus
+    rewardAmount
+    rewardLimitReached
+    rewardSuppressionReason
+    createdAt
+  }
+}
+
+# A configuração pode ser consultada pelo app, mas somente uma rotina
+# administrativa confiável consegue alterá-la.
+query GetEconomyConfig @auth(level: USER_EMAIL_VERIFIED) {
+  economyConfig(key: { configKey: "default" }) {
+    configKey
+    firstContentReward
+    firstActivityReward
+    repeatActivityReward
+    rewardedRepeatLimitPerDay
+    minimumRewardedAttemptIntervalSeconds
+    streakTier3Percent
+    streakTier5Percent
+    streakTier7Percent
+    updatedAt
+  }
+}
+
+# Períodos em rascunho e encerrados não são expostos ao aluno. Um período
+# SCHEDULED passa a contar automaticamente quando o relógio entra na janela;
+# ACTIVE permite ativação manual e PAUSED mantém a janela sem contar pontos.
+query ListVisibleCompetitionPeriods
+  @auth(level: USER_EMAIL_VERIFIED) {
+  competitionPeriods(
+    where: {
+      status: { nin: [DRAFT, CLOSED] }
+      scope: { eq: REGULAR }
+      endsAt: { gt_expr: "request.time" }
+    }
+    orderBy: [{ startsAt: ASC }]
+    limit: 5
+  ) {
+    id
+    name
+    periodKey
+    timeZone
+    schedule
+    status
+    startsAt
+    endsAt
+    pausedAt
+    closedAt
+    updatedAt
+  }
+}
+
+# Ranking coletivo intencionalmente visível a perfis autenticados. O SQL
+# não devolve UID ou e-mail e só soma créditos positivos atribuídos ao período.
+# A CTE authorized_viewer impede acesso por uma conta sem perfil no Capi Bank.
+query GetCompetitionRankings(
+  $periodId: UUID!
+  $studentLimit: Int = 100
+) @auth(level: USER_EMAIL_VERIFIED) {
+  individualRanking: _select(
+    sql: """
+      WITH authorized_viewer AS (
+        SELECT 1
+        FROM users AS viewer
+        WHERE
+          viewer.firebase_uid = $2
+          AND viewer.profile_completed = TRUE
+        LIMIT 1
+      ),
+      target_period AS (
+        SELECT period.id
+        FROM competition_periods AS period
+        CROSS JOIN authorized_viewer
+        WHERE
+          period.id = $1::uuid
+          AND period.status IN ('SCHEDULED', 'ACTIVE', 'PAUSED')
+          AND period.ends_at > CURRENT_TIMESTAMP
+      ),
+      student_totals AS (
+        SELECT
+          student.preferred_name,
+          student.class_group,
+          student.avatar_id,
+          student.avatar_url,
+          COALESCE(SUM(transactions.amount) FILTER (
+            WHERE transactions.amount > 0
+          ), 0)::integer AS total_points
+        FROM users AS student
+        CROSS JOIN target_period AS period
+        LEFT JOIN capi_coin_transactions AS transactions
+          ON transactions.user_uid = student.firebase_uid
+          AND transactions.competition_period_id = period.id
+          AND transactions.is_test = FALSE
+        WHERE
+          student.role = 'STUDENT'
+          AND student.profile_completed = TRUE
+          AND student.class_group IN ('THIRD_DSA', 'THIRD_DSB')
+        GROUP BY
+          student.firebase_uid,
+          student.preferred_name,
+          student.class_group,
+          student.avatar_id,
+          student.avatar_url
+      ),
+      ranked_students AS (
+        SELECT
+          DENSE_RANK() OVER (ORDER BY total_points DESC)::integer
+            AS position,
+          preferred_name,
+          class_group,
+          avatar_id,
+          avatar_url,
+          total_points
+        FROM student_totals
+      )
+      SELECT
+        position,
+        preferred_name AS "preferredName",
+        class_group::text AS "classGroup",
+        avatar_id::text AS "avatarId",
+        avatar_url AS "avatarUrl",
+        total_points AS "totalPoints"
+      FROM ranked_students
+      ORDER BY position ASC, preferred_name ASC
+      LIMIT LEAST(GREATEST($3, 1), 100)
+    """
+    params: [$periodId, { _expr: "auth.uid" }, $studentLimit]
+  )
+  classRanking: _select(
+    sql: """
+      WITH authorized_viewer AS (
+        SELECT 1
+        FROM users AS viewer
+        WHERE
+          viewer.firebase_uid = $2
+          AND viewer.profile_completed = TRUE
+        LIMIT 1
+      ),
+      target_period AS (
+        SELECT period.id
+        FROM competition_periods AS period
+        CROSS JOIN authorized_viewer
+        WHERE
+          period.id = $1::uuid
+          AND period.status IN ('SCHEDULED', 'ACTIVE', 'PAUSED')
+          AND period.ends_at > CURRENT_TIMESTAMP
+      ),
+      student_totals AS (
+        SELECT
+          student.firebase_uid,
+          student.class_group,
+          COALESCE(SUM(transactions.amount) FILTER (
+            WHERE transactions.amount > 0
+          ), 0)::integer AS total_points
+        FROM users AS student
+        CROSS JOIN target_period AS period
+        LEFT JOIN capi_coin_transactions AS transactions
+          ON transactions.user_uid = student.firebase_uid
+          AND transactions.competition_period_id = period.id
+          AND transactions.is_test = FALSE
+        WHERE
+          student.role = 'STUDENT'
+          AND student.profile_completed = TRUE
+          AND student.class_group IN ('THIRD_DSA', 'THIRD_DSB')
+        GROUP BY student.firebase_uid, student.class_group
+      ),
+      class_totals AS (
+        SELECT
+          class_group,
+          COUNT(*)::integer AS registered_students,
+          COUNT(*) FILTER (WHERE total_points > 0)::integer
+            AS participating_students,
+          COALESCE(SUM(total_points), 0)::integer AS total_points
+        FROM student_totals
+        GROUP BY class_group
+      ),
+      ranked_classes AS (
+        SELECT
+          DENSE_RANK() OVER (ORDER BY total_points DESC)::integer
+            AS position,
+          class_group,
+          registered_students,
+          participating_students,
+          total_points
+        FROM class_totals
+      )
+      SELECT
+        position,
+        class_group::text AS "classGroup",
+        registered_students AS "registeredStudents",
+        participating_students AS "participatingStudents",
+        total_points AS "totalPoints"
+      FROM ranked_classes
+      ORDER BY position ASC, class_group ASC
+    """
+    params: [$periodId, { _expr: "auth.uid" }]
+  )
+}
+
+# Ranking geral visível a perfis autenticados. Soma todos os créditos positivos
+# do livro-caixa, inclusive recompensas de atividades concluídas sem período.
+# Períodos continuam disponíveis apenas como recorte administrativo e analítico.
+query GetGlobalRankings(
+  $studentLimit: Int = 100
+) @auth(level: USER_EMAIL_VERIFIED) {
+  individualRanking: _select(
+    sql: """
+      WITH authorized_viewer AS (
+        SELECT 1
+        FROM users AS viewer
+        WHERE
+          viewer.firebase_uid = $1
+          AND viewer.profile_completed = TRUE
+        LIMIT 1
+      ),
+      student_totals AS (
+        SELECT
+          student.preferred_name,
+          student.class_group,
+          student.avatar_id,
+          student.avatar_url,
+          COALESCE(SUM(transactions.amount), 0)::integer AS total_points
+        FROM users AS student
+        CROSS JOIN authorized_viewer
+        LEFT JOIN capi_coin_transactions AS transactions
+          ON transactions.user_uid = student.firebase_uid
+          AND transactions.amount > 0
+          AND transactions.is_test = FALSE
+        WHERE
+          student.role = 'STUDENT'
+          AND student.profile_completed = TRUE
+          AND student.class_group IN ('THIRD_DSA', 'THIRD_DSB')
+        GROUP BY
+          student.firebase_uid,
+          student.preferred_name,
+          student.class_group,
+          student.avatar_id,
+          student.avatar_url
+      ),
+      ranked_students AS (
+        SELECT
+          DENSE_RANK() OVER (ORDER BY total_points DESC)::integer AS position,
+          preferred_name,
+          class_group,
+          avatar_id,
+          avatar_url,
+          total_points
+        FROM student_totals
+      )
+      SELECT
+        position,
+        preferred_name AS "preferredName",
+        class_group::text AS "classGroup",
+        avatar_id::text AS "avatarId",
+        avatar_url AS "avatarUrl",
+        total_points AS "totalPoints"
+      FROM ranked_students
+      ORDER BY position ASC, preferred_name ASC
+      LIMIT LEAST(GREATEST($2, 1), 100)
+    """
+    params: [{ _expr: "auth.uid" }, $studentLimit]
+  )
+  classRanking: _select(
+    sql: """
+      WITH authorized_viewer AS (
+        SELECT 1
+        FROM users AS viewer
+        WHERE
+          viewer.firebase_uid = $1
+          AND viewer.profile_completed = TRUE
+        LIMIT 1
+      ),
+      student_totals AS (
+        SELECT
+          student.firebase_uid,
+          student.class_group,
+          COALESCE(SUM(transactions.amount), 0)::integer AS total_points
+        FROM users AS student
+        CROSS JOIN authorized_viewer
+        LEFT JOIN capi_coin_transactions AS transactions
+          ON transactions.user_uid = student.firebase_uid
+          AND transactions.amount > 0
+          AND transactions.is_test = FALSE
+        WHERE
+          student.role = 'STUDENT'
+          AND student.profile_completed = TRUE
+          AND student.class_group IN ('THIRD_DSA', 'THIRD_DSB')
+        GROUP BY student.firebase_uid, student.class_group
+      ),
+      class_totals AS (
+        SELECT
+          class_group,
+          COUNT(*)::integer AS registered_students,
+          COUNT(*) FILTER (WHERE total_points > 0)::integer
+            AS participating_students,
+          COALESCE(SUM(total_points), 0)::integer AS total_points
+        FROM student_totals
+        GROUP BY class_group
+      ),
+      ranked_classes AS (
+        SELECT
+          DENSE_RANK() OVER (ORDER BY total_points DESC)::integer AS position,
+          class_group,
+          registered_students,
+          participating_students,
+          total_points
+        FROM class_totals
+      )
+      SELECT
+        position,
+        class_group::text AS "classGroup",
+        registered_students AS "registeredStudents",
+        participating_students AS "participatingStudents",
+        total_points AS "totalPoints"
+      FROM ranked_classes
+      ORDER BY position ASC, class_group ASC
+    """
+    params: [{ _expr: "auth.uid" }]
+  )
+}
+
+# Consulta operacional exclusiva do backend administrativo. Ela identifica
+# rajadas de aprovações por aluno/hora sem impor teto diário de recompensas.
+query GetCompetitionAbuseSignals(
+  $periodId: UUID!
+  $minimumApprovedAttempts: Int = 20
+) @auth(level: NO_ACCESS) {
+  signals: _select(
+    sql: """
+      SELECT
+        attempts.user_uid,
+        DATE_TRUNC('hour', attempts.created_at) AS hour_bucket,
+        COUNT(*)::integer AS approved_attempts,
+        COALESCE(SUM(attempts.reward_amount), 0)::integer AS reward_amount
+      FROM activity_attempts AS attempts
+      INNER JOIN capi_coin_transactions AS transactions
+        ON transactions.attempt_id = attempts.id
+      WHERE
+        transactions.competition_period_id = $1
+        AND transactions.is_test = FALSE
+        AND attempts.is_test = FALSE
+        AND attempts.passed = TRUE
+      GROUP BY
+        attempts.user_uid,
+        DATE_TRUNC('hour', attempts.created_at)
+      HAVING COUNT(*) >= $2
+      ORDER BY approved_attempts DESC, hour_bucket DESC
+    """
+    params: [$periodId, $minimumApprovedAttempts]
+  )
+}
+
+# Períodos visíveis apenas para um professor autenticado no Capi Bank. O
+# navegador não informa o UID nem consegue substituir o papel persistido.
+query ListTeacherCompetitionPeriods($limit: Int = 20)
+  @auth(level: USER_EMAIL_VERIFIED) {
+  periods: _select(
+    sql: """
+      WITH authorized_teacher AS (
+        SELECT 1
+        FROM users AS teacher
+        WHERE
+          teacher.firebase_uid = $1
+          AND teacher.role = 'TEACHER'
+          AND teacher.profile_completed = TRUE
+        LIMIT 1
+      )
+      SELECT
+        period.id,
+        period.name,
+        period.period_key AS "periodKey",
+        period.time_zone AS "timeZone",
+        period.schedule,
+        period.status::text AS "status",
+        period.starts_at AS "startsAt",
+        period.ends_at AS "endsAt",
+        period.paused_at AS "pausedAt",
+        period.closed_at AS "closedAt"
+      FROM competition_periods AS period
+      CROSS JOIN authorized_teacher
+      WHERE period.scope = 'REGULAR'
+      ORDER BY period.starts_at DESC
+      LIMIT LEAST(GREATEST($2, 1), 50)
+    """
+    params: [{ _expr: "auth.uid" }, $limit]
+  )
+}
+
+# Painel agregado da Task 5.2. Cada raiz repete a autorização no banco porque
+# esconder a rota no React não protege os dados coletivos dos estudantes.
+query GetTeacherDashboard(
+  $periodId: UUID!
+  $studentLimit: Int = 100
+) @auth(level: USER_EMAIL_VERIFIED) {
+  summary: _selectFirst(
+    sql: """
+      WITH authorized_teacher AS (
+        SELECT 1
+        FROM users AS teacher
+        WHERE
+          teacher.firebase_uid = $2
+          AND teacher.role = 'TEACHER'
+          AND teacher.profile_completed = TRUE
+        LIMIT 1
+      ),
+      target_period AS (
+        SELECT period.id, period.starts_at, period.ends_at
+        FROM competition_periods AS period
+        CROSS JOIN authorized_teacher
+        WHERE period.id = $1::uuid
+      ),
+      students AS (
+        SELECT student.firebase_uid
+        FROM users AS student
+        CROSS JOIN target_period
+        WHERE
+          student.role = 'STUDENT'
+          AND student.profile_completed = TRUE
+          AND student.class_group IN ('THIRD_DSA', 'THIRD_DSB')
+      ),
+      period_attempts AS (
+        SELECT attempt.*
+        FROM activity_attempts AS attempt
+        INNER JOIN students ON students.firebase_uid = attempt.user_uid
+        CROSS JOIN target_period AS period
+        WHERE
+          attempt.created_at >= period.starts_at
+          AND attempt.created_at < period.ends_at
+          AND attempt.is_test = FALSE
+      ),
+      period_transactions AS (
+        SELECT transaction.user_uid, transaction.amount
+        FROM capi_coin_transactions AS transaction
+        INNER JOIN students ON students.firebase_uid = transaction.user_uid
+        CROSS JOIN target_period AS period
+        WHERE
+          transaction.competition_period_id = period.id
+          AND transaction.amount > 0
+          AND transaction.is_test = FALSE
+      ),
+      participants AS (
+        SELECT user_uid FROM period_attempts
+        UNION
+        SELECT user_uid FROM period_transactions
+      )
+      SELECT
+        COUNT(DISTINCT students.firebase_uid)::integer AS "totalStudents",
+        COUNT(DISTINCT participants.user_uid)::integer
+          AS "participatingStudents",
+        COALESCE((SELECT SUM(amount) FROM period_transactions), 0)::integer
+          AS "totalPoints",
+        (SELECT COUNT(*) FROM period_attempts)::integer AS "totalAttempts",
+        (SELECT COUNT(*) FROM period_attempts WHERE passed = TRUE)::integer
+          AS "approvedAttempts",
+        COALESCE((SELECT ROUND(AVG(score)) FROM period_attempts), 0)::integer
+          AS "averageScore",
+        COUNT(DISTINCT students.firebase_uid) FILTER (
+          WHERE EXISTS (
+            SELECT 1
+            FROM student_progress AS progress
+            WHERE
+              progress.user_uid = students.firebase_uid
+              AND progress.phase_number = 4
+              AND progress.status = 'COMPLETED'
+          )
+        )::integer AS "completedTrailStudents"
+      FROM students
+      LEFT JOIN participants
+        ON participants.user_uid = students.firebase_uid
+    """
+    params: [$periodId, { _expr: "auth.uid" }]
+  )
+  classMetrics: _select(
+    sql: """
+      WITH authorized_teacher AS (
+        SELECT 1
+        FROM users AS teacher
+        WHERE
+          teacher.firebase_uid = $2
+          AND teacher.role = 'TEACHER'
+          AND teacher.profile_completed = TRUE
+        LIMIT 1
+      ),
+      target_period AS (
+        SELECT period.id, period.starts_at, period.ends_at
+        FROM competition_periods AS period
+        CROSS JOIN authorized_teacher
+        WHERE period.id = $1::uuid
+      ),
+      students AS (
+        SELECT student.firebase_uid, student.class_group
+        FROM users AS student
+        CROSS JOIN target_period
+        WHERE
+          student.role = 'STUDENT'
+          AND student.profile_completed = TRUE
+          AND student.class_group IN ('THIRD_DSA', 'THIRD_DSB')
+      ),
+      period_attempts AS (
+        SELECT attempt.*
+        FROM activity_attempts AS attempt
+        INNER JOIN students ON students.firebase_uid = attempt.user_uid
+        CROSS JOIN target_period AS period
+        WHERE
+          attempt.created_at >= period.starts_at
+          AND attempt.created_at < period.ends_at
+          AND attempt.is_test = FALSE
+      ),
+      period_transactions AS (
+        SELECT transaction.user_uid, transaction.amount
+        FROM capi_coin_transactions AS transaction
+        INNER JOIN students ON students.firebase_uid = transaction.user_uid
+        CROSS JOIN target_period AS period
+        WHERE
+          transaction.competition_period_id = period.id
+          AND transaction.amount > 0
+          AND transaction.is_test = FALSE
+      ),
+      participants AS (
+        SELECT user_uid FROM period_attempts
+        UNION
+        SELECT user_uid FROM period_transactions
+      ),
+      attempt_totals AS (
+        SELECT
+          user_uid,
+          COUNT(*)::integer AS attempts,
+          ROUND(AVG(score))::integer AS average_score
+        FROM period_attempts
+        GROUP BY user_uid
+      ),
+      point_totals AS (
+        SELECT user_uid, SUM(amount)::integer AS points
+        FROM period_transactions
+        GROUP BY user_uid
+      ),
+      progress_totals AS (
+        SELECT
+          progress.user_uid,
+          COUNT(*) FILTER (
+            WHERE
+              progress.phase_number BETWEEN 0 AND 4
+              AND progress.status = 'COMPLETED'
+          )::integer AS completed_steps
+        FROM student_progress AS progress
+        INNER JOIN students ON students.firebase_uid = progress.user_uid
+        GROUP BY progress.user_uid
+      )
+      SELECT
+        students.class_group::text AS "classGroup",
+        COUNT(*)::integer AS "registeredStudents",
+        COUNT(*) FILTER (
+          WHERE participants.user_uid IS NOT NULL
+        )::integer AS "participatingStudents",
+        COALESCE(SUM(point_totals.points), 0)::integer AS "totalPoints",
+        COALESCE(SUM(attempt_totals.attempts), 0)::integer
+          AS "totalAttempts",
+        COALESCE(ROUND(AVG(attempt_totals.average_score)), 0)::integer
+          AS "averageScore",
+        COALESCE(
+          ROUND(AVG(COALESCE(progress_totals.completed_steps, 0)) * 20),
+          0
+        )::integer AS "progressPercent"
+      FROM students
+      LEFT JOIN participants
+        ON participants.user_uid = students.firebase_uid
+      LEFT JOIN attempt_totals
+        ON attempt_totals.user_uid = students.firebase_uid
+      LEFT JOIN point_totals
+        ON point_totals.user_uid = students.firebase_uid
+      LEFT JOIN progress_totals
+        ON progress_totals.user_uid = students.firebase_uid
+      GROUP BY students.class_group
+      ORDER BY students.class_group ASC
+    """
+    params: [$periodId, { _expr: "auth.uid" }]
+  )
+  phaseMetrics: _select(
+    sql: """
+      WITH authorized_teacher AS (
+        SELECT 1
+        FROM users AS teacher
+        WHERE
+          teacher.firebase_uid = $2
+          AND teacher.role = 'TEACHER'
+          AND teacher.profile_completed = TRUE
+        LIMIT 1
+      ),
+      target_period AS (
+        SELECT period.starts_at, period.ends_at
+        FROM competition_periods AS period
+        CROSS JOIN authorized_teacher
+        WHERE period.id = $1::uuid
+      ),
+      students AS (
+        SELECT student.firebase_uid
+        FROM users AS student
+        CROSS JOIN target_period
+        WHERE
+          student.role = 'STUDENT'
+          AND student.profile_completed = TRUE
+          AND student.class_group IN ('THIRD_DSA', 'THIRD_DSB')
+      ),
+      phases AS (
+        SELECT GENERATE_SERIES(1, 4)::integer AS phase_number
+      ),
+      attempts AS (
+        SELECT attempt.*
+        FROM activity_attempts AS attempt
+        INNER JOIN students ON students.firebase_uid = attempt.user_uid
+        CROSS JOIN target_period AS period
+        WHERE
+          attempt.created_at >= period.starts_at
+          AND attempt.created_at < period.ends_at
+          AND attempt.is_test = FALSE
+      ),
+      attempt_totals AS (
+        SELECT
+          phase_number,
+          COUNT(*)::integer AS total_attempts,
+          COUNT(*) FILTER (WHERE passed = TRUE)::integer
+            AS approved_attempts,
+          ROUND(AVG(score))::integer AS average_score,
+          SUM(correct_answers)::integer AS correct_answers,
+          SUM(wrong_answers)::integer AS wrong_answers
+        FROM attempts
+        GROUP BY phase_number
+      ),
+      progress_totals AS (
+        SELECT
+          progress.phase_number,
+          COUNT(*) FILTER (
+            WHERE progress.status IN ('IN_PROGRESS', 'COMPLETED')
+          )::integer AS students_reached,
+          COUNT(*) FILTER (
+            WHERE progress.status = 'COMPLETED'
+          )::integer AS students_completed
+        FROM student_progress AS progress
+        INNER JOIN students ON students.firebase_uid = progress.user_uid
+        WHERE progress.phase_number BETWEEN 1 AND 4
+        GROUP BY progress.phase_number
+      )
+      SELECT
+        phases.phase_number AS "phaseNumber",
+        COALESCE(progress_totals.students_reached, 0)::integer
+          AS "studentsReached",
+        COALESCE(progress_totals.students_completed, 0)::integer
+          AS "studentsCompleted",
+        COALESCE(attempt_totals.total_attempts, 0)::integer
+          AS "totalAttempts",
+        COALESCE(attempt_totals.approved_attempts, 0)::integer
+          AS "approvedAttempts",
+        COALESCE(attempt_totals.average_score, 0)::integer
+          AS "averageScore",
+        COALESCE(attempt_totals.correct_answers, 0)::integer
+          AS "correctAnswers",
+        COALESCE(attempt_totals.wrong_answers, 0)::integer
+          AS "wrongAnswers"
+      FROM phases
+      LEFT JOIN attempt_totals
+        ON attempt_totals.phase_number = phases.phase_number
+      LEFT JOIN progress_totals
+        ON progress_totals.phase_number = phases.phase_number
+      ORDER BY phases.phase_number ASC
+    """
+    params: [$periodId, { _expr: "auth.uid" }]
+  )
+  studentMetrics: _select(
+    sql: """
+      WITH authorized_teacher AS (
+        SELECT 1
+        FROM users AS teacher
+        WHERE
+          teacher.firebase_uid = $2
+          AND teacher.role = 'TEACHER'
+          AND teacher.profile_completed = TRUE
+        LIMIT 1
+      ),
+      target_period AS (
+        SELECT period.id, period.starts_at, period.ends_at
+        FROM competition_periods AS period
+        CROSS JOIN authorized_teacher
+        WHERE period.id = $1::uuid
+      ),
+      students AS (
+        SELECT
+          student.firebase_uid,
+          student.preferred_name,
+          student.class_group,
+          student.current_phase,
+          student.capi_coins
+        FROM users AS student
+        CROSS JOIN target_period
+        WHERE
+          student.role = 'STUDENT'
+          AND student.profile_completed = TRUE
+          AND student.class_group IN ('THIRD_DSA', 'THIRD_DSB')
+      ),
+      attempt_totals AS (
+        SELECT
+          attempt.user_uid,
+          COUNT(*)::integer AS attempts,
+          ROUND(AVG(attempt.score))::integer AS average_score,
+          SUM(attempt.wrong_answers)::integer AS wrong_answers,
+          MAX(attempt.created_at) AS last_activity_at
+        FROM activity_attempts AS attempt
+        INNER JOIN students ON students.firebase_uid = attempt.user_uid
+        CROSS JOIN target_period AS period
+        WHERE
+          attempt.created_at >= period.starts_at
+          AND attempt.created_at < period.ends_at
+          AND attempt.is_test = FALSE
+        GROUP BY attempt.user_uid
+      ),
+      point_totals AS (
+        SELECT
+          transaction.user_uid,
+          SUM(transaction.amount)::integer AS points
+        FROM capi_coin_transactions AS transaction
+        INNER JOIN students ON students.firebase_uid = transaction.user_uid
+        CROSS JOIN target_period AS period
+        WHERE
+          transaction.competition_period_id = period.id
+          AND transaction.amount > 0
+          AND transaction.is_test = FALSE
+        GROUP BY transaction.user_uid
+      ),
+      progress_totals AS (
+        SELECT
+          progress.user_uid,
+          COUNT(*) FILTER (
+            WHERE
+              progress.phase_number BETWEEN 0 AND 4
+              AND progress.status = 'COMPLETED'
+          )::integer AS completed_steps
+        FROM student_progress AS progress
+        INNER JOIN students ON students.firebase_uid = progress.user_uid
+        GROUP BY progress.user_uid
+      )
+      SELECT
+        students.preferred_name AS "preferredName",
+        students.class_group::text AS "classGroup",
+        students.current_phase AS "currentPhase",
+        students.capi_coins AS "capiCoins",
+        COALESCE(progress_totals.completed_steps, 0)::integer
+          AS "completedSteps",
+        COALESCE(attempt_totals.attempts, 0)::integer AS "totalAttempts",
+        COALESCE(attempt_totals.average_score, 0)::integer
+          AS "averageScore",
+        COALESCE(attempt_totals.wrong_answers, 0)::integer AS "wrongAnswers",
+        COALESCE(point_totals.points, 0)::integer AS "totalPoints",
+        attempt_totals.last_activity_at AS "lastActivityAt"
+      FROM students
+      LEFT JOIN attempt_totals
+        ON attempt_totals.user_uid = students.firebase_uid
+      LEFT JOIN point_totals
+        ON point_totals.user_uid = students.firebase_uid
+      LEFT JOIN progress_totals
+        ON progress_totals.user_uid = students.firebase_uid
+      ORDER BY students.class_group ASC, students.preferred_name ASC
+      LIMIT LEAST(GREATEST($3, 1), 100)
+    """
+    params: [$periodId, { _expr: "auth.uid" }, $studentLimit]
+  )
+}
+
+query GetPedagogicalBankStatus @auth(level: NO_ACCESS) {
+  latestLoad: _selectFirst(
+    sql: """
+      SELECT
+        load_hash AS "loadHash",
+        load_version AS "loadVersion",
+        source_file AS "sourceFile",
+        item_count AS "itemCount",
+        inserted_count AS "insertedCount",
+        updated_count AS "updatedCount",
+        ignored_count AS "ignoredCount",
+        rejected_count AS "rejectedCount",
+        imported_at AS "importedAt"
+      FROM pedagogical_bank_loads
+      ORDER BY imported_at DESC
+      LIMIT 1
+    """
+  )
+  counts: _select(
+    sql: """
+      SELECT
+        activity_id AS "activityId",
+        COUNT(*)::integer AS "totalItems",
+        COUNT(*) FILTER (WHERE active = TRUE)::integer AS "activeItems"
+      FROM pedagogical_items
+      GROUP BY activity_id
+      ORDER BY activity_id
+    """
+  )
+  items: _select(
+    sql: """
+      SELECT
+        activity_id AS "activityId",
+        version,
+        item_id AS "itemId",
+        content_hash AS "contentHash"
+      FROM pedagogical_items
+      ORDER BY activity_id, version, item_id
+    """
+  )
+}
+
+query ListActivePedagogicalItemsForActivity($activityId: String!)
+  @auth(level: NO_ACCESS) {
+  pedagogicalItems(
+    where: {
+      activityId: { eq: $activityId }
+      active: { eq: true }
+    }
+    orderBy: [{ difficulty: ASC }, { itemId: ASC }]
+  ) {
+    activityId
+    version
+    itemId
+    phaseNumber
+    itemType
+    characterId
+    difficulty
+    stage
+    pathCondition
+    publicPayload
+    secretPayload
+    sourceId
+    sourceUrl
+    tags
+    active
+    reviewStatus
+    origin
+    contentHash
+    loadHash
+  }
+}
+
+query ListStudentSeenPedagogicalItemIds(
+  $studentUid: String!
+  $activityId: String!
+) @auth(level: NO_ACCESS) {
+  seenItems: _select(
+    sql: """
+      SELECT DISTINCT item->>'itemId' AS "itemId"
+      FROM activity_sessions AS session
+      CROSS JOIN LATERAL jsonb_array_elements(
+        COALESCE(
+          session.answer_key->'items',
+          session.answer_key->'answers',
+          '[]'::jsonb
+        )
+      ) AS item
+      WHERE session.user_uid = $1
+        AND session.activity_id = $2
+        AND session.status = 'SUBMITTED'
+        AND item ? 'itemId'
+      ORDER BY "itemId"
+    """
+    params: [$studentUid, $activityId]
+  )
+}
+
+query GetPilotClassBinding($studentUid: String!) @auth(level: NO_ACCESS) {
+  user(first: { where: { uid: { eq: $studentUid } } }) {
+    uid
+    role
+    classGroup
+    profileCompleted
+    capiCoins
+    currentPhase
+    currentStreak
+  }
+}
+
+query ResolveCompetitionPeriodByKey($periodKey: String!)
+  @auth(level: NO_ACCESS) {
+  competitionPeriod(first: { where: { periodKey: { eq: $periodKey } } }) {
+    id
+    periodKey
+    name
+    timeZone
+    schedule
+    status
+    startsAt
+    endsAt
+  }
+}
+
+# Concessão de teste autoritativa. A conta precisa continuar registrada como
+# TEACHER no banco e a execução precisa estar dentro do prazo do servidor.
+query GetActiveTestRunForUser($userUid: String!) @auth(level: NO_ACCESS) {
+  testRun: _selectFirst(
+    sql: """
+      SELECT
+        run.id,
+        run.created_by_uid AS "createdByUid",
+        run.status::text AS "status",
+        run.duration_minutes AS "durationMinutes",
+        run.starts_at AS "startsAt",
+        run.ends_at AS "endsAt",
+        run.ended_at AS "endedAt",
+        run.cleaned_at AS "cleanedAt",
+        run.created_at AS "createdAt",
+        run.updated_at AS "updatedAt"
+      FROM test_runs AS run
+      INNER JOIN users AS teacher
+        ON teacher.firebase_uid = run.created_by_uid
+      WHERE
+        run.created_by_uid = $1
+        AND teacher.role = 'TEACHER'
+        AND teacher.profile_completed = TRUE
+        AND run.status = 'ACTIVE'
+        AND run.starts_at <= CURRENT_TIMESTAMP
+        AND run.ends_at > CURRENT_TIMESTAMP
+      ORDER BY run.created_at DESC
+      LIMIT 1
+    """
+    params: [$userUid]
+  )
+}
+
+query GetTeacherTestRun($actorUid: String!) @auth(level: NO_ACCESS) {
+  testRun: _selectFirst(
+    sql: """
+      SELECT
+        run.id,
+        run.created_by_uid AS "createdByUid",
+        CASE
+          WHEN run.status = 'ACTIVE' AND run.ends_at <= CURRENT_TIMESTAMP
+            THEN 'EXPIRED'
+          ELSE run.status::text
+        END AS "status",
+        run.duration_minutes AS "durationMinutes",
+        run.starts_at AS "startsAt",
+        run.ends_at AS "endsAt",
+        run.ended_at AS "endedAt",
+        run.cleaned_at AS "cleanedAt",
+        run.created_at AS "createdAt",
+        run.updated_at AS "updatedAt",
+        (
+          SELECT COUNT(*)::integer
+          FROM activity_sessions AS session
+          WHERE session.test_run_id = run.id AND session.is_test = TRUE
+        ) AS "sessionCount",
+        (
+          SELECT COUNT(*)::integer
+          FROM activity_attempts AS attempt
+          WHERE attempt.test_run_id = run.id AND attempt.is_test = TRUE
+        ) AS "attemptCount",
+        (
+          SELECT COUNT(*)::integer
+          FROM test_run_audit AS audit
+          WHERE audit.test_run_id = run.id
+        ) AS "auditCount",
+        (
+          SELECT audit.action::text
+          FROM test_run_audit AS audit
+          WHERE audit.test_run_id = run.id
+          ORDER BY audit.created_at DESC
+          LIMIT 1
+        ) AS "latestAuditAction"
+      FROM test_runs AS run
+      INNER JOIN users AS teacher
+        ON teacher.firebase_uid = run.created_by_uid
+      WHERE
+        run.created_by_uid = $1
+        AND teacher.role = 'TEACHER'
+        AND teacher.profile_completed = TRUE
+      ORDER BY run.created_at DESC
+      LIMIT 1
+    """
+    params: [$actorUid]
+  )
+}
+
+query GetPilotExportRows($periodId: UUID!) @auth(level: NO_ACCESS) {
+  attempts: _select(
+    sql: """
+      SELECT
+        attempt.id::text AS "attemptId",
+        attempt.user_uid AS "studentUid",
+        CASE users.class_group::text
+          WHEN 'THIRD_DSA' THEN '3DSA'
+          WHEN 'THIRD_DSB' THEN '3DSB'
+          ELSE NULL
+        END AS "classId",
+        attempt.activity_id AS "activityId",
+        attempt.phase_number AS "phaseNumber",
+        attempt.score,
+        attempt.passed,
+        attempt.first_completion AS "firstCompletion",
+        attempt.reward_amount AS "rewardAmount",
+        attempt.created_at AS "createdAt"
+      FROM activity_attempts AS attempt
+      INNER JOIN users ON users.firebase_uid = attempt.user_uid
+      INNER JOIN competition_periods AS period ON period.id = $1::uuid
+      WHERE attempt.created_at >= period.starts_at
+        AND attempt.created_at < period.ends_at
+        AND attempt.is_test = FALSE
+      ORDER BY attempt.created_at ASC
+    """
+    params: [$periodId]
+  )
+  transactions: _select(
+    sql: """
+      SELECT
+        transaction.id::text AS "transactionId",
+        transaction.user_uid AS "studentUid",
+        CASE transaction.class_group::text
+          WHEN 'THIRD_DSA' THEN '3DSA'
+          WHEN 'THIRD_DSB' THEN '3DSB'
+          ELSE NULL
+        END AS "classId",
+        transaction.transaction_type::text AS "transactionType",
+        transaction.amount,
+        transaction.base_amount AS "baseAmount",
+        transaction.reason,
+        transaction.source_id AS "sourceId",
+        transaction.phase_number AS "phaseNumber",
+        transaction.created_at AS "createdAt"
+      FROM capi_coin_transactions AS transaction
+      WHERE transaction.competition_period_id = $1::uuid
+        AND transaction.is_test = FALSE
+      ORDER BY transaction.created_at ASC
+    """
+    params: [$periodId]
+  )
+  audit: _select(
+    sql: """
+      SELECT
+        'PEDAGOGICAL_BANK_LOAD' AS "eventType",
+        load_hash AS "eventId",
+        imported_at AS "occurredAt",
+        jsonb_build_object(
+          'sourceFile', source_file,
+          'itemCount', item_count,
+          'inserted', inserted_count,
+          'updated', updated_count,
+          'ignored', ignored_count,
+          'rejected', rejected_count
+        ) AS details
+      FROM pedagogical_bank_loads
+      UNION ALL
+      SELECT
+        'COMPETITION_PERIOD' AS "eventType",
+        period.id::text AS "eventId",
+        period.updated_at AS "occurredAt",
+        jsonb_build_object(
+          'periodKey', period.period_key,
+          'status', period.status::text,
+          'startsAt', period.starts_at,
+          'endsAt', period.ends_at,
+          'timeZone', period.time_zone
+        ) AS details
+      FROM competition_periods AS period
+      WHERE period.id = $1::uuid
+      ORDER BY "occurredAt" ASC
+    """
+    params: [$periodId]
+  )
+}
+
+query GetLoadTestCleanupStatus($runId: String!) @auth(level: NO_ACCESS) {
+  run: loadTestRun(first: { where: { runId: { eq: $runId } } }) {
+    runId
+    status
+    requestedUsers
+    createdUsers
+    deletedDatabaseUsers
+    deletedAuthUsers
+    metrics
+    startedAt
+    completedAt
+    cleanedAt
+  }
+  remainingMarkedUsers: _selectFirst(
+    sql: """
+      SELECT COUNT(*)::integer AS count
+      FROM users
+      WHERE is_test = TRUE
+        AND origin = 'LOAD_TEST'
+        AND firebase_uid LIKE 'loadtest-%'
+    """
+  )
+}
+
+# Preflight do reset operacional. Não retorna nomes, e-mails ou UIDs; serve
+# para conferir o alcance antes de qualquer exclusão em produção.
+query AuditFreshStartState($preservedTeacherEmail: String!)
+  @auth(level: NO_ACCESS) {
+  state: _selectFirst(
+    sql: """
+      SELECT
+        COUNT(*)::integer AS "totalUsers",
+        COUNT(*) FILTER (WHERE role = 'STUDENT')::integer AS "studentUsers",
+        COUNT(*) FILTER (WHERE role = 'TEACHER')::integer AS "teacherUsers",
+        COUNT(*) FILTER (
+          WHERE role = 'TEACHER'
+            AND LOWER(email) <> LOWER(BTRIM($1))
+        )::integer AS "otherTeacherUsers",
+        COUNT(*) FILTER (
+          WHERE LOWER(email) = LOWER(BTRIM($1))
+        )::integer AS "preservedTeacherUsers",
+        (SELECT COUNT(*)::integer FROM competition_periods) AS "periods",
+        (SELECT COUNT(*)::integer FROM workshop_events) AS "workshopEvents",
+        (SELECT COUNT(*)::integer FROM workshop_teams) AS "workshopTeams",
+        (SELECT COUNT(*)::integer FROM workshop_memberships) AS "workshopMemberships",
+        (SELECT COUNT(*)::integer FROM student_progress) AS "studentProgressEntries",
+        (SELECT COUNT(*)::integer FROM activity_sessions) AS "activitySessions",
+        (SELECT COUNT(*)::integer FROM activity_attempts) AS "activityAttempts",
+        (SELECT COUNT(*)::integer FROM capi_coin_transactions) AS "transactions",
+        (SELECT COUNT(*)::integer FROM test_runs) AS "testRuns"
+      FROM users
+    """
+    params: [$preservedTeacherEmail]
+  )
+}
+
+# Contexto mínimo usado pelo backend para isolar a trilha da oficina.
+query GetMyWorkshopContext($studentUid: String!) @auth(level: NO_ACCESS) {
+  membership: _selectFirst(
+    sql: """
+      SELECT
+        membership.event_id::text AS "eventId",
+        event.name AS "eventName",
+        event.trail_key AS "trailKey",
+        event.status::text AS "eventStatus",
+        event.competition_period_id::text AS "competitionPeriodId",
+        period.status::text AS "periodStatus",
+        period.starts_at AS "startsAt",
+        period.ends_at AS "endsAt",
+        membership.team_id::text AS "teamId",
+        team.name AS "teamName",
+        team.join_code AS "teamCode",
+        membership.full_name AS "fullName",
+        membership.class_name AS "className",
+        membership.joined_at AS "joinedAt"
+      FROM workshop_memberships AS membership
+      INNER JOIN workshop_events AS event ON event.id = membership.event_id
+      INNER JOIN workshop_teams AS team ON team.id = membership.team_id
+      INNER JOIN competition_periods AS period
+        ON period.id = event.competition_period_id
+      WHERE membership.user_uid = $1
+        AND event.status <> 'CLOSED'
+        AND period.status <> 'CLOSED'
+        AND team.active = TRUE
+      ORDER BY membership.joined_at DESC
+      LIMIT 1
+    """
+    params: [$studentUid]
+  )
+}
+
+query ResolveWorkshopTeamByJoinCode($joinCode: String!)
+  @auth(level: NO_ACCESS) {
+  team: _selectFirst(
+    sql: """
+      SELECT
+        team.id::text AS "teamId",
+        team.name AS "teamName",
+        team.join_code AS "teamCode",
+        event.id::text AS "eventId",
+        event.name AS "eventName",
+        event.trail_key AS "trailKey",
+        event.status::text AS "eventStatus",
+        event.competition_period_id::text AS "competitionPeriodId",
+        period.status::text AS "periodStatus",
+        period.starts_at AS "startsAt",
+        period.ends_at AS "endsAt"
+      FROM workshop_teams AS team
+      INNER JOIN workshop_events AS event ON event.id = team.event_id
+      INNER JOIN competition_periods AS period
+        ON period.id = event.competition_period_id
+      WHERE team.join_code = $1
+        AND team.active = TRUE
+        AND event.status = 'ACTIVE'
+        AND period.status <> 'CLOSED'
+        AND period.ends_at > CURRENT_TIMESTAMP
+      LIMIT 1
+    """
+    params: [$joinCode]
+  )
+}
+
+query ListWorkshopEventsForTeacher($actorUid: String!)
+  @auth(level: NO_ACCESS) {
+  events: _select(
+    sql: """
+      SELECT
+        event.id::text AS id,
+        event.name,
+        event.trail_key AS "trailKey",
+        event.status::text AS status,
+        event.competition_period_id::text AS "competitionPeriodId",
+        period.name AS "periodName",
+        period.status::text AS "periodStatus",
+        period.starts_at AS "startsAt",
+        period.ends_at AS "endsAt",
+        COUNT(DISTINCT team.id)::integer AS "teamCount",
+        COUNT(DISTINCT membership.user_uid)::integer AS "participantCount",
+        period.scope::text AS "periodScope",
+        event.school_id::text AS "schoolId",
+        school.name AS "schoolName",
+        creator.preferred_name AS "createdByName",
+        (event.created_by_uid = $1) AS "createdByMe",
+        event.created_at AS "createdAt"
+      FROM workshop_events AS event
+      INNER JOIN users AS teacher
+        ON teacher.firebase_uid = $1
+        AND teacher.role = 'TEACHER'
+        AND teacher.profile_completed = TRUE
+      INNER JOIN competition_periods AS period
+        ON period.id = event.competition_period_id
+      LEFT JOIN schools AS school ON school.id = event.school_id
+      LEFT JOIN users AS creator ON creator.firebase_uid = event.created_by_uid
+      LEFT JOIN workshop_teams AS team ON team.event_id = event.id
+      LEFT JOIN workshop_memberships AS membership
+        ON membership.event_id = event.id
+      WHERE
+        event.created_by_uid = teacher.firebase_uid
+        OR (teacher.school_id IS NOT NULL AND event.school_id = teacher.school_id)
+        OR (teacher.school_id IS NULL AND event.school_id IS NULL)
+      GROUP BY event.id, period.id, school.id, creator.firebase_uid
+      ORDER BY event.created_at DESC
+    """
+    params: [$actorUid]
+  )
+}
+
+query ListWorkshopTeamsForTeacher($actorUid: String!, $eventId: UUID!)
+  @auth(level: NO_ACCESS) {
+  teams: _select(
+    sql: """
+      SELECT
+        team.id::text AS id,
+        team.event_id::text AS "eventId",
+        team.name,
+        team.join_code AS "joinCode",
+        team.active,
+        COUNT(DISTINCT membership.user_uid)::integer AS "memberCount",
+        COALESCE(SUM(transaction.amount), 0)::integer AS "capiCoins",
+        team.created_at AS "createdAt"
+      FROM workshop_teams AS team
+      INNER JOIN users AS teacher
+        ON teacher.firebase_uid = $1
+        AND teacher.role = 'TEACHER'
+        AND teacher.profile_completed = TRUE
+      LEFT JOIN workshop_memberships AS membership ON membership.team_id = team.id
+      LEFT JOIN capi_coin_transactions AS transaction
+        ON transaction.user_uid = membership.user_uid
+        AND transaction.competition_period_id = (
+          SELECT event.competition_period_id
+          FROM workshop_events AS event
+          WHERE event.id = team.event_id
+        )
+        AND transaction.is_test = FALSE
+        AND EXISTS (
+          SELECT 1
+          FROM activity_attempts AS workshop_attempt
+          WHERE workshop_attempt.id = transaction.attempt_id
+            AND workshop_attempt.activity_id LIKE 'workshop-%'
+        )
+      WHERE team.event_id = $2::uuid
+      GROUP BY team.id
+      ORDER BY team.created_at ASC
+    """
+    params: [$actorUid, $eventId]
+  )
+}
+
+query GetWorkshopRankings($eventId: UUID!) @auth(level: NO_ACCESS) {
+  individualRanking: _select(
+    sql: """
+      SELECT
+        membership.user_uid AS "studentUid",
+        users.preferred_name AS "preferredName",
+        users.avatar_id::text AS "avatarId",
+        users.avatar_url AS "avatarUrl",
+        membership.class_name AS "className",
+        membership.team_id::text AS "teamId",
+        team.name AS "teamName",
+        COALESCE(SUM(transaction.amount), 0)::integer AS "capiCoins",
+        RANK() OVER (
+          ORDER BY COALESCE(SUM(transaction.amount), 0) DESC,
+            users.preferred_name ASC
+        )::integer AS position
+      FROM workshop_memberships AS membership
+      INNER JOIN users ON users.firebase_uid = membership.user_uid
+      INNER JOIN workshop_teams AS team ON team.id = membership.team_id
+      INNER JOIN workshop_events AS event ON event.id = membership.event_id
+      LEFT JOIN capi_coin_transactions AS transaction
+        ON transaction.user_uid = membership.user_uid
+        AND transaction.competition_period_id = event.competition_period_id
+        AND transaction.is_test = FALSE
+        AND EXISTS (
+          SELECT 1
+          FROM activity_attempts AS workshop_attempt
+          WHERE workshop_attempt.id = transaction.attempt_id
+            AND workshop_attempt.activity_id LIKE 'workshop-%'
+        )
+      WHERE membership.event_id = $1::uuid
+      GROUP BY membership.user_uid, users.preferred_name, users.avatar_id,
+        users.avatar_url, membership.class_name, membership.team_id, team.name
+      ORDER BY position ASC, users.preferred_name ASC
+    """
+    params: [$eventId]
+  )
+  teamRanking: _select(
+    sql: """
+      SELECT
+        team.id::text AS "teamId",
+        team.name AS "teamName",
+        COUNT(DISTINCT membership.user_uid)::integer AS "memberCount",
+        COALESCE(SUM(transaction.amount), 0)::integer AS "capiCoins",
+        RANK() OVER (
+          ORDER BY COALESCE(SUM(transaction.amount), 0) DESC, team.name ASC
+        )::integer AS position
+      FROM workshop_teams AS team
+      INNER JOIN workshop_events AS event ON event.id = team.event_id
+      LEFT JOIN workshop_memberships AS membership ON membership.team_id = team.id
+      LEFT JOIN capi_coin_transactions AS transaction
+        ON transaction.user_uid = membership.user_uid
+        AND transaction.competition_period_id = event.competition_period_id
+        AND transaction.is_test = FALSE
+        AND EXISTS (
+          SELECT 1
+          FROM activity_attempts AS workshop_attempt
+          WHERE workshop_attempt.id = transaction.attempt_id
+            AND workshop_attempt.activity_id LIKE 'workshop-%'
+        )
+      WHERE team.event_id = $1::uuid
+      GROUP BY team.id, team.name
+      ORDER BY position ASC, team.name ASC
+    """
+    params: [$eventId]
+  )
+}
+
+# Dados exclusivos da oficina. Cada raiz repete a autorização porque a API
+# nunca deve depender apenas da separação visual entre Regular e Oficina.
+query GetWorkshopTeacherDashboard($actorUid: String!, $eventId: UUID!)
+  @auth(level: NO_ACCESS) {
+  summary: _selectFirst(
+    sql: """
+      WITH authorized_event AS (
+        SELECT
+          event.id,
+          event.competition_period_id,
+          period.starts_at,
+          period.ends_at
+        FROM workshop_events AS event
+        INNER JOIN competition_periods AS period
+          ON period.id = event.competition_period_id
+        INNER JOIN users AS teacher
+          ON teacher.firebase_uid = $1
+          AND teacher.role = 'TEACHER'
+          AND teacher.profile_completed = TRUE
+        WHERE event.id = $2::uuid
+        LIMIT 1
+      ), members AS (
+        SELECT membership.user_uid
+        FROM workshop_memberships AS membership
+        INNER JOIN authorized_event ON authorized_event.id = membership.event_id
+      ), attempts AS (
+        SELECT attempt.*
+        FROM activity_attempts AS attempt
+        INNER JOIN members ON members.user_uid = attempt.user_uid
+        CROSS JOIN authorized_event
+        WHERE attempt.activity_id LIKE 'workshop-%'
+          AND attempt.is_test = FALSE
+          AND attempt.created_at >= authorized_event.starts_at
+          AND attempt.created_at < authorized_event.ends_at
+      ), points AS (
+        SELECT transaction.amount
+        FROM capi_coin_transactions AS transaction
+        INNER JOIN attempts ON attempts.id = transaction.attempt_id
+        CROSS JOIN authorized_event
+        WHERE transaction.competition_period_id = authorized_event.competition_period_id
+          AND transaction.is_test = FALSE
+          AND transaction.amount > 0
+      )
+      SELECT
+        (SELECT COUNT(*) FROM members)::integer AS "totalStudents",
+        (SELECT COUNT(*) FROM workshop_teams AS team
+          INNER JOIN authorized_event ON authorized_event.id = team.event_id
+          WHERE team.active = TRUE)::integer AS "totalTeams",
+        (SELECT COUNT(DISTINCT user_uid) FROM attempts)::integer AS "participatingStudents",
+        (SELECT COUNT(*) FROM attempts)::integer AS "totalAttempts",
+        COALESCE((SELECT ROUND(AVG(score)) FROM attempts), 0)::integer AS "averageScore",
+        COALESCE((SELECT SUM(correct_answers) FROM attempts), 0)::integer AS "correctAnswers",
+        COALESCE((SELECT SUM(wrong_answers) FROM attempts), 0)::integer AS "wrongAnswers",
+        COALESCE((SELECT SUM(amount) FROM points), 0)::integer AS "totalPoints"
+      FROM authorized_event
+    """
+    params: [$actorUid, $eventId]
+  )
+  activityMetrics: _select(
+    sql: """
+      WITH authorized_event AS (
+        SELECT event.id, period.starts_at, period.ends_at
+        FROM workshop_events AS event
+        INNER JOIN competition_periods AS period
+          ON period.id = event.competition_period_id
+        INNER JOIN users AS teacher
+          ON teacher.firebase_uid = $1
+          AND teacher.role = 'TEACHER'
+          AND teacher.profile_completed = TRUE
+        WHERE event.id = $2::uuid
+        LIMIT 1
+      ), phases AS (
+        SELECT GENERATE_SERIES(1, 4)::integer AS phase_number
+      ), attempts AS (
+        SELECT attempt.*
+        FROM activity_attempts AS attempt
+        INNER JOIN workshop_memberships AS membership
+          ON membership.user_uid = attempt.user_uid
+        INNER JOIN authorized_event
+          ON authorized_event.id = membership.event_id
+        WHERE attempt.activity_id LIKE 'workshop-%'
+          AND attempt.is_test = FALSE
+          AND attempt.created_at >= authorized_event.starts_at
+          AND attempt.created_at < authorized_event.ends_at
+      ), totals AS (
+        SELECT
+          phase_number,
+          COUNT(*)::integer AS total_attempts,
+          COUNT(DISTINCT user_uid)::integer AS participants,
+          ROUND(AVG(score))::integer AS average_score,
+          SUM(correct_answers)::integer AS correct_answers,
+          SUM(wrong_answers)::integer AS wrong_answers
+        FROM attempts
+        GROUP BY phase_number
+      )
+      SELECT
+        phases.phase_number AS "phaseNumber",
+        COALESCE(totals.total_attempts, 0)::integer AS "totalAttempts",
+        COALESCE(totals.participants, 0)::integer AS participants,
+        COALESCE(totals.average_score, 0)::integer AS "averageScore",
+        COALESCE(totals.correct_answers, 0)::integer AS "correctAnswers",
+        COALESCE(totals.wrong_answers, 0)::integer AS "wrongAnswers"
+      FROM phases
+      CROSS JOIN authorized_event
+      LEFT JOIN totals ON totals.phase_number = phases.phase_number
+      ORDER BY phases.phase_number ASC
+    """
+    params: [$actorUid, $eventId]
+  )
+  studentMetrics: _select(
+    sql: """
+      WITH authorized_event AS (
+        SELECT event.id, event.competition_period_id, period.starts_at, period.ends_at
+        FROM workshop_events AS event
+        INNER JOIN competition_periods AS period
+          ON period.id = event.competition_period_id
+        INNER JOIN users AS teacher
+          ON teacher.firebase_uid = $1
+          AND teacher.role = 'TEACHER'
+          AND teacher.profile_completed = TRUE
+        WHERE event.id = $2::uuid
+        LIMIT 1
+      ), members AS (
+        SELECT
+          membership.user_uid,
+          membership.full_name,
+          membership.class_name,
+          membership.team_id,
+          users.preferred_name,
+          team.name AS team_name
+        FROM workshop_memberships AS membership
+        INNER JOIN authorized_event ON authorized_event.id = membership.event_id
+        INNER JOIN users ON users.firebase_uid = membership.user_uid
+        INNER JOIN workshop_teams AS team ON team.id = membership.team_id
+      ), attempt_totals AS (
+        SELECT
+          attempt.user_uid,
+          COUNT(*)::integer AS attempts,
+          ROUND(AVG(attempt.score))::integer AS average_score,
+          SUM(attempt.correct_answers)::integer AS correct_answers,
+          SUM(attempt.wrong_answers)::integer AS wrong_answers,
+          MAX(attempt.created_at) AS last_activity_at
+        FROM activity_attempts AS attempt
+        INNER JOIN members ON members.user_uid = attempt.user_uid
+        CROSS JOIN authorized_event
+        WHERE attempt.activity_id LIKE 'workshop-%'
+          AND attempt.is_test = FALSE
+          AND attempt.created_at >= authorized_event.starts_at
+          AND attempt.created_at < authorized_event.ends_at
+        GROUP BY attempt.user_uid
+      ), point_totals AS (
+        SELECT transaction.user_uid, SUM(transaction.amount)::integer AS points
+        FROM capi_coin_transactions AS transaction
+        INNER JOIN activity_attempts AS attempt
+          ON attempt.id = transaction.attempt_id
+          AND attempt.activity_id LIKE 'workshop-%'
+        INNER JOIN members ON members.user_uid = transaction.user_uid
+        CROSS JOIN authorized_event
+        WHERE transaction.competition_period_id = authorized_event.competition_period_id
+          AND transaction.is_test = FALSE
+        GROUP BY transaction.user_uid
+      )
+      SELECT
+        members.user_uid AS "studentUid",
+        members.preferred_name AS "preferredName",
+        members.full_name AS "fullName",
+        members.class_name AS "className",
+        members.team_id::text AS "teamId",
+        members.team_name AS "teamName",
+        COALESCE(attempt_totals.attempts, 0)::integer AS "totalAttempts",
+        COALESCE(attempt_totals.average_score, 0)::integer AS "averageScore",
+        COALESCE(attempt_totals.correct_answers, 0)::integer AS "correctAnswers",
+        COALESCE(attempt_totals.wrong_answers, 0)::integer AS "wrongAnswers",
+        COALESCE(point_totals.points, 0)::integer AS "totalPoints",
+        attempt_totals.last_activity_at AS "lastActivityAt"
+      FROM members
+      LEFT JOIN attempt_totals ON attempt_totals.user_uid = members.user_uid
+      LEFT JOIN point_totals ON point_totals.user_uid = members.user_uid
+      ORDER BY members.team_name ASC, members.preferred_name ASC
+    """
+    params: [$actorUid, $eventId]
+  )
+}
+
+
+# Acesso consolidado usado pela API para autorizar professor e administrador
+# sem depender só da lista de e-mails do ambiente.
+query GetUserAccess($uid: String!) @auth(level: NO_ACCESS) {
+  access: _select(
+    sql: """
+      SELECT
+        account.firebase_uid AS uid,
+        account.email,
+        account.role::text AS role,
+        account.is_admin AS "isAdmin",
+        account.profile_completed AS "profileCompleted",
+        account.school_id::text AS "schoolId",
+        school.name AS "schoolName"
+      FROM users AS account
+      LEFT JOIN schools AS school ON school.id = account.school_id
+      WHERE account.firebase_uid = $1
+      LIMIT 1
+    """
+    params: [$uid]
+  )
+}
+
+# Visão do administrador: escolas, professores, alunos, convites e oficinas.
+# Alunos não expõem e-mail; professores expõem porque o administrador os
+# gerencia pelo endereço institucional.
+query GetAdminOverview @auth(level: NO_ACCESS) {
+  schools: _select(
+    sql: """
+      SELECT
+        school.id::text AS id,
+        school.name,
+        school.city,
+        school.state,
+        school.active,
+        school.created_at AS "createdAt",
+        COUNT(DISTINCT account.firebase_uid) FILTER (
+          WHERE account.role = 'TEACHER'
+        )::integer AS "teacherCount",
+        COUNT(DISTINCT account.firebase_uid) FILTER (
+          WHERE account.role = 'STUDENT'
+        )::integer AS "studentCount",
+        COUNT(DISTINCT event.id)::integer AS "workshopCount"
+      FROM schools AS school
+      LEFT JOIN users AS account
+        ON account.school_id = school.id AND account.is_test = FALSE
+      LEFT JOIN workshop_events AS event ON event.school_id = school.id
+      GROUP BY school.id
+      ORDER BY school.active DESC, school.name ASC
+    """
+    params: []
+  )
+  users: _select(
+    sql: """
+      SELECT
+        account.firebase_uid AS uid,
+        account.preferred_name AS "preferredName",
+        CASE WHEN account.role = 'TEACHER' OR account.is_admin
+          THEN account.email ELSE NULL END AS email,
+        account.role::text AS role,
+        account.is_admin AS "isAdmin",
+        account.school_id::text AS "schoolId",
+        account.class_group::text AS "classGroup",
+        account.capi_coins AS "capiCoins",
+        account.current_phase AS "currentPhase",
+        account.profile_completed AS "profileCompleted",
+        account.created_at AS "createdAt",
+        latest.event_id AS "workshopEventId",
+        latest.event_name AS "workshopName",
+        latest.team_name AS "workshopTeam",
+        latest.class_name AS "workshopClassName",
+        latest.created_by_uid AS "workshopTeacherUid"
+      FROM users AS account
+      LEFT JOIN LATERAL (
+        SELECT
+          event.id::text AS event_id,
+          event.name AS event_name,
+          team.name AS team_name,
+          membership.class_name,
+          event.created_by_uid
+        FROM workshop_memberships AS membership
+        INNER JOIN workshop_events AS event ON event.id = membership.event_id
+        INNER JOIN workshop_teams AS team ON team.id = membership.team_id
+        WHERE membership.user_uid = account.firebase_uid
+        ORDER BY membership.joined_at DESC
+        LIMIT 1
+      ) AS latest ON TRUE
+      WHERE account.is_test = FALSE
+      ORDER BY account.role DESC, account.preferred_name ASC
+      LIMIT 5000
+    """
+    params: []
+  )
+  invites: _select(
+    sql: """
+      SELECT
+        invite.id::text AS id,
+        invite.email,
+        invite.school_id::text AS "schoolId",
+        invite.accepted_at AS "acceptedAt",
+        invite.created_at AS "createdAt"
+      FROM school_staff_invites AS invite
+      ORDER BY invite.created_at DESC
+    """
+    params: []
+  )
+  workshops: _select(
+    sql: """
+      SELECT
+        event.id::text AS id,
+        event.name,
+        event.status::text AS status,
+        event.school_id::text AS "schoolId",
+        event.created_by_uid AS "createdByUid",
+        creator.preferred_name AS "createdByName",
+        period.status::text AS "periodStatus",
+        period.starts_at AS "startsAt",
+        period.ends_at AS "endsAt",
+        COUNT(DISTINCT team.id)::integer AS "teamCount",
+        COUNT(DISTINCT membership.user_uid)::integer AS "participantCount"
+      FROM workshop_events AS event
+      INNER JOIN competition_periods AS period
+        ON period.id = event.competition_period_id
+      LEFT JOIN users AS creator ON creator.firebase_uid = event.created_by_uid
+      LEFT JOIN workshop_teams AS team ON team.event_id = event.id
+      LEFT JOIN workshop_memberships AS membership
+        ON membership.event_id = event.id
+      GROUP BY event.id, period.id, creator.firebase_uid
+      ORDER BY event.created_at DESC
+    """
+    params: []
+  )
+}
+
+
+# Situação de um convite depois de AdminAssignTeacher.
+query GetStaffInviteStatus($email: String!) @auth(level: NO_ACCESS) {
+  invite: _select(
+    sql: """
+      SELECT
+        invite.id::text AS id,
+        invite.email,
+        invite.school_id::text AS "schoolId",
+        invite.accepted_at AS "acceptedAt",
+        account.preferred_name AS "preferredName"
+      FROM school_staff_invites AS invite
+      LEFT JOIN users AS account ON LOWER(account.email) = invite.email
+      WHERE invite.email = LOWER(BTRIM($1))
+      LIMIT 1
+    """
+    params: [$email]
+  )
+}

@@ -1,348 +1,158 @@
-import { useState, useEffect } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
-import { supabase } from '../lib/supabaseClient';
-import {
-  Edit,
-  Check,
-  Close,
-  ArrowBack,
-  DeleteForever,
-  Warning,
-} from '@mui/icons-material';
+import { useCallback, useState } from 'react';
+import Check from '@mui/icons-material/Check';
+import EmailOutlined from '@mui/icons-material/EmailOutlined';
+import GroupsOutlined from '@mui/icons-material/GroupsOutlined';
+import MonetizationOn from '@mui/icons-material/MonetizationOn';
+import ProfileAvatar from '../components/ProfileAvatar';
+import ProfileForm from '../components/ProfileForm';
+import { useAuth } from '../contexts/AuthContext';
 
-const API_BASE = 'http://localhost:3000';
-
-// ─── Inline Toast ─────────────────────────────────────────────────────────────
-function Toast({ message, type, onClose }) {
-  useEffect(() => {
-    const t = setTimeout(onClose, 3500);
-    return () => clearTimeout(t);
-  }, [onClose]);
-
-  const colors =
-    type === 'success'
-      ? 'bg-amber-400/10 border-amber-400/40 text-amber-300'
-      : 'bg-red-500/10 border-red-500/40 text-red-400';
-
+function InfoCard({ icon, label, value, accent = 'text-(--mr-text)' }) {
   return (
-    <div
-      className={`fixed top-5 right-5 z-50 flex items-center gap-3 px-5 py-3.5 rounded-2xl border backdrop-blur-sm shadow-xl text-sm font-semibold animate-fade-in ${colors}`}
-    >
-      {type === 'success' ? (
-        <Check sx={{ fontSize: 18 }} />
-      ) : (
-        <Warning sx={{ fontSize: 18 }} />
-      )}
-      {message}
-      <button onClick={onClose} className="ml-2 opacity-60 hover:opacity-100 transition-opacity">
-        <Close sx={{ fontSize: 16 }} />
-      </button>
+    <div className="rounded-3xl border border-(--mr-border) bg-(--mr-surface-muted) p-5 shadow-sm transition-all hover:border-(--mr-accent)/30 hover:shadow-md">
+      <div className="mb-3 flex items-center gap-2">
+        <span className="text-(--mr-accent-ink)">{icon}</span>
+        <span className="text-xs font-black uppercase tracking-wider text-(--mr-text-muted)">
+          {label}
+        </span>
+      </div>
+      <p className={`truncate text-base font-black ${accent}`}>{value}</p>
     </div>
   );
 }
 
 export default function Perfil() {
-  const navigate = useNavigate();
+  const { aluno, saveProfile, loading } = useAuth();
+  const [successMessage, setSuccessMessage] = useState('');
 
-  // ── State ─────────────────────────────────────────────────────────────────
-  const [aluno, setAluno] = useState(null);
-  const [displayName, setDisplayName] = useState('');
-  const [isUpdating, setIsUpdating] = useState(false);
-  const [isDeleting, setIsDeleting] = useState(false);
-  const [toast, setToast] = useState(null); // { message, type }
+  const handleSave = useCallback(
+    async (profile) => {
+      await saveProfile(profile);
+      setSuccessMessage('Perfil atualizado com sucesso.');
+    },
+    [saveProfile]
+  );
 
-  // ── Helpers ───────────────────────────────────────────────────────────────
-  const showToast = (message, type = 'success') => setToast({ message, type });
-  const hideToast = () => setToast(null);
-
-  const getToken = () => localStorage.getItem('token');
-
-  // ── READ: load student data from localStorage ─────────────────────────────
-  useEffect(() => {
-    const raw = localStorage.getItem('aluno');
-    if (!raw) {
-      navigate('/login');
-      return;
-    }
-    try {
-      const data = JSON.parse(raw);
-      setAluno(data);
-      setDisplayName(data.nome ?? '');
-    } catch {
-      navigate('/login');
-    }
-  }, [navigate]);
-
-  // ── UPDATE: update display name via backend ───────────────────────────────
-  const handleUpdateName = async () => {
-    const trimmed = displayName.trim();
-    if (!trimmed) {
-      showToast('O nome não pode ficar vazio.', 'error');
-      return;
-    }
-    if (trimmed === aluno.nome) {
-      showToast('Nenhuma alteração detectada.', 'error');
-      return;
-    }
-
-    setIsUpdating(true);
-    try {
-      const res = await fetch(`${API_BASE}/api/game/update-profile`, {
-        method: 'PATCH',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${getToken()}`,
-        },
-        body: JSON.stringify({ nome: trimmed }),
-      });
-
-      const json = await res.json();
-
-      if (!res.ok) {
-        showToast(json.error || 'Erro ao atualizar nome.', 'error');
-        return;
-      }
-
-      // Persist updated name locally
-      const updated = { ...aluno, nome: trimmed };
-      setAluno(updated);
-      localStorage.setItem('aluno', JSON.stringify(updated));
-      showToast('Nome atualizado com sucesso!');
-    } catch {
-      showToast('Não foi possível conectar ao servidor.', 'error');
-    } finally {
-      setIsUpdating(false);
-    }
-  };
-
-  // ── DELETE: delete account via backend, clear session, redirect ───────────
-  const handleDeleteAccount = async () => {
-    const confirmed = window.confirm(
-      '⚠️ Tem certeza? Esta ação é irreversível.\n\nTodos os seus dados, CapiCoins e progresso serão apagados permanentemente.'
-    );
-    if (!confirmed) return;
-
-    setIsDeleting(true);
-    try {
-      const res = await fetch(`${API_BASE}/api/auth/account`, {
-        method: 'DELETE',
-        headers: {
-          Authorization: `Bearer ${getToken()}`,
-        },
-      });
-
-      if (!res.ok) {
-        const json = await res.json().catch(() => ({}));
-        showToast(json.error || 'Erro ao excluir a conta.', 'error');
-        setIsDeleting(false);
-        return;
-      }
-
-      // Sign out: clear all local state and redirect
-      localStorage.clear();
-      navigate('/');
-    } catch {
-      showToast('Não foi possível conectar ao servidor.', 'error');
-      setIsDeleting(false);
-    }
-  };
-
-  // ── Loading state ─────────────────────────────────────────────────────────
-  if (!aluno) {
+  if (loading || !aluno) {
     return (
-      <div className="min-h-screen bg-slate-950 flex items-center justify-center">
-        <div className="flex flex-col items-center gap-4">
-          <div className="w-10 h-10 rounded-full border-4 border-amber-400 border-t-transparent animate-spin" />
-          <p className="text-slate-400 text-sm tracking-widest uppercase">Carregando</p>
-        </div>
+      <div className="flex min-h-[60vh] items-center justify-center">
+        <div
+          aria-label="Carregando perfil"
+          className="h-10 w-10 animate-spin rounded-full border-4 border-(--mr-accent) border-t-transparent"
+          role="status"
+        />
       </div>
     );
   }
 
-  // ── Render ────────────────────────────────────────────────────────────────
   return (
-    <div className="min-h-screen bg-slate-950 text-white">
-      {/* Toast */}
-      {toast && <Toast message={toast.message} type={toast.type} onClose={hideToast} />}
-
-      {/* Subtle grid background (matches app design) */}
+    <div className="relative flex flex-col gap-8 text-(--mr-text)">
       <div
-        className="fixed inset-0 pointer-events-none opacity-[0.03]"
+        className="pointer-events-none fixed inset-0 opacity-[0.02]"
         style={{
           backgroundImage:
-            'linear-gradient(#fbbf24 1px, transparent 1px), linear-gradient(90deg, #fbbf24 1px, transparent 1px)',
-          backgroundSize: '40px 40px',
+            'radial-gradient(var(--mr-accent) 1px, transparent 1px)',
+          backgroundSize: '32px 32px',
         }}
       />
 
-      <div className="relative max-w-2xl mx-auto px-5 py-8 flex flex-col gap-8">
+      <header className="relative">
+        <span className="text-xs font-black uppercase tracking-[0.25em] text-(--mr-accent-ink)">
+          Meu Perfil
+        </span>
+        <h1 className="mt-1 text-3xl sm:text-4xl font-black tracking-tight text-(--mr-text)">
+          Configurações da Conta
+        </h1>
+      </header>
 
-        {/* ── HEADER ──────────────────────────────────────────────────────── */}
-        <header className="flex items-center justify-between">
-          <div>
-            <span className="text-xs font-bold uppercase tracking-[0.3em] text-amber-400/70">
-              Meu Perfil
+      {/* ── CARD PRINCIPAL DE IDENTIFICAÇÃO ─────────────────────────── */}
+      <section className="relative flex flex-col items-start gap-5 rounded-3xl border border-(--mr-border) bg-(--mr-surface) p-5 shadow-xl sm:flex-row sm:items-center sm:p-7">
+        <div className="relative">
+          <ProfileAvatar
+            avatarId={aluno.avatar_id}
+            className="border-2 border-(--mr-accent) shadow-[0_0_20px_rgba(93,214,44,0.25)]"
+            name={aluno.nome}
+            photoUrl={aluno.avatar_url}
+            size="lg"
+          />
+        </div>
+        <div className="min-w-0">
+          <p className="truncate text-xl sm:text-2xl font-black tracking-tight text-(--mr-text)">
+            {aluno.nome}
+          </p>
+          <div className="mt-1 flex items-center gap-2">
+            <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-(--mr-accent)/10 border border-(--mr-accent)/30 text-(--mr-accent-ink)">
+              {aluno.turma || '3º DSA'}
             </span>
-            <h1 className="text-3xl font-black tracking-tighter mt-0.5">
-              MONEY<span className="text-amber-400">RANK</span>
-            </h1>
+            <span className="text-xs text-(--mr-text-subtle)">•</span>
+            <span className="text-xs font-bold text-(--mr-text-muted)">
+              {aluno.is_admin ? 'Professor / Orientador' : 'Estudante'}
+            </span>
           </div>
+        </div>
+      </section>
 
-          <Link
-            to="/student"
-            className="flex items-center gap-2 px-4 py-2 rounded-xl border border-slate-700 bg-slate-900/60 text-slate-400 text-sm font-semibold hover:border-amber-400/50 hover:text-amber-400 hover:bg-amber-400/5 transition-all"
-          >
-            <ArrowBack sx={{ fontSize: 18 }} />
-            Voltar
-          </Link>
-        </header>
+      {/* ── INFORMAÇÕES DA CONTA ────────────────────────────────────── */}
+      <section className="relative">
+        <h2 className="mb-4 text-xs font-black uppercase tracking-[0.25em] text-(--mr-text-muted)">
+          Dados Cadastrais
+        </h2>
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+          <InfoCard
+            icon={<EmailOutlined sx={{ fontSize: 20 }} />}
+            label="E-mail Google"
+            value={aluno.email}
+          />
+          <InfoCard
+            accent="text-(--mr-accent-ink)"
+            icon={<MonetizationOn sx={{ fontSize: 20 }} />}
+            label="Saldo em Carteira"
+            value={`${(aluno.capicoins ?? 0).toLocaleString('pt-BR')} CapiCoins`}
+          />
+          <InfoCard
+            icon={<GroupsOutlined sx={{ fontSize: 20 }} />}
+            label="Turma Atual"
+            value={aluno.turma || 'Não definida'}
+          />
+        </div>
+      </section>
 
-        {/* ── AVATAR BLOCK ────────────────────────────────────────────────── */}
-        <section className="bg-zinc-900/80 backdrop-blur-sm border border-zinc-800 rounded-3xl p-7 flex items-center gap-5">
-          <div className="w-16 h-16 rounded-2xl bg-amber-400/10 border border-amber-400/30 flex items-center justify-center shrink-0">
-            <AccountCircle sx={{ fontSize: 40 }} className="text-amber-400" />
-          </div>
-          <div>
-            <p className="text-xl font-black tracking-tight">{aluno.nome}</p>
-            <p className="text-slate-500 text-xs mt-0.5 uppercase tracking-widest">
-              {aluno.is_admin ? 'Administrador' : 'Estudante'}
-            </p>
-          </div>
-        </section>
-
-        {/* ── INFO CARDS ──────────────────────────────────────────────────── */}
-        <section>
-          <h2 className="text-xs font-bold uppercase tracking-[0.3em] text-slate-500 mb-4">
-            Informações da Conta
+      {/* ── FORMULÁRIO DE EDIÇÃO ────────────────────────────────────── */}
+      <section className="relative rounded-3xl border border-(--mr-border) bg-(--mr-surface) p-6 sm:p-8 shadow-xl">
+        <div className="mb-6">
+          <h2 className="text-sm font-black uppercase tracking-[0.2em] text-(--mr-accent-ink)">
+            Alterar Dados
           </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-
-            {/* Email */}
-            <InfoCard
-              icon={<EmailOutlined sx={{ fontSize: 20 }} />}
-              label="E-mail"
-              value={aluno.email ?? '—'}
-            />
-
-            {/* CapiCoins */}
-            <InfoCard
-              icon={<MonetizationOn sx={{ fontSize: 20 }} />}
-              label="Saldo de CapiCoins"
-              value={`${aluno.capicoins ?? 0} CapiCoins`}
-              accent="text-amber-400"
-            />
-
-            {/* Team / Equipe */}
-            <InfoCard
-              icon={<Groups sx={{ fontSize: 20 }} />}
-              label="Equipe"
-              value={aluno.equipe ?? 'Sem equipe'}
-            />
-
-            {/* Member since */}
-            <InfoCard
-              icon={<Person sx={{ fontSize: 20 }} />}
-              label="Membro desde"
-              value={
-                aluno.created_at
-                  ? new Date(aluno.created_at).toLocaleDateString('pt-BR', {
-                      day: '2-digit',
-                      month: 'long',
-                      year: 'numeric',
-                    })
-                  : '—'
-              }
-            />
-          </div>
-        </section>
-
-        {/* ── UPDATE DISPLAY NAME ─────────────────────────────────────────── */}
-        <section className="bg-zinc-900/80 backdrop-blur-sm border border-zinc-800 rounded-3xl p-7">
-          <div className="flex items-center gap-2 mb-5">
-            <Edit sx={{ fontSize: 18 }} className="text-amber-400" />
-            <h2 className="text-sm font-bold uppercase tracking-[0.25em] text-slate-300">
-              Alterar Nome de Exibição
-            </h2>
-          </div>
-
-          <div className="flex gap-3">
-            <input
-              type="text"
-              value={displayName}
-              onChange={(e) => setDisplayName(e.target.value)}
-              onKeyDown={(e) => e.key === 'Enter' && handleUpdateName()}
-              disabled={isUpdating}
-              maxLength={40}
-              placeholder="Seu nome de exibição"
-              className="flex-1 bg-slate-900 text-white border border-zinc-700 rounded-xl py-2.5 px-4 focus:outline-none focus:border-amber-400 disabled:opacity-50 transition-colors text-sm"
-            />
-            <button
-              onClick={handleUpdateName}
-              disabled={isUpdating}
-              className={`flex items-center gap-2 px-5 py-2.5 rounded-xl text-slate-950 font-extrabold text-sm transition-all ${
-                isUpdating
-                  ? 'bg-amber-400/50 cursor-not-allowed'
-                  : 'bg-amber-400 hover:bg-amber-500 shadow-lg shadow-amber-400/20 active:scale-95'
-              }`}
-            >
-              {isUpdating ? (
-                <div className="w-4 h-4 rounded-full border-2 border-slate-950 border-t-transparent animate-spin" />
-              ) : (
-                <Check sx={{ fontSize: 18 }} />
-              )}
-              {isUpdating ? 'Salvando…' : 'Salvar'}
-            </button>
-          </div>
-          <p className="text-slate-600 text-xs mt-3">
-            Este é o nome que aparece no ranking e no dashboard.
+          <p className="mt-1 text-xs sm:text-sm text-(--mr-text-muted)">
+            Atualize seu nome preferido, turma escolar ou selecione um novo avatar profissional.
           </p>
-        </section>
+        </div>
 
-        {/* ── DANGER ZONE ─────────────────────────────────────────────────── */}
-        <section className="border border-red-500/25 rounded-3xl p-7 bg-red-950/10">
-          <div className="flex items-center gap-2 mb-2">
-            <Warning sx={{ fontSize: 18 }} className="text-red-400" />
-            <h2 className="text-sm font-bold uppercase tracking-[0.25em] text-red-400">
-              Zona de Perigo
-            </h2>
-          </div>
-          <p className="text-slate-400 text-sm mb-6 leading-relaxed">
-            A exclusão da conta é <span className="text-red-300 font-semibold">permanente e irreversível</span>.
-            Todo o seu progresso, CapiCoins e dados serão apagados imediatamente.
-          </p>
-
-          <button
-            onClick={handleDeleteAccount}
-            disabled={isDeleting}
-            className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-extrabold text-sm transition-all ${
-              isDeleting
-                ? 'bg-red-600/50 text-white/50 cursor-not-allowed'
-                : 'bg-red-600 hover:bg-red-700 text-white shadow-lg shadow-red-600/20 active:scale-95'
-            }`}
+        {successMessage && (
+          <div
+            className="mb-5 flex items-center gap-2 rounded-2xl border border-(--mr-accent)/40 bg-(--mr-accent)/10 px-4 py-3 text-sm font-bold text-(--mr-accent-ink)"
+            role="status"
           >
-            {isDeleting ? (
-              <div className="w-4 h-4 rounded-full border-2 border-white border-t-transparent animate-spin" />
-            ) : (
-              <DeleteForever sx={{ fontSize: 18 }} />
-            )}
-            {isDeleting ? 'Excluindo…' : 'Excluir Minha Conta'}
-          </button>
-        </section>
+            <Check sx={{ fontSize: 20 }} />
+            {successMessage}
+          </div>
+        )}
 
-      </div>
-    </div>
-  );
-}
+        <ProfileForm
+          initialProfile={aluno}
+          onSubmit={handleSave}
+          requireChanges
+          submitLabel="Salvar alterações"
+        />
+      </section>
 
-// ── Small reusable info card ─────────────────────────────────────────────────
-function InfoCard({ icon, label, value, accent = 'text-white' }) {
-  return (
-    <div className="bg-zinc-900/80 backdrop-blur-sm border border-zinc-800 rounded-2xl p-5 hover:border-zinc-700 transition-colors">
-      <div className="flex items-center gap-2 mb-3">
-        <span className="text-slate-500">{icon}</span>
-        <span className="text-xs font-bold uppercase tracking-widest text-slate-500">{label}</span>
-      </div>
-      <p className={`text-sm font-semibold truncate ${accent}`}>{value}</p>
+      {/* ── AUDITORIA CAPI BANK ─────────────────────────────────────── */}
+      <section className="relative rounded-3xl border border-(--mr-accent)/20 bg-(--mr-surface) p-6 shadow-sm">
+        <p className="text-xs sm:text-sm leading-relaxed text-(--mr-text-muted)">
+          Seu perfil e seu histórico de transações são auditados pelo{' '}
+          <strong className="text-(--mr-text)">Capi Bank</strong> com integridade transacional garantida para a competição.
+        </p>
+      </section>
     </div>
   );
 }

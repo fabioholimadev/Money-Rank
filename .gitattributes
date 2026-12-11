@@ -1,0 +1,3 @@
+frontend/src/lib/dataconnect-sdk/** -whitespace
+# Scripts executados no Linux (contêineres do Render) precisam de LF.
+*.sh text eol=lf

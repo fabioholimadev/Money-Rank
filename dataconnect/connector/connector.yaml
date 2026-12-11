@@ -1,0 +1,3 @@
+connectorId: "money-rank-connector"
+# O navegador não usa mais o SDK gerado: os dados passam pela API
+# (fase 6 da migração para Django).

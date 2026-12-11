@@ -3,22 +3,43 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
+  "engines": {
+    "node": ">=22 <23"
+  },
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "build:render": "node scripts/validate-production-env.mjs && vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test:competitive-economy": "node ../scripts/test-competitive-economy.mjs",
+    "test:competition-period": "node ../scripts/test-competition-period.mjs",
+    "test:content-materials": "node ../scripts/test-content-material-model.mjs",
+    "test:custo-vicio": "node ../scripts/test-custo-vicio-case.mjs",
+    "test:dataconnect-mappers": "node ../scripts/test-data-connect-mappers.mjs",
+    "test:engenharia-desejo": "node ../scripts/test-engenharia-desejo-game.mjs",
+    "test:ilusao-dinheiro": "node ../scripts/test-ilusao-dinheiro-game.mjs",
+    "test:rankings": "node ../scripts/test-ranking-data.mjs",
+    "test:role-access": "node ../scripts/test-role-access.mjs",
+    "test:teacher-analytics": "node ../scripts/test-teacher-analytics.mjs",
+    "test:teacher-export": "node ../scripts/test-teacher-spreadsheet-export.mjs",
+    "test:workshop-qr": "node ../scripts/test-workshop-qr-code.mjs",
+    "test:trail-progress": "node ../scripts/test-trail-progress.mjs"
   },
   "dependencies": {
     "@emotion/react": "^11.14.0",
     "@emotion/styled": "^11.14.1",
-    "@mui/icons-material": "^9.0.1",
-    "@mui/material": "^9.0.1",
-    "@supabase/supabase-js": "^2.106.0",
+    "@fontsource/pixelify-sans": "^5.3.1",
+    "@mui/icons-material": "^9.1.0",
+    "@mui/material": "^9.1.0",
     "@tailwindcss/postcss": "^4.3.0",
+    "@zxing/browser": "^0.2.1",
+    "firebase": "^12.17.0",
+    "lucide-react": "^1.17.0",
+    "qrcode.react": "^4.2.0",
     "react": "^19.2.6",
     "react-dom": "^19.2.6",
-    "react-router-dom": "^7.15.1"
+    "react-router-dom": "^7.18.2"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
@@ -31,7 +52,7 @@
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.2",
     "globals": "^17.6.0",
-    "postcss": "^8.5.14",
+    "postcss": "^8.5.23",
     "tailwindcss": "^4.3.0",
     "vite": "^8.0.12"
   }

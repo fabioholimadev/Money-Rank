@@ -2,13 +2,38 @@
 node_modules/
 frontend/node_modules/
 backend/node_modules/
+backend/src/generated/
+functions/node_modules/
 
 # Arquivos de ambiente (Senhas)
 .env
+.env.local
+.env.*.local
 backend/.env
 frontend/.env
+functions/.env*
+functions/.secret.local
+!functions/.env.example
 
 # Logs e arquivos de sistema
 npm-debug.log*
 .DS_Store
 dist/
+outputs/
+
+# Configurações locais de agentes e editores
+.claude/
+.kiro/
+.vscode/
+
+# Dados e artefatos locais do Firebase SQL Connect
+.dataconnect/
+firebase-debug.log*
+dataconnect-debug.log*
+pglite-debug.log*
+
+# Python (API Django)
+.venv/
+__pycache__/
+*.pyc
+backend/django-api/local.sqlite3

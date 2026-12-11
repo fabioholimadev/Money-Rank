@@ -1,0 +1,3690 @@
+# Completa ou atualiza o perfil usando uma das Capis profissionais do catálogo.
+mutation UpsertMyProfileWithAvatar(
+  $preferredName: String!
+  $classGroup: StudentClass!
+  $avatarId: ProfessionalAvatar!
+) @auth(level: USER_EMAIL_VERIFIED) {
+  user_upsert(
+    data: {
+      uid_expr: "auth.uid"
+      email_expr: "auth.token.email"
+      preferredName: $preferredName
+      classGroup: $classGroup
+      avatarId: $avatarId
+      avatarUrl: null
+      profileCompleted: true
+      updatedAt_expr: "request.time"
+    }
+  )
+}
+
+# Operações editoriais exclusivas do backend. As callables verificam o papel
+# TEACHER e estas operações permanecem NO_ACCESS para o SDK do navegador.
+mutation CreateLearningModuleVersionEditorial(
+  $versionId: UUID!
+  $moduleKey: String!
+  $phaseNumber: Int!
+  $version: Int!
+  $status: EditorialStatus!
+  $publicationKey: String
+  $title: String!
+  $changeSummary: String!
+  $payload: Any!
+  $actorUid: String!
+  $publishedByUid: String
+  $publishedAt: Timestamp
+) @auth(level: NO_ACCESS) @transaction {
+  learningModuleVersion_insert(
+    data: {
+      id: $versionId
+      moduleKey: $moduleKey
+      phaseNumber: $phaseNumber
+      version: $version
+      status: $status
+      publicationKey: $publicationKey
+      title: $title
+      changeSummary: $changeSummary
+      payload: $payload
+      createdByUid: $actorUid
+      publishedByUid: $publishedByUid
+      publishedAt: $publishedAt
+      createdAt_expr: "request.time"
+      updatedAt_expr: "request.time"
+    }
+  )
+  editorialAuditLog_insert(
+    data: {
+      entityType: LEARNING_MODULE
+      entityId: $versionId
+      entityKey: $moduleKey
+      version: $version
+      action: "CREATED"
+      actorUid: $actorUid
+      summary: $changeSummary
+      details: { initialStatus: $status }
+      createdAt_expr: "request.time"
+    }
+  )
+}
+
+mutation CreateActivityDefinitionVersionEditorial(
+  $versionId: UUID!
+  $activityKey: String!
+  $phaseNumber: Int!
+  $version: Int!
+  $status: EditorialStatus!
+  $publicationKey: String
+  $title: String!
+  $changeSummary: String!
+  $payload: Any!
+  $actorUid: String!
+  $publishedByUid: String
+  $publishedAt: Timestamp
+) @auth(level: NO_ACCESS) @transaction {
+  activityDefinitionVersion_insert(
+    data: {
+      id: $versionId
+      activityKey: $activityKey
+      phaseNumber: $phaseNumber
+      version: $version
+      status: $status
+      publicationKey: $publicationKey
+      title: $title
+      changeSummary: $changeSummary
+      payload: $payload
+      createdByUid: $actorUid
+      publishedByUid: $publishedByUid
+      publishedAt: $publishedAt
+      createdAt_expr: "request.time"
+      updatedAt_expr: "request.time"
+    }
+  )
+  editorialAuditLog_insert(
+    data: {
+      entityType: ACTIVITY_DEFINITION
+      entityId: $versionId
+      entityKey: $activityKey
+      version: $version
+      action: "CREATED"
+      actorUid: $actorUid
+      summary: $changeSummary
+      details: { initialStatus: $status }
+      createdAt_expr: "request.time"
+    }
+  )
+}
+
+# Provisionamento idempotente do catálogo inicial. Os UUIDs são determinísticos,
+# portanto uma nova execução atualiza apenas a versão 1 do seed e não cria
+# módulos, atividades ou registros de auditoria duplicados.
+mutation UpsertLearningModuleSeed(
+  $versionId: UUID!
+  $auditId: UUID!
+  $moduleKey: String!
+  $phaseNumber: Int!
+  $title: String!
+  $payload: Any!
+  $publishedAt: Timestamp!
+) @auth(level: NO_ACCESS) @transaction {
+  learningModuleVersion_upsert(
+    data: {
+      id: $versionId
+      moduleKey: $moduleKey
+      phaseNumber: $phaseNumber
+      version: 1
+      status: PUBLISHED
+      publicationKey: $moduleKey
+      title: $title
+      changeSummary: "Catálogo inicial provisionado para o piloto"
+      payload: $payload
+      createdByUid: "system-seed"
+      publishedByUid: "system-seed"
+      publishedAt: $publishedAt
+      updatedAt_expr: "request.time"
+    }
+  )
+  editorialAuditLog_upsert(
+    data: {
+      id: $auditId
+      entityType: LEARNING_MODULE
+      entityId: $versionId
+      entityKey: $moduleKey
+      version: 1
+      action: "SEEDED"
+      actorUid: "system-seed"
+      summary: "Catálogo inicial provisionado para o piloto"
+      details: { initialStatus: "PUBLISHED" }
+    }
+  )
+}
+
+mutation UpsertActivityDefinitionSeed(
+  $versionId: UUID!
+  $auditId: UUID!
+  $activityKey: String!
+  $phaseNumber: Int!
+  $title: String!
+  $payload: Any!
+  $publishedAt: Timestamp!
+) @auth(level: NO_ACCESS) @transaction {
+  activityDefinitionVersion_upsert(
+    data: {
+      id: $versionId
+      activityKey: $activityKey
+      phaseNumber: $phaseNumber
+      version: 1
+      status: PUBLISHED
+      publicationKey: $activityKey
+      title: $title
+      changeSummary: "Catálogo inicial provisionado para o piloto"
+      payload: $payload
+      createdByUid: "system-seed"
+      publishedByUid: "system-seed"
+      publishedAt: $publishedAt
+      updatedAt_expr: "request.time"
+    }
+  )
+  editorialAuditLog_upsert(
+    data: {
+      id: $auditId
+      entityType: ACTIVITY_DEFINITION
+      entityId: $versionId
+      entityKey: $activityKey
+      version: 1
+      action: "SEEDED"
+      actorUid: "system-seed"
+      summary: "Catálogo inicial provisionado para o piloto"
+      details: { initialStatus: "PUBLISHED" }
+    }
+  )
+}
+
+mutation UpdateLearningModuleDraftEditorial(
+  $versionId: UUID!
+  $title: String!
+  $changeSummary: String!
+  $payload: Any!
+  $actorUid: String!
+) @auth(level: NO_ACCESS) {
+  updatedCount: _execute(
+    sql: """
+      WITH updated AS (
+        UPDATE learning_module_versions
+        SET
+          title = BTRIM($2),
+          change_summary = BTRIM($3),
+          payload = $4::jsonb,
+          updated_at = CURRENT_TIMESTAMP
+        WHERE
+          id = $1::uuid
+          AND status = 'DRAFT'
+        RETURNING id, module_key, version, status
+      )
+      INSERT INTO editorial_audit_log (
+        id, entity_type, entity_id, entity_key, version, action,
+        actor_uid, summary, details, created_at
+      )
+      SELECT
+        gen_random_uuid(), 'LEARNING_MODULE', id, module_key, version,
+        'UPDATED', $5, BTRIM($3),
+        jsonb_build_object('status', status::text), CURRENT_TIMESTAMP
+      FROM updated
+    """
+    params: [$versionId, $title, $changeSummary, $payload, $actorUid]
+  )
+}
+
+mutation UpdateActivityDefinitionDraftEditorial(
+  $versionId: UUID!
+  $title: String!
+  $changeSummary: String!
+  $payload: Any!
+  $actorUid: String!
+) @auth(level: NO_ACCESS) {
+  updatedCount: _execute(
+    sql: """
+      WITH updated AS (
+        UPDATE activity_definition_versions
+        SET
+          title = BTRIM($2),
+          change_summary = BTRIM($3),
+          payload = $4::jsonb,
+          updated_at = CURRENT_TIMESTAMP
+        WHERE
+          id = $1::uuid
+          AND status = 'DRAFT'
+        RETURNING id, activity_key, version, status
+      )
+      INSERT INTO editorial_audit_log (
+        id, entity_type, entity_id, entity_key, version, action,
+        actor_uid, summary, details, created_at
+      )
+      SELECT
+        gen_random_uuid(), 'ACTIVITY_DEFINITION', id, activity_key, version,
+        'UPDATED', $5, BTRIM($3),
+        jsonb_build_object('status', status::text), CURRENT_TIMESTAMP
+      FROM updated
+    """
+    params: [$versionId, $title, $changeSummary, $payload, $actorUid]
+  )
+}
+
+mutation SubmitLearningModuleForReviewEditorial(
+  $versionId: UUID!
+  $actorUid: String!
+) @auth(level: NO_ACCESS) {
+  submittedCount: _execute(
+    sql: """
+      WITH updated AS (
+        UPDATE learning_module_versions
+        SET status = 'IN_REVIEW', updated_at = CURRENT_TIMESTAMP
+        WHERE id = $1::uuid AND status = 'DRAFT'
+        RETURNING id, module_key, version
+      )
+      INSERT INTO editorial_audit_log (
+        id, entity_type, entity_id, entity_key, version, action,
+        actor_uid, summary, created_at
+      )
+      SELECT gen_random_uuid(), 'LEARNING_MODULE', id, module_key, version,
+        'SUBMITTED', $2, 'Enviado para revisão', CURRENT_TIMESTAMP
+      FROM updated
+    """
+    params: [$versionId, $actorUid]
+  )
+}
+
+mutation SubmitActivityDefinitionForReviewEditorial(
+  $versionId: UUID!
+  $actorUid: String!
+) @auth(level: NO_ACCESS) {
+  submittedCount: _execute(
+    sql: """
+      WITH updated AS (
+        UPDATE activity_definition_versions
+        SET status = 'IN_REVIEW', updated_at = CURRENT_TIMESTAMP
+        WHERE id = $1::uuid AND status = 'DRAFT'
+        RETURNING id, activity_key, version
+      )
+      INSERT INTO editorial_audit_log (
+        id, entity_type, entity_id, entity_key, version, action,
+        actor_uid, summary, created_at
+      )
+      SELECT gen_random_uuid(), 'ACTIVITY_DEFINITION', id, activity_key,
+        version, 'SUBMITTED', $2, 'Enviado para revisão', CURRENT_TIMESTAMP
+      FROM updated
+    """
+    params: [$versionId, $actorUid]
+  )
+}
+
+mutation PublishLearningModuleVersionEditorial(
+  $versionId: UUID!
+  $actorUid: String!
+) @auth(level: NO_ACCESS) {
+  publishedCount: _execute(
+    sql: """
+      WITH teacher AS (
+        SELECT firebase_uid
+        FROM users
+        WHERE firebase_uid = $2 AND role = 'TEACHER' AND profile_completed
+      ),
+      target AS (
+        SELECT candidate.id, candidate.module_key, candidate.version
+        FROM learning_module_versions AS candidate
+        WHERE
+          candidate.id = $1::uuid
+          AND candidate.status = 'IN_REVIEW'
+          AND EXISTS (SELECT 1 FROM teacher)
+        FOR UPDATE
+      ),
+      archived AS (
+        UPDATE learning_module_versions AS existing
+        SET
+          status = 'ARCHIVED', publication_key = NULL,
+          updated_at = CURRENT_TIMESTAMP
+        WHERE
+          existing.module_key = (SELECT module_key FROM target)
+          AND existing.status = 'PUBLISHED'
+        RETURNING existing.id
+      ),
+      published AS (
+        UPDATE learning_module_versions AS selected
+        SET
+          status = 'PUBLISHED',
+          publication_key = selected.module_key,
+          published_by_uid = $2,
+          published_at = CURRENT_TIMESTAMP,
+          updated_at = CURRENT_TIMESTAMP
+        WHERE
+          selected.id = (SELECT id FROM target)
+          AND selected.status = 'IN_REVIEW'
+          AND (SELECT COUNT(*) FROM archived) >= 0
+        RETURNING selected.id, selected.module_key, selected.version,
+          selected.status, selected.published_at
+      )
+      INSERT INTO editorial_audit_log (
+        id, entity_type, entity_id, entity_key, version, action,
+        actor_uid, summary, details, created_at
+      )
+      SELECT gen_random_uuid(), 'LEARNING_MODULE', id, module_key, version,
+        'PUBLISHED', $2, 'Versão publicada',
+        jsonb_build_object('archivedVersions', (SELECT COUNT(*) FROM archived)),
+        CURRENT_TIMESTAMP
+      FROM published
+    """
+    params: [$versionId, $actorUid]
+  )
+}
+
+mutation PublishActivityDefinitionVersionEditorial(
+  $versionId: UUID!
+  $actorUid: String!
+) @auth(level: NO_ACCESS) {
+  publishedCount: _execute(
+    sql: """
+      WITH teacher AS (
+        SELECT firebase_uid
+        FROM users
+        WHERE firebase_uid = $2 AND role = 'TEACHER' AND profile_completed
+      ),
+      target AS (
+        SELECT candidate.id, candidate.activity_key, candidate.version
+        FROM activity_definition_versions AS candidate
+        WHERE
+          candidate.id = $1::uuid
+          AND candidate.status = 'IN_REVIEW'
+          AND EXISTS (SELECT 1 FROM teacher)
+          AND NOT EXISTS (
+            SELECT 1
+            FROM jsonb_array_elements(
+              (CASE
+                WHEN jsonb_typeof(candidate.payload->'knowledge') = 'array'
+                  THEN candidate.payload->'knowledge'
+                ELSE '[]'::jsonb
+              END) ||
+              (CASE
+                WHEN jsonb_typeof(candidate.payload->'cards') = 'array'
+                  THEN candidate.payload->'cards'
+                ELSE '[]'::jsonb
+              END)
+            ) AS reviewed(item)
+            WHERE
+              reviewed.item ? 'review'
+              AND (
+                reviewed.item->'review'->>'pedagogical'
+                  IS DISTINCT FROM 'teacher_approved'
+                OR reviewed.item->'review'->>'technical'
+                  NOT IN ('source_verified', 'project_created')
+                OR (
+                  reviewed.item->'review'->>'technical' = 'source_verified'
+                  AND NOT EXISTS (
+                    SELECT 1
+                    FROM research_reviews AS approval
+                    WHERE
+                      approval.activity_key = candidate.activity_key
+                      AND approval.fact_key = reviewed.item->>'id'
+                      AND approval.status = 'TEACHER_APPROVED'
+                      AND approval.reviewed_by_uid IS NOT NULL
+                      AND approval.reviewed_at IS NOT NULL
+                      AND approval.source_url = COALESCE(
+                        reviewed.item->'source'->>'url',
+                        reviewed.item->'evidence'->>'url'
+                      )
+                      AND (
+                        reviewed.item->>'claim' IS NULL
+                        OR approval.claim = reviewed.item->>'claim'
+                      )
+                  )
+                )
+              )
+          )
+        FOR UPDATE
+      ),
+      archived AS (
+        UPDATE activity_definition_versions AS existing
+        SET
+          status = 'ARCHIVED', publication_key = NULL,
+          updated_at = CURRENT_TIMESTAMP
+        WHERE
+          existing.activity_key = (SELECT activity_key FROM target)
+          AND existing.status = 'PUBLISHED'
+        RETURNING existing.id
+      ),
+      published AS (
+        UPDATE activity_definition_versions AS selected
+        SET
+          status = 'PUBLISHED',
+          publication_key = selected.activity_key,
+          published_by_uid = $2,
+          published_at = CURRENT_TIMESTAMP,
+          updated_at = CURRENT_TIMESTAMP
+        WHERE
+          selected.id = (SELECT id FROM target)
+          AND selected.status = 'IN_REVIEW'
+          AND (SELECT COUNT(*) FROM archived) >= 0
+        RETURNING selected.id, selected.activity_key, selected.version,
+          selected.status, selected.published_at
+      )
+      INSERT INTO editorial_audit_log (
+        id, entity_type, entity_id, entity_key, version, action,
+        actor_uid, summary, details, created_at
+      )
+      SELECT gen_random_uuid(), 'ACTIVITY_DEFINITION', id, activity_key,
+        version, 'PUBLISHED', $2, 'Versão publicada',
+        jsonb_build_object('archivedVersions', (SELECT COUNT(*) FROM archived)),
+        CURRENT_TIMESTAMP
+      FROM published
+    """
+    params: [$versionId, $actorUid]
+  )
+}
+
+mutation CreateResearchReviewEditorial(
+  $reviewId: UUID!
+  $activityKey: String!
+  $factKey: String!
+  $title: String!
+  $claim: String!
+  $sourceUrl: String!
+  $proposedBy: String!
+  $actorUid: String!
+) @auth(level: NO_ACCESS) @transaction {
+  researchReview_insert(
+    data: {
+      id: $reviewId
+      activityKey: $activityKey
+      factKey: $factKey
+      title: $title
+      claim: $claim
+      sourceUrl: $sourceUrl
+      proposedBy: $proposedBy
+      status: PENDING_TEACHER_REVIEW
+      createdByUid: $actorUid
+      createdAt_expr: "request.time"
+      updatedAt_expr: "request.time"
+    }
+  )
+  editorialAuditLog_insert(
+    data: {
+      entityType: RESEARCH_REVIEW
+      entityId: $reviewId
+      entityKey: $factKey
+      version: 1
+      action: "CREATED"
+      actorUid: $actorUid
+      summary: "Fonte adicionada para revisão"
+      createdAt_expr: "request.time"
+    }
+  )
+}
+
+mutation ReviewResearchEditorial(
+  $reviewId: UUID!
+  $status: ResearchReviewStatus!
+  $reviewNotes: String
+  $actorUid: String!
+) @auth(level: NO_ACCESS) {
+  reviewedCount: _execute(
+    sql: """
+      WITH teacher AS (
+        SELECT firebase_uid FROM users
+        WHERE firebase_uid = $4 AND role = 'TEACHER' AND profile_completed
+      ),
+      reviewed AS (
+        UPDATE research_reviews
+        SET
+          status = $2::research_review_status,
+          review_notes = NULLIF(BTRIM($3), ''),
+          reviewed_by_uid = $4,
+          reviewed_at = CURRENT_TIMESTAMP,
+          updated_at = CURRENT_TIMESTAMP
+        WHERE
+          id = $1::uuid
+          AND status = 'PENDING_TEACHER_REVIEW'
+          AND $2::research_review_status IN ('TEACHER_APPROVED', 'REJECTED')
+          AND EXISTS (SELECT 1 FROM teacher)
+        RETURNING id, fact_key, status
+      )
+      INSERT INTO editorial_audit_log (
+        id, entity_type, entity_id, entity_key, version, action,
+        actor_uid, summary, created_at
+      )
+      SELECT gen_random_uuid(), 'RESEARCH_REVIEW', id, fact_key, 1,
+        CASE WHEN status = 'TEACHER_APPROVED' THEN 'APPROVED' ELSE 'REJECTED' END,
+        $4, COALESCE(NULLIF(BTRIM($3), ''), 'Revisão pedagógica'),
+        CURRENT_TIMESTAMP
+      FROM reviewed
+    """
+    params: [$reviewId, $status, $reviewNotes, $actorUid]
+  )
+}
+
+# Registra somente metadados de um arquivo que já foi validado e gravado no
+# Firebase Storage pela Function. A checagem de professor e de versão DRAFT é
+# repetida no banco para impedir associação administrativa indevida.
+mutation CreateContentAssetEditorial(
+  $assetId: UUID!
+  $entityType: EditorialEntityType!
+  $entityId: UUID!
+  $assetType: ContentAssetType!
+  $displayName: String!
+  $url: String!
+  $storagePath: String!
+  $mimeType: String!
+  $sizeBytes: Int64!
+  $sha256: String!
+  $actorUid: String!
+) @auth(level: NO_ACCESS) {
+  createdAsset: _executeReturningFirst(
+    sql: """
+      INSERT INTO content_assets (
+        id, entity_type, entity_id, asset_type, display_name, url,
+        storage_path, mime_type, size_bytes, sha256, created_by_uid, created_at
+      )
+      SELECT
+        $1::uuid, $2::editorial_entity_type, $3::uuid,
+        $4::content_asset_type, BTRIM($5), $6, $7, $8, $9::bigint,
+        LOWER($10), $11, CURRENT_TIMESTAMP
+      FROM users AS teacher
+      WHERE
+        teacher.firebase_uid = $11
+        AND teacher.role = 'TEACHER'
+        AND teacher.profile_completed = TRUE
+        AND (
+          (
+            $2::editorial_entity_type = 'LEARNING_MODULE'
+            AND EXISTS (
+              SELECT 1 FROM learning_module_versions AS version
+              WHERE version.id = $3::uuid AND version.status = 'DRAFT'
+            )
+          )
+          OR (
+            $2::editorial_entity_type = 'ACTIVITY_DEFINITION'
+            AND EXISTS (
+              SELECT 1 FROM activity_definition_versions AS version
+              WHERE version.id = $3::uuid AND version.status = 'DRAFT'
+            )
+          )
+        )
+      RETURNING
+        id, entity_type AS "entityType", entity_id AS "entityId",
+        asset_type AS "assetType", display_name AS "displayName", url,
+        storage_path AS "storagePath", mime_type AS "mimeType",
+        size_bytes AS "sizeBytes", sha256, created_at AS "createdAt"
+    """
+    params: [
+      $assetId
+      $entityType
+      $entityId
+      $assetType
+      $displayName
+      $url
+      $storagePath
+      $mimeType
+      $sizeBytes
+      $sha256
+      $actorUid
+    ]
+  )
+}
+
+# A URL deverá apontar para o armazenamento definitivo; a foto em Base64 usada
+# temporariamente na Task 1.3 não será gravada no PostgreSQL.
+mutation UpsertMyProfileWithPhoto(
+  $preferredName: String!
+  $classGroup: StudentClass!
+  $avatarUrl: String!
+) @auth(level: USER_EMAIL_VERIFIED) {
+  user_upsert(
+    data: {
+      uid_expr: "auth.uid"
+      email_expr: "auth.token.email"
+      preferredName: $preferredName
+      classGroup: $classGroup
+      avatarId: null
+      avatarUrl: $avatarUrl
+      profileCompleted: true
+      updatedAt_expr: "request.time"
+    }
+  )
+}
+
+# Sincroniza nome e turma quando a foto ainda existe somente no navegador.
+# Uma task futura de armazenamento substituirá essa condição por uma URL HTTPS.
+mutation UpsertMyProfileWithoutSyncedPhoto(
+  $preferredName: String!
+  $classGroup: StudentClass!
+) @auth(level: USER_EMAIL_VERIFIED) {
+  user_upsert(
+    data: {
+      uid_expr: "auth.uid"
+      email_expr: "auth.token.email"
+      preferredName: $preferredName
+      classGroup: $classGroup
+      avatarId: null
+      avatarUrl: null
+      profileCompleted: true
+      updatedAt_expr: "request.time"
+    }
+  )
+}
+
+# Elevação administrativa de papel. A operação nunca pode ser chamada pelo
+# navegador e exige que o perfil Google já esteja completo no Capi Bank.
+mutation SetUserRoleByEmail(
+  $email: String!
+  $role: UserRole!
+) @auth(level: NO_ACCESS) {
+  updatedUser: _executeReturningFirst(
+    sql: """
+      UPDATE users
+      SET
+        role = $2::user_role,
+        updated_at = CURRENT_TIMESTAMP
+      WHERE
+        LOWER(email) = LOWER(BTRIM($1))
+        AND profile_completed = TRUE
+      RETURNING
+        firebase_uid AS "uid",
+        preferred_name AS "preferredName",
+        role::text AS "role"
+    """
+    params: [$email, $role]
+  )
+}
+
+# Operação administrativa: o cliente web não pode registrar pontuação.
+mutation UpsertStudentProgress(
+  $studentUid: String!
+  $phaseNumber: Int!
+  $status: ProgressStatus!
+  $score: Int!
+  $attempts: Int!
+  $correctAnswers: Int!
+  $wrongAnswers: Int!
+  $startedAt: Timestamp
+  $completedAt: Timestamp
+) @auth(level: NO_ACCESS) {
+  studentProgress_upsert(
+    data: {
+      userUid: $studentUid
+      phaseNumber: $phaseNumber
+      status: $status
+      score: $score
+      attempts: $attempts
+      correctAnswers: $correctAnswers
+      wrongAnswers: $wrongAnswers
+      startedAt: $startedAt
+      completedAt: $completedAt
+      updatedAt_expr: "request.time"
+    }
+  )
+}
+
+# Operação administrativa e atômica. amount positivo credita; amount negativo
+# debita. O backend responsável pela atividade validará a regra de negócio.
+mutation ApplyCapiCoinTransaction(
+  $studentUid: String!
+  $amount: Int!
+  $transactionType: CapiCoinTransactionType!
+  $reason: String!
+  $sourceId: String
+) @auth(level: NO_ACCESS) @transaction {
+  user_update(
+    key: { uid: $studentUid }
+    data: {
+      capiCoins_update: { inc: $amount }
+      updatedAt_expr: "request.time"
+    }
+  ) @check(expr: "this != null", message: "Aluno não encontrado.")
+
+  capiCoinTransaction_insert(
+    data: {
+      userUid: $studentUid
+      amount: $amount
+      transactionType: $transactionType
+      reason: $reason
+      sourceId: $sourceId
+    }
+  )
+}
+
+# Configuração administrativa da economia. O cliente web não recebe
+# permissão para alterar recompensas, multiplicadores ou limites.
+mutation UpsertEconomyConfig(
+  $firstContentReward: Int!
+  $firstActivityReward: Int!
+  $repeatActivityReward: Int!
+  $rewardedRepeatLimitPerDay: Int
+  $minimumRewardedAttemptIntervalSeconds: Int!
+  $streakTier3Percent: Int!
+  $streakTier5Percent: Int!
+  $streakTier7Percent: Int!
+) @auth(level: NO_ACCESS) {
+  economyConfig_upsert(
+    data: {
+      configKey: "default"
+      firstContentReward: $firstContentReward
+      firstActivityReward: $firstActivityReward
+      repeatActivityReward: $repeatActivityReward
+      rewardedRepeatLimitPerDay: $rewardedRepeatLimitPerDay
+      minimumRewardedAttemptIntervalSeconds: $minimumRewardedAttemptIntervalSeconds
+      streakTier3Percent: $streakTier3Percent
+      streakTier5Percent: $streakTier5Percent
+      streakTier7Percent: $streakTier7Percent
+      updatedAt_expr: "request.time"
+    }
+  )
+}
+
+# Criação administrativa de um período. A operação impede datas inválidas e
+# janelas sobrepostas. O navegador nunca recebe permissão para executá-la.
+mutation CreateCompetitionPeriod(
+  $periodId: UUID!
+  $name: String!
+  $startsAt: Timestamp!
+  $endsAt: Timestamp!
+  $status: CompetitionPeriodStatus!
+) @auth(level: NO_ACCESS) {
+  createdPeriod: _executeReturningFirst(
+    sql: """
+      INSERT INTO competition_periods (
+        id,
+        name,
+        status,
+        starts_at,
+        ends_at,
+        created_at,
+        updated_at
+      )
+      SELECT
+        $1::uuid,
+        BTRIM($2),
+        $5::competition_period_status,
+        $3,
+        $4,
+        CURRENT_TIMESTAMP,
+        CURRENT_TIMESTAMP
+      WHERE
+        LENGTH(BTRIM($2)) BETWEEN 3 AND 80
+        AND $3 < $4
+        AND $5::competition_period_status IN ('DRAFT', 'SCHEDULED')
+        AND NOT EXISTS (
+          SELECT 1
+          FROM competition_periods AS existing
+          WHERE
+            existing.status <> 'CLOSED'
+            AND existing.scope = 'REGULAR'
+            AND existing.starts_at < $4
+            AND existing.ends_at > $3
+        )
+      RETURNING
+        id,
+        name,
+        status,
+        starts_at,
+        ends_at,
+        paused_at,
+        closed_at,
+        created_at,
+        updated_at
+    """
+    params: [$periodId, $name, $startsAt, $endsAt, $status]
+  )
+}
+
+# Transições permitidas: rascunho pode ser agendado/ativado/encerrado;
+# agendado pode ser ativado/pausado/encerrado; ativo pode ser pausado ou
+# encerrado; pausado pode ser retomado ou encerrado. CLOSED é imutável.
+mutation UpdateCompetitionPeriodStatus(
+  $periodId: UUID!
+  $status: CompetitionPeriodStatus!
+) @auth(level: NO_ACCESS) {
+  updatedPeriod: _executeReturningFirst(
+    sql: """
+      UPDATE competition_periods AS period
+      SET
+        status = $2::competition_period_status,
+        active_slot = CASE
+          WHEN $2::competition_period_status = 'ACTIVE'
+            AND period.scope = 'REGULAR' THEN 'ACTIVE'
+          ELSE NULL
+        END,
+        paused_at = CASE
+          WHEN $2::competition_period_status = 'PAUSED'
+            THEN CURRENT_TIMESTAMP
+          WHEN $2::competition_period_status = 'ACTIVE'
+            THEN NULL
+          ELSE period.paused_at
+        END,
+        closed_at = CASE
+          WHEN $2::competition_period_status = 'CLOSED'
+            THEN CURRENT_TIMESTAMP
+          ELSE period.closed_at
+        END,
+        updated_at = CURRENT_TIMESTAMP
+      WHERE
+        period.id = $1::uuid
+        AND period.status <> 'CLOSED'
+        AND (
+          (period.status = 'DRAFT' AND $2::competition_period_status IN (
+            'SCHEDULED', 'ACTIVE', 'CLOSED'
+          ))
+          OR (period.status = 'SCHEDULED' AND $2::competition_period_status IN (
+            'ACTIVE', 'PAUSED', 'CLOSED'
+          ))
+          OR (period.status = 'ACTIVE' AND $2::competition_period_status IN (
+            'PAUSED', 'CLOSED'
+          ))
+          OR (period.status = 'PAUSED' AND $2::competition_period_status IN (
+            'ACTIVE', 'CLOSED'
+          ))
+        )
+        AND (
+          $2::competition_period_status NOT IN ('ACTIVE', 'SCHEDULED')
+          OR CURRENT_TIMESTAMP < period.ends_at
+        )
+        AND (
+          $2::competition_period_status <> 'ACTIVE'
+          OR NOT EXISTS (
+            SELECT 1
+            FROM competition_periods AS active_period
+            WHERE
+              active_period.id <> period.id
+              AND active_period.status = 'ACTIVE'
+              AND active_period.scope = 'REGULAR'
+              AND period.scope = 'REGULAR'
+          )
+        )
+      RETURNING
+        id,
+        name,
+        status,
+        starts_at,
+        ends_at,
+        paused_at,
+        closed_at,
+        created_at,
+        updated_at
+    """
+    params: [$periodId, $status]
+  )
+}
+
+# Operações administrativas chamadas exclusivamente pelas Functions. Além
+# da callable, cada mutação confirma no banco o perfil TEACHER completo.
+mutation CreateTeacherCompetitionPeriod(
+  $periodId: UUID!
+  $name: String!
+  $startsAt: Timestamp!
+  $endsAt: Timestamp!
+  $status: CompetitionPeriodStatus!
+  $actorUid: String!
+) @auth(level: NO_ACCESS) {
+  createdPeriod: _executeReturningFirst(
+    sql: """
+      INSERT INTO competition_periods (
+        id, name, status, active_slot, starts_at, ends_at,
+        created_at, updated_at
+      )
+      SELECT
+        $1::uuid,
+        BTRIM($2),
+        $5::competition_period_status,
+        NULL,
+        $3,
+        $4,
+        CURRENT_TIMESTAMP,
+        CURRENT_TIMESTAMP
+      FROM users AS teacher
+      WHERE
+        teacher.firebase_uid = $6
+        AND teacher.role = 'TEACHER'
+        AND teacher.profile_completed = TRUE
+        AND LENGTH(BTRIM($2)) BETWEEN 3 AND 80
+        AND $3 < $4
+        AND $5::competition_period_status IN ('DRAFT', 'SCHEDULED')
+        AND NOT EXISTS (
+          SELECT 1
+          FROM competition_periods AS existing
+          WHERE
+            existing.status <> 'CLOSED'
+            AND existing.scope = 'REGULAR'
+            AND existing.starts_at < $4
+            AND existing.ends_at > $3
+        )
+      RETURNING
+        id,
+        name,
+        status::text AS "status",
+        starts_at AS "startsAt",
+        ends_at AS "endsAt",
+        paused_at AS "pausedAt",
+        closed_at AS "closedAt",
+        created_at AS "createdAt",
+        updated_at AS "updatedAt"
+    """
+    params: [$periodId, $name, $startsAt, $endsAt, $status, $actorUid]
+  )
+}
+
+mutation UpdateTeacherCompetitionPeriod(
+  $periodId: UUID!
+  $name: String!
+  $startsAt: Timestamp!
+  $endsAt: Timestamp!
+  $actorUid: String!
+) @auth(level: NO_ACCESS) {
+  updatedPeriod: _executeReturningFirst(
+    sql: """
+      UPDATE competition_periods AS period
+      SET
+        name = BTRIM($2),
+        starts_at = $3,
+        ends_at = $4,
+        schedule = NULL,
+        updated_at = CURRENT_TIMESTAMP
+      WHERE
+        period.id = $1::uuid
+        AND period.status <> 'CLOSED'
+        AND LENGTH(BTRIM($2)) BETWEEN 3 AND 80
+        AND $3 < $4
+        AND EXISTS (
+          SELECT 1
+          FROM users AS teacher
+          WHERE
+            teacher.firebase_uid = $5
+            AND teacher.role = 'TEACHER'
+            AND teacher.profile_completed = TRUE
+        )
+        AND NOT EXISTS (
+          SELECT 1
+          FROM competition_periods AS existing
+          WHERE
+            existing.id <> period.id
+            AND existing.status <> 'CLOSED'
+            AND existing.scope = period.scope
+            AND period.scope = 'REGULAR'
+            AND existing.starts_at < $4
+            AND existing.ends_at > $3
+        )
+        AND (
+          period.status <> 'ACTIVE'
+          OR ($3 <= CURRENT_TIMESTAMP AND CURRENT_TIMESTAMP < $4)
+        )
+        AND (
+          period.status <> 'SCHEDULED'
+          OR CURRENT_TIMESTAMP < $4
+        )
+      RETURNING
+        id,
+        name,
+        status::text AS "status",
+        starts_at AS "startsAt",
+        ends_at AS "endsAt",
+        paused_at AS "pausedAt",
+        closed_at AS "closedAt",
+        created_at AS "createdAt",
+        updated_at AS "updatedAt"
+    """
+    params: [$periodId, $name, $startsAt, $endsAt, $actorUid]
+  )
+}
+
+mutation SetTeacherCompetitionPeriodStatus(
+  $periodId: UUID!
+  $status: CompetitionPeriodStatus!
+  $actorUid: String!
+) @auth(level: NO_ACCESS) {
+  updatedPeriod: _executeReturningFirst(
+    sql: """
+      UPDATE competition_periods AS period
+      SET
+        status = $2::competition_period_status,
+        active_slot = CASE
+          WHEN $2::competition_period_status = 'ACTIVE'
+            AND period.scope = 'REGULAR' THEN 'ACTIVE'
+          ELSE NULL
+        END,
+        paused_at = CASE
+          WHEN $2::competition_period_status = 'PAUSED' THEN CURRENT_TIMESTAMP
+          WHEN $2::competition_period_status = 'ACTIVE' THEN NULL
+          ELSE period.paused_at
+        END,
+        closed_at = CASE
+          WHEN $2::competition_period_status = 'CLOSED' THEN CURRENT_TIMESTAMP
+          ELSE period.closed_at
+        END,
+        updated_at = CURRENT_TIMESTAMP
+      WHERE
+        period.id = $1::uuid
+        AND period.status <> 'CLOSED'
+        AND EXISTS (
+          SELECT 1
+          FROM users AS teacher
+          WHERE
+            teacher.firebase_uid = $3
+            AND teacher.role = 'TEACHER'
+            AND teacher.profile_completed = TRUE
+        )
+        AND (
+          (period.status = 'DRAFT' AND $2::competition_period_status IN ('SCHEDULED', 'ACTIVE', 'CLOSED'))
+          OR (period.status = 'SCHEDULED' AND $2::competition_period_status IN ('DRAFT', 'ACTIVE', 'PAUSED', 'CLOSED'))
+          OR (period.status = 'ACTIVE' AND $2::competition_period_status IN ('PAUSED', 'CLOSED'))
+          OR (period.status = 'PAUSED' AND $2::competition_period_status IN ('ACTIVE', 'CLOSED'))
+        )
+        AND ($2::competition_period_status <> 'SCHEDULED' OR CURRENT_TIMESTAMP < period.ends_at)
+        AND (
+          $2::competition_period_status <> 'ACTIVE'
+          OR (
+            period.starts_at <= CURRENT_TIMESTAMP
+            AND CURRENT_TIMESTAMP < period.ends_at
+            AND NOT EXISTS (
+              SELECT 1
+              FROM competition_periods AS active_period
+              WHERE active_period.id <> period.id AND active_period.status = 'ACTIVE'
+                AND active_period.scope = 'REGULAR' AND period.scope = 'REGULAR'
+            )
+          )
+        )
+      RETURNING
+        id,
+        name,
+        status::text AS "status",
+        starts_at AS "startsAt",
+        ends_at AS "endsAt",
+        paused_at AS "pausedAt",
+        closed_at AS "closedAt",
+        created_at AS "createdAt",
+        updated_at AS "updatedAt"
+    """
+    params: [$periodId, $status, $actorUid]
+  )
+  compensatedUsers: _execute(
+    sql: """
+      WITH period_points AS (
+        SELECT
+          transaction.user_uid,
+          SUM(transaction.amount)::integer AS earned_points
+        FROM capi_coin_transactions AS transaction
+        WHERE
+          transaction.competition_period_id = $1::uuid
+          AND transaction.is_test = FALSE
+          AND transaction.amount > 0
+        GROUP BY transaction.user_uid
+      ), adjustments AS (
+        INSERT INTO capi_coin_transactions (
+          user_uid, amount, base_amount, streak_multiplier_percent,
+          streak_bonus, transaction_type, reason, source_id, class_group,
+          competition_period_id, competition_week, is_test, created_at
+        )
+        SELECT
+          student.firebase_uid,
+          -LEAST(student.capi_coins, points.earned_points),
+          -LEAST(student.capi_coins, points.earned_points),
+          100,
+          0,
+          'PERIOD_CLOSE_ADJUSTMENT'::capi_coin_transaction_type,
+          'Compensação de encerramento do período',
+          CONCAT('period-close:', period.id::text),
+          student.class_group,
+          period.id,
+          (
+            (CURRENT_TIMESTAMP AT TIME ZONE 'America/Fortaleza')::date
+            - (EXTRACT(ISODOW FROM CURRENT_TIMESTAMP AT TIME ZONE 'America/Fortaleza')::integer - 1)
+          )::date,
+          FALSE,
+          CURRENT_TIMESTAMP
+        FROM period_points AS points
+        INNER JOIN users AS student
+          ON student.firebase_uid = points.user_uid
+        INNER JOIN competition_periods AS period
+          ON period.id = $1::uuid
+        WHERE
+          $2::competition_period_status = 'CLOSED'
+          AND period.status = 'CLOSED'
+          AND student.capi_coins > 0
+          AND EXISTS (
+            SELECT 1 FROM users AS teacher
+            WHERE teacher.firebase_uid = $3
+              AND teacher.role = 'TEACHER'
+              AND teacher.profile_completed = TRUE
+          )
+          AND NOT EXISTS (
+            SELECT 1
+            FROM capi_coin_transactions AS existing
+            WHERE
+              existing.user_uid = student.firebase_uid
+              AND existing.competition_period_id = period.id
+              AND existing.transaction_type = 'PERIOD_CLOSE_ADJUSTMENT'
+          )
+        RETURNING user_uid, amount
+      )
+      UPDATE users AS student
+      SET
+        capi_coins = GREATEST(student.capi_coins + adjustment.amount, 0),
+        updated_at = CURRENT_TIMESTAMP
+      FROM adjustments AS adjustment
+      WHERE student.firebase_uid = adjustment.user_uid
+    """
+    params: [$periodId, $status, $actorUid]
+  )
+  # Campo mantido por compatibilidade com clientes antigos. A compensação
+  # idempotente e limitada ao período agora acontece em compensatedUsers.
+  zeroedUsers: _execute(
+    sql: """
+      UPDATE users
+      SET updated_at = updated_at
+      WHERE FALSE
+    """
+  )
+}
+
+# Exclusão administrativa explícita. Períodos em andamento precisam ser
+# encerrados antes; isso impede apagar por engano uma competição ativa ou
+# remover pontos sem executar a compensação de encerramento.
+mutation DeleteTeacherCompetitionPeriod(
+  $periodId: UUID!
+  $actorUid: String!
+) @auth(level: NO_ACCESS) {
+  deletedPeriod: _executeReturningFirst(
+    sql: """
+      WITH authorized_period AS MATERIALIZED (
+        SELECT period.*
+        FROM competition_periods AS period
+        WHERE
+          period.id = $1::uuid
+          AND period.status IN ('DRAFT', 'CLOSED')
+          AND EXISTS (
+            SELECT 1
+            FROM users AS teacher
+            WHERE
+              teacher.firebase_uid = $2
+              AND teacher.role = 'TEACHER'
+              AND teacher.profile_completed = TRUE
+          )
+      ), target_attempts AS MATERIALIZED (
+        SELECT DISTINCT transaction.attempt_id
+        FROM capi_coin_transactions AS transaction
+        INNER JOIN authorized_period AS period
+          ON period.id = transaction.competition_period_id
+        WHERE transaction.attempt_id IS NOT NULL
+      ), deleted_transactions AS (
+        DELETE FROM capi_coin_transactions AS transaction
+        USING authorized_period AS period
+        WHERE transaction.competition_period_id = period.id
+        RETURNING transaction.attempt_id
+      ), deleted_attempts AS (
+        DELETE FROM activity_attempts AS attempt
+        WHERE
+          attempt.id IN (SELECT attempt_id FROM target_attempts)
+          AND (SELECT COUNT(*) FROM deleted_transactions) >= 0
+        RETURNING attempt.activity_session_id
+      ), deleted_sessions AS (
+        DELETE FROM activity_sessions AS session
+        WHERE
+          session.id IN (
+            SELECT activity_session_id
+            FROM deleted_attempts
+            WHERE activity_session_id IS NOT NULL
+          )
+        RETURNING session.id
+      ), deleted_memberships AS (
+        DELETE FROM workshop_memberships AS membership
+        USING workshop_events AS event, authorized_period AS period
+        WHERE
+          membership.event_id = event.id
+          AND event.competition_period_id = period.id
+        RETURNING membership.event_id
+      ), deleted_teams AS (
+        DELETE FROM workshop_teams AS team
+        USING workshop_events AS event, authorized_period AS period
+        WHERE
+          team.event_id = event.id
+          AND event.competition_period_id = period.id
+          AND (SELECT COUNT(*) FROM deleted_memberships) >= 0
+        RETURNING team.event_id
+      ), deleted_events AS (
+        DELETE FROM workshop_events AS event
+        USING authorized_period AS period
+        WHERE
+          event.competition_period_id = period.id
+          AND (SELECT COUNT(*) FROM deleted_teams) >= 0
+        RETURNING event.competition_period_id
+      )
+      DELETE FROM competition_periods AS period
+      USING authorized_period AS authorized
+      WHERE
+        period.id = authorized.id
+        AND (SELECT COUNT(*) FROM deleted_sessions) >= 0
+        AND (SELECT COUNT(*) FROM deleted_events) >= 0
+      RETURNING
+        period.id,
+        period.name,
+        period.status::text AS "status",
+        period.starts_at AS "startsAt",
+        period.ends_at AS "endsAt",
+        period.paused_at AS "pausedAt",
+        period.closed_at AS "closedAt",
+        period.created_at AS "createdAt",
+        period.updated_at AS "updatedAt"
+    """
+    params: [$periodId, $actorUid]
+  )
+}
+
+# Somente a callable function confiável pode preparar uma rodada. O gabarito
+# fica no banco e nunca integra uma consulta autorizada ao navegador.
+mutation CreateAuthoritativeActivitySession(
+  $sessionId: UUID!
+  $studentUid: String!
+  $activityId: String!
+  $phaseNumber: Int!
+  $variantId: String
+  $contentVersion: String!
+  $publicPayload: Any!
+  $answerKey: Any!
+  $expiresAt: Timestamp!
+) @auth(level: NO_ACCESS) {
+  activitySession_insert(
+    data: {
+      id: $sessionId
+      userUid: $studentUid
+      activityId: $activityId
+      phaseNumber: $phaseNumber
+      variantId: $variantId
+      contentVersion: $contentVersion
+      publicPayload: $publicPayload
+      answerKey: $answerKey
+      status: OPEN
+      expiresAt: $expiresAt
+      createdAt_expr: "request.time"
+      updatedAt_expr: "request.time"
+    }
+  )
+}
+
+mutation MarkAuthoritativeActivitySessionSubmitted(
+  $sessionId: UUID!
+  $studentUid: String!
+) @auth(level: NO_ACCESS) {
+  affectedRows: _execute(
+    sql: """
+      UPDATE activity_sessions
+      SET
+        status = 'SUBMITTED',
+        submitted_at = COALESCE(submitted_at, CURRENT_TIMESTAMP),
+        updated_at = CURRENT_TIMESTAMP
+      WHERE
+        id = $1::uuid
+        AND user_uid = $2
+        AND status = 'OPEN'
+    """
+    params: [$sessionId, $studentUid]
+  )
+}
+
+# Migração segura para perfis criados antes do Passo 0. Somente alunos que
+# ainda não possuem nenhum progresso podem voltar de 1 para 0.
+mutation InitializeMyTrail @auth(level: USER_EMAIL_VERIFIED) {
+  affectedRows: _execute(
+    sql: """
+      UPDATE users AS u
+      SET
+        current_phase = 0,
+        updated_at = CURRENT_TIMESTAMP
+      WHERE
+        u.firebase_uid = $1
+        AND u.current_phase = 1
+        AND NOT EXISTS (
+          SELECT 1
+          FROM student_progress AS sp
+          WHERE sp.user_uid = u.firebase_uid
+        )
+    """
+    params: [{ _expr: "auth.uid" }]
+  )
+}
+
+# O Passo 0 é concluído uma única vez. A mesma instrução SQL registra o
+# progresso, libera a Fase 1, credita a recompensa de conteúdo e cria o
+# lançamento no livro-caixa.
+mutation CompleteMyIntroduction @auth(level: USER_EMAIL_VERIFIED) {
+  affectedRows: _execute(
+    sql: """
+      WITH settings AS (
+        SELECT
+          COALESCE((
+            SELECT first_content_reward
+            FROM economy_config
+            WHERE config_key = 'default'
+          ), 20)::integer AS base_reward,
+          COALESCE((
+            SELECT streak_tier_3_percent
+            FROM economy_config
+            WHERE config_key = 'default'
+          ), 110)::integer AS tier_3,
+          COALESCE((
+            SELECT streak_tier_5_percent
+            FROM economy_config
+            WHERE config_key = 'default'
+          ), 120)::integer AS tier_5,
+          COALESCE((
+            SELECT streak_tier_7_percent
+            FROM economy_config
+            WHERE config_key = 'default'
+          ), 130)::integer AS tier_7
+      ),
+      local_clock AS (
+        SELECT
+          (CURRENT_TIMESTAMP AT TIME ZONE 'America/Fortaleza')::date
+            AS local_date
+      ),
+      active_competition AS (
+        SELECT period.id
+        FROM competition_periods AS period
+        WHERE
+          period.scope = 'REGULAR'
+          AND period.status IN ('SCHEDULED', 'ACTIVE')
+          AND period.starts_at <= CURRENT_TIMESTAMP
+          AND period.ends_at > CURRENT_TIMESTAMP
+        ORDER BY period.starts_at DESC
+        LIMIT 1
+      ),
+      completed_progress AS (
+        INSERT INTO student_progress (
+          user_uid,
+          phase_number,
+          status,
+          score,
+          attempts,
+          correct_answers,
+          wrong_answers,
+          started_at,
+          completed_at,
+          updated_at
+        )
+        SELECT
+          u.firebase_uid,
+          0,
+          'COMPLETED',
+          100,
+          1,
+          1,
+          0,
+          CURRENT_TIMESTAMP,
+          CURRENT_TIMESTAMP,
+          CURRENT_TIMESTAMP
+        FROM users AS u
+        WHERE
+          u.firebase_uid = $1
+          AND u.current_phase = 0
+        ON CONFLICT (user_uid, phase_number) DO NOTHING
+        RETURNING user_uid
+      ),
+      reward_seed AS (
+        SELECT
+          u.firebase_uid,
+          u.class_group,
+          settings.base_reward,
+          settings.tier_3,
+          settings.tier_5,
+          settings.tier_7,
+          local_clock.local_date,
+          CASE
+            WHEN u.last_streak_date = local_clock.local_date
+              THEN GREATEST(u.current_streak, 1)
+            WHEN u.last_streak_date = local_clock.local_date - 1
+              THEN u.current_streak + 1
+            ELSE 1
+          END AS next_streak
+        FROM users AS u
+        INNER JOIN completed_progress AS progress
+          ON progress.user_uid = u.firebase_uid
+        CROSS JOIN settings
+        CROSS JOIN local_clock
+      ),
+      reward_context AS (
+        SELECT
+          reward_seed.*,
+          100 AS multiplier_percent
+        FROM reward_seed
+      ),
+      reward_values AS (
+        SELECT
+          reward_context.*,
+          FLOOR(
+            base_reward * multiplier_percent / 100.0
+          )::integer AS reward_amount
+        FROM reward_context
+      ),
+      credited_user AS (
+        UPDATE users AS u
+        SET
+          current_phase = 1,
+          capi_coins = u.capi_coins + values.reward_amount,
+          current_streak = values.next_streak,
+          last_streak_date = values.local_date,
+          updated_at = CURRENT_TIMESTAMP
+        FROM reward_values AS values
+        WHERE u.firebase_uid = values.firebase_uid
+        RETURNING
+          u.firebase_uid,
+          values.class_group,
+          values.base_reward,
+          values.multiplier_percent,
+          values.reward_amount,
+          values.local_date
+      )
+      INSERT INTO capi_coin_transactions (
+        user_uid,
+        amount,
+        base_amount,
+        streak_multiplier_percent,
+        streak_bonus,
+        transaction_type,
+        reason,
+        source_id,
+        phase_number,
+        class_group,
+        competition_period_id,
+        competition_week,
+        created_at
+      )
+      SELECT
+        credited_user.firebase_uid,
+        credited_user.reward_amount,
+        credited_user.base_reward,
+        credited_user.multiplier_percent,
+        credited_user.reward_amount - credited_user.base_reward,
+        'CONTENT_REWARD',
+        'Conclusão do Passo 0',
+        'introduction-0',
+        0,
+        credited_user.class_group,
+        (SELECT id FROM active_competition),
+        (
+          credited_user.local_date
+          - (
+            EXTRACT(ISODOW FROM credited_user.local_date)::integer - 1
+          )
+        )::date,
+        CURRENT_TIMESTAMP
+      FROM credited_user
+    """
+    params: [{ _expr: "auth.uid" }]
+  )
+}
+
+# Ao concluir o conteúdo da fase atual, cria o estado IN_PROGRESS e paga a
+# recompensa de conteúdo. O INSERT com conflito ignorado garante idempotência.
+mutation CompleteMyCurrentPhaseContent($phaseNumber: Int!)
+  @auth(level: USER_EMAIL_VERIFIED) {
+  affectedRows: _execute(
+    sql: """
+      WITH settings AS (
+        SELECT
+          COALESCE((
+            SELECT first_content_reward
+            FROM economy_config
+            WHERE config_key = 'default'
+          ), 20)::integer AS base_reward,
+          COALESCE((
+            SELECT streak_tier_3_percent
+            FROM economy_config
+            WHERE config_key = 'default'
+          ), 110)::integer AS tier_3,
+          COALESCE((
+            SELECT streak_tier_5_percent
+            FROM economy_config
+            WHERE config_key = 'default'
+          ), 120)::integer AS tier_5,
+          COALESCE((
+            SELECT streak_tier_7_percent
+            FROM economy_config
+            WHERE config_key = 'default'
+          ), 130)::integer AS tier_7
+      ),
+      local_clock AS (
+        SELECT
+          (CURRENT_TIMESTAMP AT TIME ZONE 'America/Fortaleza')::date
+            AS local_date
+      ),
+      active_competition AS (
+        SELECT period.id
+        FROM competition_periods AS period
+        WHERE
+          period.scope = 'REGULAR'
+          AND period.status IN ('SCHEDULED', 'ACTIVE')
+          AND period.starts_at <= CURRENT_TIMESTAMP
+          AND period.ends_at > CURRENT_TIMESTAMP
+        ORDER BY period.starts_at DESC
+        LIMIT 1
+      ),
+      started_progress AS (
+        INSERT INTO student_progress (
+          user_uid,
+          phase_number,
+          status,
+          score,
+          attempts,
+          correct_answers,
+          wrong_answers,
+          started_at,
+          updated_at
+        )
+        SELECT
+          u.firebase_uid,
+          $1,
+          'IN_PROGRESS',
+          0,
+          0,
+          0,
+          0,
+          CURRENT_TIMESTAMP,
+          CURRENT_TIMESTAMP
+        FROM users AS u
+        WHERE
+          u.firebase_uid = $2
+          AND u.current_phase = $1
+          AND $1 BETWEEN 1 AND 4
+        ON CONFLICT (user_uid, phase_number) DO UPDATE
+        SET
+          status = 'IN_PROGRESS',
+          started_at = COALESCE(
+            student_progress.started_at,
+            CURRENT_TIMESTAMP
+          ),
+          updated_at = CURRENT_TIMESTAMP
+        WHERE student_progress.status = 'NOT_STARTED'
+        RETURNING user_uid
+      ),
+      reward_seed AS (
+        SELECT
+          u.firebase_uid,
+          u.class_group,
+          settings.base_reward,
+          settings.tier_3,
+          settings.tier_5,
+          settings.tier_7,
+          local_clock.local_date,
+          CASE
+            WHEN u.last_streak_date = local_clock.local_date
+              THEN GREATEST(u.current_streak, 1)
+            WHEN u.last_streak_date = local_clock.local_date - 1
+              THEN u.current_streak + 1
+            ELSE 1
+          END AS next_streak
+        FROM users AS u
+        INNER JOIN started_progress AS progress
+          ON progress.user_uid = u.firebase_uid
+        CROSS JOIN settings
+        CROSS JOIN local_clock
+      ),
+      reward_context AS (
+        SELECT
+          reward_seed.*,
+          100 AS multiplier_percent
+        FROM reward_seed
+      ),
+      reward_values AS (
+        SELECT
+          reward_context.*,
+          FLOOR(
+            base_reward * multiplier_percent / 100.0
+          )::integer AS reward_amount
+        FROM reward_context
+      ),
+      credited_user AS (
+        UPDATE users AS u
+        SET
+          capi_coins = u.capi_coins + values.reward_amount,
+          current_streak = values.next_streak,
+          last_streak_date = values.local_date,
+          updated_at = CURRENT_TIMESTAMP
+        FROM reward_values AS values
+        WHERE u.firebase_uid = values.firebase_uid
+        RETURNING
+          u.firebase_uid,
+          values.class_group,
+          values.base_reward,
+          values.multiplier_percent,
+          values.reward_amount,
+          values.local_date
+      )
+      INSERT INTO capi_coin_transactions (
+        user_uid,
+        amount,
+        base_amount,
+        streak_multiplier_percent,
+        streak_bonus,
+        transaction_type,
+        reason,
+        source_id,
+        phase_number,
+        class_group,
+        competition_period_id,
+        competition_week,
+        created_at
+      )
+      SELECT
+        credited_user.firebase_uid,
+        credited_user.reward_amount,
+        credited_user.base_reward,
+        credited_user.multiplier_percent,
+        credited_user.reward_amount - credited_user.base_reward,
+        'CONTENT_REWARD',
+        CONCAT('Conteúdo da Fase ', $1::text),
+        CONCAT('phase-', $1::text, '-content'),
+        $1,
+        credited_user.class_group,
+        (SELECT id FROM active_competition),
+        (
+          credited_user.local_date
+          - (
+            EXTRACT(ISODOW FROM credited_user.local_date)::integer - 1
+          )
+        )::date,
+        CURRENT_TIMESTAMP
+      FROM credited_user
+    """
+    params: [$phaseNumber, { _expr: "auth.uid" }]
+  )
+}
+
+# Registra uma tentativa que ainda não alcançou a pontuação mínima. Não libera
+# a próxima fase e não gera moedas.
+mutation RegisterMyCurrentPhaseAttempt(
+  $attemptId: UUID!
+  $sessionId: UUID!
+  $studentUid: String!
+  $activityId: String!
+  $phaseNumber: Int!
+  $score: Int!
+  $correctAnswers: Int!
+  $wrongAnswers: Int!
+)
+  @auth(level: NO_ACCESS) {
+  affectedRows: _execute(
+    sql: """
+      WITH eligible_attempt AS (
+        SELECT
+          sp.user_uid,
+          sp.phase_number
+        FROM student_progress AS sp
+        INNER JOIN users AS u
+          ON u.firebase_uid = sp.user_uid
+        WHERE
+          sp.user_uid = $8
+          AND sp.phase_number = $4
+          AND EXISTS (
+            SELECT 1
+            FROM activity_sessions AS session
+            WHERE
+              session.id = $2::uuid
+              AND session.user_uid = $8
+              AND session.activity_id = $3
+              AND session.phase_number = $4
+              AND session.status = 'OPEN'
+          )
+          AND (
+            (
+              sp.status = 'IN_PROGRESS'
+              AND u.current_phase = $4
+            )
+            OR (
+              sp.status = 'COMPLETED'
+              AND $4 <= u.current_phase
+            )
+          )
+          AND $4 BETWEEN 1 AND 4
+          AND $5 BETWEEN 0 AND 59
+          AND $6 >= 0
+          AND $7 >= 0
+          AND LENGTH($3) BETWEEN 1 AND 128
+      ),
+      created_attempt AS (
+        INSERT INTO activity_attempts (
+          id,
+          user_uid,
+          activity_id,
+          activity_session_id,
+          phase_number,
+          score,
+          correct_answers,
+          wrong_answers,
+          passed,
+          first_completion,
+          reward_base,
+          streak_multiplier_percent,
+          streak_bonus,
+          reward_amount,
+          reward_limit_reached,
+          created_at
+        )
+        SELECT
+          $1::uuid,
+          eligible_attempt.user_uid,
+          $3,
+          $2::uuid,
+          $4,
+          $5,
+          $6,
+          $7,
+          FALSE,
+          FALSE,
+          0,
+          100,
+          0,
+          0,
+          FALSE,
+          CURRENT_TIMESTAMP
+        FROM eligible_attempt
+        ON CONFLICT (id) DO NOTHING
+        RETURNING user_uid, phase_number
+      )
+      UPDATE student_progress AS sp
+      SET
+        score = GREATEST(sp.score, $5),
+        attempts = sp.attempts + 1,
+        correct_answers = GREATEST(sp.correct_answers, $6),
+        wrong_answers = sp.wrong_answers + $7,
+        updated_at = CURRENT_TIMESTAMP
+      FROM created_attempt
+      WHERE
+        sp.user_uid = created_attempt.user_uid
+        AND sp.phase_number = created_attempt.phase_number
+    """
+    params: [
+      $attemptId
+      $sessionId
+      $activityId
+      $phaseNumber
+      $score
+      $correctAnswers
+      $wrongAnswers
+      $studentUid
+    ]
+  )
+}
+
+# Conclusão atômica e idempotente da atividade atual. A pontuação mínima é
+# validada na autorização; o SQL só aceita a fase corrente em IN_PROGRESS.
+# O streak usa CURRENT_DATE do servidor:
+# - mesma data: mantém o valor;
+# - dia imediatamente anterior: soma um;
+# - intervalo maior: reinicia em um.
+mutation CompleteMyCurrentPhase(
+  $attemptId: UUID!
+  $sessionId: UUID!
+  $studentUid: String!
+  $activityId: String!
+  $phaseNumber: Int!
+  $score: Int!
+  $correctAnswers: Int!
+  $wrongAnswers: Int!
+)
+  @auth(level: NO_ACCESS) {
+  affectedRows: _execute(
+    sql: """
+      WITH settings AS (
+        SELECT
+          COALESCE((
+            SELECT first_activity_reward
+            FROM economy_config
+            WHERE config_key = 'default'
+          ), 100)::integer AS first_reward,
+          COALESCE((
+            SELECT repeat_activity_reward
+            FROM economy_config
+            WHERE config_key = 'default'
+          ), 20)::integer AS repeat_reward,
+          (
+            SELECT rewarded_repeat_limit_per_day
+            FROM economy_config
+            WHERE config_key = 'default'
+          )::integer AS repeat_limit,
+          COALESCE((
+            SELECT minimum_rewarded_attempt_interval_seconds
+            FROM economy_config
+            WHERE config_key = 'default'
+          ), 30)::integer AS minimum_reward_interval_seconds,
+          COALESCE((
+            SELECT streak_tier_3_percent
+            FROM economy_config
+            WHERE config_key = 'default'
+          ), 110)::integer AS tier_3,
+          COALESCE((
+            SELECT streak_tier_5_percent
+            FROM economy_config
+            WHERE config_key = 'default'
+          ), 120)::integer AS tier_5,
+          COALESCE((
+            SELECT streak_tier_7_percent
+            FROM economy_config
+            WHERE config_key = 'default'
+          ), 130)::integer AS tier_7
+      ),
+      local_clock AS (
+        SELECT
+          (CURRENT_TIMESTAMP AT TIME ZONE 'America/Fortaleza')::date
+            AS local_date
+      ),
+      active_competition AS (
+        SELECT period.id
+        FROM competition_periods AS period
+        WHERE
+          period.scope = 'REGULAR'
+          AND period.status IN ('SCHEDULED', 'ACTIVE')
+          AND period.starts_at <= CURRENT_TIMESTAMP
+          AND period.ends_at > CURRENT_TIMESTAMP
+        ORDER BY period.starts_at DESC
+        LIMIT 1
+      ),
+      eligible_attempt AS (
+        SELECT
+          $1::uuid AS attempt_id,
+          $2::uuid AS activity_session_id,
+          $3 AS activity_id,
+          u.firebase_uid,
+          u.class_group,
+          u.current_phase,
+          u.current_streak,
+          u.last_streak_date,
+          sp.status,
+          (sp.status = 'IN_PROGRESS') AS first_completion,
+          settings.*,
+          local_clock.local_date,
+          (
+            SELECT COUNT(*)::integer
+            FROM activity_attempts AS previous
+            WHERE
+              previous.user_uid = u.firebase_uid
+              AND previous.passed = TRUE
+              AND previous.first_completion = FALSE
+              AND previous.reward_amount > 0
+              AND (
+                previous.created_at
+                AT TIME ZONE 'America/Fortaleza'
+              )::date = local_clock.local_date
+          ) AS rewarded_repeats_today,
+          (
+            SELECT MAX(previous.created_at)
+            FROM activity_attempts AS previous
+            WHERE
+              previous.user_uid = u.firebase_uid
+              AND previous.passed = TRUE
+              AND previous.reward_amount > 0
+          ) AS last_rewarded_attempt_at
+        FROM users AS u
+        INNER JOIN student_progress AS sp
+          ON sp.user_uid = u.firebase_uid
+          AND sp.phase_number = $4
+        CROSS JOIN settings
+        CROSS JOIN local_clock
+        WHERE
+          u.firebase_uid = $8
+          AND EXISTS (
+            SELECT 1
+            FROM activity_sessions AS session
+            WHERE
+              session.id = $2::uuid
+              AND session.user_uid = $8
+              AND session.activity_id = $3
+              AND session.phase_number = $4
+              AND session.status = 'OPEN'
+          )
+          AND (
+            (
+              sp.status = 'IN_PROGRESS'
+              AND u.current_phase = $4
+            )
+            OR (
+              sp.status = 'COMPLETED'
+              AND $4 <= u.current_phase
+            )
+          )
+          AND $4 BETWEEN 1 AND 4
+          AND $5 BETWEEN 60 AND 100
+          AND $6 >= 1
+          AND $7 >= 0
+          AND LENGTH($3) BETWEEN 1 AND 128
+      ),
+      reward_policy AS (
+        SELECT
+          eligible_attempt.*,
+          (
+            NOT first_completion
+            AND repeat_limit IS NOT NULL
+            AND rewarded_repeats_today >= repeat_limit
+          ) AS reward_limit_reached,
+          CASE
+            WHEN NOT first_completion
+              AND last_rewarded_attempt_at IS NOT NULL
+              AND last_rewarded_attempt_at > (
+                CURRENT_TIMESTAMP
+                - minimum_reward_interval_seconds * INTERVAL '1 second'
+              ) THEN 'RATE_LIMIT'
+            WHEN NOT first_completion
+              AND repeat_limit IS NOT NULL
+              AND rewarded_repeats_today >= repeat_limit
+              THEN 'DAILY_LIMIT'
+            ELSE 'NONE'
+          END::reward_suppression_reason AS reward_suppression_reason,
+          CASE
+            WHEN first_completion THEN first_reward
+            WHEN last_rewarded_attempt_at IS NOT NULL
+              AND last_rewarded_attempt_at > (
+                CURRENT_TIMESTAMP
+                - minimum_reward_interval_seconds * INTERVAL '1 second'
+              ) THEN 0
+            WHEN repeat_limit IS NULL
+              OR rewarded_repeats_today < repeat_limit
+              THEN repeat_reward
+            ELSE 0
+          END AS reward_base
+        FROM eligible_attempt
+      ),
+      streak_seed AS (
+        SELECT
+          reward_policy.*,
+          CASE
+            WHEN reward_base <= 0 THEN current_streak
+            WHEN last_streak_date = local_date
+              THEN GREATEST(current_streak, 1)
+            WHEN last_streak_date = local_date - 1
+              THEN current_streak + 1
+            ELSE 1
+          END AS next_streak
+        FROM reward_policy
+      ),
+      reward_context AS (
+        SELECT
+          streak_seed.*,
+          100 AS multiplier_percent
+        FROM streak_seed
+      ),
+      reward_values AS (
+        SELECT
+          reward_context.*,
+          FLOOR(
+            reward_base * multiplier_percent / 100.0
+          )::integer AS reward_amount
+        FROM reward_context
+      ),
+      created_attempt AS (
+        INSERT INTO activity_attempts (
+          id,
+          user_uid,
+          activity_id,
+          activity_session_id,
+          phase_number,
+          score,
+          correct_answers,
+          wrong_answers,
+          passed,
+          first_completion,
+          reward_base,
+          streak_multiplier_percent,
+          streak_bonus,
+          reward_amount,
+          reward_limit_reached,
+          reward_suppression_reason,
+          created_at
+        )
+        SELECT
+          attempt_id,
+          firebase_uid,
+          activity_id,
+          activity_session_id,
+          $4,
+          $5,
+          $6,
+          $7,
+          TRUE,
+          first_completion,
+          reward_base,
+          multiplier_percent,
+          reward_amount - reward_base,
+          reward_amount,
+          reward_limit_reached,
+          reward_suppression_reason,
+          CURRENT_TIMESTAMP
+        FROM reward_values
+        ON CONFLICT (id) DO NOTHING
+        RETURNING id, user_uid, phase_number
+      ),
+      updated_progress AS (
+        UPDATE student_progress AS sp
+        SET
+          status = 'COMPLETED',
+          score = GREATEST(sp.score, $5),
+          attempts = sp.attempts + 1,
+          correct_answers = GREATEST(sp.correct_answers, $6),
+          wrong_answers = sp.wrong_answers + $7,
+          completed_at = COALESCE(sp.completed_at, CURRENT_TIMESTAMP),
+          updated_at = CURRENT_TIMESTAMP
+        FROM created_attempt
+        WHERE
+          sp.user_uid = created_attempt.user_uid
+          AND sp.phase_number = created_attempt.phase_number
+        RETURNING sp.user_uid
+      ),
+      rewarded_user AS (
+        UPDATE users AS u
+        SET
+          current_phase = CASE
+            WHEN values.first_completion
+              THEN LEAST(u.current_phase + 1, 4)
+            ELSE u.current_phase
+          END,
+          capi_coins = u.capi_coins + values.reward_amount,
+          current_streak = CASE
+            WHEN values.reward_amount > 0 THEN values.next_streak
+            ELSE u.current_streak
+          END,
+          last_streak_date = CASE
+            WHEN values.reward_amount > 0 THEN values.local_date
+            ELSE u.last_streak_date
+          END,
+          updated_at = CURRENT_TIMESTAMP
+        FROM created_attempt
+        INNER JOIN reward_values AS values
+          ON values.attempt_id = created_attempt.id
+        WHERE u.firebase_uid = created_attempt.user_uid
+        RETURNING
+          u.firebase_uid,
+          created_attempt.id AS attempt_id,
+          values.activity_id,
+          values.first_completion,
+          values.reward_base,
+          values.multiplier_percent,
+          values.reward_amount,
+          values.class_group,
+          values.local_date
+      )
+      INSERT INTO capi_coin_transactions (
+        user_uid,
+        attempt_id,
+        amount,
+        base_amount,
+        streak_multiplier_percent,
+        streak_bonus,
+        transaction_type,
+        reason,
+        source_id,
+        phase_number,
+        class_group,
+        competition_period_id,
+        competition_week,
+        created_at
+      )
+      SELECT
+        rewarded_user.firebase_uid,
+        rewarded_user.attempt_id,
+        rewarded_user.reward_amount,
+        rewarded_user.reward_base,
+        rewarded_user.multiplier_percent,
+        rewarded_user.reward_amount - rewarded_user.reward_base,
+        CASE
+          WHEN rewarded_user.first_completion THEN 'ACTIVITY_REWARD'
+          ELSE 'ACTIVITY_REPEAT_REWARD'
+        END::capi_coin_transaction_type,
+        CASE
+          WHEN rewarded_user.first_completion
+            THEN CONCAT('Atividade da Fase ', $4::text)
+          ELSE CONCAT('Revisão da atividade da Fase ', $4::text)
+        END,
+        $3,
+        $4,
+        rewarded_user.class_group,
+        (SELECT id FROM active_competition),
+        (
+          rewarded_user.local_date
+          - (
+            EXTRACT(ISODOW FROM rewarded_user.local_date)::integer - 1
+          )
+        )::date,
+        CURRENT_TIMESTAMP
+      FROM rewarded_user
+      WHERE rewarded_user.reward_amount > 0
+    """
+    params: [
+      $attemptId
+      $sessionId
+      $activityId
+      $phaseNumber
+      $score
+      $correctAnswers
+      $wrongAnswers
+      $studentUid
+    ]
+  )
+}
+
+mutation ExpireTestRuns @auth(level: NO_ACCESS) {
+  affectedRows: _execute(
+    sql: """
+      UPDATE test_runs
+      SET
+        status = 'EXPIRED',
+        active_slot = NULL,
+        ended_at = COALESCE(ended_at, ends_at),
+        updated_at = CURRENT_TIMESTAMP
+      WHERE status = 'ACTIVE' AND ends_at <= CURRENT_TIMESTAMP
+    """
+  )
+}
+
+mutation ActivateTeacherTestRun(
+  $testRunId: UUID!
+  $durationMinutes: Int!
+  $actorUid: String!
+) @auth(level: NO_ACCESS) {
+  affectedRows: _execute(
+    sql: """
+      WITH expired AS (
+        UPDATE test_runs
+        SET
+          status = 'EXPIRED',
+          active_slot = NULL,
+          ended_at = COALESCE(ended_at, ends_at),
+          updated_at = CURRENT_TIMESTAMP
+        WHERE status = 'ACTIVE' AND ends_at <= CURRENT_TIMESTAMP
+      ),
+      authorized_teacher AS (
+        SELECT teacher.firebase_uid
+        FROM users AS teacher
+        WHERE
+          teacher.firebase_uid = $3
+          AND teacher.role = 'TEACHER'
+          AND teacher.profile_completed = TRUE
+        LIMIT 1
+      ),
+      created AS (
+        INSERT INTO test_runs (
+          id, created_by_uid, status, active_slot, duration_minutes,
+          starts_at, ends_at, created_at, updated_at
+        )
+        SELECT
+          $1::uuid,
+          teacher.firebase_uid,
+          'ACTIVE',
+          'ACTIVE',
+          $2,
+          CURRENT_TIMESTAMP,
+          CURRENT_TIMESTAMP + ($2 * INTERVAL '1 minute'),
+          CURRENT_TIMESTAMP,
+          CURRENT_TIMESTAMP
+        FROM authorized_teacher AS teacher
+        WHERE $2 BETWEEN 5 AND 120
+        ON CONFLICT (active_slot) DO NOTHING
+        RETURNING id, created_by_uid, duration_minutes, ends_at
+      )
+      INSERT INTO test_run_audit (
+        test_run_id, actor_uid, action, details, created_at
+      )
+      SELECT
+        created.id,
+        created.created_by_uid,
+        'ACTIVATED',
+        jsonb_build_object(
+          'durationMinutes', created.duration_minutes,
+          'endsAt', created.ends_at,
+          'accessPolicy', 'TEACHER_OWNER_ONLY'
+        ),
+        CURRENT_TIMESTAMP
+      FROM created
+    """
+    params: [$testRunId, $durationMinutes, $actorUid]
+  )
+}
+
+mutation EndTeacherTestRun($testRunId: UUID!, $actorUid: String!)
+  @auth(level: NO_ACCESS) {
+  affectedRows: _execute(
+    sql: """
+      WITH ended AS (
+        UPDATE test_runs AS run
+        SET
+          status = 'ENDED',
+          active_slot = NULL,
+          ended_at = CURRENT_TIMESTAMP,
+          updated_at = CURRENT_TIMESTAMP
+        WHERE
+          run.id = $1::uuid
+          AND run.created_by_uid = $2
+          AND run.status = 'ACTIVE'
+          AND EXISTS (
+            SELECT 1 FROM users AS teacher
+            WHERE teacher.firebase_uid = $2
+              AND teacher.role = 'TEACHER'
+              AND teacher.profile_completed = TRUE
+          )
+        RETURNING id, created_by_uid
+      )
+      INSERT INTO test_run_audit (
+        test_run_id, actor_uid, action, details, created_at
+      )
+      SELECT id, created_by_uid, 'ENDED', NULL, CURRENT_TIMESTAMP
+      FROM ended
+    """
+    params: [$testRunId, $actorUid]
+  )
+}
+
+mutation CleanTeacherTestRun($testRunId: UUID!, $actorUid: String!)
+  @auth(level: NO_ACCESS) {
+  affectedRows: _execute(
+    sql: """
+      WITH authorized_run AS (
+        SELECT run.id, run.created_by_uid
+        FROM test_runs AS run
+        INNER JOIN users AS teacher
+          ON teacher.firebase_uid = run.created_by_uid
+        WHERE
+          run.id = $1::uuid
+          AND run.created_by_uid = $2
+          AND run.status IN ('ENDED', 'EXPIRED')
+          AND teacher.role = 'TEACHER'
+          AND teacher.profile_completed = TRUE
+      ),
+      deleted_attempts AS (
+        DELETE FROM activity_attempts AS attempt
+        USING authorized_run
+        WHERE
+          attempt.test_run_id = authorized_run.id
+          AND attempt.is_test = TRUE
+        RETURNING attempt.id
+      ),
+      deleted_sessions AS (
+        DELETE FROM activity_sessions AS session
+        USING authorized_run
+        WHERE
+          session.test_run_id = authorized_run.id
+          AND session.is_test = TRUE
+        RETURNING session.id
+      ),
+      cleaned AS (
+        UPDATE test_runs AS run
+        SET
+          status = 'CLEANED',
+          cleaned_at = CURRENT_TIMESTAMP,
+          updated_at = CURRENT_TIMESTAMP
+        FROM authorized_run
+        WHERE run.id = authorized_run.id
+        RETURNING run.id, run.created_by_uid
+      )
+      INSERT INTO test_run_audit (
+        test_run_id, actor_uid, action, details, created_at
+      )
+      SELECT
+        cleaned.id,
+        cleaned.created_by_uid,
+        'CLEANED',
+        jsonb_build_object(
+          'attemptsDeleted', (SELECT COUNT(*) FROM deleted_attempts),
+          'sessionsDeleted', (SELECT COUNT(*) FROM deleted_sessions)
+        ),
+        CURRENT_TIMESTAMP
+      FROM cleaned
+    """
+    params: [$testRunId, $actorUid]
+  )
+}
+
+mutation CreateTestActivitySession(
+  $sessionId: UUID!
+  $testRunId: UUID!
+  $actorUid: String!
+  $activityId: String!
+  $phaseNumber: Int!
+  $variantId: String
+  $contentVersion: String!
+  $publicPayload: Any!
+  $answerKey: Any!
+  $expiresAt: Timestamp!
+) @auth(level: NO_ACCESS) {
+  affectedRows: _execute(
+    sql: """
+      WITH authorized_run AS (
+        SELECT run.id, run.created_by_uid, run.ends_at
+        FROM test_runs AS run
+        INNER JOIN users AS teacher
+          ON teacher.firebase_uid = run.created_by_uid
+        WHERE
+          run.id = $2::uuid
+          AND run.created_by_uid = $3
+          AND run.status = 'ACTIVE'
+          AND run.starts_at <= CURRENT_TIMESTAMP
+          AND run.ends_at > CURRENT_TIMESTAMP
+          AND teacher.role = 'TEACHER'
+          AND teacher.profile_completed = TRUE
+      ),
+      created AS (
+        INSERT INTO activity_sessions (
+          id, user_uid, activity_id, phase_number, variant_id,
+          content_version, public_payload, answer_key, status,
+          is_test, test_run_id, expires_at, created_at, updated_at
+        )
+        SELECT
+          $1::uuid,
+          authorized_run.created_by_uid,
+          $4,
+          $5,
+          $6,
+          $7,
+          $8::jsonb,
+          $9::jsonb,
+          'OPEN',
+          TRUE,
+          authorized_run.id,
+          LEAST($10, authorized_run.ends_at),
+          CURRENT_TIMESTAMP,
+          CURRENT_TIMESTAMP
+        FROM authorized_run
+        WHERE $5 BETWEEN 1 AND 4
+        ON CONFLICT (id) DO NOTHING
+        RETURNING id, user_uid, test_run_id, activity_id, phase_number
+      )
+      INSERT INTO test_run_audit (
+        test_run_id, actor_uid, action, details, created_at
+      )
+      SELECT
+        created.test_run_id,
+        created.user_uid,
+        'SESSION_STARTED',
+        jsonb_build_object(
+          'sessionId', created.id,
+          'activityId', created.activity_id,
+          'phaseNumber', created.phase_number
+        ),
+        CURRENT_TIMESTAMP
+      FROM created
+    """
+    params: [
+      $sessionId
+      $testRunId
+      $actorUid
+      $activityId
+      $phaseNumber
+      $variantId
+      $contentVersion
+      $publicPayload
+      $answerKey
+      $expiresAt
+    ]
+  )
+}
+
+mutation RecordTestActivityAttempt(
+  $attemptId: UUID!
+  $sessionId: UUID!
+  $testRunId: UUID!
+  $actorUid: String!
+  $activityId: String!
+  $phaseNumber: Int!
+  $score: Int!
+  $correctAnswers: Int!
+  $wrongAnswers: Int!
+  $passed: Boolean!
+) @auth(level: NO_ACCESS) {
+  affectedRows: _execute(
+    sql: """
+      WITH authorized_session AS (
+        SELECT session.id, session.user_uid, session.test_run_id
+        FROM activity_sessions AS session
+        INNER JOIN test_runs AS run ON run.id = session.test_run_id
+        INNER JOIN users AS teacher ON teacher.firebase_uid = run.created_by_uid
+        WHERE
+          session.id = $2::uuid
+          AND session.test_run_id = $3::uuid
+          AND session.user_uid = $4
+          AND session.activity_id = $5
+          AND session.phase_number = $6
+          AND session.status = 'OPEN'
+          AND session.is_test = TRUE
+          AND session.expires_at > CURRENT_TIMESTAMP
+          AND run.status = 'ACTIVE'
+          AND run.ends_at > CURRENT_TIMESTAMP
+          AND teacher.role = 'TEACHER'
+          AND teacher.profile_completed = TRUE
+      ),
+      created AS (
+        INSERT INTO activity_attempts (
+          id, user_uid, activity_id, activity_session_id, phase_number,
+          score, correct_answers, wrong_answers, passed, first_completion,
+          reward_base, streak_multiplier_percent, streak_bonus, reward_amount,
+          reward_limit_reached, reward_suppression_reason, is_test, test_run_id,
+          created_at
+        )
+        SELECT
+          $1::uuid,
+          authorized_session.user_uid,
+          $5,
+          authorized_session.id,
+          $6,
+          $7,
+          $8,
+          $9,
+          $10,
+          FALSE,
+          0,
+          100,
+          0,
+          0,
+          FALSE,
+          'NONE',
+          TRUE,
+          authorized_session.test_run_id,
+          CURRENT_TIMESTAMP
+        FROM authorized_session
+        ON CONFLICT (id) DO NOTHING
+        RETURNING id, user_uid, test_run_id, score, passed
+      ),
+      submitted AS (
+        UPDATE activity_sessions AS session
+        SET
+          status = 'SUBMITTED',
+          submitted_at = CURRENT_TIMESTAMP,
+          updated_at = CURRENT_TIMESTAMP
+        FROM created
+        WHERE session.id = created.id
+        RETURNING created.id, created.user_uid, created.test_run_id,
+          created.score, created.passed
+      )
+      INSERT INTO test_run_audit (
+        test_run_id, actor_uid, action, details, created_at
+      )
+      SELECT
+        submitted.test_run_id,
+        submitted.user_uid,
+        'SUBMITTED',
+        jsonb_build_object(
+          'sessionId', submitted.id,
+          'score', submitted.score,
+          'passed', submitted.passed
+        ),
+        CURRENT_TIMESTAMP
+      FROM submitted
+    """
+    params: [
+      $attemptId
+      $sessionId
+      $testRunId
+      $actorUid
+      $activityId
+      $phaseNumber
+      $score
+      $correctAnswers
+      $wrongAnswers
+      $passed
+    ]
+  )
+}
+
+mutation UpdateAuthoritativeActivitySessionState(
+  $sessionId: UUID!
+  $studentUid: String!
+  $answerKey: Any!
+  $publicPayload: Any!
+) @auth(level: NO_ACCESS) {
+  affectedRows: _execute(
+    sql: """
+      UPDATE activity_sessions
+      SET
+        answer_key = $3::jsonb,
+        public_payload = $4::jsonb,
+        updated_at = CURRENT_TIMESTAMP
+      WHERE id = $1::uuid
+        AND user_uid = $2
+        AND status = 'OPEN'
+    """
+    params: [$sessionId, $studentUid, $answerKey, $publicPayload]
+  )
+}
+
+# Uma única instrução PostgreSQL valida a atomicidade da carga: ou o lote
+# inteiro e seu hash são gravados, ou nenhuma linha é alterada.
+mutation ImportPedagogicalBank(
+  $loadHash: String!
+  $loadVersion: String!
+  $sourceFile: String!
+  $itemCount: Int!
+  $items: Any!
+) @auth(level: NO_ACCESS) {
+  importedRows: _execute(
+    sql: """
+      WITH input_items AS (
+        SELECT parsed.*
+        FROM jsonb_to_recordset($5::jsonb) AS parsed(
+          activity_id text,
+          version text,
+          item_id text,
+          phase_number integer,
+          item_type text,
+          character_id text,
+          difficulty text,
+          stage integer,
+          path_condition text,
+          public_payload jsonb,
+          secret_payload jsonb,
+          source_id text,
+          source_url text,
+          tags text[],
+          active boolean,
+          review_status text,
+          origin text,
+          content_hash text
+        )
+      ), import_stats AS (
+        SELECT
+          COUNT(*) FILTER (WHERE existing.item_id IS NULL)::integer
+            AS inserted_count,
+          COUNT(*) FILTER (
+            WHERE existing.item_id IS NOT NULL
+              AND existing.content_hash IS DISTINCT FROM input.content_hash
+          )::integer AS updated_count,
+          COUNT(*) FILTER (
+            WHERE existing.item_id IS NOT NULL
+              AND existing.content_hash = input.content_hash
+          )::integer AS ignored_count
+        FROM input_items AS input
+        LEFT JOIN pedagogical_items AS existing
+          ON existing.activity_id = input.activity_id
+          AND existing.version = input.version
+          AND existing.item_id = input.item_id
+      ), load_record AS (
+        INSERT INTO pedagogical_bank_loads (
+          load_hash,
+          load_version,
+          source_file,
+          item_count,
+          inserted_count,
+          updated_count,
+          ignored_count,
+          rejected_count,
+          imported_at
+        )
+        SELECT
+          $1,
+          $2,
+          $3,
+          $4,
+          import_stats.inserted_count,
+          import_stats.updated_count,
+          import_stats.ignored_count,
+          0,
+          NOW()
+        FROM import_stats
+        ON CONFLICT (load_hash) DO UPDATE SET
+          load_version = EXCLUDED.load_version,
+          source_file = EXCLUDED.source_file,
+          item_count = EXCLUDED.item_count,
+          inserted_count = EXCLUDED.inserted_count,
+          updated_count = EXCLUDED.updated_count,
+          ignored_count = EXCLUDED.ignored_count,
+          rejected_count = 0,
+          imported_at = NOW()
+        RETURNING load_hash
+      )
+      INSERT INTO pedagogical_items (
+        activity_id,
+        version,
+        item_id,
+        phase_number,
+        item_type,
+        character_id,
+        difficulty,
+        stage,
+        path_condition,
+        public_payload,
+        secret_payload,
+        source_id,
+        source_url,
+        tags,
+        active,
+        review_status,
+        origin,
+        content_hash,
+        load_hash,
+        created_at,
+        updated_at
+      )
+      SELECT
+        input.activity_id,
+        input.version,
+        input.item_id,
+        input.phase_number,
+        input.item_type::pedagogical_item_type,
+        NULLIF(input.character_id, ''),
+        input.difficulty::pedagogical_difficulty,
+        input.stage,
+        NULLIF(input.path_condition, ''),
+        input.public_payload,
+        input.secret_payload,
+        input.source_id,
+        input.source_url,
+        input.tags,
+        input.active,
+        input.review_status::pedagogical_review_status,
+        input.origin,
+        input.content_hash,
+        load_record.load_hash,
+        NOW(),
+        NOW()
+      FROM input_items AS input
+      CROSS JOIN load_record
+      ON CONFLICT (activity_id, version, item_id) DO UPDATE SET
+        phase_number = EXCLUDED.phase_number,
+        item_type = EXCLUDED.item_type,
+        character_id = EXCLUDED.character_id,
+        difficulty = EXCLUDED.difficulty,
+        stage = EXCLUDED.stage,
+        path_condition = EXCLUDED.path_condition,
+        public_payload = EXCLUDED.public_payload,
+        secret_payload = EXCLUDED.secret_payload,
+        source_id = EXCLUDED.source_id,
+        source_url = EXCLUDED.source_url,
+        tags = EXCLUDED.tags,
+        active = EXCLUDED.active,
+        review_status = EXCLUDED.review_status,
+        origin = EXCLUDED.origin,
+        content_hash = EXCLUDED.content_hash,
+        load_hash = EXCLUDED.load_hash,
+        updated_at = NOW()
+      WHERE pedagogical_items.content_hash IS DISTINCT FROM EXCLUDED.content_hash
+    """
+    params: [
+      $loadHash
+      $loadVersion
+      $sourceFile
+      $itemCount
+      $items
+    ]
+  )
+}
+
+mutation BindPilotClass(
+  $studentUid: String!
+  $classGroup: StudentClass!
+) @auth(level: NO_ACCESS) {
+  affectedRows: _execute(
+    sql: """
+      UPDATE users
+      SET
+        class_group = COALESCE(class_group, $2::student_class),
+        updated_at = CURRENT_TIMESTAMP
+      WHERE firebase_uid = $1
+        AND role = 'STUDENT'
+        AND (class_group IS NULL OR class_group = $2::student_class)
+    """
+    params: [$studentUid, $classGroup]
+  )
+}
+
+mutation UpsertPilotCompetitionPeriod(
+  $periodId: UUID!
+  $periodKey: String!
+  $name: String!
+  $startsAt: Timestamp!
+  $endsAt: Timestamp!
+  $schedule: Any!
+) @auth(level: NO_ACCESS) {
+  affectedRows: _execute(
+    sql: """
+      INSERT INTO competition_periods (
+        id,
+        period_key,
+        name,
+        time_zone,
+        schedule,
+        status,
+        active_slot,
+        starts_at,
+        ends_at,
+        created_at,
+        updated_at
+      ) VALUES (
+        $1::uuid,
+        $2,
+        $3,
+        'America/Fortaleza',
+        $6::jsonb,
+        'SCHEDULED',
+        NULL,
+        $4,
+        $5,
+        CURRENT_TIMESTAMP,
+        CURRENT_TIMESTAMP
+      )
+      ON CONFLICT (period_key) DO UPDATE SET
+        name = EXCLUDED.name,
+        time_zone = EXCLUDED.time_zone,
+        schedule = EXCLUDED.schedule,
+        starts_at = EXCLUDED.starts_at,
+        ends_at = EXCLUDED.ends_at,
+        updated_at = CURRENT_TIMESTAMP
+      WHERE competition_periods.status <> 'CLOSED'
+    """
+    params: [$periodId, $periodKey, $name, $startsAt, $endsAt, $schedule]
+  )
+}
+
+mutation SeedLoadTestStudents(
+  $runId: String!
+  $requestedUsers: Int!
+  $users: Any!
+) @auth(level: NO_ACCESS) {
+  affectedRows: _execute(
+    sql: """
+      WITH input_users AS (
+        SELECT parsed.*
+        FROM jsonb_to_recordset($3::jsonb) AS parsed(
+          firebase_uid text,
+          email text,
+          preferred_name text
+        )
+      ), run_record AS (
+        INSERT INTO load_test_runs (
+          run_id,
+          status,
+          requested_users,
+          created_users,
+          started_at
+        ) VALUES ($1, 'SEEDED', $2, 0, CURRENT_TIMESTAMP)
+        ON CONFLICT (run_id) DO UPDATE SET
+          status = 'SEEDED',
+          requested_users = EXCLUDED.requested_users,
+          started_at = CURRENT_TIMESTAMP
+        RETURNING run_id
+      ), seeded_users AS (
+        INSERT INTO users (
+          firebase_uid,
+          email,
+          preferred_name,
+          class_group,
+          role,
+          profile_completed,
+          is_test,
+          test_run_id,
+          origin,
+          capi_coins,
+          current_phase,
+          current_streak,
+          created_at,
+          updated_at
+        )
+        SELECT
+          input.firebase_uid,
+          input.email,
+          input.preferred_name,
+          NULL,
+          'STUDENT',
+          TRUE,
+          TRUE,
+          $1,
+          'LOAD_TEST',
+          0,
+          1,
+          0,
+          CURRENT_TIMESTAMP,
+          CURRENT_TIMESTAMP
+        FROM input_users AS input
+        CROSS JOIN run_record
+        ON CONFLICT (firebase_uid) DO UPDATE SET
+          email = EXCLUDED.email,
+          preferred_name = EXCLUDED.preferred_name,
+          class_group = NULL,
+          profile_completed = TRUE,
+          is_test = TRUE,
+          test_run_id = EXCLUDED.test_run_id,
+          origin = 'LOAD_TEST',
+          capi_coins = 0,
+          current_phase = 1,
+          updated_at = CURRENT_TIMESTAMP
+        WHERE users.is_test = TRUE AND users.origin = 'LOAD_TEST'
+        RETURNING firebase_uid
+      ), seeded_progress AS (
+        INSERT INTO student_progress (
+          user_uid,
+          phase_number,
+          status,
+          score,
+          attempts,
+          correct_answers,
+          wrong_answers,
+          started_at,
+          updated_at
+        )
+        SELECT
+          seeded.firebase_uid,
+          1,
+          'IN_PROGRESS',
+          0,
+          0,
+          0,
+          0,
+          CURRENT_TIMESTAMP,
+          CURRENT_TIMESTAMP
+        FROM seeded_users AS seeded
+        ON CONFLICT (user_uid, phase_number) DO UPDATE SET
+          status = 'IN_PROGRESS',
+          score = 0,
+          attempts = 0,
+          correct_answers = 0,
+          wrong_answers = 0,
+          started_at = CURRENT_TIMESTAMP,
+          completed_at = NULL,
+          updated_at = CURRENT_TIMESTAMP
+        RETURNING user_uid
+      )
+      UPDATE load_test_runs
+      SET created_users = (SELECT COUNT(*)::integer FROM seeded_users)
+      WHERE run_id = $1
+    """
+    params: [$runId, $requestedUsers, $users]
+  )
+}
+
+mutation RecordLoadTestMetrics(
+  $runId: String!
+  $status: String!
+  $metrics: Any!
+) @auth(level: NO_ACCESS) {
+  affectedRows: _execute(
+    sql: """
+      UPDATE load_test_runs
+      SET
+        status = $2,
+        metrics = $3::jsonb,
+        completed_at = CURRENT_TIMESTAMP
+      WHERE run_id = $1
+    """
+    params: [$runId, $status, $metrics]
+  )
+}
+
+mutation CleanupMarkedLoadTestStudents($runId: String!)
+  @auth(level: NO_ACCESS) {
+  affectedRows: _execute(
+    sql: """
+      WITH deleted_users AS (
+        DELETE FROM users
+        WHERE is_test = TRUE
+          AND origin = 'LOAD_TEST'
+          AND firebase_uid LIKE 'loadtest-%'
+        RETURNING firebase_uid
+      )
+      UPDATE load_test_runs
+      SET
+        status = 'DATABASE_CLEANED',
+        deleted_database_users = (SELECT COUNT(*)::integer FROM deleted_users),
+        cleaned_at = CURRENT_TIMESTAMP
+      WHERE run_id = $1
+    """
+    params: [$runId]
+  )
+}
+
+mutation FinalizeLoadTestCleanup(
+  $runId: String!
+  $deletedAuthUsers: Int!
+) @auth(level: NO_ACCESS) {
+  affectedRows: _execute(
+    sql: """
+      UPDATE load_test_runs
+      SET
+        status = 'CLEANED',
+        deleted_auth_users = $2,
+        cleaned_at = CURRENT_TIMESTAMP
+      WHERE run_id = $1
+    """
+    params: [$runId, $deletedAuthUsers]
+  )
+}
+
+# Reset operacional deliberadamente fora da API pública. Preserva o conteúdo
+# pedagógico/editorial e a configuração da economia, mas remove identidades
+# (exceto o professor informado), progresso, tentativas, moedas, testes,
+# oficinas e períodos. A conta preservada precisa existir para que nada seja
+# apagado por engano com um e-mail digitado incorretamente.
+# Reset atômico: o Data Connect executa _execute como um comando DML de nível
+# superior. As CTEs encadeiam a ordem das exclusões e o DELETE final faz com
+# que tudo ocorra em uma única transação PostgreSQL.
+mutation ResetApplicationForFreshStart($preservedTeacherEmail: String!)
+  @auth(level: NO_ACCESS) {
+  deletedUsers: _execute(
+    sql: """
+      WITH preserved_teacher AS MATERIALIZED (
+        UPDATE users
+        SET
+          role = 'TEACHER',
+          capi_coins = 0,
+          current_phase = 0,
+          current_streak = 0,
+          last_streak_date = NULL,
+          is_test = FALSE,
+          test_run_id = NULL,
+          origin = NULL,
+          updated_at = CURRENT_TIMESTAMP
+        WHERE LOWER(email) = LOWER(BTRIM($1))
+          AND profile_completed = TRUE
+        RETURNING firebase_uid
+      ), deleted_test_run_audit AS (
+        DELETE FROM test_run_audit
+        WHERE EXISTS (SELECT 1 FROM preserved_teacher)
+        RETURNING id
+      ), deleted_test_runs AS (
+        DELETE FROM test_runs
+        WHERE EXISTS (SELECT 1 FROM preserved_teacher)
+          AND (SELECT COUNT(*) FROM deleted_test_run_audit) >= 0
+        RETURNING id
+      ), deleted_transactions AS (
+        DELETE FROM capi_coin_transactions
+        WHERE EXISTS (SELECT 1 FROM preserved_teacher)
+        RETURNING id
+      ), deleted_attempts AS (
+        DELETE FROM activity_attempts
+        WHERE EXISTS (SELECT 1 FROM preserved_teacher)
+          AND (SELECT COUNT(*) FROM deleted_transactions) >= 0
+        RETURNING id
+      ), deleted_sessions AS (
+        DELETE FROM activity_sessions
+        WHERE EXISTS (SELECT 1 FROM preserved_teacher)
+          AND (SELECT COUNT(*) FROM deleted_attempts) >= 0
+        RETURNING id
+      ), deleted_progress AS (
+        DELETE FROM student_progress
+        WHERE EXISTS (SELECT 1 FROM preserved_teacher)
+          AND (SELECT COUNT(*) FROM deleted_sessions) >= 0
+        RETURNING user_uid
+      ), deleted_memberships AS (
+        DELETE FROM workshop_memberships
+        WHERE EXISTS (SELECT 1 FROM preserved_teacher)
+        RETURNING event_id
+      ), deleted_teams AS (
+        DELETE FROM workshop_teams
+        WHERE EXISTS (SELECT 1 FROM preserved_teacher)
+          AND (SELECT COUNT(*) FROM deleted_memberships) >= 0
+        RETURNING id
+      ), deleted_events AS (
+        DELETE FROM workshop_events
+        WHERE EXISTS (SELECT 1 FROM preserved_teacher)
+          AND (SELECT COUNT(*) FROM deleted_teams) >= 0
+        RETURNING id
+      ), deleted_periods AS (
+        DELETE FROM competition_periods
+        WHERE EXISTS (SELECT 1 FROM preserved_teacher)
+          AND (SELECT COUNT(*) FROM deleted_events) >= 0
+          AND (SELECT COUNT(*) FROM deleted_transactions) >= 0
+        RETURNING id
+      ), deleted_load_test_runs AS (
+        DELETE FROM load_test_runs
+        WHERE EXISTS (SELECT 1 FROM preserved_teacher)
+        RETURNING run_id
+      )
+      DELETE FROM users
+      WHERE LOWER(email) <> LOWER(BTRIM($1))
+        AND EXISTS (SELECT 1 FROM preserved_teacher)
+        AND (SELECT COUNT(*) FROM deleted_test_runs) >= 0
+        AND (SELECT COUNT(*) FROM deleted_progress) >= 0
+        AND (SELECT COUNT(*) FROM deleted_periods) >= 0
+        AND (SELECT COUNT(*) FROM deleted_load_test_runs) >= 0
+    """
+    params: [$preservedTeacherEmail]
+  )
+}
+
+mutation CreateWorkshopEvent(
+  $eventId: UUID!
+  $actorUid: String!
+  $competitionPeriodId: UUID!
+  $name: String!
+  $trailKey: String!
+) @auth(level: NO_ACCESS) {
+  affectedRows: _execute(
+    sql: """
+      INSERT INTO workshop_events (
+        id,
+        name,
+        trail_key,
+        status,
+        competition_period_id,
+        school_id,
+        created_by_uid,
+        created_at,
+        updated_at
+      )
+      SELECT
+        $1::uuid,
+        $4,
+        $5,
+        'ACTIVE',
+        period.id,
+        teacher.school_id,
+        teacher.firebase_uid,
+        CURRENT_TIMESTAMP,
+        CURRENT_TIMESTAMP
+      FROM users AS teacher
+      INNER JOIN competition_periods AS period ON period.id = $3::uuid
+      WHERE teacher.firebase_uid = $2
+        AND teacher.role = 'TEACHER'
+        AND teacher.profile_completed = TRUE
+        AND period.status <> 'CLOSED'
+        AND period.ends_at > CURRENT_TIMESTAMP
+      ON CONFLICT (competition_period_id) DO UPDATE SET
+        name = EXCLUDED.name,
+        trail_key = EXCLUDED.trail_key,
+        status = 'ACTIVE',
+        updated_at = CURRENT_TIMESTAMP
+    """
+    params: [$eventId, $actorUid, $competitionPeriodId, $name, $trailKey]
+  )
+}
+
+mutation CreateWorkshopTeam(
+  $teamId: UUID!
+  $actorUid: String!
+  $eventId: UUID!
+  $name: String!
+  $joinCode: String!
+) @auth(level: NO_ACCESS) {
+  affectedRows: _execute(
+    sql: """
+      INSERT INTO workshop_teams (
+        id,
+        event_id,
+        name,
+        join_code,
+        active,
+        created_by_uid,
+        created_at,
+        updated_at
+      )
+      SELECT
+        $1::uuid,
+        event.id,
+        $4,
+        $5,
+        TRUE,
+        teacher.firebase_uid,
+        CURRENT_TIMESTAMP,
+        CURRENT_TIMESTAMP
+      FROM users AS teacher
+      INNER JOIN workshop_events AS event ON event.id = $3::uuid
+      INNER JOIN competition_periods AS period
+        ON period.id = event.competition_period_id
+      WHERE teacher.firebase_uid = $2
+        AND teacher.role = 'TEACHER'
+        AND teacher.profile_completed = TRUE
+        AND event.status = 'ACTIVE'
+        AND period.status <> 'CLOSED'
+        AND period.ends_at > CURRENT_TIMESTAMP
+    """
+    params: [$teamId, $actorUid, $eventId, $name, $joinCode]
+  )
+}
+
+mutation DeleteEmptyWorkshopTeam(
+  $actorUid: String!
+  $eventId: UUID!
+  $teamId: UUID!
+) @auth(level: NO_ACCESS) {
+  affectedRows: _execute(
+    sql: """
+      DELETE FROM workshop_teams AS team
+      USING workshop_events AS event,
+        competition_periods AS period,
+        users AS teacher
+      WHERE team.id = $3::uuid
+        AND team.event_id = $2::uuid
+        AND event.id = team.event_id
+        AND period.id = event.competition_period_id
+        AND teacher.firebase_uid = $1
+        AND teacher.role = 'TEACHER'
+        AND teacher.profile_completed = TRUE
+        AND event.status = 'ACTIVE'
+        AND period.status <> 'CLOSED'
+        AND period.ends_at > CURRENT_TIMESTAMP
+        AND NOT EXISTS (
+          SELECT 1
+          FROM workshop_memberships AS membership
+          WHERE membership.team_id = team.id
+        )
+    """
+    params: [$actorUid, $eventId, $teamId]
+  )
+}
+
+mutation JoinWorkshopTeamAndCompleteProfile(
+  $studentUid: String!
+  $email: String!
+  $preferredName: String!
+  $fullName: String!
+  $className: String!
+  $joinCode: String!
+  $avatarId: ProfessionalAvatar
+  $avatarUrl: String
+) @auth(level: NO_ACCESS) {
+  affectedRows: _execute(
+    sql: """
+      WITH selected_team AS (
+        SELECT
+          team.id AS team_id,
+          event.id AS event_id
+        FROM workshop_teams AS team
+        INNER JOIN workshop_events AS event ON event.id = team.event_id
+        INNER JOIN competition_periods AS period
+          ON period.id = event.competition_period_id
+        WHERE team.join_code = $6
+          AND team.active = TRUE
+          AND event.status = 'ACTIVE'
+          AND period.status <> 'CLOSED'
+          AND period.ends_at > CURRENT_TIMESTAMP
+        LIMIT 1
+      ), upserted_user AS (
+        INSERT INTO users (
+          firebase_uid,
+          email,
+          preferred_name,
+          class_group,
+          role,
+          avatar_id,
+          avatar_url,
+          profile_completed,
+          is_test,
+          origin,
+          capi_coins,
+          current_phase,
+          current_streak,
+          created_at,
+          updated_at
+        )
+        SELECT
+          $1,
+          $2,
+          $3,
+          NULL,
+          'STUDENT',
+          $7::professional_avatar,
+          $8,
+          TRUE,
+          FALSE,
+          'WORKSHOP',
+          0,
+          0,
+          0,
+          CURRENT_TIMESTAMP,
+          CURRENT_TIMESTAMP
+        FROM selected_team
+        ON CONFLICT (firebase_uid) DO UPDATE SET
+          email = EXCLUDED.email,
+          preferred_name = EXCLUDED.preferred_name,
+          avatar_id = EXCLUDED.avatar_id,
+          avatar_url = EXCLUDED.avatar_url,
+          profile_completed = TRUE,
+          origin = COALESCE(users.origin, 'WORKSHOP'),
+          updated_at = CURRENT_TIMESTAMP
+        RETURNING firebase_uid
+      )
+      INSERT INTO workshop_memberships (
+        event_id,
+        team_id,
+        user_uid,
+        full_name,
+        class_name,
+        joined_at,
+        updated_at
+      )
+      SELECT
+        selected_team.event_id,
+        selected_team.team_id,
+        upserted_user.firebase_uid,
+        $4,
+        $5,
+        CURRENT_TIMESTAMP,
+        CURRENT_TIMESTAMP
+      FROM selected_team
+      INNER JOIN upserted_user ON TRUE
+      ON CONFLICT (event_id, user_uid) DO UPDATE SET
+        full_name = EXCLUDED.full_name,
+        class_name = EXCLUDED.class_name,
+        updated_at = CURRENT_TIMESTAMP
+      WHERE workshop_memberships.team_id = EXCLUDED.team_id
+    """
+    params: [
+      $studentUid
+      $email
+      $preferredName
+      $fullName
+      $className
+      $joinCode
+      $avatarId
+      $avatarUrl
+    ]
+  )
+}
+
+# Cada sessão vale exatamente uma recompensa. Uma nova sessão representa uma
+# nova rodada e volta a pontuar; o conflito por activity_session_id torna o
+# reenvio da mesma rodada idempotente.
+mutation RecordWorkshopActivityAttempt(
+  $attemptId: UUID!
+  $sessionId: UUID!
+  $studentUid: String!
+  $activityId: String!
+  $phaseNumber: Int!
+  $score: Int!
+  $correctAnswers: Int!
+  $wrongAnswers: Int!
+) @auth(level: NO_ACCESS) {
+  affectedRows: _execute(
+    sql: """
+      WITH eligible AS (
+        SELECT
+          session.id AS session_id,
+          event.competition_period_id,
+          users.class_group
+        FROM activity_sessions AS session
+        INNER JOIN users ON users.firebase_uid = session.user_uid
+        INNER JOIN workshop_memberships AS membership
+          ON membership.user_uid = session.user_uid
+        INNER JOIN workshop_events AS event
+          ON event.id = membership.event_id
+        INNER JOIN competition_periods AS period
+          ON period.id = event.competition_period_id
+        WHERE session.id = $2::uuid
+          AND session.user_uid = $3
+          AND session.activity_id = $4
+          AND session.phase_number = $5
+          AND session.status = 'OPEN'
+          AND session.is_test = FALSE
+          AND event.status = 'ACTIVE'
+          AND period.status IN ('SCHEDULED', 'ACTIVE')
+          AND period.starts_at <= CURRENT_TIMESTAMP
+          AND period.ends_at > CURRENT_TIMESTAMP
+          AND session.expires_at > CURRENT_TIMESTAMP
+        LIMIT 1
+      ), inserted_attempt AS (
+        INSERT INTO activity_attempts (
+          id,
+          user_uid,
+          activity_id,
+          activity_session_id,
+          phase_number,
+          score,
+          correct_answers,
+          wrong_answers,
+          passed,
+          first_completion,
+          reward_base,
+          streak_multiplier_percent,
+          streak_bonus,
+          reward_amount,
+          reward_limit_reached,
+          reward_suppression_reason,
+          is_test,
+          created_at
+        )
+        SELECT
+          $1::uuid,
+          $3,
+          $4,
+          eligible.session_id,
+          $5,
+          $6,
+          $7,
+          $8,
+          TRUE,
+          NOT EXISTS (
+            SELECT 1 FROM activity_attempts AS previous
+            WHERE previous.user_uid = $3
+              AND previous.activity_id = $4
+              AND previous.is_test = FALSE
+          ),
+          $6,
+          100,
+          0,
+          $6,
+          FALSE,
+          'NONE',
+          FALSE,
+          CURRENT_TIMESTAMP
+        FROM eligible
+        ON CONFLICT (activity_session_id) DO NOTHING
+        RETURNING id, user_uid, phase_number, reward_amount
+      ), inserted_transaction AS (
+        INSERT INTO capi_coin_transactions (
+          user_uid,
+          attempt_id,
+          competition_period_id,
+          amount,
+          base_amount,
+          streak_multiplier_percent,
+          streak_bonus,
+          transaction_type,
+          reason,
+          source_id,
+          phase_number,
+          class_group,
+          competition_week,
+          is_test,
+          created_at
+        )
+        SELECT
+          inserted_attempt.user_uid,
+          inserted_attempt.id,
+          eligible.competition_period_id,
+          inserted_attempt.reward_amount,
+          inserted_attempt.reward_amount,
+          100,
+          0,
+          'ACTIVITY_REPEAT_REWARD',
+          'Rodada concluída na oficina Ciência Delas',
+          eligible.session_id::text,
+          inserted_attempt.phase_number,
+          eligible.class_group,
+          date_trunc('week', CURRENT_TIMESTAMP)::date,
+          FALSE,
+          CURRENT_TIMESTAMP
+        FROM inserted_attempt
+        INNER JOIN eligible ON TRUE
+        RETURNING user_uid, amount
+      ), updated_user AS (
+        UPDATE users
+        SET
+          capi_coins = capi_coins + inserted_transaction.amount,
+          updated_at = CURRENT_TIMESTAMP
+        FROM inserted_transaction
+        WHERE users.firebase_uid = inserted_transaction.user_uid
+        RETURNING users.firebase_uid
+      )
+      UPDATE activity_sessions
+      SET
+        status = 'SUBMITTED',
+        submitted_at = CURRENT_TIMESTAMP,
+        updated_at = CURRENT_TIMESTAMP
+      FROM inserted_attempt
+      WHERE activity_sessions.id = $2::uuid
+        AND inserted_attempt.id = $1::uuid
+    """
+    params: [
+      $attemptId
+      $sessionId
+      $studentUid
+      $activityId
+      $phaseNumber
+      $score
+      $correctAnswers
+      $wrongAnswers
+    ]
+  )
+}
+
+
+# Período exclusivo de uma oficina. Não disputa a linha do tempo regular:
+# pode coincidir com períodos regulares e com oficinas de outras escolas.
+mutation CreateWorkshopCompetitionPeriod(
+  $periodId: UUID!
+  $name: String!
+  $startsAt: Timestamp!
+  $endsAt: Timestamp!
+  $status: CompetitionPeriodStatus!
+  $actorUid: String!
+) @auth(level: NO_ACCESS) {
+  createdPeriod: _executeReturningFirst(
+    sql: """
+      INSERT INTO competition_periods (
+        id, name, scope, status, active_slot, starts_at, ends_at,
+        created_at, updated_at
+      )
+      SELECT
+        $1::uuid,
+        BTRIM($2),
+        'WORKSHOP',
+        $5::competition_period_status,
+        NULL,
+        $3,
+        $4,
+        CURRENT_TIMESTAMP,
+        CURRENT_TIMESTAMP
+      FROM users AS teacher
+      WHERE
+        teacher.firebase_uid = $6
+        AND teacher.role = 'TEACHER'
+        AND teacher.profile_completed = TRUE
+        AND LENGTH(BTRIM($2)) BETWEEN 3 AND 80
+        AND $3 < $4
+        AND $4 > CURRENT_TIMESTAMP
+        AND (
+          $5::competition_period_status IN ('DRAFT', 'SCHEDULED')
+          OR (
+            $5::competition_period_status = 'ACTIVE'
+            AND $3 <= CURRENT_TIMESTAMP
+          )
+        )
+      RETURNING
+        id,
+        name,
+        scope::text AS "scope",
+        status::text AS "status",
+        starts_at AS "startsAt",
+        ends_at AS "endsAt"
+    """
+    params: [$periodId, $name, $startsAt, $endsAt, $status, $actorUid]
+  )
+}
+
+# Mantém o sinalizador de administrador alinhado com ADMIN_EMAILS.
+mutation SetUserAdminFlag($uid: String!, $isAdmin: Boolean!)
+  @auth(level: NO_ACCESS) {
+  affectedRows: _execute(
+    sql: """
+      UPDATE users
+      SET is_admin = $2, updated_at = CURRENT_TIMESTAMP
+      WHERE firebase_uid = $1 AND is_admin IS DISTINCT FROM $2
+    """
+    params: [$uid, $isAdmin]
+  )
+}
+
+# Aplica um convite pendente quando o professor convidado completa o perfil.
+# Uma única instrução: o SQL Connect combina raízes múltiplas num só comando.
+mutation AcceptPendingStaffInvite($uid: String!) @auth(level: NO_ACCESS) {
+  affectedRows: _execute(
+    sql: """
+      WITH invite AS (
+        SELECT pending.id, pending.school_id
+        FROM school_staff_invites AS pending
+        INNER JOIN users AS account
+          ON LOWER(account.email) = LOWER(pending.email)
+        WHERE
+          account.firebase_uid = $1
+          AND account.profile_completed = TRUE
+          AND pending.accepted_at IS NULL
+        LIMIT 1
+      ),
+      promoted AS (
+        UPDATE users AS account
+        SET
+          role = 'TEACHER',
+          school_id = invite.school_id,
+          updated_at = CURRENT_TIMESTAMP
+        FROM invite
+        WHERE account.firebase_uid = $1
+        RETURNING account.firebase_uid
+      )
+      UPDATE school_staff_invites AS pending
+      SET accepted_at = CURRENT_TIMESTAMP
+      FROM invite, promoted
+      WHERE pending.id = invite.id
+    """
+    params: [$uid]
+  )
+}
+
+mutation AdminCreateSchool(
+  $schoolId: UUID!
+  $name: String!
+  $city: String
+  $state: String
+  $actorUid: String!
+) @auth(level: NO_ACCESS) {
+  createdSchool: _executeReturningFirst(
+    sql: """
+      INSERT INTO schools (
+        id, name, city, state, active, created_by_uid, created_at, updated_at
+      )
+      VALUES (
+        $1::uuid,
+        BTRIM($2),
+        NULLIF(BTRIM(COALESCE($3, '')), ''),
+        NULLIF(UPPER(BTRIM(COALESCE($4, ''))), ''),
+        TRUE,
+        $5,
+        CURRENT_TIMESTAMP,
+        CURRENT_TIMESTAMP
+      )
+      ON CONFLICT (name) DO NOTHING
+      RETURNING id::text AS id, name, city, state, active
+    """
+    params: [$schoolId, $name, $city, $state, $actorUid]
+  )
+}
+
+mutation AdminUpdateSchool(
+  $schoolId: UUID!
+  $name: String!
+  $city: String
+  $state: String
+  $active: Boolean!
+) @auth(level: NO_ACCESS) {
+  updatedSchool: _executeReturningFirst(
+    sql: """
+      UPDATE schools
+      SET
+        name = BTRIM($2),
+        city = NULLIF(BTRIM(COALESCE($3, '')), ''),
+        state = NULLIF(UPPER(BTRIM(COALESCE($4, ''))), ''),
+        active = $5,
+        updated_at = CURRENT_TIMESTAMP
+      WHERE id = $1::uuid
+      RETURNING id::text AS id, name, city, state, active
+    """
+    params: [$schoolId, $name, $city, $state, $active]
+  )
+}
+
+# Registra o convite e promove imediatamente quem já tem perfil completo.
+# Quem ainda não entrou recebe o papel ao completar o perfil. Devolve 1 linha
+# quando a escola existe e está ativa; a situação é lida depois.
+mutation AdminAssignTeacher(
+  $inviteId: UUID!
+  $email: String!
+  $schoolId: UUID!
+  $actorUid: String!
+) @auth(level: NO_ACCESS) {
+  affectedRows: _execute(
+    sql: """
+      WITH target_school AS (
+        SELECT id FROM schools WHERE id = $3::uuid AND active = TRUE
+      ),
+      promoted AS (
+        UPDATE users AS account
+        SET
+          role = 'TEACHER',
+          school_id = target_school.id,
+          updated_at = CURRENT_TIMESTAMP
+        FROM target_school
+        WHERE
+          LOWER(account.email) = LOWER(BTRIM($2))
+          AND account.profile_completed = TRUE
+        RETURNING account.firebase_uid
+      )
+      INSERT INTO school_staff_invites (
+        id, email, school_id, invited_by_uid, accepted_at, created_at
+      )
+      SELECT
+        $1::uuid,
+        LOWER(BTRIM($2)),
+        target_school.id,
+        $4,
+        CASE WHEN EXISTS (SELECT 1 FROM promoted) THEN CURRENT_TIMESTAMP ELSE NULL END,
+        CURRENT_TIMESTAMP
+      FROM target_school
+      ON CONFLICT (email) DO UPDATE SET
+        school_id = EXCLUDED.school_id,
+        invited_by_uid = EXCLUDED.invited_by_uid,
+        accepted_at = EXCLUDED.accepted_at
+    """
+    params: [$inviteId, $email, $schoolId, $actorUid]
+  )
+}
+
+mutation AdminRevokeTeacher($uid: String!) @auth(level: NO_ACCESS) {
+  affectedRows: _execute(
+    sql: """
+      WITH removed_invites AS (
+        DELETE FROM school_staff_invites AS invite
+        USING users AS account
+        WHERE
+          account.firebase_uid = $1
+          AND LOWER(invite.email) = LOWER(account.email)
+        RETURNING invite.id
+      )
+      UPDATE users
+      SET role = 'STUDENT', updated_at = CURRENT_TIMESTAMP
+      WHERE firebase_uid = $1 AND role = 'TEACHER'
+    """
+    params: [$uid]
+  )
+}
+
+mutation AdminDeleteStaffInvite($inviteId: UUID!) @auth(level: NO_ACCESS) {
+  affectedRows: _execute(
+    sql: """
+      DELETE FROM school_staff_invites
+      WHERE id = $1::uuid AND accepted_at IS NULL
+    """
+    params: [$inviteId]
+  )
+}
+
+mutation AdminSetUserSchool($uid: String!, $schoolId: UUID)
+  @auth(level: NO_ACCESS) {
+  updatedUser: _executeReturningFirst(
+    sql: """
+      UPDATE users
+      SET school_id = $2::uuid, updated_at = CURRENT_TIMESTAMP
+      WHERE
+        firebase_uid = $1
+        AND (
+          $2::uuid IS NULL
+          OR EXISTS (SELECT 1 FROM schools WHERE id = $2::uuid)
+        )
+      RETURNING firebase_uid AS uid, school_id::text AS "schoolId"
+    """
+    params: [$uid, $schoolId]
+  )
+}
+
+# O aluno que entra numa oficina passa a pertencer à escola dela, se ainda
+# não tiver escola. Um vínculo existente nunca é sobrescrito.
+mutation AssignStudentSchoolFromWorkshop($uid: String!)
+  @auth(level: NO_ACCESS) {
+  affectedRows: _execute(
+    sql: """
+      UPDATE users AS account
+      SET school_id = event.school_id, updated_at = CURRENT_TIMESTAMP
+      FROM workshop_memberships AS membership
+      INNER JOIN workshop_events AS event ON event.id = membership.event_id
+      WHERE
+        account.firebase_uid = $1
+        AND membership.user_uid = account.firebase_uid
+        AND account.school_id IS NULL
+        AND event.school_id IS NOT NULL
+    """
+    params: [$uid]
+  )
+}

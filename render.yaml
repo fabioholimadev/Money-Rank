@@ -1,0 +1,112 @@
+services:
+  - type: web
+    runtime: docker
+    name: money-rank-api
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    autoDeployTrigger: off
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: APP_CHECK_ENFORCEMENT
+        value: "true"
+      - key: FRONTEND_ORIGIN
+        sync: false
+      # E-mails ficam só no painel do Render (não no Git).
+      - key: TEACHER_EMAILS
+        sync: false
+      - key: ADMIN_EMAILS
+        sync: false
+      - key: FIREBASE_PROJECT_ID
+        value: money-rank
+      - key: FIREBASE_CLIENT_EMAIL
+        sync: false
+      - key: FIREBASE_PRIVATE_KEY
+        sync: false
+      - key: FIREBASE_STORAGE_BUCKET
+        value: money-rank.firebasestorage.app
+      - key: SQL_CONNECT_LOCATION
+        value: southamerica-east1
+      - key: SQL_CONNECT_SERVICE
+        value: money-rank-service
+      - key: SQL_CONNECT_CONNECTOR
+        value: money-rank-connector
+  # API Django (migração da API Node; mesmas rotas e respostas). Liga-se ao
+  # Cloud SQL pelo Cloud SQL Auth Proxy dentro do contêiner, com a conta de
+  # serviço do Firebase. Veja a fase 6 em docs/MIGRACAO_DJANGO_POWER_BI.md.
+  - type: web
+    runtime: docker
+    name: money-rank-api-django
+    plan: free
+    dockerfilePath: ./backend/django-api/Dockerfile
+    dockerContext: ./backend/django-api
+    autoDeployTrigger: off
+    healthCheckPath: /healthz
+    envVars:
+      - key: MONEYRANK_ENV
+        value: production
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: APP_CHECK_ENFORCEMENT
+        value: "true"
+      - key: FRONTEND_ORIGIN
+        sync: false
+      # E-mails ficam só no painel do Render (não no Git).
+      - key: TEACHER_EMAILS
+        sync: false
+      - key: ADMIN_EMAILS
+        sync: false
+      - key: FIREBASE_PROJECT_ID
+        value: money-rank
+      - key: FIREBASE_CLIENT_EMAIL
+        sync: false
+      - key: FIREBASE_PRIVATE_KEY
+        sync: false
+      - key: FIREBASE_STORAGE_BUCKET
+        value: money-rank.firebasestorage.app
+      - key: CLOUD_SQL_INSTANCE
+        value: money-rank:southamerica-east1:money-rank-sql
+      - key: CLOUD_SQL_DATABASE
+        value: money-rank-db
+      # true: login no banco pela própria conta de serviço (IAM), sem senha.
+      # false: defina DATABASE_URL com usuário e senha do banco no painel.
+      - key: CLOUD_SQL_IAM_AUTH
+        value: "true"
+      - key: DATABASE_URL
+        sync: false
+  - type: web
+    runtime: static
+    name: money-rank-web
+    rootDir: frontend
+    buildCommand: npm ci && npm run lint && VITE_BUILD_COMMIT=$RENDER_GIT_COMMIT npm run build:render
+    staticPublishPath: ./dist
+    # Nao publica automaticamente enquanto API/Firestore nao estiverem prontos.
+    autoDeployTrigger: off
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    headers:
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: X-Frame-Options
+        value: SAMEORIGIN
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+      - path: /*
+        name: Permissions-Policy
+        value: camera=(self), geolocation=(), microphone=()
+    envVars:
+      - key: NODE_VERSION
+        value: 22.22.0
+      - key: VITE_API_URL
+        sync: false
+      - key: VITE_RECAPTCHA_ENTERPRISE_SITE_KEY
+        sync: false
+      - key: VITE_FIREBASE_APPCHECK_DEBUG
+        value: "false"

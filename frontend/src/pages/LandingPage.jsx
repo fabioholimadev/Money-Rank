@@ -1,513 +1,648 @@
-import { useEffect, useState } from 'react';
-import {
-  School,
-  TrendingUp,
-  WorkspacePremium,
-  MonetizationOn,
-  AutoStories,
-  LocalFireDepartment,
-  BarChart,
-  Security,
-  Login,
-  ArrowForward,
-  SentimentVeryDissatisfied,
-  QueryStats,
-  RocketLaunch,
-  Favorite
-} from '@mui/icons-material';
+import { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
+import AccountTreeRounded from '@mui/icons-material/AccountTreeRounded';
+import ArrowForwardRounded from '@mui/icons-material/ArrowForwardRounded';
+import CloseRounded from '@mui/icons-material/CloseRounded';
+import GroupsRounded from '@mui/icons-material/GroupsRounded';
+import Instagram from '@mui/icons-material/Instagram';
+import LinkedIn from '@mui/icons-material/LinkedIn';
+import MenuRounded from '@mui/icons-material/MenuRounded';
+import SchoolRounded from '@mui/icons-material/SchoolRounded';
+import { BrandMark, BrandWordmark } from '../components/BrandIdentity';
+import ThemeToggle from '../components/ThemeToggle';
+import { Capybara, Icon, Pawn, PixelGround } from '../components/ui/pixel-sprites';
 
-function Landing() {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [currentSlide, setCurrentSlide] = useState(0);
+/*
+ * Página pública da Money Rank. Fotos e números vêm do Relatório Técnico
+ * Final (Edital FACEPE nº 19/2026, processo ARC-0627-7.08/26) e do Diário de
+ * Bordo da 32ª Ciência Jovem. As imagens ficam em public/landing/fotos.
+ */
 
-  // ── Pilares da Gamificação (Carrossel Principal) ──
-  const carouselItems = [
-    { 
-      icon: <AutoStories sx={{ fontSize: '4.5rem', color: '#fbbf24' }} />, 
-      title: "Trilha de Aprendizado", 
-      text: "Fases interativas baseadas em consumo consciente, impostos e inflação. O aluno avança de nível conforme domina os conceitos fiscais práticos." 
-    },
-    { 
-      icon: <MonetizationOn sx={{ fontSize: '4.5rem', color: '#fbbf24' }} />, 
-      title: "Economia Baseada em CapiCoins", 
-      text: "A teoria vira prática imediatamente. Responder aos desafios e manter a constância rende CapiCoins, a moeda oficial que simula o poder de compra e poupança." 
-    },
-    { 
-      icon: <WorkspacePremium sx={{ fontSize: '4.5rem', color: '#fbbf24' }} />, 
-      title: "Ranking Competitivo Saudável", 
-      text: "Um Leaderboard em tempo real que engaja a sala de aula do 3º ano. A competição saudável estimula a colaboração e o debate sobre decisões financeiras." 
-    },
-    { 
-      icon: <BarChart sx={{ fontSize: '4.5rem', color: '#fbbf24' }} />, 
-      title: "Coleta de Dados de Desempenho", 
-      text: "Foco científico total. O painel do administrador permite mapear em quais conceitos fiscais a turma tem mais facilidade ou dificuldade para gerar relatórios precisos." 
-    }
-  ];
+const PHOTO = (name) => `/landing/fotos/${name}.webp`;
 
-  // ── Estatísticas de Impacto (Sincronizadas com o Carrossel) ──
-  const floatingStatsLeft = [
-    { num: "3º Ano", label: "Foco do Projeto", icon: <School sx={{ fontSize: 24, color: '#f59e0b' }} />, bg: "bg-amber-500/10" },
-    { num: "Moeda", label: "CapiCoins Virtuais", icon: <MonetizationOn sx={{ fontSize: 24, color: '#f59e0b' }} />, bg: "bg-amber-500/10" },
-    { num: "Ranking", label: "Leaderboard Escolar", icon: <WorkspacePremium sx={{ fontSize: 24, color: '#f59e0b' }} />, bg: "bg-amber-500/10" },
-    { num: "Real-Time", label: "Métricas Prontas", icon: <BarChart sx={{ fontSize: 24, color: '#f59e0b' }} />, bg: "bg-amber-500/10" }
-  ];
+const NAV_ITEMS = [
+  ['O problema', '#problema'],
+  ['O jogo', '#jogo'],
+  ['Feito na escola', '#maker'],
+  ['Conquistas', '#conquistas'],
+  ['Para escolas', '#escolas'],
+  ['Equipe', '#equipe'],
+];
 
-  // ── Top Tags (Badge list no topo do HERO)
-  const topTags = [
-    { label: "IA em Desenvolvimento", icon: <QueryStats sx={{ color: '#fbbf24', fontSize: 20 }} /> },
-    { label: "Economia Interna", icon: <MonetizationOn sx={{ color: '#fbbf24', fontSize: 20 }} /> },
-    { label: "Trilhas Gamificadas", icon: <AutoStories sx={{ color: '#fbbf24', fontSize: 20 }} /> },
-    { label: "Ranking Escolar", icon: <WorkspacePremium sx={{ color: '#fbbf24', fontSize: 20 }} /> },
-    { label: "Base Científica", icon: <School sx={{ color: '#fbbf24', fontSize: 20 }} /> },
-    { label: "Monitoramento", icon: <TrendingUp sx={{ color: '#fbbf24', fontSize: 20 }} /> }
-  ];
+const HUD = [
+  ['trophy', 2, 'º lugar', '32ª Ciência Jovem'],
+  ['star', 48, ' partidas', 'testadas com estudantes'],
+  ['coin', 360, ' moedas', 'impressas em 3D'],
+  ['heart', 36, ' casas', 'no percurso do tabuleiro'],
+];
 
-  const floatingStatsRight = [
-    { num: "Prático", label: "Fases de Consumo", icon: <AutoStories sx={{ fontSize: 24, color: '#f59e0b' }} />, bg: "bg-amber-500/10" },
-    { num: "Diário", label: "Streak Ativo (Foguinho)", icon: <LocalFireDepartment sx={{ fontSize: 24, color: '#ef4444' }} />, bg: "bg-red-500/10" },
-    { num: "Admin", label: "Visão do Professor", icon: <Security sx={{ fontSize: 24, color: '#f59e0b' }} />, bg: "bg-amber-500/10" },
-    { num: "100%", label: "Pesquisa Científica", icon: <QueryStats sx={{ fontSize: 24, color: '#f59e0b' }} />, bg: "bg-amber-500/10" }
-  ];
+// Moedas do hero: posição em % e atraso da animação. Clicar "coleta" a moeda.
+const HERO_COINS = [[90, 14, 0], [6, 12, 0.4], [62, 74, 0.9], [93, 56, 1.3], [74, 8, 1.7]];
 
+const reducedMotion = () => typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
+// Revela os blocos marcados com data-reveal quando entram na tela, como itens
+// surgindo numa fase de jogo. Sem IntersectionObserver, tudo fica visível.
+function useReveal(rootRef) {
   useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 20);
-    window.addEventListener('scroll', handleScroll);
-
-    // Efeito de Revelação Dinâmica (Scroll Animation)
-    const revealEls = document.querySelectorAll('.reveal');
-    const revealObserver = new IntersectionObserver((entries, observer) => {
-      entries.forEach(entry => {
+    const root = rootRef.current;
+    if (!root || !('IntersectionObserver' in window) || reducedMotion()) return undefined;
+    root.classList.add('lp-anim');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
         if (entry.isIntersecting) {
-          entry.target.classList.add('opacity-100', 'translate-y-0');
-          entry.target.classList.remove('opacity-0', 'translate-y-10');
+          entry.target.classList.add('is-in');
           observer.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.12 });
-    
-    revealEls.forEach(el => {
-      el.classList.add('opacity-0', 'translate-y-10', 'transition-all', 'duration-700', 'ease-out');
-      revealObserver.observe(el);
-    });
+    }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
+    root.querySelectorAll('[data-reveal]').forEach((element) => observer.observe(element));
+    return () => observer.disconnect();
+  }, [rootRef]);
+}
 
-    // Timer Automático do Carrossel (4.5 segundos)
-    const sliderTimer = setInterval(() => {
-      setCurrentSlide((prev) => (prev + 1) % carouselItems.length);
-    }, 4500);
+// Placar que conta até o valor quando aparece na tela.
+function ScoreCounter({ value, suffix }) {
+  const ref = useRef(null);
+  const [shown, setShown] = useState(value);
+  useEffect(() => {
+    const element = ref.current;
+    if (!element || !('IntersectionObserver' in window) || reducedMotion()) return undefined;
+    let frame = 0;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      const start = performance.now();
+      const tick = (time) => {
+        const progress = Math.min(1, (time - start) / 1100);
+        setShown(Math.round(value * (1 - (1 - progress) ** 3)));
+        if (progress < 1) frame = requestAnimationFrame(tick);
+      };
+      setShown(0);
+      frame = requestAnimationFrame(tick);
+    }, { threshold: 0.6 });
+    observer.observe(element);
+    return () => { observer.disconnect(); cancelAnimationFrame(frame); };
+  }, [value]);
+  return <strong ref={ref} className="block text-xl leading-tight text-(--mr-text) sm:text-2xl" style={{ fontFamily: 'var(--font-pixel)' }}>{shown}{suffix}</strong>;
+}
 
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-      revealEls.forEach(el => revealObserver.unobserve(el));
-      clearInterval(sliderTimer);
-    };
-  }, [carouselItems.length]);
+function HeroCoins() {
+  const [taken, setTaken] = useState([]);
+  const collect = (index) => setTaken((list) => (list.includes(index) ? list : [...list, index]));
+  return (
+    <>
+      {HERO_COINS.map(([left, top, delay], index) => (
+        <button key={index} type="button" tabIndex={-1} aria-hidden="true" onClick={() => collect(index)}
+          className={`lp-coin ${taken.includes(index) ? 'lp-coin-taken' : ''} ${index > 2 ? 'hidden sm:block' : ''}`}
+          style={{ left: `${left}%`, top: `${top}%`, animationDelay: `${delay}s` }}>
+          <span className="lp-coin-spin" style={{ animationDelay: `${delay}s` }}><Icon name="coin" size={6} /></span>
+          <span className="lp-plus">+10</span>
+        </button>
+      ))}
+      {taken.length > 0 && (
+        <p className="lp-score" aria-live="polite"><Icon name="coin" size={3} /> {taken.length * 10} CapiCoins</p>
+      )}
+    </>
+  );
+}
+
+const BOARD_PARTS = [
+  ['Percurso externo', '36 casas de trabalho, consumo, tributos e imprevistos. Cada parada pede uma decisão sobre o dinheiro do seu personagem.'],
+  ['Percurso interno', 'Uma corrida até o centro. Você só avança aqui quando faz boas escolhas lá fora.'],
+  ['Cofre Público', 'Os impostos da partida caem num cofre com Arduino e display. A mesa decide junta onde aplicar o dinheiro.'],
+  ['Profissões e atributos', 'Reserva, Cidadania, Conhecimento, Dívidas, e até Cortisol e Toxina: a saúde também entra na conta.'],
+];
+
+const PIECES = [
+  ['peoes', '16 peões em quatro cores, modelados e impressos pelos estudantes.'],
+  ['porta-moedas', 'Porta-moedas com moedas de 1 a 500, cada valor com sua cor.'],
+  ['fichas', 'Fichas de personagem e cartas das casas do tabuleiro.'],
+];
+
+const FIGITAL = [
+  ['Tabuleiro físico', 'MDF cortado a laser, acrílico e peças em 3D. A conversa acontece em volta da mesa.'],
+  ['App da partida', 'Feito em Unity, ajuda o mestre a aplicar as regras e registrar cada rodada.'],
+  ['Plataforma web', 'Trilhas, desafios, CapiCoins, ranking por escola e painel para o professor acompanhar a turma.'],
+];
+
+const MAKER = [
+  ['capivara-3d', 'Personagens modelados em 3D', 'row-span-2'],
+  ['impressao-3d', 'Moedas saindo da impressora 3D', ''],
+  ['laser', 'Corte a laser da estrutura em MDF', 'row-span-2'],
+  ['eletronica', 'Programação do Arduino', 'row-span-2'],
+  ['cofre', 'Cofre Público com display OLED', ''],
+  ['oficina-1', 'Primeira reunião do jogo no Espaço CRIA', 'col-span-2'],
+  ['oficina-2', 'Testando as regras em grupo', 'col-span-2'],
+];
+
+const JOURNEY = [
+  ['Mai 2026', 'Diagnóstico', 'A turma do 3º ano de Desenvolvimento de Sistemas responde sobre consumo, saúde e impostos.'],
+  ['Jun 2026', 'Oficinas', 'O Perigo Doce e O Custo do Vício levam rótulos, álcool e cigarro para a discussão sobre o SUS.'],
+  ['Ago 2026', 'Espaço CRIA', 'Com apoio da FACEPE, nasce o tabuleiro híbrido: percurso externo e corrida ao centro.'],
+  ['Out 2026', 'Protótipo', 'Regras V3, cofre separado do banco e as primeiras partidas de teste.'],
+  ['Dez 2026', '2º lugar', 'Tabuleiro, peças e app na 32ª Ciência Jovem, em Caruaru.'],
+  ['2027', 'Próxima fase', 'Plataforma nas turmas da escola e apresentação no LIYSF, em Londres.'],
+];
+
+const AUDIENCES = [
+  [SchoolRounded, 'Estudantes', 'Trilhas curtas, desafios com explicação e CapiCoins virtuais. Sem dinheiro real.'],
+  [GroupsRounded, 'Professores', 'Painel por aluno e por turma, oficinas com equipes e QR Code, e um estúdio para montar atividades.'],
+  [AccountTreeRounded, 'Escolas', 'As turmas competem entre si. A escola escolhe o período do ranking e como premiar.'],
+];
+
+// As fotos ficam em public/landing/equipe/<arquivo>.webp. Sem o arquivo, o
+// cartão mostra as iniciais. Links: preencha linkedin, instagram e lattes com a
+// URL completa; enquanto estiverem vazios, o ícone aparece apagado e sem link.
+const person = (initials, name, role, file, links = {}) => ({ initials, name, role, src: `/landing/equipe/${file}.webp`, links });
+
+const TEAM_GROUPS = [
+  {
+    id: 'fundadores',
+    title: 'Sócios e fundadores',
+    note: 'Quem criou a Money Rank e responde pela empresa.',
+    featured: true,
+    people: [
+      person('S', 'Syllas Nascimento', 'Coordenador geral e CEO', 'syllas'),
+      person('FL', 'Fabio de Lima', 'Programador e CTO', 'fabio-de-lima'),
+      person('MV', 'Maria Vitória', 'Designer e COO', 'maria-vitoria'),
+    ],
+  },
+  {
+    id: 'professores',
+    title: 'Professores auxiliares e voluntários',
+    note: 'Professores da ETE que acompanham as turmas e as oficinas.',
+    people: [
+      person('AV', 'Anderson Vieira', 'Coordenador auxiliar', 'anderson-vieira'),
+      person('CC', 'Cíntia Cristina', 'Professora voluntária', 'cintia-cristina'),
+      person('DB', 'Danilo Barbosa', 'Professor voluntário', 'danilo-barbosa'),
+    ],
+  },
+  {
+    id: 'cria',
+    title: 'Equipe do Espaço CRIA',
+    note: 'Bolsistas que constroem o jogo, as peças e o sistema.',
+    people: [
+      person('DM', 'Diógenes Melo', 'Bolsista · programador', 'diogenes-melo'),
+      person('LN', 'Laura Nislyne', 'Bolsista · designer', 'laura-nislyne'),
+      person('GH', 'Gabriel Holanda', 'Bolsista · designer', 'gabriel-holanda'),
+      person('VG', 'Vitor Gabriel', 'Bolsista · designer', 'vitor-gabriel'),
+    ],
+  },
+];
+
+const SOCIAL = [
+  ['linkedin', 'LinkedIn', LinkedIn],
+  ['instagram', 'Instagram', Instagram],
+  ['lattes', 'Currículo Lattes', null],
+];
+
+const FAQ = [
+  ['A Money Rank usa dinheiro real?', 'Não. CapiCoins, moedas do tabuleiro e prêmios dentro da plataforma são fictícios e existem só na experiência educativa.'],
+  ['Preciso do tabuleiro para usar a plataforma?', 'Não. A plataforma funciona sozinha no computador ou no celular. O tabuleiro é usado em oficinas e aulas com mediação do professor.'],
+  ['Para quem é?', 'Estudantes do ensino médio, professores que querem trabalhar educação financeira e fiscal, e escolas que querem acompanhar as turmas.'],
+  ['Como uma escola participa?', 'A escola é cadastrada pela equipe, recebe os professores responsáveis e cria as turmas. O acesso de validação está aberto para participantes autorizados.'],
+];
+
+function SectionTitle({ eyebrow, title, children, centered = false }) {
+  return (
+    <div className={centered ? 'mx-auto max-w-3xl text-center' : 'max-w-2xl'}>
+      <p className="mr-eyebrow">{eyebrow}</p>
+      <h2 className="mt-3 text-3xl leading-tight text-(--mr-text) sm:text-[2.6rem]">{title}</h2>
+      {children && <p className="mt-4 text-base leading-relaxed text-(--mr-text-muted) sm:text-lg">{children}</p>}
+    </div>
+  );
+}
+
+function Section({ id, muted = false, className = '', children }) {
+  return (
+    <section id={id} className={`relative scroll-mt-20 px-5 py-20 sm:px-8 sm:py-24 ${muted ? 'bg-(--mr-surface-muted)' : ''} ${className}`}>
+      <div className="relative mx-auto max-w-6xl" data-reveal>{children}</div>
+    </section>
+  );
+}
+
+function Photo({ name, alt, caption, className = '', imgClassName = '', priority = false }) {
+  return (
+    <figure className={`lp-photo group ${className}`}>
+      <img src={PHOTO(name)} alt={alt} loading={priority ? 'eager' : 'lazy'} decoding="async" className={`h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03] ${imgClassName}`} />
+      {caption && <figcaption>{caption}</figcaption>}
+    </figure>
+  );
+}
+
+function Portrait({ initials, name, src }) {
+  const [imageUnavailable, setImageUnavailable] = useState(false);
+  if (src && !imageUnavailable) {
+    return <img src={src} alt={`Retrato de ${name}`} className="lp-portrait object-cover" onError={() => setImageUnavailable(true)} />;
+  }
+  return <div className="lp-portrait flex items-center justify-center bg-(--mr-accent-soft) text-xl text-(--mr-accent-ink)" style={{ fontFamily: 'var(--font-pixel)' }} role="img" aria-label={`Foto de ${name} em breve`}>{initials}</div>;
+}
+
+function SocialLinks({ name, links }) {
+  return (
+    <div className="mt-4 flex justify-center gap-2">
+      {SOCIAL.map(([key, label, SvgIcon]) => {
+        const href = links[key];
+        const content = SvgIcon ? <SvgIcon sx={{ fontSize: 18 }} /> : <span className="text-[11px] font-bold leading-none" style={{ fontFamily: 'var(--font-pixel)' }}>Lattes</span>;
+        const className = `lp-social ${SvgIcon ? 'w-9' : 'px-2'}`;
+        return href
+          ? <a key={key} href={href} target="_blank" rel="noreferrer" className={className} aria-label={`${label} de ${name}`}>{content}</a>
+          : <span key={key} className={`${className} is-off`} title={`${label}: em breve`} aria-hidden="true">{content}</span>;
+      })}
+    </div>
+  );
+}
+
+function PixelBar({ label, value, tone }) {
+  const filled = Math.round(value / 5);
+  return (
+    <div>
+      <div className="flex items-baseline justify-between gap-3">
+        <span className="text-sm font-bold text-(--mr-text-soft)">{label}</span>
+        <span className="text-3xl text-(--mr-text)" style={{ fontFamily: 'var(--font-pixel)' }}>{value}%</span>
+      </div>
+      <div className="mt-2 grid grid-cols-20 gap-[3px]" aria-hidden="true">
+        {Array.from({ length: 20 }, (_, index) => <i key={index} className={`lp-cell ${index < filled ? `lp-cell-on ${tone}` : ''}`} style={{ '--i': index }} />)}
+      </div>
+    </div>
+  );
+}
+
+export default function LandingPage() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const pageRef = useRef(null);
+  useReveal(pageRef);
 
   return (
-    <div className='w-full overflow-hidden bg-slate-950 text-slate-100 font-sans'>
-      
-      {/* ══════════════════════════════
-          HEADER (BARRA DE NAVEGAÇÃO)
-         ══════════════════════════════ */}
-      <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled ? 'bg-slate-900/90 backdrop-blur-md border-b border-zinc-800 py-3 shadow-lg' : 'bg-transparent py-5'}`}>
-        <div className="max-w-6xl mx-auto px-6 flex items-center justify-between">
-          <a href="#" className="flex items-center gap-3 group">
-            <div className="w-10 h-10 flex items-center justify-center border-2 border-amber-400 rounded-full p-1 bg-slate-900">
-              <span className="text-amber-400 font-black text-lg">$</span>
-            </div>
-            <span className="text-xl font-black tracking-wider text-white group-hover:text-amber-400 transition-colors uppercase">
-              Money <span className="text-amber-400">Rank</span>
-            </span>
+    <div id="inicio" ref={pageRef} className="min-h-screen bg-(--mr-canvas) text-(--mr-text)">
+      <style>{LANDING_CSS}</style>
+      <header className="sticky top-0 z-50 border-b-[3px] border-(--mr-line) bg-(--mr-canvas)/90 backdrop-blur">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3 sm:px-8">
+          <a href="#inicio" className="flex items-center gap-3" aria-label="Money Rank, voltar ao início">
+            <BrandMark className="h-11 w-11" alt="" />
+            <BrandWordmark className="hidden h-9 sm:block" alt="" />
           </a>
-
-          <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
-            <a href="#problema" className="hover:text-amber-400 transition-colors">O Desafio</a>
-            <a href="#solucao" className="hover:text-amber-400 transition-colors">A Solução</a>
-            <a href="#diferenciais" className="hover:text-amber-400 transition-colors">Diferenciais</a>
-            <a href="#quem-faz-acontecer" className="hover:text-amber-400 transition-colors">Nossa Pesquisa</a>
+          <nav className="hidden items-center gap-6 lg:flex" aria-label="Seções da página">
+            {NAV_ITEMS.map(([label, href]) => <a key={href} href={href} className="text-sm font-extrabold text-(--mr-text-soft) transition-colors hover:text-(--mr-accent-ink)">{label}</a>)}
           </nav>
-
-          <div className="flex items-center gap-4">
-            <a href="/login" className="text-sm font-semibold text-slate-300 hover:text-white transition-colors">
-              Entrar
-            </a>
-            <a href="/cadastro" className="flex items-center gap-2 bg-amber-400 hover:bg-amber-500 text-slate-950 font-bold py-2 px-4 rounded-xl text-sm transition-all shadow-md shadow-amber-400/10">
-              <Login sx={{ fontSize: 16 }} />
-              Acessar Sistema
-            </a>
+          <div className="flex items-center gap-2">
+            <ThemeToggle />
+            <Link to="/login" className="mr-button-primary hidden text-sm sm:inline-flex">Entrar</Link>
+            <button type="button" className="inline-flex min-h-11 min-w-11 items-center justify-center border-[3px] border-(--mr-line) bg-(--mr-surface) text-(--mr-text) lg:hidden" onClick={() => setMenuOpen((value) => !value)} aria-expanded={menuOpen} aria-label={menuOpen ? 'Fechar menu' : 'Abrir menu'}>{menuOpen ? <CloseRounded /> : <MenuRounded />}</button>
           </div>
         </div>
+        {menuOpen && (
+          <nav className="border-t-[3px] border-(--mr-line) bg-(--mr-surface-muted) px-5 py-5 lg:hidden" aria-label="Seções da página">
+            <div className="mx-auto flex max-w-7xl flex-col gap-1">
+              {NAV_ITEMS.map(([label, href]) => <a key={href} href={href} onClick={() => setMenuOpen(false)} className="px-3 py-3 font-black text-(--mr-text) hover:bg-(--mr-surface)">{label}</a>)}
+              <Link to="/login" className="mr-button-primary mt-3">Entrar na plataforma</Link>
+            </div>
+          </nav>
+        )}
       </header>
 
-      {/* ══════════════════════════════
-          HERO SECTION
-         ══════════════════════════════ */}
-      <section className="relative min-h-screen pt-32 pb-20 flex items-center justify-center px-6 bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-zinc-900 via-slate-950 to-slate-950">
-        <div className="absolute top-20 right-10 w-96 h-96 bg-amber-500/5 rounded-full filter blur-3xl pointer-events-none"></div>
-        <div className="absolute bottom-10 left-10 w-96 h-96 bg-amber-400/5 rounded-full filter blur-3xl pointer-events-none"></div>
+      <main>
+        {/* HERO: o visitante é um peão olhando o tabuleiro. */}
+        <section className="lp-hero relative isolate flex min-h-[calc(100svh-4.25rem)] items-start overflow-hidden px-5 pb-44 pt-10 sm:px-8 sm:pb-40 sm:pt-24 lg:items-center lg:pb-28 lg:pt-16">
+          <picture className="lp-hero-art" aria-hidden="true">
+            <source media="(max-width: 767px)" srcSet={PHOTO('hero-mobile')} />
+            <img src={PHOTO('hero')} alt="" className="lp-board" fetchPriority="high" />
+          </picture>
+          <div className="lp-hero-fade" aria-hidden="true" />
+          <HeroCoins />
 
-        <div className="max-w-6xl mx-auto w-full grid grid-cols-1 lg:grid-cols-2 gap-12 items-center relative z-10">
-          
-          {/* Conteúdo Esquerda */}
-          <div className="space-y-6">
-            <div className="inline-flex items-center gap-2 bg-amber-400/10 border border-amber-400/20 px-3 py-1 rounded-full text-xs font-bold text-amber-400 uppercase tracking-widest">
-              <span className="w-2 h-2 bg-amber-400 rounded-full animate-pulse"></span>
-              Validação Aberta — Projeto de Pesquisa
-            </div>
-
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-black text-white leading-tight">
-              Educação Fiscal <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-amber-200">
-                Gamificada e Prática.
-              </span>
+          <div className="relative z-10 mx-auto w-full max-w-7xl text-center lg:text-left"><div className="lg:max-w-xl">
+            <p className="lp-chip">Educação financeira e fiscal para o ensino médio</p>
+            <h1 className="mt-6 text-[2.15rem] leading-[1.08] text-[#f4efe4] sm:text-6xl lg:text-[4.2rem]">
+              Seu dinheiro.<br className="hidden lg:block" /> Sua cidade.<br /><span className="text-[#ecc35a]">Sua jogada.</span>
             </h1>
-
-            {/* TAGS ORGANIZADAS (Alinhamento à esquerda, em blocos limpos) */}
-            <div className="flex flex-wrap gap-3 justify-start max-w-lg">
-              {topTags.map((t, idx) => (
-                <div key={idx} className="flex items-center gap-2 bg-zinc-900/80 px-3 py-1.5 rounded-lg border border-amber-400/20 shadow-sm">
-                  <span className="flex items-center">{t.icon}</span>
-                  <span className="text-amber-400 text-sm font-semibold tracking-wide">{t.label}</span>
-                </div>
-              ))}
-            </div>
-
-            <p className="text-slate-400 text-base md:text-lg max-w-xl leading-relaxed">
-              Uma ferramenta laboratorial desenvolvida sob medida para turmas de Ensino Médio. Ensinando economia, cidadania fiscal e inteligência financeira através do jogo.
+            <p className="lp-sub mx-auto mt-5 max-w-xl lg:mx-0 text-lg leading-relaxed text-[#e0d8c8] sm:text-xl">
+              O jogo que liga as suas escolhas aos impostos e aos serviços públicos.
             </p>
+            <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row lg:justify-start">
+              <Link to="/login" className="mr-button-primary lp-start min-h-14 px-8 text-base"><span className="lp-blink" aria-hidden="true">▶</span> Começar a jogar</Link>
+              <a href="#jogo" className="mr-button-secondary min-h-14 px-8 text-base">Conhecer o tabuleiro</a>
+            </div>
+            <p className="lp-press mt-6 hidden sm:block" aria-hidden="true">Pressione start</p>
+          </div></div>
 
-            <div className="pt-2 flex flex-col sm:flex-row gap-4">
-              <a href="/cadastro" className="flex items-center justify-center gap-2 bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-500 hover:to-amber-600 text-slate-950 font-black py-4 px-6 rounded-2xl transition-all shadow-lg shadow-amber-500/20 group w-max">
-                Criar Minha Conta Aluno
-                <ArrowForward sx={{ fontSize: 18 }} className="group-hover:translate-x-1 transition-transform" />
-              </a>
+          <div className="lp-pawns" aria-hidden="true">
+            <Pawn color="green" size={7} className="lp-pawn" />
+            <Pawn color="red" size={9} className="lp-pawn" />
+            <span className="flex-1" />
+            <Pawn color="yellow" size={9} className="lp-pawn" />
+            <Pawn color="blue" size={7} className="lp-pawn" />
+          </div>
+        </section>
+
+        {/* HUD com os números do projeto. */}
+        <div className="relative z-20 -mt-10 px-5 sm:px-8">
+          <ul className="lp-hud mx-auto grid max-w-5xl grid-cols-2 lg:grid-cols-4">
+            {HUD.map(([icon, value, suffix, label]) => (
+              <li key={label} className="flex items-center gap-3 px-4 py-4 sm:px-6">
+                <span className="lp-hud-icon"><Icon name={icon} size={5} /></span>
+                <div>
+                  <ScoreCounter value={value} suffix={suffix} />
+                  <span className="text-xs font-bold text-(--mr-text-muted) sm:text-sm">{label}</span>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <Section id="problema">
+          <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr]">
+            <div>
+              <SectionTitle eyebrow="O problema" title="O dinheiro do bolso e o dinheiro público parecem mundos separados.">
+                Todo estudante compara preços e escolhe o que consumir. Mas quase ninguém enxerga o caminho entre o imposto pago no lanche e o posto de saúde do bairro.
+              </SectionTitle>
+              <blockquote className="lp-quote mt-8">
+                No diagnóstico da turma, os estudantes ligavam os impostos à saúde e à educação, mas desconfiavam do destino do dinheiro. E pediram para aprender isso antes da vida adulta.
+              </blockquote>
+            </div>
+            <div className="mr-surface p-6 sm:p-8">
+              <p className="mr-eyebrow">PISA 2022 · Letramento financeiro</p>
+              <h3 className="mt-2 text-xl text-(--mr-text)">Estudantes abaixo do nível básico</h3>
+              <div className="mt-6 space-y-6">
+                <PixelBar label="Brasil" value={45} tone="lp-cell-bad" />
+                <PixelBar label="Média da OCDE" value={18} tone="lp-cell-gold" />
+              </div>
+              <p className="mt-6 text-xs text-(--mr-text-subtle)">Fonte: OCDE, PISA 2022 Results, volume IV (2024).</p>
             </div>
           </div>
+        </Section>
 
-          {/* Visual Direita (Carrossel Dinâmico) */}
-          <div className="relative flex items-center justify-center py-10 lg:py-0">
-            
-            {/* Card Central */}
-            <div className="w-full max-w-sm bg-zinc-900/90 border border-zinc-800 p-8 rounded-3xl shadow-2xl relative z-30 backdrop-blur-sm min-h-[340px] flex flex-col justify-between">
-              <div key={currentSlide} className="flex flex-col items-center text-center gap-4 animate-[fadeIn_0.4s_ease-in-out]">
-                <div className="p-4 bg-amber-400/10 rounded-2xl border border-amber-400/20 shadow-inner">
-                  {carouselItems[currentSlide].icon}
-                </div>
-                <h3 className="text-xl font-extrabold text-white">
-                  {carouselItems[currentSlide].title}
-                </h3>
-                <p className="text-sm text-slate-400 leading-relaxed">
-                  {carouselItems[currentSlide].text}
-                </p>
+        <Section id="jogo" muted className="lp-band">
+          <SectionTitle eyebrow="O jogo" title="Um tabuleiro onde cada escolha tem consequência.">
+            Você recebe uma profissão e um salário, paga as contas, enfrenta imprevistos e decide com a mesa o que fazer com o dinheiro arrecadado.
+          </SectionTitle>
+          <div className="mt-12 grid items-start gap-8 lg:grid-cols-[1.1fr_0.9fr]">
+            <div className="grid gap-4">
+              <Photo name="dados-no-tabuleiro" alt="Tabuleiro da Money Rank no app, com os dados rolando no centro" caption="Lançando os dados no app da partida" className="aspect-[4/3]" />
+              <div className="grid grid-cols-2 gap-4">
+                <Photo name="detalhe-inicio" alt="Casa de início do tabuleiro, com a bandeira de largada" caption="Casa 01: Início" className="aspect-[4/3]" />
+                <Photo name="detalhe-hospital" alt="Casa do hospital no tabuleiro" caption="Casa 10: Hospital" className="aspect-[4/3]" />
               </div>
+            </div>
+            <ol className="grid gap-4" data-stagger>
+              {BOARD_PARTS.map(([title, text], index) => (
+                <li key={title} className="mr-surface flex gap-4 p-5">
+                  <span className="lp-level">{index + 1}</span>
+                  <div>
+                    <h3 className="text-lg text-(--mr-text)">{title}</h3>
+                    <p className="mt-1 text-sm leading-relaxed text-(--mr-text-muted)">{text}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+          <div className="mt-10 grid gap-6 sm:grid-cols-3" data-stagger>
+            {PIECES.map(([name, caption]) => <Photo key={name} name={name} alt={caption} caption={caption} className="aspect-square" />)}
+          </div>
+        </Section>
 
-              {/* Indicadores */}
-              <div className="flex justify-center gap-2 pt-6">
-                {carouselItems.map((_, i) => (
-                  <span key={i} className={`h-1.5 rounded-full transition-all duration-300 ${i === currentSlide ? 'bg-amber-400 w-5' : 'bg-zinc-700 w-1.5'}`}></span>
+        <Section id="plataforma">
+          <div className="grid items-center gap-12 lg:grid-cols-[0.75fr_1.25fr]">
+            <div>
+              <SectionTitle eyebrow="Físico + digital" title="A partida continua depois da aula.">
+                O tabuleiro puxa a conversa em grupo. A plataforma leva o mesmo assunto para o celular, com explicação a cada resposta.
+              </SectionTitle>
+              <ul className="mt-8 space-y-4">
+                {FIGITAL.map(([title, text]) => (
+                  <li key={title} className="flex gap-4">
+                    <span className="mt-1 shrink-0"><Icon name="star" size={4} /></span>
+                    <p className="leading-relaxed text-(--mr-text-muted)"><strong className="text-(--mr-text)">{title}.</strong> {text}</p>
+                  </li>
+                ))}
+              </ul>
+              <Link to="/login" className="mr-button-primary mt-9 min-h-13 px-7">Entrar na plataforma <ArrowForwardRounded /></Link>
+            </div>
+            <figure className="lp-photo lp-figital">
+              <img src={PHOTO('figital')} alt="À esquerda, o tabuleiro físico em MDF e acrílico; à direita, o mesmo tabuleiro no app" loading="lazy" decoding="async" className="h-full w-full object-cover" />
+              <span className="lp-tag lp-tag-l">Físico</span>
+              <span className="lp-tag lp-tag-r">Digital</span>
+            </figure>
+          </div>
+        </Section>
+
+        <Section id="maker" muted className="lp-band">
+          <SectionTitle eyebrow="Feito na escola" title="Cada peça saiu das mãos dos estudantes.">
+            No Espaço CRIA da ETE Jurandir Bezerra Lins, a equipe modelou personagens, imprimiu 360 moedas e 16 peões, cortou o tabuleiro a laser e programou o Cofre Público.
+          </SectionTitle>
+          <div data-stagger className="mt-12 grid auto-rows-[11rem] grid-cols-2 gap-4 sm:auto-rows-[13rem] lg:grid-cols-4">
+            {MAKER.map(([name, caption, span]) => <Photo key={name} name={name} alt={caption} caption={caption} className={span} />)}
+          </div>
+        </Section>
+
+        <Section id="conquistas" className="lp-trophy-band">
+          <div className="grid items-center gap-12 lg:grid-cols-[1fr_1fr]">
+            <div>
+              <div className="flex items-end gap-4"><span className="lp-trophy"><Icon name="trophy" size={9} /></span><span className="lp-twinkle"><Icon name="star" size={6} /></span></div>
+              <SectionTitle eyebrow="Conquistas" title="2º lugar na 32ª Ciência Jovem.">
+                Categoria Ensino Médio Técnico, em Caruaru, de 1 a 3 de dezembro de 2026. A equipe levou o troféu, três medalhas, três tablets e uma credencial internacional.
+              </SectionTitle>
+              <div className="lp-ticket mt-8">
+                <span className="mr-eyebrow">Próxima parada</span>
+                <strong className="mt-1 block text-xl text-(--mr-text)" style={{ fontFamily: 'var(--font-pixel)' }}>London International Youth Science Forum 2027</strong>
+                <span className="text-sm text-(--mr-text-muted)">Imperial College London, de 18 a 31 de julho de 2027, conforme o anúncio da premiação.</span>
+              </div>
+            </div>
+            <div className="grid grid-cols-2 gap-4">
+              <Photo name="estande" alt="Equipe da Money Rank no estande da Ciência Jovem com o tabuleiro" caption="Estande na Ciência Jovem" className="row-span-2" />
+              <Photo name="trofeu" alt="Troféu de 2º lugar do Ensino Médio Técnico" caption="O troféu" className="aspect-square" />
+              <Photo name="premiados" alt="Equipe premiada com as medalhas" caption="Equipe premiada" className="aspect-square" imgClassName="object-[50%_30%]" />
+            </div>
+          </div>
+        </Section>
+
+        <Section id="trajetoria" muted>
+          <SectionTitle centered eyebrow="Mapa da jornada" title="Do primeiro debate ao pódio." />
+          <ol data-stagger className="lp-map mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-6">
+            {JOURNEY.map(([date, title, text], index) => (
+              <li key={title} className={`lp-stop ${index === JOURNEY.length - 1 ? 'lp-stop-next' : ''}`}>
+                <span className="lp-level">{index === JOURNEY.length - 1 ? '?' : index + 1}</span>
+                <p className="mt-3 text-xs font-black uppercase tracking-widest text-(--mr-accent-ink)">{date}</p>
+                <h3 className="mt-1 text-lg text-(--mr-text)">{title}</h3>
+                <p className="mt-1 text-sm leading-relaxed text-(--mr-text-muted)">{text}</p>
+              </li>
+            ))}
+          </ol>
+        </Section>
+
+        <Section id="escolas">
+          <div className="grid items-start gap-12 lg:grid-cols-[0.85fr_1.15fr]">
+            <div>
+              <SectionTitle eyebrow="Para a escola" title="Uma plataforma para quem aprende e para quem ensina." />
+              <Photo name="aula" alt="Professor apresentando a Money Rank em sala de aula" caption="Aula dialogada antes do jogo" className="mt-8 aspect-[4/3]" />
+            </div>
+            <div className="grid gap-5">
+              {AUDIENCES.map(([IconComponent, title, text]) => (
+                <article key={title} className="mr-surface flex gap-5 p-6 sm:p-7">
+                  <span className="lp-level shrink-0"><IconComponent sx={{ fontSize: 22 }} /></span>
+                  <div>
+                    <h3 className="text-2xl text-(--mr-text)">{title}</h3>
+                    <p className="mt-2 leading-relaxed text-(--mr-text-muted)">{text}</p>
+                  </div>
+                </article>
+              ))}
+              <p className="text-sm text-(--mr-text-subtle)">Sem dinheiro real. CapiCoins e moedas do tabuleiro são fictícias.</p>
+            </div>
+          </div>
+        </Section>
+
+        <Section id="equipe" muted>
+          <SectionTitle centered eyebrow="Equipe" title="Quem constrói a Money Rank">
+            Professores e estudantes da ETE Jurandir Bezerra Lins, em Igarassu, Pernambuco.
+          </SectionTitle>
+          {TEAM_GROUPS.map((group) => (
+            <div key={group.id} className="mt-12">
+              <div className="flex flex-wrap items-baseline justify-center gap-x-3 gap-y-1 text-center">
+                <h3 className="text-xl text-(--mr-text)" style={{ fontFamily: 'var(--font-pixel)' }}>{group.title}</h3>
+                <p className="text-sm text-(--mr-text-muted)">{group.note}</p>
+              </div>
+              <div className={`mt-6 grid gap-4 ${group.featured ? 'mx-auto max-w-4xl sm:grid-cols-3' : group.people.length > 3 ? 'grid-cols-2 lg:grid-cols-4' : 'mx-auto max-w-4xl grid-cols-2 sm:grid-cols-3'}`} data-stagger>
+                {group.people.map(({ initials, name, role, src, links }) => (
+                  <article key={name} className={`mr-surface p-5 text-center ${group.featured ? 'lp-founder' : ''}`}>
+                    <Portrait initials={initials} name={name} src={src} />
+                    <h4 className="mt-4 text-base font-black text-(--mr-text)">{name}</h4>
+                    <p className="mt-1 text-xs font-bold uppercase tracking-wider text-(--mr-accent-ink)">{role}</p>
+                    <SocialLinks name={name} links={links} />
+                  </article>
                 ))}
               </div>
             </div>
+          ))}
+        </Section>
 
-            {/* CARDS FLUTUANTES CORRIGIDOS (Mais próximos do card central) */}
-            <div className="absolute -left-2 md:-left-20 bottom-10 lg:bottom-16 z-40 flex items-center gap-3 bg-slate-900 border border-zinc-800 p-3 lg:p-4 rounded-2xl shadow-xl animate-[fadeIn_0.4s_ease-in-out]" key={`fl-${currentSlide}`}>
-              <div className={`w-10 h-10 lg:w-12 lg:h-12 rounded-xl flex items-center justify-center ${floatingStatsLeft[currentSlide].bg}`}>
-                {floatingStatsLeft[currentSlide].icon}
-              </div>
-              <div>
-                <div className="text-sm lg:text-base font-black text-white">{floatingStatsLeft[currentSlide].num}</div>
-                <div className="text-[10px] lg:text-xs text-slate-400 font-medium">{floatingStatsLeft[currentSlide].label}</div>
-              </div>
-            </div>
-
-            <div className="absolute -right-2 md:-right-20 top-10 lg:top-16 z-40 flex items-center gap-3 bg-slate-900 border border-zinc-800 p-3 lg:p-4 rounded-2xl shadow-xl animate-[fadeIn_0.4s_ease-in-out]" key={`fr-${currentSlide}`}>
-              <div className={`w-10 h-10 lg:w-12 lg:h-12 rounded-xl flex items-center justify-center ${floatingStatsRight[currentSlide].bg}`}>
-                {floatingStatsRight[currentSlide].icon}
-              </div>
-              <div>
-                <div className="text-sm lg:text-base font-black text-white">{floatingStatsRight[currentSlide].num}</div>
-                <div className="text-[10px] lg:text-xs text-slate-400 font-medium">{floatingStatsRight[currentSlide].label}</div>
-              </div>
-            </div>
-
-          </div>
-        </div>
-      </section>
-
-      {/* ══════════════════════════════
-          O CAOS DAS SOLUÇÕES TRADICIONAIS
-         ══════════════════════════════ */}
-      <section id="problema" className="py-24 bg-zinc-900/30 border-y border-zinc-900">
-        <div className="max-w-6xl mx-auto px-6">
-          <div className="reveal text-center max-w-3xl mx-auto mb-16 space-y-3">
-            <div className="text-amber-400 font-bold text-xs uppercase tracking-widest">O Gargalo Atual</div>
-            <h2 className="text-3xl font-black text-white">Por que Planilhas e Textos não Bastam?</h2>
-            <p className="text-slate-400 text-sm max-w-xl mx-auto">Ensinar economia para adolescentes exige ferramentas modernas que conversem diretamente com a linguagem digital deles.</p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="reveal flex flex-col items-center text-center p-8 bg-zinc-900/60 rounded-3xl border border-zinc-800 shadow-md">
-              <div className="w-14 h-14 bg-zinc-800 rounded-full flex items-center justify-center mb-6 border border-zinc-700 shadow-inner">
-                <SentimentVeryDissatisfied className="text-red-400" sx={{ fontSize: 28 }} />
-              </div>
-              <h3 className="text-lg font-bold text-white mb-2">Desinteresse Geral</h3>
-              <p className="text-slate-400 text-sm leading-relaxed">Textos longos afastam a atenção dos estudantes dos terceiros anos, gerando baixa absorção de conteúdo fiscal de cidadania.</p>
-            </div>
-
-            <div className="reveal flex flex-col items-center text-center p-8 bg-zinc-900/60 rounded-3xl border border-zinc-800 shadow-md">
-              <div className="w-14 h-14 bg-zinc-800 rounded-full flex items-center justify-center mb-6 border border-zinc-700 shadow-inner">
-                <BarChart className="text-amber-400" sx={{ fontSize: 28 }} />
-              </div>
-              <h3 className="text-lg font-bold text-white mb-2">Ausência de Dados</h3>
-              <p className="text-slate-400 text-sm leading-relaxed">Professores não possuem ferramentas rápidas para mapear quais erros estruturais e dúvidas financeiras a turma comete com maior frequência.</p>
-            </div>
-
-            <div className="reveal flex flex-col items-center text-center p-8 bg-zinc-900/60 rounded-3xl border border-zinc-800 shadow-md">
-              <div className="w-14 h-14 bg-zinc-800 rounded-full flex items-center justify-center mb-6 border border-zinc-700 shadow-inner">
-                <MonetizationOn className="text-amber-400" sx={{ fontSize: 28 }} />
-              </div>
-              <h3 className="text-lg font-bold text-white mb-2">Falta de Prática Real</h3>
-              <p className="text-slate-400 text-sm leading-relaxed">Sem simulações imediatas de escolhas (investir ou gastar), o conhecimento de sala de aula evapora rapidamente.</p>
+        <Section id="faq">
+          <div className="mx-auto max-w-3xl">
+            <SectionTitle centered eyebrow="Perguntas frequentes" title="Antes de começar" />
+            <div className="mt-10 space-y-3">
+              {FAQ.map(([question, answer]) => (
+                <details key={question} className="group mr-surface p-5">
+                  <summary className="cursor-pointer list-none font-black text-(--mr-text)">
+                    <span className="flex items-center justify-between gap-4">{question}<span className="text-xl text-(--mr-accent-ink) transition-transform group-open:rotate-45" aria-hidden="true">+</span></span>
+                  </summary>
+                  <p className="mt-3 leading-relaxed text-(--mr-text-muted)">{answer}</p>
+                </details>
+              ))}
             </div>
           </div>
-        </div>
-      </section>
+        </Section>
 
-      {/* ══════════════════════════════
-          A SOLUÇÃO: O SISTEMA MONEY RANK
-         ══════════════════════════════ */}
-      <section id="solucao" className="py-24 bg-slate-950 border-b border-zinc-900">
-        <div className="max-w-6xl mx-auto px-6">
-          <div className="reveal text-center max-w-3xl mx-auto mb-16 space-y-3">
-            <div className="text-amber-400 font-bold text-xs uppercase tracking-widest">A Revolução Prática</div>
-            <h2 className="text-3xl font-black text-white">A Engrenagem Completa do Jogo</h2>
-            <p className="text-slate-400 text-sm max-w-xl mx-auto">Unindo mecânicas consagradas de jogos com pilares sérios de economia de forma limpa, direta e sem fricção.</p>
+        <section className="relative px-5 pt-16 sm:px-8">
+          <div className="lp-final mx-auto max-w-4xl p-9 text-center sm:p-14" style={{ backgroundImage: `linear-gradient(180deg, rgba(20,16,25,.82), rgba(20,16,25,.94)), url(${PHOTO('tabuleiro-3d')})` }}>
+            <div className="lp-capy flex justify-center"><span className="lp-spark lp-spark-a"><Icon name="star" size={3} /></span><Capybara size={5} /><span className="lp-spark lp-spark-b"><Icon name="star" size={3} /></span></div>
+            <h2 className="mt-6 text-3xl text-[#f4efe4] sm:text-5xl">Pronto para a sua jogada?</h2>
+            <p className="mx-auto mt-4 max-w-xl text-lg text-[#e0d8c8]">Entre com a conta Google da escola e comece pela primeira trilha.</p>
+            <Link to="/login" className="mr-button-primary lp-start mt-8 min-h-14 px-8 text-base"><span className="lp-blink" aria-hidden="true">▶</span> Começar a jogar</Link>
           </div>
+          <PixelGround className="mt-16" height={48} />
+        </section>
+      </main>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="bg-zinc-900/40 p-6 rounded-2xl border border-zinc-800/80 flex gap-5 reveal hover:border-amber-400/30 transition-all">
-               <div className="flex-shrink-0 w-12 h-12 bg-amber-400/10 rounded-xl flex items-center justify-center border border-amber-400/20">
-                  <AutoStories className="text-amber-400" sx={{ fontSize: 24 }} />
-               </div>
-               <div>
-                  <h3 className="text-lg font-bold text-white mb-1">Trilha Modular</h3>
-                  <p className="text-slate-400 text-sm leading-relaxed">Fases bloqueadas por cadeados garantem que os alunos sigam um progresso lógico de aprendizado cronológico.</p>
-               </div>
-            </div>
-
-            <div className="bg-zinc-900/40 p-6 rounded-2xl border border-zinc-800/80 flex gap-5 reveal hover:border-amber-400/30 transition-all">
-               <div className="flex-shrink-0 w-12 h-12 bg-amber-400/10 rounded-xl flex items-center justify-center border border-amber-400/20">
-                  <LocalFireDepartment className="text-red-400" sx={{ fontSize: 24 }} />
-               </div>
-               <div>
-                  <h3 className="text-lg font-bold text-white mb-1">Motor de Constância</h3>
-                  <p className="text-slate-400 text-sm leading-relaxed">O contador de Streak ativa o senso de responsabilidade diária. Acessar com frequência bonifica o saldo do aluno.</p>
-               </div>
-            </div>
-
-            <div className="bg-zinc-900/40 p-6 rounded-2xl border border-zinc-800/80 flex gap-5 reveal hover:border-amber-400/30 transition-all">
-               <div className="flex-shrink-0 w-12 h-12 bg-amber-400/10 rounded-xl flex items-center justify-center border border-amber-400/20">
-                  <WorkspacePremium className="text-amber-400" sx={{ fontSize: 24 }} />
-               </div>
-               <div>
-                  <h3 className="text-lg font-bold text-white mb-1">Leaderboard Classificatório</h3>
-                  <p className="text-slate-400 text-sm leading-relaxed">O ranking global da escola expõe quem são os maiores detentores de CapiCoins obtidas por puro mérito de acertos.</p>
-               </div>
-            </div>
-
-            <div className="bg-zinc-900/40 p-6 rounded-2xl border border-zinc-800/80 flex gap-5 reveal hover:border-amber-400/30 transition-all">
-               <div className="flex-shrink-0 w-12 h-12 bg-amber-400/10 rounded-xl flex items-center justify-center border border-amber-400/20">
-                  <BarChart className="text-blue-400" sx={{ fontSize: 24 }} />
-               </div>
-               <div>
-                  <h3 className="text-lg font-bold text-white mb-1">Painel Coletor (Admin)</h3>
-                  <p className="text-slate-400 text-sm leading-relaxed">A área exclusiva do professor exibe a métrica consolidada e tabulada para alimentar os artigos de pesquisa científica.</p>
-               </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ══════════════════════════════
-          DIFERENCIAIS E MERCADO CIENTÍFICO
-         ══════════════════════════════ */}
-      <section id="diferenciais" className="py-24 bg-gradient-to-br from-zinc-950 via-slate-900 to-zinc-950 text-white relative overflow-hidden border-b border-zinc-900">
-        <div className="absolute inset-0 opacity-[0.02] bg-[radial-gradient(circle_at_center,_white_1px,_transparent_1px)] bg-[size:24px_24px]"></div>
-        <div className="max-w-6xl mx-auto px-6 relative z-10 reveal">
-          
-          <div className="text-center mb-16 space-y-2">
-            <div className="inline-block px-3 py-1 rounded-full bg-amber-400/10 border border-amber-400/20 text-amber-400 font-bold text-xs tracking-wider uppercase">
-              Por que o Money Rank?
-            </div>
-            <h2 className="text-3xl md:text-4xl font-black text-white">Nossos Diferenciais Acadêmicos</h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
-            <div className="bg-zinc-900/40 backdrop-blur-md p-8 rounded-2xl border border-zinc-800">
-               <h3 className="text-lg font-bold mb-3 flex items-center gap-2 text-amber-400"><School sx={{ fontSize: 20 }} /> Foco no Ensino Médio</h3>
-               <p className="text-sm text-slate-400 leading-relaxed">Diferente de apps comerciais complexos, nossa linguagem e mecânica são inteiramente adaptadas para a realidade das salas de aula do 3º ano público e privado.</p>
-            </div>
-            <div className="bg-zinc-900/40 backdrop-blur-md p-8 rounded-2xl border border-zinc-800">
-               <h3 className="text-lg font-bold mb-3 flex items-center gap-2 text-amber-400"><MonetizationOn sx={{ fontSize: 20 }} /> Zero Dinheiro Real</h3>
-               <p className="text-sm text-slate-400 leading-relaxed">Nenhum risco financeiro. Foco exclusivo em educação fiscal simulada, protegendo e blindando os menores de idade dentro de uma sandbox segura.</p>
-            </div>
-            <div className="bg-zinc-900/40 backdrop-blur-md p-8 rounded-2xl border border-zinc-800">
-               <h3 className="text-lg font-bold mb-3 flex items-center gap-2 text-amber-400"><Security sx={{ fontSize: 20 }} /> Alinhado à BNCC</h3>
-               <p className="text-sm text-slate-400 leading-relaxed">Desenvolvido estritamente integrado aos temas contemporâneos transversais da BNCC (Educação Financeira e Cidadania Fiscal).</p>
-            </div>
-          </div>
-
-          {/* DADOS COLETADOS/MÉTRICAS DO PROJETO */}
-          <div className="bg-zinc-900/80 border border-zinc-800 rounded-3xl p-8 md:p-12 text-center shadow-2xl flex flex-col md:flex-row items-center justify-around gap-8 text-white">
-             <div>
-               <div className="text-3xl md:text-4xl font-black text-amber-400 mb-1">Múltiplas</div>
-               <div className="text-xs font-bold text-slate-400 uppercase tracking-wide">Turmas Avaliadas em Paralelo</div>
-             </div>
-             
-             <div className="hidden md:block w-px h-16 bg-zinc-800"></div>
-             
-             <div>
-               <div className="text-3xl md:text-4xl font-black text-amber-300 mb-1">Estatísticas</div>
-               <div className="text-xs font-bold text-slate-400 uppercase tracking-wide">Exportáveis para Relatório</div>
-             </div>
-
-             <div className="hidden md:block w-px h-16 bg-zinc-800"></div>
-
-             <div>
-               <div className="text-3xl md:text-4xl font-black text-amber-400 mb-1">100%</div>
-               <div className="text-xs font-bold text-slate-400 uppercase tracking-wide">Foco em Inovação Tecnológica Social</div>
-             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ══════════════════════════════
-          QUEM FAZ ACONTECER (Equipe)
-         ══════════════════════════════ */}
-      <section id="quem-faz-acontecer" className="py-24 bg-slate-950 border-t border-zinc-900">
-        <div className="max-w-6xl mx-auto px-6">
-          <div className="text-amber-400 font-bold text-xs uppercase tracking-widest mb-4 text-center md:text-left">Equipe Pesquisadora</div>
-          <div className="bg-zinc-900/80 backdrop-blur-sm border border-zinc-800 rounded-3xl p-8 mb-12 shadow-lg shadow-amber-500/5">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              <div className="space-y-2 border-l-2 border-amber-400 pl-4">
-                <div className="text-amber-400 font-black text-lg">Medalha de Ouro</div>
-                <p className="text-slate-400 text-sm leading-relaxed">Conquistas notáveis em competições de elite de educação financeira: OLITEF, OBMF e Desafio Eu Quero Ser Economista.</p>
-              </div>
-              <div className="space-y-2 border-l-2 border-amber-400 pl-4">
-                <div className="text-amber-400 font-black text-lg">O Ponto de Partida</div>
-                <p className="text-slate-400 text-sm leading-relaxed">A ideia nasceu durante a Oficina de Educação Financeira criada pelo professor Syllas junto com os alunos Fábio, Maria Vitória e Maria Isabella.</p>
-              </div>
-              <div className="space-y-2 border-l-2 border-amber-400 pl-4">
-                <div className="text-amber-400 font-black text-lg">Próximo Passo</div>
-                <p className="text-slate-400 text-sm leading-relaxed">Implementar o Money Rank como ferramenta prática de intervenção durante a nova formação de Educação Fiscal.</p>
-              </div>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {/* Syllas (Professor) */}
-           <div className="bg-zinc-900/40 border border-zinc-800 rounded-2xl p-6 text-center shadow-md hover:border-amber-400/40 transition-colors">
-              <div className="w-24 h-24 mx-auto mb-4 bg-zinc-800 rounded-full overflow-hidden border-2 border-amber-400/20">
-                <img src="/Syllas.jpeg" alt="Syllas" className="w-full h-full object-cover object-top" />
-              </div>
-              <div className="text-white font-bold text-lg">Syllas</div>
-              <div className="text-amber-400 text-sm font-medium">Professor / Orientador</div>
-            </div>
-
-            {/* Fabio De Lima */}
-            <div className="bg-zinc-900/40 border border-zinc-800 rounded-2xl p-6 text-center shadow-md hover:border-amber-400/40 transition-colors">
-              <div className="w-24 h-24 mx-auto mb-4 bg-zinc-800 rounded-full overflow-hidden border-2 border-amber-400/20">
-                <img src="/Fabio.jpeg" alt="Fabio De Lima" className="w-full h-full object-cover object-top" />
-              </div>
-              <div className="text-white font-bold text-lg">Fabio De Lima</div>
-              <div className="text-slate-400 text-sm">Pesquisador / Dev</div>
-            </div>
-
-            {/* Maria Vitoria */}
-            <div className="bg-zinc-900/40 border border-zinc-800 rounded-2xl p-6 text-center shadow-md hover:border-amber-400/40 transition-colors">
-              <div className="w-24 h-24 mx-auto mb-4 bg-zinc-800 rounded-full overflow-hidden border-2 border-amber-400/20">
-                <img src="/Vitoria.jpeg" alt="Maria Vitoria" className="w-full h-full object-cover object-top" />
-              </div>
-              <div className="text-white font-bold text-lg">Maria Vitoria</div>
-              <div className="text-slate-400 text-sm">Pesquisadora</div>
-            </div>
-
-            {/* Maria Isabella */}
-            <div className="bg-zinc-900/40 border border-zinc-800 rounded-2xl p-6 text-center shadow-md hover:border-amber-400/40 transition-colors">
-              <div className="w-24 h-24 mx-auto mb-4 bg-zinc-800 rounded-full overflow-hidden border-2 border-amber-400/20">
-                <img src="/Isabella.jpeg" alt="Maria Isabella" className="w-full h-full object-cover" />
-              </div>
-              <div className="text-white font-bold text-lg">Maria Isabella</div>
-              <div className="text-slate-400 text-sm">Pesquisadora</div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ══════════════════════════════
-          FINAL CTA (ACESSAR OU AJUDAR)
-         ══════════════════════════════ */}
-      <section className="pb-20 pt-10 bg-slate-950">
-        <div className="max-w-4xl mx-auto px-6">
-          <div className="reveal bg-gradient-to-br from-zinc-900 to-slate-900 border border-zinc-800 rounded-3xl p-10 text-center space-y-6 relative overflow-hidden shadow-xl">
-            <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-amber-400 via-amber-200 to-amber-500"></div>
-            <div className="flex justify-center">
-              <RocketLaunch className="text-amber-400 animate-bounce" sx={{ fontSize: '3.5rem' }} />
-            </div>
-            <h2 className="text-2xl md:text-3xl font-black text-white">Pronto para rodar o Laboratório?</h2>
-            <p className="text-slate-400 max-w-lg mx-auto text-sm leading-relaxed">
-              Ajude nossa pesquisa sendo um dos primeiros a testar as funcionalidades acadêmicas do projeto.
-            </p>
-            <div className="pt-4 flex justify-center">
-              <a href="" className="w-full sm:w-auto flex items-center justify-center gap-2 bg-amber-400 hover:bg-amber-500 text-slate-950 font-black py-4 px-8 rounded-2xl text-lg transition-all shadow-lg shadow-amber-400/20">
-                Preencher Formulário de Validação
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ══════════════════════════════
-          FOOTER
-         ══════════════════════════════ */}
-      <footer className="border-t border-zinc-900 bg-slate-950 text-slate-400 text-xs">
-        <div className="max-w-6xl mx-auto px-6 py-12 grid grid-cols-1 md:grid-cols-3 gap-8 items-start">
-          <div className="space-y-3">
-            <span className="text-sm font-black tracking-wider text-white uppercase">
-              Money <span className="text-amber-400">Rank</span>
-            </span>
-            <p className="leading-relaxed text-slate-400">
-              Inovação social e gamificação aplicada à cidadania fiscal. Desenvolvido para transformar as dinâmicas de economia das salas de aula públicas e privadas.
-            </p>
-          </div>
-
-          <div className="space-y-3">
-            <h4 className="text-slate-200 font-bold uppercase tracking-wider text-[10px]">Escopo Científico</h4>
-            <ul className="space-y-2">
-              <li>Mapeamento de Desempenho Escolar</li>
-              <li>Prêmio Nacional de Educação Fiscal</li>
-              <li>Submissão Jovem Cientista</li>
-            </ul>
-          </div>
-
-          <div className="space-y-3">
-            <h4 className="text-slate-200 font-bold uppercase tracking-wider text-[10px]">Tecnologias</h4>
-            <ul className="space-y-2">
-              <li>React 18 & Tailwind CSS</li>
-              <li>Node.js / Express Architecture</li>
-              <li>Supabase Database Security (RLS Bypass)</li>
-            </ul>
-          </div>
-        </div>
-
-        <div className="max-w-6xl mx-auto px-6 py-6 border-t border-zinc-900/60 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-slate-500">
-          <span>&copy; 2026 Money Rank — Todos os direitos reservados.</span>
-          <span className="inline-flex items-center gap-1.5">
-            Desenvolvido com <Favorite className="text-red-500" sx={{ fontSize: 14 }} /> para o Futuro da Educação Fiscal
-          </span>
+      <footer className="border-t-[3px] border-(--mr-line) bg-[#3f2716] px-5 py-10 text-[#f4efe4] sm:px-8">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-5 text-center text-sm sm:flex-row sm:text-left">
+          <BrandWordmark className="h-10" />
+          <p className="max-w-xl text-[#e8d9c0]">ETE Jurandir Bezerra Lins · Igarassu, PE. Projeto do Espaço CRIA, com apoio da FACEPE (Edital nº 19/2026).</p>
         </div>
       </footer>
     </div>
   );
 }
 
-export default Landing;
+const LANDING_CSS = `
+.grid-cols-20{grid-template-columns:repeat(20,minmax(0,1fr))}
+.lp-hero{background:#07060a}
+.lp-hero-art{position:absolute;inset:0;z-index:-1}
+.lp-board{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right center;transform-origin:100% 60%;animation:lp-zoom 22s ease-in-out infinite alternate}
+@keyframes lp-zoom{from{transform:translateX(9%) scale(.94)}to{transform:translateX(7%) scale(.99)}}
+@media(max-width:1023px){.lp-board{animation:none;transform:none}}
+@media(max-width:767px){.lp-board{object-fit:contain;object-position:center bottom}}
+.lp-hero-fade{position:absolute;inset:0;z-index:0;background:linear-gradient(90deg,#07060a 0%,rgba(7,6,10,.9) 34%,rgba(7,6,10,.35) 50%,rgba(7,6,10,0) 64%),linear-gradient(0deg,rgba(7,6,10,.7) 0%,transparent 30%)}
+@media(max-width:1023px){.lp-hero-fade{background:linear-gradient(180deg,rgba(7,6,10,.95) 0%,rgba(7,6,10,.82) 50%,rgba(7,6,10,.25) 78%,rgba(7,6,10,.6) 100%)}.lp-board{object-position:center bottom}.lp-hero-art{top:auto;height:62%}}
+.lp-chip{display:inline-block;max-width:100%;border:3px solid #0f0e0c;background:#ecc35a;color:#1a1405;padding:4px 12px;font-family:var(--font-pixel);font-size:13px;letter-spacing:.04em;box-shadow:3px 3px 0 #000}
+.lp-hero h1{text-shadow:4px 4px 0 #000}.lp-sub{text-shadow:2px 2px 0 #000}
+.lp-pawns{position:absolute;left:0;right:0;bottom:3.5rem;z-index:5;display:flex;align-items:flex-end;gap:clamp(8px,2vw,28px);padding:0 clamp(12px,5vw,72px);pointer-events:none}
+.lp-pawn{filter:drop-shadow(4px 6px 0 rgba(0,0,0,.55));animation:lp-hop 2.4s steps(2) infinite}
+.lp-pawn:nth-child(2){animation-delay:.6s}.lp-pawn:nth-child(4){animation-delay:1.2s}.lp-pawn:nth-child(5){animation-delay:1.8s}
+@keyframes lp-hop{50%{transform:translateY(-6px)}}
+@media(max-width:639px){.lp-chip{font-size:11px}.lp-pawns{bottom:3.5rem}.lp-pawn{width:42px;height:auto}}
+.lp-hud{border:3px solid var(--mr-line);background:var(--mr-surface);box-shadow:inset 0 0 0 2px var(--mr-bevel),6px 6px 0 var(--mr-pixel-shadow)}
+.lp-hud li+li{border-left:3px dashed var(--mr-border)}
+@media(max-width:1023px){.lp-hud li:nth-child(3){border-left:0}.lp-hud li:nth-child(n+3){border-top:3px dashed var(--mr-border)}}
+.lp-quote{border-left:6px solid var(--mr-accent);background:var(--mr-accent-soft);padding:16px 20px;color:var(--mr-text-soft);font-size:1.05rem;line-height:1.6}
+.lp-cell{display:block;aspect-ratio:1;background:var(--mr-surface-sunken);border:2px solid var(--mr-line)}
+.lp-cell-bad{background:#e8323c}.lp-cell-gold{background:var(--mr-accent)}
+.lp-photo{position:relative;overflow:hidden;margin:0;border:3px solid var(--mr-line);background:var(--mr-surface-sunken);box-shadow:inset 0 0 0 2px var(--mr-bevel),6px 6px 0 var(--mr-pixel-shadow)}
+.lp-photo figcaption{position:absolute;left:8px;bottom:8px;right:8px;width:fit-content;max-width:calc(100% - 16px);border:2px solid #0f0e0c;background:rgba(15,14,12,.88);color:#f4efe4;padding:4px 8px;font-family:var(--font-pixel);font-size:12.5px;line-height:1.3}
+.lp-level{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;flex-shrink:0;border:3px solid var(--mr-line);background:var(--mr-accent);color:#1a1405;font-family:var(--font-pixel);font-size:20px;box-shadow:inset 0 -4px 0 var(--mr-accent-pressed)}
+.lp-band::before{content:"";position:absolute;left:0;right:0;top:0;height:12px;background:repeating-linear-gradient(90deg,var(--mr-line) 0 12px,transparent 12px 24px);opacity:.5}
+.lp-trophy-band{background:radial-gradient(70% 60% at 20% 30%,var(--mr-hero-glow),transparent 70%)}
+.lp-ticket{border:3px dashed var(--mr-accent);background:var(--mr-surface);padding:16px 18px}
+.lp-map{position:relative}
+@media(min-width:1024px){.lp-map::before{content:"";position:absolute;top:22px;left:22px;right:22px;height:6px;background:repeating-linear-gradient(90deg,var(--mr-accent) 0 12px,transparent 12px 20px)}}
+.lp-stop{position:relative}
+.lp-stop-next .lp-level{background:var(--mr-surface);color:var(--mr-accent-ink);animation:lp-blink 1.2s steps(2) infinite}
+@keyframes lp-blink{50%{opacity:.45}}
+.lp-portrait{display:block;margin:0 auto;width:88px;aspect-ratio:1;border:3px solid var(--mr-line);box-shadow:3px 3px 0 var(--mr-pixel-shadow)}
+.lp-founder .lp-portrait{width:120px;border-color:var(--mr-accent)}
+.lp-founder{border-color:var(--mr-accent)}
+.lp-social{display:inline-flex;align-items:center;justify-content:center;height:36px;border:2px solid var(--mr-line);background:var(--mr-surface);color:var(--mr-text);box-shadow:2px 2px 0 var(--mr-pixel-shadow);transition:transform .15s,background .15s}
+a.lp-social:hover{transform:translate(-1px,-1px);background:var(--mr-accent);color:#111}
+.lp-social.is-off{opacity:.35;box-shadow:none}
+.lp-final{border:3px solid #0f0e0c;background-color:#141019;background-size:cover;background-position:center;box-shadow:inset 0 0 0 3px #a87c14,8px 8px 0 rgba(0,0,0,.45)}
+.lp-figital{aspect-ratio:2767/1000}
+.lp-tag{position:absolute;top:10px;border:2px solid #0f0e0c;background:#ecc35a;color:#1a1405;padding:2px 10px;font-family:var(--font-pixel);font-size:13px;box-shadow:2px 2px 0 #000}
+.lp-tag-l{left:10px}.lp-tag-r{right:10px}
+/* ── animações de jogo ── */
+.lp-anim [data-reveal]{opacity:0;transform:translateY(28px)}
+.lp-anim [data-reveal].is-in{animation:lp-pop .55s steps(6) forwards}
+@keyframes lp-pop{0%{opacity:0;transform:translateY(28px)}60%{opacity:1;transform:translateY(-4px)}100%{opacity:1;transform:none}}
+.lp-anim [data-reveal] [data-stagger]>*{opacity:0}
+.lp-anim [data-reveal].is-in [data-stagger]>*{animation:lp-spawn .4s steps(4) forwards}
+.lp-anim [data-reveal].is-in [data-stagger]>*:nth-child(2){animation-delay:.08s}
+.lp-anim [data-reveal].is-in [data-stagger]>*:nth-child(3){animation-delay:.16s}
+.lp-anim [data-reveal].is-in [data-stagger]>*:nth-child(4){animation-delay:.24s}
+.lp-anim [data-reveal].is-in [data-stagger]>*:nth-child(5){animation-delay:.32s}
+.lp-anim [data-reveal].is-in [data-stagger]>*:nth-child(6){animation-delay:.4s}
+.lp-anim [data-reveal].is-in [data-stagger]>*:nth-child(7){animation-delay:.48s}
+.lp-anim [data-reveal].is-in [data-stagger]>*:nth-child(n+8){animation-delay:.56s}
+@keyframes lp-spawn{0%{opacity:0;transform:scale(.85)}70%{opacity:1;transform:scale(1.04)}100%{opacity:1;transform:none}}
+.lp-anim .lp-cell-on{background:var(--mr-surface-sunken)}
+.lp-anim .is-in .lp-cell-on{animation:lp-fill .01s steps(1) forwards;animation-delay:calc(.5s + var(--i) * 70ms)}
+.lp-anim .is-in .lp-cell-bad{--fill:#e8323c}.lp-anim .is-in .lp-cell-gold{--fill:var(--mr-accent)}
+@keyframes lp-fill{to{background:var(--fill)}}
+.lp-coin{position:absolute;z-index:6;padding:6px;background:none;border:0;cursor:pointer;animation:lp-float 2.6s ease-in-out infinite}
+.lp-coin-spin{display:block;animation:lp-spin 1s steps(4) infinite;filter:drop-shadow(3px 3px 0 rgba(0,0,0,.6))}
+@keyframes lp-spin{0%,100%{transform:scaleX(1)}25%{transform:scaleX(.55)}50%{transform:scaleX(.12)}75%{transform:scaleX(.55)}}
+@keyframes lp-float{50%{transform:translateY(-12px)}}
+.lp-plus{position:absolute;left:50%;top:0;transform:translateX(-50%);opacity:0;font-family:var(--font-pixel);font-size:16px;color:#ecc35a;text-shadow:2px 2px 0 #000;pointer-events:none}
+.lp-coin-taken{pointer-events:none}
+.lp-coin-taken .lp-coin-spin{animation:lp-grab .35s steps(4) forwards}
+.lp-coin-taken .lp-plus{animation:lp-plus .7s steps(6) forwards}
+@keyframes lp-grab{0%{transform:translateY(0)}50%{transform:translateY(-22px) scale(1.2)}100%{transform:translateY(-30px) scale(0);opacity:0}}
+@keyframes lp-plus{0%{opacity:1;top:0}100%{opacity:0;top:-38px}}
+.lp-score{position:absolute;z-index:12;top:16px;left:16px;display:flex;align-items:center;gap:6px;margin:0;border:3px solid #0f0e0c;background:#141019;color:#ecc35a;padding:4px 10px;font-family:var(--font-pixel);font-size:14px;box-shadow:3px 3px 0 #000;animation:lp-spawn .3s steps(3)}
+.lp-blink{display:inline-block;animation:lp-blink 1s steps(2) infinite}
+.lp-press{font-family:var(--font-pixel);font-size:14px;letter-spacing:.3em;text-transform:uppercase;color:#ecc35a;text-shadow:2px 2px 0 #000;animation:lp-blink 1.1s steps(2) infinite}
+.lp-start:hover{animation:lp-jiggle .3s steps(3)}
+@keyframes lp-jiggle{33%{transform:translate(-2px,-2px)}66%{transform:translate(2px,-1px)}}
+.lp-pawns .lp-pawn{animation:lp-enter .9s steps(6) both,lp-hop 2.4s steps(2) .9s infinite}
+.lp-pawns .lp-pawn:nth-child(n+4){animation-name:lp-enter-r,lp-hop}
+@keyframes lp-enter{from{transform:translateX(-160px);opacity:0}to{transform:none;opacity:1}}
+@keyframes lp-enter-r{from{transform:translateX(160px);opacity:0}to{transform:none;opacity:1}}
+.lp-hud-icon{display:inline-flex;animation:lp-float 2.2s steps(3) infinite}
+.lp-hud li:nth-child(2) .lp-hud-icon{animation-delay:.3s}.lp-hud li:nth-child(3) .lp-hud-icon{animation-delay:.6s}.lp-hud li:nth-child(4) .lp-hud-icon{animation-delay:.9s}
+.lp-photo{transition:transform .15s steps(2),box-shadow .15s steps(2)}
+.lp-photo:hover{transform:translate(-3px,-3px);box-shadow:inset 0 0 0 2px var(--mr-accent),9px 9px 0 var(--mr-pixel-shadow)}
+.mr-surface:is(li,article):hover{transform:translate(-2px,-2px)}
+.lp-trophy{display:inline-flex;animation:lp-float 1.8s steps(3) infinite}
+.lp-twinkle{display:inline-flex;animation:lp-blink 1.4s steps(2) infinite}
+.lp-capy{position:relative;gap:10px;align-items:flex-start}
+.lp-capy>svg{animation:lp-bounce 1.2s steps(3) infinite}
+@keyframes lp-bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.lp-spark{display:inline-flex;animation:lp-blink 1s steps(2) infinite}.lp-spark-b{animation-delay:.5s;margin-top:18px}
+@media (prefers-reduced-motion: reduce){.lp-board,.lp-coin,.lp-coin-spin,.lp-pawns .lp-pawn,.lp-board,.lp-press,.lp-blink,.lp-hud-icon,.lp-capy>svg{animation:none!important}}
+`;

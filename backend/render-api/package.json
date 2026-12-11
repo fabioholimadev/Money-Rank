@@ -1,0 +1,30 @@
+{
+  "name": "money-rank-render-api",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22 <23" },
+  "scripts": {
+    "bank:generate": "node scripts/pedagogical-bank.mjs --generate",
+    "bank:import": "node scripts/pedagogical-bank.mjs --commit",
+    "bank:validate": "node scripts/pedagogical-bank.mjs",
+    "editorial:import": "node scripts/editorial-seed.mjs",
+    "load:cleanup": "node scripts/load-test.mjs --cleanup",
+    "load:full": "node scripts/load-test.mjs --full",
+    "load:smoke": "node scripts/load-test.mjs --smoke",
+    "pilot:provision": "node scripts/provision-pilot.mjs --deploy",
+    "pilot:seed": "node scripts/provision-pilot.mjs",
+    "production:reset": "node scripts/reset-production-data.mjs",
+    "start": "node server.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "cors": "^2.8.6",
+    "express": "^5.2.1",
+    "express-rate-limit": "^8.1.0",
+    "exceljs": "^4.4.0",
+    "fast-xml-parser": "^5.3.4",
+    "firebase-admin": "^14.4.0",
+    "helmet": "^8.1.0",
+    "jszip": "^3.10.1"
+  }
+}
