@@ -244,3 +244,15 @@ Consulte [`docs/epic-3/ilusao-dinheiro-caminhos.md`](docs/epic-3/ilusao-dinheiro
 inventadas, revela evidências somente depois da resposta e mantém as fontes em
 um banco auditável. Consulte
 [`docs/epic-3/engenharia-desejo-fato-fake.md`](docs/epic-3/engenharia-desejo-fato-fake.md).
+
+## Sobre o projeto e o jogo
+
+O Money Rank reúne iniciativas de educação financeira e fiscal. Este repositório apresenta a plataforma; o [Money Rank Jogo](https://github.com/fabioholimadev/money-rank-jogo) é a frente do jogo físico-digital, desenvolvida no Espaço CRIA da ETE Jurandir Bezerra Lins.
+
+## Fluxo de branches
+
+- `main`: código revisado e aprovado. Toda alteração entra por pull request.
+- `producao`: o que está publicado no Render. Fica sempre igual à `main`.
+- Branches de trabalho (`feat/...`, `fix/...`, `claude/...`): saem da `main` e voltam para ela por pull request.
+
+Para publicar: mescle o PR na `main`, depois abra um PR de `main` para `producao` (ou avance `producao` até a `main`) e dispare o deploy no Render.
