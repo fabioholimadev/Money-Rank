@@ -1,51 +1,49 @@
 import { fetchApiJson } from '../lib/api';
 
-const school = (schoolId) => `/api/schools/${encodeURIComponent(schoolId)}`;
-
 // --- Escola (admin ou professor da escola) ---------------------------------
 
 export async function fetchSchoolClasses(schoolId, { includeInactive = false } = {}) {
-  const query = includeInactive ? '?includeInactive=true' : '';
-  const result = await fetchApiJson(`${school(schoolId)}/classes${query}`);
+  const path = `/api/schools/${encodeURIComponent(schoolId)}/classes`;
+  const result = await fetchApiJson(includeInactive ? `${path}?includeInactive=true` : path);
   return result.classes || [];
 }
 
 export async function createSchoolClass(schoolId, input) {
-  const result = await fetchApiJson(`${school(schoolId)}/classes`, { method: 'POST', body: input });
+  const result = await fetchApiJson(`/api/schools/${encodeURIComponent(schoolId)}/classes`, { method: 'POST', body: input });
   return result.class;
 }
 
 export async function updateSchoolClass(schoolId, classId, input) {
-  const result = await fetchApiJson(`${school(schoolId)}/classes/${encodeURIComponent(classId)}`, { method: 'PUT', body: input });
+  const result = await fetchApiJson(`/api/schools/${encodeURIComponent(schoolId)}/classes/${encodeURIComponent(classId)}`, { method: 'PUT', body: input });
   return result.class;
 }
 
 export async function fetchSchoolSeasons(schoolId) {
-  const result = await fetchApiJson(`${school(schoolId)}/seasons`);
+  const result = await fetchApiJson(`/api/schools/${encodeURIComponent(schoolId)}/seasons`);
   return { seasons: result.seasons || [], currentSeasonId: result.currentSeasonId || null };
 }
 
 export async function createSchoolSeason(schoolId, input) {
-  const result = await fetchApiJson(`${school(schoolId)}/seasons`, { method: 'POST', body: input });
+  const result = await fetchApiJson(`/api/schools/${encodeURIComponent(schoolId)}/seasons`, { method: 'POST', body: input });
   return result.season;
 }
 
 export async function deleteSchoolSeason(schoolId, seasonId) {
-  return fetchApiJson(`${school(schoolId)}/seasons/${encodeURIComponent(seasonId)}`, { method: 'DELETE' });
+  return fetchApiJson(`/api/schools/${encodeURIComponent(schoolId)}/seasons/${encodeURIComponent(seasonId)}`, { method: 'DELETE' });
 }
 
 export async function setSchoolSeasonStatus(schoolId, seasonId, status) {
-  const result = await fetchApiJson(`${school(schoolId)}/seasons/${encodeURIComponent(seasonId)}/status`, { method: 'POST', body: { status } });
+  const result = await fetchApiJson(`/api/schools/${encodeURIComponent(schoolId)}/seasons/${encodeURIComponent(seasonId)}/status`, { method: 'POST', body: { status } });
   return result.season;
 }
 
 export async function createNextSchoolSeason(schoolId, seasonId) {
-  const result = await fetchApiJson(`${school(schoolId)}/seasons/${encodeURIComponent(seasonId)}/next`, { method: 'POST', body: {} });
+  const result = await fetchApiJson(`/api/schools/${encodeURIComponent(schoolId)}/seasons/${encodeURIComponent(seasonId)}/next`, { method: 'POST', body: {} });
   return result.season;
 }
 
 export async function fetchSchoolSeasonRanking(schoolId, seasonId) {
-  return fetchApiJson(`${school(schoolId)}/seasons/${encodeURIComponent(seasonId)}/ranking`);
+  return fetchApiJson(`/api/schools/${encodeURIComponent(schoolId)}/seasons/${encodeURIComponent(seasonId)}/ranking`);
 }
 
 // --- Aluno ------------------------------------------------------------------
