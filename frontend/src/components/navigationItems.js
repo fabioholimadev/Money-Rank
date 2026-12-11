@@ -5,6 +5,7 @@ import BarChartRounded from '@mui/icons-material/BarChartRounded';
 import CalendarMonthRounded from '@mui/icons-material/CalendarMonthRounded';
 import Diversity3Rounded from '@mui/icons-material/Diversity3Rounded';
 import EmojiEventsRounded from '@mui/icons-material/EmojiEventsRounded';
+import VpnKeyRounded from '@mui/icons-material/VpnKeyRounded';
 import GroupsRounded from '@mui/icons-material/GroupsRounded';
 import HomeRounded from '@mui/icons-material/HomeRounded';
 import InsightsRounded from '@mui/icons-material/InsightsRounded';
@@ -51,6 +52,7 @@ const TEACHER_SECTIONS = [
   {
     title: 'Gestão',
     items: [
+      { label: 'Turmas e ranking', short: 'Turmas', to: '/professor/turmas', Icon: EmojiEventsRounded },
       { label: 'Oficinas', short: 'Oficinas', to: '/professor/oficinas', Icon: Diversity3Rounded },
       { label: 'Períodos', short: 'Períodos', to: '/professor/periodos', Icon: CalendarMonthRounded },
       { label: 'Estúdio de conteúdo', short: 'Estúdio', to: '/professor/estudio', Icon: AutoStoriesRounded },
@@ -73,6 +75,7 @@ const ADMIN_SECTION = {
     { label: 'Professores', short: 'Professores', to: '/admin/professores', Icon: AdminPanelSettingsRounded },
     { label: 'Alunos', short: 'Alunos', to: '/admin/alunos', Icon: PersonRounded },
     { label: 'Oficinas', short: 'Oficinas', to: '/admin/oficinas', Icon: Diversity3Rounded },
+    { label: 'Acessos', short: 'Acessos', to: '/admin/acessos', Icon: VpnKeyRounded },
   ],
 };
 

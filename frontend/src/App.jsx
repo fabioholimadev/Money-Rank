@@ -30,6 +30,7 @@ import AdminSchools from './pages/admin/AdminSchools';
 import AdminTeachers from './pages/admin/AdminTeachers';
 import AdminStudents from './pages/admin/AdminStudents';
 import AdminWorkshops from './pages/admin/AdminWorkshops';
+import AdminAccess from './pages/admin/AdminAccess';
 import { TeacherWorkspaceProvider } from './contexts/TeacherWorkspaceContext';
 import { AdminWorkspaceProvider } from './contexts/AdminWorkspaceContext';
 import TeacherStudio from './pages/TeacherStudio';
@@ -41,6 +42,7 @@ import WorkshopRanking from './pages/WorkshopRanking';
 
 // Infraestrutura de layout
 import TeacherSchoolPanel from './pages/teacher/TeacherSchoolPanel';
+import TeacherSchoolRanking from './pages/teacher/TeacherSchoolRanking';
 import ProtectedRoute from './components/ProtectedRoute';
 import Layout from './components/Layout';
 import { USER_ROLES } from './lib/roleAccess';
@@ -107,6 +109,7 @@ function App() {
             <Route path="/professor/atividades" element={<TeacherActivities />} />
             <Route path="/professor/periodos" element={<TeacherPeriods />} />
           </Route>
+          <Route path="/professor/turmas" element={<TeacherSchoolRanking />} />
           <Route path="/professor/oficinas" element={<TeacherWorkshops />} />
           <Route path="/professor/oficinas/:eventId" element={<TeacherWorkshops />} />
           <Route path="/professor/sistema" element={<TeacherSystem />} />
@@ -131,6 +134,7 @@ function App() {
             <Route path="/admin/professores" element={<AdminTeachers />} />
             <Route path="/admin/alunos" element={<AdminStudents />} />
             <Route path="/admin/oficinas" element={<AdminWorkshops />} />
+            <Route path="/admin/acessos" element={<AdminAccess />} />
           </Route>
         </Route>
         <Route path="*" element={<Navigate to="/" replace />} />
