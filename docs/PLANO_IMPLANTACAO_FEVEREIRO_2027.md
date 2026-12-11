@@ -33,6 +33,30 @@ Conferido nesta revisão (11/12/2026):
 
 Conclusão: o plano grátis aguenta, mas com esperas de 4 a 6 segundos quando a turma toda clica junto, e ainda dorme depois de 15 minutos sem uso (a primeira chamada demora até 1 minuto). **Para fevereiro, use um plano pago sempre ligado** (o Render anuncia a partir de US$ 7/mês). O banco aqui era local, então no Render os tempos serão um pouco maiores; repetir o teste no ambiente real na etapa 4.
 
+### Teste de capacidade (11/12/2026)
+
+Mesmo roteiro de 12 requisições por aluno, todos começando juntos, subindo o tamanho do grupo até 400 alunos. API na imagem Docker com o código da `main`, PostgreSQL 16 local, CPU limitada no contêiner, 512 MB de memória.
+
+| CPU (plano parecido) | Processos | 40 alunos | 100 alunos | 200 alunos | 400 alunos | Vazão | Erros |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 0,1 (grátis) | 1 | 24 s | 59 s | 119 s | 260 s | ~20 req/s | 0 |
+| 0,5 (Starter) | 1 | 3,6 s | 9,0 s | 19 s | 40 s | ~125 req/s | 0 |
+| 1,0 (Standard) | 2 | 2,3 s | 5,2 s | 10 s | 19 s | ~240 req/s | 0 |
+
+Tempo para enviar a atividade (mediana), a rota mais pesada:
+
+| CPU | 40 | 100 | 200 | 400 |
+| --- | --- | --- | --- | --- |
+| 0,1 | 4,7 s | 10,5 s | 22 s | 48 s |
+| 0,5 | 0,6 s | 1,6 s | 3,3 s | 6,8 s |
+| 1,0 | 0,4 s | 0,9 s | 1,7 s | 3,3 s |
+
+Leitura:
+- Nenhum erro em nenhum cenário, nem com 400 alunos clicando no mesmo segundo. O sistema não cai: quando falta CPU, ele só fica mais lento.
+- Memória: de 80 a 140 MB, bem abaixo dos 512 MB dos planos menores.
+- Considerando espera de até ~2 s aceitável: plano grátis ≈ 15 alunos juntos; 0,5 CPU ≈ 100 a 120; 1 CPU ≈ 200 a 250. Na prática os alunos não clicam todos no mesmo segundo, então cada plano atende turmas maiores que esses números.
+- O banco era local; no Render cada consulta ao banco leva alguns milissegundos a mais. Repetir contra o ambiente de demonstração antes do piloto.
+
 ## 3. O que esta branch (`claude/project-thread-0xpr6p`) adiciona
 
 - Correção do gunicorn no contêiner (acima).
