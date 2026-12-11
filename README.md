@@ -255,4 +255,6 @@ O Money Rank reúne iniciativas de educação financeira e fiscal. Este reposit�
 - `producao`: o que está publicado no Render. Fica sempre igual à `main`.
 - Branches de trabalho (`feat/...`, `fix/...`, `claude/...`): saem da `main` e voltam para ela por pull request.
 
+O histórico das branches antigas está em [`docs/HISTORICO_BRANCHES.md`](docs/HISTORICO_BRANCHES.md).
+
 Para publicar: mescle o PR na `main`, depois abra um PR de `main` para `producao` (ou avance `producao` até a `main`) e dispare o deploy no Render.
