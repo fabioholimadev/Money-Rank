@@ -7,7 +7,8 @@
   --color-brand-text: var(--mr-text);
   --color-brand-muted: var(--mr-text-muted);
   --color-brand-gold: var(--mr-accent);
-  --font-display: "Montserrat", "Nunito", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Pixelify Sans", "Nunito", ui-monospace, monospace;
+  --font-pixel: "Pixelify Sans", ui-monospace, monospace;
 }
 
 /*
@@ -49,6 +50,13 @@
   --mr-danger-soft: #301414;
   --mr-shadow: rgb(0 0 0 / 0.45);
   --mr-hero-glow: rgb(217 168 50 / 0.16);
+  --mr-line: #050403;
+  --mr-bevel: #3a3324;
+  --mr-pixel-shadow: rgb(0 0 0 / 0.55);
+  --mr-sky-top: #100e18;
+  --mr-sky-bottom: #14110c;
+  --mr-star: rgb(244 239 228 / 0.55);
+  --mr-star-gold: rgb(236 195 90 / 0.8);
 }
 
 :root[data-theme="light"] {
@@ -83,6 +91,13 @@
   --mr-danger-soft: #fde8e8;
   --mr-shadow: rgb(80 60 20 / 0.14);
   --mr-hero-glow: rgb(212 162 42 / 0.18);
+  --mr-line: #1d1a14;
+  --mr-bevel: #ffffff;
+  --mr-pixel-shadow: rgb(29 26 20 / 0.28);
+  --mr-sky-top: #fff1c9;
+  --mr-sky-bottom: #f7f4ec;
+  --mr-star: transparent;
+  --mr-star-gold: transparent;
 }
 
 :root {
@@ -195,6 +210,71 @@ button, a { -webkit-tap-highlight-color: transparent; }
     text-transform: uppercase;
   }
 }
+
+
+/*
+ * Pele pixelada (mesma linguagem do painel da escola): cantos retos, contorno
+ * escuro com chanfro interno, sombra deslocada sem desfoque, títulos em
+ * Pixelify Sans e céu com estrelas no tema escuro. Fica fora de @layer para
+ * valer sobre os utilitários do Tailwind sem !important; o corpo do texto
+ * continua em Nunito para leitura longa.
+ */
+h1, h2, h3, .mr-eyebrow, .mr-pixel-font, .MuiTab-root, .MuiButton-root, .mr-button-primary, .mr-button-secondary, th {
+  font-family: var(--font-pixel);
+}
+h1, h2, h3 { font-weight: 700; letter-spacing: 0.01em; }
+.mr-eyebrow { font-weight: 600; letter-spacing: 0.08em; }
+th { font-weight: 600; letter-spacing: 0.04em; }
+
+:is(.rounded, .rounded-md, .rounded-lg, .rounded-xl, .rounded-2xl, .rounded-3xl, .rounded-\[2rem\], .rounded-\[1\.5rem\], .rounded-t),
+.mr-surface, .mr-surface-muted, .mr-field, .mr-button-primary, .mr-button-secondary { border-radius: 0; }
+
+/* Cartões e painéis: contorno escuro, chanfro e sombra em bloco. */
+.mr-surface, .mr-surface-muted,
+:is(.rounded-2xl, .rounded-3xl, .rounded-\[2rem\], .rounded-\[1\.5rem\]):is(.border-\(--mr-border\), .border-\(--mr-border-strong\)) {
+  border: 3px solid var(--mr-line);
+  box-shadow: inset 0 0 0 2px var(--mr-bevel), 4px 4px 0 var(--mr-pixel-shadow);
+}
+
+/* Botões: bloco com contorno e "afundar" ao clicar. */
+.mr-button-primary {
+  border: 3px solid var(--mr-line);
+  box-shadow: inset 0 -4px 0 var(--mr-accent-pressed), 0 3px 0 var(--mr-line);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.mr-button-primary:active { transform: translateY(3px); box-shadow: inset 0 -2px 0 var(--mr-accent-pressed); }
+.mr-button-secondary {
+  border: 3px solid var(--mr-line);
+  background: var(--mr-pill, #0f0e0c);
+  color: var(--mr-accent-bright);
+  box-shadow: inset 0 0 0 2px var(--mr-bevel), 0 3px 0 var(--mr-line);
+  font-weight: 600;
+}
+:root[data-theme="light"] .mr-button-secondary { color: #ecc35a; --mr-bevel: #3a3324; }
+.mr-button-secondary:hover { border-color: var(--mr-line); filter: brightness(1.15); }
+.mr-button-secondary:active { transform: translateY(3px); box-shadow: inset 0 0 0 2px var(--mr-bevel); }
+
+.mr-field { border: 3px solid var(--mr-line); box-shadow: inset 2px 2px 0 var(--mr-pixel-shadow); }
+.mr-field:focus { border-color: var(--mr-accent); box-shadow: inset 2px 2px 0 var(--mr-pixel-shadow), 0 0 0 2px var(--mr-line); }
+
+/* Fundo: céu noturno com estrelas em pixel (escuro) ou manhã dourada (claro). */
+.min-h-screen.bg-\(--mr-canvas\), body {
+  background-color: var(--mr-canvas);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' shape-rendering='crispEdges'%3E%3Cg fill='%23f4efe4' fill-opacity='.5'%3E%3Crect x='14' y='22' width='2' height='2'/%3E%3Crect x='96' y='8' width='2' height='2'/%3E%3Crect x='170' y='40' width='2' height='2'/%3E%3Crect x='60' y='90' width='2' height='2'/%3E%3Crect x='140' y='120' width='2' height='2'/%3E%3Crect x='30' y='160' width='2' height='2'/%3E%3Crect x='200' y='176' width='2' height='2'/%3E%3Crect x='110' y='196' width='2' height='2'/%3E%3C/g%3E%3Cg fill='%23ecc35a' fill-opacity='.7'%3E%3Crect x='182' y='96' width='4' height='4'/%3E%3Crect x='44' y='54' width='3' height='3'/%3E%3C/g%3E%3C/svg%3E"),
+    linear-gradient(180deg, var(--mr-sky-top), var(--mr-sky-bottom) 420px);
+  background-repeat: repeat, no-repeat;
+  background-attachment: fixed, scroll;
+}
+:root[data-theme="light"] :is(.min-h-screen.bg-\(--mr-canvas\), body) {
+  background-image: linear-gradient(180deg, var(--mr-sky-top), var(--mr-sky-bottom) 420px);
+  background-repeat: no-repeat;
+}
+
+/* Barras de progresso e tabelas no mesmo idioma visual. */
+[role="progressbar"] { border-radius: 0; border: 2px solid var(--mr-line); }
+[role="progressbar"] > * { border-radius: 0; }
 
 @keyframes capi-pop {
   0% { opacity: 0; transform: translateY(16px) scale(0.96); }

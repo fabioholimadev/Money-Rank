@@ -41,3 +41,78 @@ jobs:
       - name: Test API
         working-directory: backend/render-api
         run: npm test
+
+  django:
+    name: API Django (testes)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend/django-api
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.14"
+          cache: pip
+          cache-dependency-path: backend/django-api/requirements.txt
+      - name: Instalar dependências
+        run: pip install -r requirements.txt
+      - name: Testes
+        run: python manage.py test --settings=moneyrank.test_settings
+      - name: Modelos e migrações em dia
+        run: python manage.py makemigrations --check --dry-run --settings=moneyrank.test_settings
+
+  django-postgres:
+    name: API Django (PostgreSQL, banco novo e carga)
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: moneyrank
+          POSTGRES_PASSWORD: moneyrank
+          POSTGRES_DB: money-rank-db
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U moneyrank"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgresql://moneyrank:moneyrank@127.0.0.1:5432/money-rank-db
+    defaults:
+      run:
+        working-directory: backend/django-api
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.14"
+          cache: pip
+          cache-dependency-path: backend/django-api/requirements.txt
+      - name: Instalar dependências
+        run: pip install -r requirements.txt
+      # O mesmo que o serviço faz com MIGRATE_ON_START=true num banco vazio.
+      - name: Criar o esquema e a carga inicial (duas vezes, para conferir que pode repetir)
+        run: |
+          python manage.py migrate --noinput
+          python manage.py seed_initial_data
+          python manage.py seed_initial_data
+      - name: Perfil, escola e vínculos no PostgreSQL
+        run: python scripts/smoke_postgres.py
+      - name: Teste de carga (20 alunos ao mesmo tempo)
+        env:
+          MONEYRANK_ENV: test
+        run: |
+          gunicorn moneyrank.wsgi --no-control-socket --bind 127.0.0.1:8000 --workers 2 --daemon
+          for i in $(seq 1 30); do curl -sf http://127.0.0.1:8000/readyz && break; sleep 1; done
+          python scripts/load_test.py --base-url http://127.0.0.1:8000 --students 20
+
+  django-docker:
+    name: API Django (imagem Docker)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Construir a imagem
+        run: docker build -t money-rank-api-django backend/django-api

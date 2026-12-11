@@ -37,7 +37,10 @@ if [ "${MIGRATE_ON_START:-false}" = "true" ]; then
   python manage.py seed_initial_data
 fi
 
+# --no-control-socket: o gunicorn 27 abre um socket de controle na pasta do
+# usuário, que no contêiner (/app, do root) não pode ser criada.
 exec gunicorn moneyrank.wsgi \
+  --no-control-socket \
   --bind "0.0.0.0:${PORT:-8000}" \
   --workers "${WEB_CONCURRENCY:-2}" \
   --timeout 60 \

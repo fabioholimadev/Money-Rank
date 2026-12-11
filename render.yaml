@@ -14,10 +14,11 @@ services:
         value: "true"
       - key: FRONTEND_ORIGIN
         sync: false
+      # E-mails ficam só no painel do Render (não no Git).
       - key: TEACHER_EMAILS
-        value: fabiooliveiral2020@gmail.com
+        sync: false
       - key: ADMIN_EMAILS
-        value: fabiooliveiral2020@gmail.com
+        sync: false
       - key: FIREBASE_PROJECT_ID
         value: money-rank
       - key: FIREBASE_CLIENT_EMAIL
@@ -52,10 +53,11 @@ services:
         value: "true"
       - key: FRONTEND_ORIGIN
         sync: false
+      # E-mails ficam só no painel do Render (não no Git).
       - key: TEACHER_EMAILS
-        value: fabiooliveiral2020@gmail.com
+        sync: false
       - key: ADMIN_EMAILS
-        value: fabiooliveiral2020@gmail.com
+        sync: false
       - key: FIREBASE_PROJECT_ID
         value: money-rank
       - key: FIREBASE_CLIENT_EMAIL

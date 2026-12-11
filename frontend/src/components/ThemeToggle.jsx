@@ -13,7 +13,7 @@ export default function ThemeToggle({ className = '', showLabel = false }) {
       onClick={toggleTheme}
       aria-label={label}
       title={label}
-      className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border-2 border-(--mr-border) bg-(--mr-surface) px-3 text-sm font-black text-(--mr-text-muted) transition-colors hover:border-(--mr-accent) hover:text-(--mr-accent-ink) ${className}`}
+      className={`inline-flex min-h-11 items-center justify-center gap-2 whitespace-nowrap rounded-xl border-2 border-(--mr-border) bg-(--mr-surface) px-3 text-sm font-black text-(--mr-text-muted) transition-colors hover:border-(--mr-accent) hover:text-(--mr-accent-ink) ${className}`}
     >
       {isDark ? <LightModeRounded sx={{ fontSize: 20 }} aria-hidden="true" /> : <DarkModeRounded sx={{ fontSize: 20 }} aria-hidden="true" />}
       {showLabel && (isDark ? 'Modo claro' : 'Modo escuro')}
