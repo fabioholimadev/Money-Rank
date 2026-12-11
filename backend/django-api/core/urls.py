@@ -61,6 +61,7 @@ urlpatterns = [
     path('api/schools/<str:school_id>/seasons/<str:season_id>/next', school.school_season_next),
     path('api/schools/<str:school_id>/seasons/<str:season_id>/ranking', school.school_season_ranking),
     path('api/schools/<str:school_id>/students', school.school_students),
+    path('api/schools/<str:school_id>/analytics', school.school_analytics),
     path('api/me/school', school.my_school),
     path('api/me/school-ranking', school.my_school_ranking),
     path('api/me/access', school.my_access),

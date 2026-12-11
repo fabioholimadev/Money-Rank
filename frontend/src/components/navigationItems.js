@@ -43,6 +43,7 @@ const TEACHER_SECTIONS = [
     title: 'Acompanhamento',
     items: [
       { label: 'Visão geral', short: 'Geral', to: '/professor', Icon: InsightsRounded, exact: true },
+      { label: 'Painel da escola', short: 'Escola', to: '/professor/escola', Icon: SchoolRounded },
       { label: 'Alunos', short: 'Alunos', to: '/professor/alunos', Icon: GroupsRounded },
       { label: 'Atividades', short: 'Atividades', to: '/professor/atividades', Icon: BarChartRounded },
     ],

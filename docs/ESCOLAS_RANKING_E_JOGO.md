@@ -41,6 +41,7 @@ Escola (admin ou professor da escola):
 | `POST .../seasons/:seasonId/next` | criar a próxima temporada (rascunho) |
 | `GET .../seasons/:seasonId/ranking` | ranking completo (com UID, até 500 alunos) |
 | `GET /api/schools/:schoolId/students` | painel por aluno (`?classId=`) |
+| `GET /api/schools/:schoolId/analytics` | números do painel pixelado (`?days=7\|30\|90&classId=`): KPIs com o período anterior, série diária, funil da trilha, calendário de 26 semanas, turmas e atividade recente |
 
 Aluno: `GET`/`PUT /api/me/school` (ver e escolher a turma), `GET /api/me/school-ranking` (temporada atual, ranking de turmas e alunos, prêmios e a própria posição), `GET /api/me/access` (`system`, `game`).
 
@@ -61,6 +62,14 @@ POST /api/schools/<id>/seasons
   ]
 }
 ```
+
+## Painel pixelado da escola (frontend)
+
+Página `/professor/escola` (`frontend/src/pages/teacher/TeacherSchoolPanel.jsx`), com o componente `frontend/src/components/ui/pixel-school-dashboard.jsx`. Inspirado no "Creator Dashboard" (KPIs com o período anterior, gráfico com o período anterior tracejado, funil, calendário, feed e tabela ordenável), com o visual pixelado do Money Rank: céu, nuvens, corações e raios, gramado com flores e a capivara, tudo desenhado em SVG no próprio código. Fonte dos títulos: Pixelify Sans (`@fontsource/pixelify-sans`, licença OFL). Sem escola vinculada, mostra dados de exemplo (`pixel-school-dashboard-demo.js`).
+
+O site usa JSX (sem TypeScript) e Tailwind 4; não usa shadcn. O componente foi escrito em JSX com CSS próprio, sem depender de shadcn. A pasta `src/components/ui` já existia.
+
+Power BI e este painel: o Power BI faz bem KPIs, linhas com período anterior, funil, matriz com cores (calendário) e tabelas, a partir das views do schema `analytics`, mas não reproduz o visual pixelado, as animações e a capivara (seria preciso um visual personalizado). Sugestão: este painel para professores dentro do sistema; o Power BI para a análise da pesquisa e da gestão.
 
 ## Ainda não feito
 

@@ -5,6 +5,7 @@ from zoneinfo import ZoneInfo
 from django.utils import timezone
 
 from core.models import (
+    ActivityAttempt,
     CapiCoinTransaction,
     CompetitionPeriod,
     School,
@@ -229,6 +230,37 @@ class RankingTests(SchoolTestCase):
         only_b = self.call(TEACHER, 'get', f'{self.base()}/students?classId={self.class_b.id}').json()
         self.assertEqual([row['uid'] for row in only_b['students']], ['aluno-caio'])
         self.assertEqual(self.call(self.ana_who, 'get', f'{self.base()}/students').status_code, 403)
+
+    def test_analytics(self):
+        now = timezone.now()
+        for index, (uid, passed, correct, wrong, when) in enumerate((
+            ('aluno-ana', True, 4, 1, now - timedelta(hours=2)),
+            ('aluno-caio', False, 1, 4, now - timedelta(hours=1)),
+            ('aluno-caio', True, 5, 0, now - timedelta(days=40)),
+            ('aluno-teste', True, 5, 0, now),
+        )):
+            ActivityAttempt.objects.create(
+                user_id=uid, activity_id='perigo-doce-quiz', phase_number=1, score=correct * 20,
+                correct_answers=correct, wrong_answers=wrong, passed=passed, first_completion=passed,
+                created_at=when, is_test=uid == 'aluno-teste',
+            )
+        StudentProgress.objects.create(user_id='aluno-ana', phase_number=1, status='COMPLETED')
+        StudentProgress.objects.create(user_id='aluno-caio', phase_number=0, status='COMPLETED')
+        body = self.call(TEACHER, 'get', f'{self.base()}/analytics?days=30').json()
+        current, previous = body['kpis']['current'], body['kpis']['previous']
+        self.assertEqual((current['attempts'], current['passedAttempts'], current['accuracy']), (2, 1, 50.0))
+        self.assertEqual(current['points'], 250)       # 100 + 50 + 10 + 90; oficina, teste e gasto fora
+        self.assertEqual(current['activeStudents'], 3)
+        self.assertEqual((previous['attempts'], previous['points']), (1, 0))
+        self.assertEqual(len(body['series']['current']), 30)
+        self.assertEqual(len(body['heatmap']), 182)
+        self.assertEqual([step['value'] for step in body['funnel']], [3, 3, 2, 1, 0])
+        self.assertEqual(body['classes'][0]['className'], 'Turma A')
+        self.assertEqual([row['preferredName'] for row in body['recent']], ['Aluno caio', 'Aluno ana', 'Aluno caio'])
+        only_b = self.call(TEACHER, 'get', f'{self.base()}/analytics?days=7&classId={self.class_b.id}').json()
+        self.assertEqual((only_b['kpis']['current']['attempts'], len(only_b['series']['current'])), (1, 7))
+        self.assertEqual(self.call(TEACHER, 'get', f'{self.base()}/analytics?days=12').json()['error'], 'invalid_range')
+        self.assertEqual(self.call(OTHER_TEACHER, 'get', f'{self.base()}/analytics').status_code, 403)
 
 
 class EntitlementTests(SchoolTestCase):

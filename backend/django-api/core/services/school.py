@@ -19,6 +19,7 @@ from django.utils import timezone
 from .. import access
 from ..errors import ApiError
 from ..models import (
+    ActivityAttempt,
     CapiCoinTransaction,
     ClassScoring,
     CompetitionPeriodScope,
@@ -560,3 +561,166 @@ def student_overview(school, *, class_id=None):
         'season': season_json(season) if season else None,
         'students': rows,
     }
+
+
+# ---------------------------------------------------------------------------
+# Painel da escola (visão do professor): período atual x anterior
+# ---------------------------------------------------------------------------
+
+ANALYTICS_RANGES = {7, 30, 90}
+HEATMAP_DAYS = 182
+FINAL_PHASE = 4
+
+
+def _local_day(value):
+    return value.astimezone(LOCAL_TZ).date()
+
+
+def school_analytics(school, *, days=30, class_id=None, now=None):
+    """Números do painel: KPIs com o período anterior, série diária, funil da trilha,
+    calendário de atividades (26 semanas), turmas e atividade recente."""
+    if days not in ANALYTICS_RANGES:
+        raise ApiError('invalid_range', status=400)
+    now = now or timezone.now()
+    students = User.objects.filter(school=school, role=UserRole.STUDENT, is_test=False)
+    if class_id:
+        if not is_uuid(class_id):
+            raise ApiError('invalid_class_id', status=400)
+        students = students.filter(school_class_id=class_id)
+    student_rows = list(students.select_related('school_class').values(
+        'uid', 'preferred_name', 'profile_completed', 'school_class_id', 'school_class__name',
+    ))
+    uids = [row['uid'] for row in student_rows]
+    by_uid = {row['uid']: row for row in student_rows}
+
+    today = _local_day(now)
+    first_day = today - timedelta(days=2 * days - 1)
+    since = datetime.combine(min(first_day, today - timedelta(days=HEATMAP_DAYS - 1)), time.min, tzinfo=LOCAL_TZ)
+
+    attempts = list(
+        ActivityAttempt.objects
+        .filter(user_id__in=uids, is_test=False, created_at__gte=since)
+        .values('user_id', 'activity_id', 'phase_number', 'score', 'passed', 'correct_answers',
+                'wrong_answers', 'created_at')
+    )
+    coins = list(
+        CapiCoinTransaction.objects
+        .filter(user_id__in=uids, amount__gt=0, is_test=False, created_at__gte=since)
+        .exclude(competition_period__scope=CompetitionPeriodScope.WORKSHOP)
+        .values_list('user_id', 'amount', 'created_at')
+    )
+
+    def empty_day():
+        return {'points': 0, 'attempts': 0, 'passed': 0, 'correct': 0, 'wrong': 0, 'active': set()}
+
+    daily = {}
+    for uid, amount, created in coins:
+        day = daily.setdefault(_local_day(created), empty_day())
+        day['points'] += amount
+        day['active'].add(uid)
+    for row in attempts:
+        day = daily.setdefault(_local_day(row['created_at']), empty_day())
+        day['attempts'] += 1
+        day['passed'] += 1 if row['passed'] else 0
+        day['correct'] += row['correct_answers']
+        day['wrong'] += row['wrong_answers']
+        day['active'].add(row['user_id'])
+
+    def window(start_offset):
+        days_list = [today - timedelta(days=start_offset + days - 1 - index) for index in range(days)]
+        series = []
+        totals = empty_day()
+        for day in days_list:
+            values = daily.get(day, empty_day())
+            series.append({
+                'date': day.isoformat(), 'points': values['points'], 'attempts': values['attempts'],
+                'passed': values['passed'], 'activeStudents': len(values['active']),
+            })
+            for key in ('points', 'attempts', 'passed', 'correct', 'wrong'):
+                totals[key] += values[key]
+            totals['active'] |= values['active']
+        answered = totals['correct'] + totals['wrong']
+        kpis = {
+            'activeStudents': len(totals['active']),
+            'points': totals['points'],
+            'attempts': totals['attempts'],
+            'passedAttempts': totals['passed'],
+            'accuracy': round(100 * totals['correct'] / answered, 1) if answered else 0,
+        }
+        return series, kpis
+
+    current_series, current = window(0)
+    previous_series, previous = window(days)
+
+    completed = {}
+    started = set()
+    for row in StudentProgress.objects.filter(user_id__in=uids).values('user_id', 'phase_number', 'status'):
+        started.add(row['user_id'])
+        if row['status'] == ProgressStatus.COMPLETED:
+            completed.setdefault(row['user_id'], set()).add(row['phase_number'])
+    funnel = [
+        {'key': 'registered', 'label': 'Cadastrados', 'value': len(student_rows)},
+        {'key': 'profile', 'label': 'Perfil completo', 'value': sum(1 for row in student_rows if row['profile_completed'])},
+        {'key': 'started', 'label': 'Começaram a trilha', 'value': len(started)},
+        {'key': 'phase1', 'label': 'Concluíram a fase 1', 'value': sum(1 for phases in completed.values() if 1 in phases)},
+        {'key': 'finished', 'label': 'Concluíram a trilha',
+         'value': sum(1 for phases in completed.values() if set(range(1, FINAL_PHASE + 1)) <= phases)},
+    ]
+
+    heat_start = today - timedelta(days=HEATMAP_DAYS - 1)
+    heatmap = [
+        {'date': (heat_start + timedelta(days=index)).isoformat(),
+         'attempts': daily.get(heat_start + timedelta(days=index), empty_day())['attempts']}
+        for index in range(HEATMAP_DAYS)
+    ]
+
+    season = current_season(school.id, now)
+    if season is not None:
+        classes = standings(season)['classRanking']
+    else:
+        classes = []
+        window_start = datetime.combine(today - timedelta(days=days - 1), time.min, tzinfo=LOCAL_TZ)
+        points = {row['user_id']: row['points'] for row in season_points(school.id, window_start, now)}
+        grouped = {}
+        for row in User.objects.filter(school=school, role=UserRole.STUDENT, is_test=False,
+                                       school_class__isnull=False).values('uid', 'school_class_id', 'school_class__name'):
+            item = grouped.setdefault(str(row['school_class_id']), {
+                'classId': str(row['school_class_id']), 'className': row['school_class__name'],
+                'registeredStudents': 0, 'participatingStudents': 0, 'totalPoints': 0,
+            })
+            item['registeredStudents'] += 1
+            value = int(points.get(row['uid'], 0))
+            item['totalPoints'] += value
+            item['participatingStudents'] += 1 if value > 0 else 0
+        classes = sorted(grouped.values(), key=lambda row: (-row['totalPoints'], row['className'].lower()))
+        for row in classes:
+            row['averagePoints'] = round(row['totalPoints'] / row['registeredStudents'], 1)
+            row['score'] = row['totalPoints']
+        _dense_rank(classes, 'score')
+
+    recent = []
+    for row in sorted(attempts, key=lambda item: item['created_at'], reverse=True)[:8]:
+        student = by_uid.get(row['user_id'], {})
+        recent.append({
+            'preferredName': student.get('preferred_name'),
+            'className': student.get('school_class__name'),
+            'activityId': row['activity_id'],
+            'phaseNumber': row['phase_number'],
+            'score': row['score'],
+            'passed': row['passed'],
+            'createdAt': iso(row['created_at']),
+        })
+
+    return {
+        'school': {'id': str(school.id), 'name': school.name},
+        'range': {'days': days, 'from': current_series[0]['date'], 'to': current_series[-1]['date']},
+        'classId': class_id,
+        'season': season_json(season, now=now) if season else None,
+        'kpis': {'current': current, 'previous': previous},
+        'series': {'current': current_series, 'previous': previous_series},
+        'funnel': funnel,
+        'heatmap': heatmap,
+        'classes': classes,
+        'recent': recent,
+    }
+

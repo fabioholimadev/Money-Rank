@@ -144,3 +144,13 @@ def admin_entitlements(request):
 @permission_classes([IsAdmin])
 def admin_end_entitlement(request, entitlement_id):
     return Response({'entitlement': entitlement_service.end_entitlement(entitlement_id)})
+
+
+@api_view(['GET'])
+def school_analytics(request, school_id):
+    school = service.school_for_staff(request.user, school_id)
+    try:
+        days = int(request.query_params.get('days', '30'))
+    except ValueError:
+        raise ApiError('invalid_range', status=400) from None
+    return Response(service.school_analytics(school, days=days, class_id=request.query_params.get('classId') or None))
