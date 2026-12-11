@@ -1,12 +1,12 @@
 # Histórico das branches antigas
 
-Em 11/12/2026 a `main` passou a ter o sistema atual (PR #6) e foi criada a `producao`, que o Render publica. As branches abaixo foram apagadas para limpar o repositório. **Nada se perdeu**: cada uma virou uma tag `arquivo/<nome-da-branch>` apontando para o último commit dela.
+Em 11/12/2026 a `main` passou a ter o sistema atual (PR #6) e foi criada a `producao`, que o Render publica. As branches abaixo podem ser apagadas para limpar o repositório. **Nada se perde**: o último commit de cada uma já faz parte do histórico da `main`, exceto o da `feat/landing-trajetoria-diario`, que fica guardada.
 
-Para recuperar uma branch:
+Para recuperar uma branch apagada, use o commit da tabela:
 
 ```bash
-git fetch origin --tags
-git checkout -b <nome> arquivo/<nome>
+git fetch origin
+git checkout -b <nome> <commit>
 ```
 
 ## Branches que ficaram
@@ -16,8 +16,9 @@ git checkout -b <nome> arquivo/<nome>
 | `main` | Código revisado. Toda alteração entra por pull request. |
 | `producao` | O que está no Render (site `money-rank-web` e API `money-rank-api-django`). Sempre igual à `main`. |
 | `claude/project-thread-0xpr6p` | Branch de trabalho do Claude. |
+| `feat/landing-trajetoria-diario` | Guardada como arquivo: tem 3 commits da landing antiga que não estão na `main`. |
 
-## Branches apagadas (em ordem de data)
+## Branches para apagar (em ordem de data)
 
 | Branch | Último commit | Data | O que era | Situação |
 | --- | --- | --- | --- | --- |
@@ -35,8 +36,8 @@ git checkout -b <nome> arquivo/<nome>
 | `new/redesign-sistemico` | `e6d7e44` | 14/09/2026 | Redesign do sistema e ajustes dos assistentes Gemini. | Já na `main`. |
 | `deploy/money-rank-demo-render` | `a04b928` | 30/11/2026 | Publicação da demonstração no Render (`render.demo.yaml`, banco demo). O blueprint `Money Rank Demo` apontava para ela. | Já na `main`. |
 | `feat/django-api` | `38a2961` | 11/12/2026 | Migração da API para Django, painéis da escola, visual pixelado e nova landing page. Era o PR #3. | Já na `main` (PR #6). |
-| `feat/landing-trajetoria-diario` | `793ae29` | 01/12/2026 | Versão anterior da landing (trajetória, carrossel do CRIA, fotos do diário). | **3 commits não estão na `main`**: a landing foi refeita no PR #5. Guardados na tag. |
-| `feat/oficina-ciencia-delas-redesign` | `793ae29` | 01/12/2026 | Mesmo commit da anterior. Era a branch publicada no Render até 11/12. | Igual à anterior. Guardada na tag. |
+| `feat/landing-trajetoria-diario` | `793ae29` | 01/12/2026 | Versão anterior da landing (trajetória, carrossel do CRIA, fotos do diário). | **3 commits não estão na `main`**: a landing foi refeita no PR #5. Esta branch fica. |
+| `feat/oficina-ciencia-delas-redesign` | `793ae29` | 01/12/2026 | Mesmo commit da anterior. Era a branch publicada no Render até 11/12. | Mesmo commit da anterior: pode apagar. |
 
 ## Linha do tempo resumida
 
