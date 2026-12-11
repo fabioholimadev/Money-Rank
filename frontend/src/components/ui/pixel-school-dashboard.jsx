@@ -15,6 +15,7 @@ import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import '@fontsource/pixelify-sans/500.css';
 import '@fontsource/pixelify-sans/700.css';
 import { ACTIVITY_NAMES, buildDemoData, rng } from './pixel-school-dashboard-demo';
+import { Capybara, Icon, PixelGrid } from './pixel-sprites';
 
 const RANGES = [
   { days: 7, label: '7 DIAS' },
@@ -78,65 +79,6 @@ function useTween(target, ms = 600) {
 }
 
 /* ── arte em pixel (SVG próprio) ────────────────────────────────────────── */
-
-function PixelGrid({ rows, palette, size = 3, className, title }) {
-  const width = rows[0].length;
-  return (
-    <svg className={className} width={width * size} height={rows.length * size} viewBox={`0 0 ${width} ${rows.length}`}
-      shapeRendering="crispEdges" role={title ? 'img' : undefined} aria-label={title} aria-hidden={title ? undefined : true}>
-      {rows.flatMap((row, y) => [...row].map((cell, x) => (cell === '.' ? null : (
-        <rect key={`${x}-${y}`} x={x} y={y} width="1" height="1" fill={palette[cell]} />
-      ))))}
-    </svg>
-  );
-}
-
-const ICONS = {
-  heart: { palette: { k: '#2b1a1a', r: '#e8323c', w: '#ffb3b8' }, rows: ['.kk.kk.', 'kwrkrrk', 'krrrrrk', 'krrrrrk', '.krrrk.', '..krk..', '...k...'] },
-  bolt: { palette: { k: '#3a2a05', y: '#ffd23f', o: '#f29f05' }, rows: ['...kkk', '..kyyk', '.kyyk.', 'kyyyyk', '.kkyok', '..kyk.', '.kok..', '.kk...'] },
-  coin: { palette: { k: '#4a3200', y: '#ffd23f', o: '#e09b00', w: '#fff3b0' }, rows: ['.kkkk.', 'kwyyok', 'kyykok', 'kyykok', 'kyyook', '.kkkk.'] },
-  star: { palette: { k: '#4a3200', y: '#ffd23f', o: '#f29f05' }, rows: ['...k...', '..kyk..', 'kkkyykk', 'kyyyyok', '.kyyok.', 'kyokyok', 'kk...kk'] },
-  trophy: { palette: { k: '#4a3200', y: '#ffd23f', o: '#e09b00' }, rows: ['kkkkkkk', 'kyyyyok', 'kyyyyok', '.kyyok.', '..kok..', '..kok..', '.kkkkk.'] },
-};
-
-function Icon({ name, size = 3 }) {
-  const icon = ICONS[name];
-  return <PixelGrid rows={icon.rows} palette={icon.palette} size={size} />;
-}
-
-// Capivara do Money Rank em pixel art: versão do selo da marca (rosto dourado,
-// focinho marrom e olhos sonolentos). Desenho próprio, 20x18, espelhado ao meio.
-const CAPYBARA_HALF = [
-"..kkkk....",
-".kgGgok...",
-".kgppokkkk",
-".kgppoGGGG",
-".kkooGGGGG",
-"kooggGGGGG",
-"koggggGGGg",
-"kogggggggg",
-"koggeeeggg",
-"kogggggggg",
-"kocgggkBBB",
-"koggggbbbb",
-"koggggbnbb",
-"kogggbbnbb",
-"kogggbbbbb",
-".kogggbbbn",
-".kkooBBBBB",
-"..kkkkkkkk",
-]
-const CAPYBARA = {
-  palette: {
-    k: '#1a1405', g: '#d9a832', G: '#f0cb63', o: '#a87c14', p: '#7a5410',
-    b: '#8a5a2b', B: '#6a4220', n: '#24150a', e: '#1a1405', c: '#e88a5a',
-  },
-  rows: CAPYBARA_HALF.map((half) => half + [...half].reverse().join('')),
-};
-
-function Capybara({ size = 3 }) {
-  return <PixelGrid rows={CAPYBARA.rows} palette={CAPYBARA.palette} size={size} title="Capivara do Money Rank" />;
-}
 
 function Cloud({ className, size = 6 }) {
   return (
