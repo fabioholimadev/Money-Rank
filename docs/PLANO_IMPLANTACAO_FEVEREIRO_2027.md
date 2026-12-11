@@ -57,7 +57,7 @@ Decidir e montar (passos B2 a B4 do handoff):
 - domínio próprio, se houver.
 
 ### Etapa 3. Adaptar à ETE (até 31/01)
-1. **Turmas da ETE.** Hoje as turmas são fixas no código: só `THIRD_DSA` e `THIRD_DSB` (3º DS A e B). Para a ETE, a turma precisa virar cadastro da escola (tabela de turmas ligada a `schools`), com migração do Django e ajuste nas telas de perfil, painel e exportação. Precisa da lista de turmas e séries que vão participar.
+1. **Turmas e ranking por escola.** Feito na API em 11/12/2026: turmas cadastradas por escola, temporadas do ranking (semana, mês, trimestre ou livre) com prêmios, painel por aluno e acesso separado ao jogo. Detalhes em `docs/ESCOLAS_RANKING_E_JOGO.md`. Falta: as telas no frontend e a lista de turmas da ETE.
 2. **LGPD e consentimento.** Os alunos são menores e os dados serão usados em pesquisa. Precisa de termo de consentimento dos responsáveis e assentimento do aluno, aceite registrado no sistema (data e versão do termo), política de privacidade e prazo de guarda. O texto deve ser validado com a escola.
 3. **Coleta de dados.** A exportação Excel do professor e as 9 views do Power BI (`backend/django-api/powerbi/`) já existem e escondem e-mails. Definir quais indicadores a pesquisa precisa e conferir se as views cobrem.
 4. **Revisão das telas** no celular e nos dois temas, e das fotos da equipe na página inicial.

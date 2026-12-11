@@ -259,6 +259,15 @@ class User(models.Model):
         on_delete=models.DO_NOTHING,
         related_name='members',
     )
+    # Turma cadastrada pela escola (substitui aos poucos o enum fixo class_group).
+    school_class = models.ForeignKey(
+        'SchoolClass',
+        db_column='school_class_id',
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name='students',
+    )
     avatar_id = enum_field(ProfessionalAvatar, null=True)
     avatar_url = models.CharField(max_length=2048, null=True, blank=True)
     profile_completed = models.BooleanField(default=False)
@@ -678,3 +687,137 @@ class LoadTestRun(models.Model):
     class Meta:
         managed = MANAGED
         db_table = 'load_test_runs'
+
+
+
+# ---------------------------------------------------------------------------
+# Escolas: turmas, ranking por temporada e acesso aos produtos (dezembro/2026).
+# Tabelas novas do Django (não existiam no SQL Connect).
+# ---------------------------------------------------------------------------
+
+
+class SchoolClass(models.Model):
+    """Turma de uma escola. As turmas da mesma escola competem entre si."""
+    id = uuid_pk()
+    school = models.ForeignKey(School, db_column='school_id', on_delete=models.CASCADE, related_name='classes')
+    name = models.CharField(max_length=60)
+    grade = models.CharField(max_length=40, null=True, blank=True)
+    shift = models.CharField(max_length=20, null=True, blank=True)
+    active = models.BooleanField(default=True)
+    created_by_uid = models.CharField(max_length=128, null=True, blank=True)
+    created_at = created_at()
+    updated_at = updated_at()
+
+    class Meta:
+        db_table = 'school_classes'
+        constraints = [models.UniqueConstraint(fields=['school', 'name'], name='school_classes_school_name_key')]
+        ordering = ['name']
+
+
+class RankingCadence(models.TextChoices):
+    WEEKLY = 'WEEKLY'
+    MONTHLY = 'MONTHLY'
+    QUARTERLY = 'QUARTERLY'
+    CUSTOM = 'CUSTOM'
+
+
+class RankingSeasonStatus(models.TextChoices):
+    DRAFT = 'DRAFT'
+    ACTIVE = 'ACTIVE'
+    CLOSED = 'CLOSED'
+
+
+class ClassScoring(models.TextChoices):
+    # Soma dos pontos dos alunos da turma.
+    TOTAL = 'TOTAL'
+    # Média por aluno cadastrado: turmas de tamanhos diferentes competem em pé de igualdade.
+    AVERAGE = 'AVERAGE'
+
+
+class SchoolRankingSeason(models.Model):
+    """Temporada do ranking de uma escola (semana, mês, trimestre ou período livre).
+
+    Os pontos vêm das moedas que os alunos da escola ganham na trilha durante a
+    janela. Oficinas têm competição própria e não entram aqui.
+    """
+    id = uuid_pk()
+    school = models.ForeignKey(School, db_column='school_id', on_delete=models.CASCADE, related_name='ranking_seasons')
+    name = models.CharField(max_length=80)
+    cadence = models.CharField(max_length=16, choices=RankingCadence.choices, default=RankingCadence.MONTHLY)
+    class_scoring = models.CharField(max_length=16, choices=ClassScoring.choices, default=ClassScoring.TOTAL)
+    status = models.CharField(
+        max_length=16, choices=RankingSeasonStatus.choices, default=RankingSeasonStatus.DRAFT, db_index=True,
+    )
+    starts_at = models.DateTimeField()
+    ends_at = models.DateTimeField()
+    # Prêmios definidos pela escola: [{"target": "STUDENT"|"CLASS", "position": 1, "description": "..."}]
+    prizes = models.JSONField(default=list, blank=True)
+    # Foto do resultado no encerramento, para o histórico não mudar depois.
+    final_standings = models.JSONField(null=True, blank=True)
+    created_by_uid = models.CharField(max_length=128, null=True, blank=True)
+    closed_at = models.DateTimeField(null=True, blank=True)
+    created_at = created_at()
+    updated_at = updated_at()
+
+    class Meta:
+        db_table = 'school_ranking_seasons'
+        ordering = ['-starts_at']
+        indexes = [models.Index(fields=['school', 'status'], name='ranking_seasons_school_status')]
+
+
+class Product(models.TextChoices):
+    # Acesso ao sistema (trilhas, ranking, oficinas).
+    SYSTEM = 'SYSTEM'
+    # Acesso ao jogo Money Rank (Unity), vendido à parte.
+    GAME = 'GAME'
+
+
+class ProductEntitlement(models.Model):
+    """Quem tem acesso a qual produto, e até quando.
+
+    Sistema e jogo são vendidos separadamente: uma escola pode ter só o sistema,
+    só o jogo ou os dois. A concessão vale para a escola inteira (school) ou para
+    uma pessoa (user_uid). O modelo de negócios ainda está sendo definido; por
+    isso há `plan` e `metadata` livres.
+    """
+    id = uuid_pk()
+    product = models.CharField(max_length=16, choices=Product.choices)
+    school = models.ForeignKey(
+        School, db_column='school_id', null=True, blank=True, on_delete=models.CASCADE, related_name='entitlements',
+    )
+    user_uid = models.CharField(max_length=128, null=True, blank=True, db_index=True)
+    plan = models.CharField(max_length=40, null=True, blank=True)
+    starts_at = models.DateTimeField(default=timezone.now)
+    ends_at = models.DateTimeField(null=True, blank=True)
+    metadata = models.JSONField(default=dict, blank=True)
+    created_by_uid = models.CharField(max_length=128, null=True, blank=True)
+    created_at = created_at()
+
+    class Meta:
+        db_table = 'product_entitlements'
+        constraints = [
+            models.CheckConstraint(
+                condition=models.Q(school__isnull=False) | models.Q(user_uid__isnull=False),
+                name='product_entitlements_owner_required',
+            ),
+        ]
+
+
+class GameLink(models.Model):
+    """Vínculo entre a conta do sistema e o jogo (reservado para a integração futura).
+
+    O jogo pode ler o perfil e a capivara do aluno e devolver resultados por aqui.
+    Nenhuma rota usa esta tabela ainda.
+    """
+    id = uuid_pk()
+    user_uid = models.CharField(max_length=128, unique=True)
+    game_player_id = models.CharField(max_length=128, null=True, blank=True, unique=True)
+    linked_at = models.DateTimeField(null=True, blank=True)
+    last_sync_at = models.DateTimeField(null=True, blank=True)
+    # Dados do jogo que o sistema pode mostrar (nível, conquistas, saldo do jogo...).
+    game_state = models.JSONField(default=dict, blank=True)
+    created_at = created_at()
+    updated_at = updated_at()
+
+    class Meta:
+        db_table = 'game_links'

@@ -36,8 +36,11 @@ SELECT
   account.current_streak,
   account.profile_completed,
   account.created_at,
-  (account.created_at AT TIME ZONE 'America/Fortaleza')::date AS created_local_date
+  (account.created_at AT TIME ZONE 'America/Fortaleza')::date AS created_local_date,
+  account.school_class_id::text AS school_class_id,
+  school_class.name AS class_name
 FROM users AS account
+LEFT JOIN school_classes AS school_class ON school_class.id = account.school_class_id
 WHERE account.is_test = FALSE AND account.role::text = 'STUDENT';
 
 CREATE OR REPLACE VIEW analytics.dim_teachers AS
@@ -120,8 +123,13 @@ SELECT
   movement.phase_number,
   movement.class_group::text AS class_group,
   movement.created_at,
-  (movement.created_at AT TIME ZONE 'America/Fortaleza')::date AS local_date
+  (movement.created_at AT TIME ZONE 'America/Fortaleza')::date AS local_date,
+  account.school_id::text AS school_id,
+  account.school_class_id::text AS school_class_id,
+  COALESCE(period.scope::text = 'WORKSHOP', FALSE) AS is_workshop
 FROM capi_coin_transactions AS movement
+INNER JOIN users AS account ON account.firebase_uid = movement.user_uid
+LEFT JOIN competition_periods AS period ON period.id = movement.competition_period_id
 WHERE movement.is_test = FALSE;
 
 CREATE OR REPLACE VIEW analytics.fact_workshop_participation AS
@@ -136,3 +144,61 @@ FROM workshop_memberships AS membership
 INNER JOIN workshop_teams AS team ON team.id = membership.team_id
 INNER JOIN users AS account ON account.firebase_uid = membership.user_uid
 WHERE account.is_test = FALSE;
+
+-- Escolas: turmas e temporadas do ranking (dezembro/2026).
+
+CREATE OR REPLACE VIEW analytics.dim_school_classes AS
+SELECT
+  school_class.id::text AS school_class_id,
+  school_class.school_id::text AS school_id,
+  school_class.name AS class_name,
+  school_class.grade,
+  school_class.shift,
+  school_class.active,
+  school_class.created_at
+FROM school_classes AS school_class;
+
+CREATE OR REPLACE VIEW analytics.dim_ranking_seasons AS
+SELECT
+  season.id::text AS season_id,
+  season.school_id::text AS school_id,
+  season.name AS season_name,
+  season.cadence,
+  season.class_scoring,
+  season.status,
+  season.starts_at,
+  season.ends_at,
+  (season.starts_at AT TIME ZONE 'America/Fortaleza')::date AS starts_local_date,
+  ((season.ends_at AT TIME ZONE 'America/Fortaleza') - INTERVAL '1 second')::date AS ends_local_date,
+  jsonb_array_length(COALESCE(season.prizes::jsonb, '[]'::jsonb)) AS prize_count
+FROM school_ranking_seasons AS season
+WHERE season.status <> 'DRAFT';
+
+-- Pontos de cada aluno em cada temporada da própria escola, pela mesma regra do
+-- ranking da API: moedas positivas na janela, sem teste e sem oficinas.
+CREATE OR REPLACE VIEW analytics.fact_season_points AS
+SELECT
+  season.id::text AS season_id,
+  season.school_id::text AS school_id,
+  account.firebase_uid AS student_uid,
+  account.school_class_id::text AS school_class_id,
+  COALESCE(SUM(movement.amount) FILTER (WHERE movement.id IS NOT NULL), 0)::integer AS season_points,
+  COUNT(movement.id)::integer AS rewarded_actions
+FROM school_ranking_seasons AS season
+INNER JOIN users AS account
+  ON account.school_id = season.school_id
+  AND account.role::text = 'STUDENT'
+  AND account.is_test = FALSE
+  AND account.profile_completed = TRUE
+LEFT JOIN capi_coin_transactions AS movement
+  ON movement.user_uid = account.firebase_uid
+  AND movement.amount > 0
+  AND movement.is_test = FALSE
+  AND movement.created_at >= season.starts_at
+  AND movement.created_at < season.ends_at
+  AND NOT EXISTS (
+    SELECT 1 FROM competition_periods AS period
+    WHERE period.id = movement.competition_period_id AND period.scope::text = 'WORKSHOP'
+  )
+WHERE season.status <> 'DRAFT'
+GROUP BY season.id, season.school_id, account.firebase_uid, account.school_class_id;
