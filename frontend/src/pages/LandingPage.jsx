@@ -4,6 +4,8 @@ import AccountTreeRounded from '@mui/icons-material/AccountTreeRounded';
 import ArrowForwardRounded from '@mui/icons-material/ArrowForwardRounded';
 import CloseRounded from '@mui/icons-material/CloseRounded';
 import GroupsRounded from '@mui/icons-material/GroupsRounded';
+import Instagram from '@mui/icons-material/Instagram';
+import LinkedIn from '@mui/icons-material/LinkedIn';
 import MenuRounded from '@mui/icons-material/MenuRounded';
 import SchoolRounded from '@mui/icons-material/SchoolRounded';
 import { BrandMark, BrandWordmark } from '../components/BrandIdentity';
@@ -150,18 +152,49 @@ const AUDIENCES = [
 ];
 
 // As fotos ficam em public/landing/equipe/<arquivo>.webp. Sem o arquivo, o
-// cartão mostra as iniciais.
-const TEAM = [
-  ['S', 'Syllas Nascimento', 'Professor coordenador', '/landing/equipe/syllas.webp'],
-  ['AV', 'Anderson Vieira', 'Coordenador auxiliar', '/landing/equipe/anderson-vieira.webp'],
-  ['CC', 'Cíntia Cristina', 'Professora voluntária', '/landing/equipe/cintia-cristina.webp'],
-  ['DB', 'Danilo Barbosa', 'Professor voluntário', '/landing/equipe/danilo-barbosa.webp'],
-  ['FL', 'Fabio de Lima', 'Programador', '/landing/equipe/fabio-de-lima.webp'],
-  ['MV', 'Maria Vitória', 'Designer e pesquisa', '/landing/equipe/maria-vitoria.webp'],
-  ['DM', 'Diógenes Melo', 'Programador', '/landing/equipe/diogenes-melo.webp'],
-  ['LN', 'Laura Nislyne', 'Designer', '/landing/equipe/laura-nislyne.webp'],
-  ['GH', 'Gabriel Holanda', 'Designer', '/landing/equipe/gabriel-holanda.webp'],
-  ['VG', 'Vitor Gabriel', 'Designer', '/landing/equipe/vitor-gabriel.webp'],
+// cartão mostra as iniciais. Links: preencha linkedin, instagram e lattes com a
+// URL completa; enquanto estiverem vazios, o ícone aparece apagado e sem link.
+const person = (initials, name, role, file, links = {}) => ({ initials, name, role, src: `/landing/equipe/${file}.webp`, links });
+
+const TEAM_GROUPS = [
+  {
+    id: 'fundadores',
+    title: 'Sócios e fundadores',
+    note: 'Quem criou a Money Rank e responde pela empresa.',
+    featured: true,
+    people: [
+      person('S', 'Syllas Nascimento', 'Coordenador geral e CEO', 'syllas'),
+      person('FL', 'Fabio de Lima', 'Programador e CTO', 'fabio-de-lima'),
+      person('MV', 'Maria Vitória', 'Designer e COO', 'maria-vitoria'),
+    ],
+  },
+  {
+    id: 'professores',
+    title: 'Professores auxiliares e voluntários',
+    note: 'Professores da ETE que acompanham as turmas e as oficinas.',
+    people: [
+      person('AV', 'Anderson Vieira', 'Coordenador auxiliar', 'anderson-vieira'),
+      person('CC', 'Cíntia Cristina', 'Professora voluntária', 'cintia-cristina'),
+      person('DB', 'Danilo Barbosa', 'Professor voluntário', 'danilo-barbosa'),
+    ],
+  },
+  {
+    id: 'cria',
+    title: 'Equipe do Espaço CRIA',
+    note: 'Bolsistas que constroem o jogo, as peças e o sistema.',
+    people: [
+      person('DM', 'Diógenes Melo', 'Bolsista · programador', 'diogenes-melo'),
+      person('LN', 'Laura Nislyne', 'Bolsista · designer', 'laura-nislyne'),
+      person('GH', 'Gabriel Holanda', 'Bolsista · designer', 'gabriel-holanda'),
+      person('VG', 'Vitor Gabriel', 'Bolsista · designer', 'vitor-gabriel'),
+    ],
+  },
+];
+
+const SOCIAL = [
+  ['linkedin', 'LinkedIn', LinkedIn],
+  ['instagram', 'Instagram', Instagram],
+  ['lattes', 'Currículo Lattes', null],
 ];
 
 const FAQ = [
@@ -204,6 +237,21 @@ function Portrait({ initials, name, src }) {
     return <img src={src} alt={`Retrato de ${name}`} className="lp-portrait object-cover" onError={() => setImageUnavailable(true)} />;
   }
   return <div className="lp-portrait flex items-center justify-center bg-(--mr-accent-soft) text-xl text-(--mr-accent-ink)" style={{ fontFamily: 'var(--font-pixel)' }} role="img" aria-label={`Foto de ${name} em breve`}>{initials}</div>;
+}
+
+function SocialLinks({ name, links }) {
+  return (
+    <div className="mt-4 flex justify-center gap-2">
+      {SOCIAL.map(([key, label, SvgIcon]) => {
+        const href = links[key];
+        const content = SvgIcon ? <SvgIcon sx={{ fontSize: 18 }} /> : <span className="text-[11px] font-bold leading-none" style={{ fontFamily: 'var(--font-pixel)' }}>Lattes</span>;
+        const className = `lp-social ${SvgIcon ? 'w-9' : 'px-2'}`;
+        return href
+          ? <a key={key} href={href} target="_blank" rel="noreferrer" className={className} aria-label={`${label} de ${name}`}>{content}</a>
+          : <span key={key} className={`${className} is-off`} title={`${label}: em breve`} aria-hidden="true">{content}</span>;
+      })}
+    </div>
+  );
 }
 
 function PixelBar({ label, value, tone }) {
@@ -447,15 +495,24 @@ export default function LandingPage() {
           <SectionTitle centered eyebrow="Equipe" title="Quem constrói a Money Rank">
             Professores e estudantes da ETE Jurandir Bezerra Lins, em Igarassu, Pernambuco.
           </SectionTitle>
-          <div className="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5" data-stagger>
-            {TEAM.map(([initials, name, role, src]) => (
-              <article key={name} className="mr-surface p-5 text-center">
-                <Portrait initials={initials} name={name} src={src} />
-                <h3 className="mt-4 text-base text-(--mr-text)">{name}</h3>
-                <p className="mt-1 text-xs font-bold uppercase tracking-wider text-(--mr-accent-ink)">{role}</p>
-              </article>
-            ))}
-          </div>
+          {TEAM_GROUPS.map((group) => (
+            <div key={group.id} className="mt-12">
+              <div className="flex flex-wrap items-baseline justify-center gap-x-3 gap-y-1 text-center">
+                <h3 className="text-xl text-(--mr-text)" style={{ fontFamily: 'var(--font-pixel)' }}>{group.title}</h3>
+                <p className="text-sm text-(--mr-text-muted)">{group.note}</p>
+              </div>
+              <div className={`mt-6 grid gap-4 ${group.featured ? 'mx-auto max-w-4xl sm:grid-cols-3' : group.people.length > 3 ? 'grid-cols-2 lg:grid-cols-4' : 'mx-auto max-w-4xl grid-cols-2 sm:grid-cols-3'}`} data-stagger>
+                {group.people.map(({ initials, name, role, src, links }) => (
+                  <article key={name} className={`mr-surface p-5 text-center ${group.featured ? 'lp-founder' : ''}`}>
+                    <Portrait initials={initials} name={name} src={src} />
+                    <h4 className="mt-4 text-base font-black text-(--mr-text)">{name}</h4>
+                    <p className="mt-1 text-xs font-bold uppercase tracking-wider text-(--mr-accent-ink)">{role}</p>
+                    <SocialLinks name={name} links={links} />
+                  </article>
+                ))}
+              </div>
+            </div>
+          ))}
         </Section>
 
         <Section id="faq">
@@ -530,6 +587,11 @@ const LANDING_CSS = `
 .lp-stop-next .lp-level{background:var(--mr-surface);color:var(--mr-accent-ink);animation:lp-blink 1.2s steps(2) infinite}
 @keyframes lp-blink{50%{opacity:.45}}
 .lp-portrait{display:block;margin:0 auto;width:88px;aspect-ratio:1;border:3px solid var(--mr-line);box-shadow:3px 3px 0 var(--mr-pixel-shadow)}
+.lp-founder .lp-portrait{width:120px;border-color:var(--mr-accent)}
+.lp-founder{border-color:var(--mr-accent)}
+.lp-social{display:inline-flex;align-items:center;justify-content:center;height:36px;border:2px solid var(--mr-line);background:var(--mr-surface);color:var(--mr-text);box-shadow:2px 2px 0 var(--mr-pixel-shadow);transition:transform .15s,background .15s}
+a.lp-social:hover{transform:translate(-1px,-1px);background:var(--mr-accent);color:#111}
+.lp-social.is-off{opacity:.35;box-shadow:none}
 .lp-final{border:3px solid #0f0e0c;background-color:#141019;background-size:cover;background-position:center;box-shadow:inset 0 0 0 3px #a87c14,8px 8px 0 rgba(0,0,0,.45)}
 .lp-figital{aspect-ratio:2767/1000}
 .lp-tag{position:absolute;top:10px;border:2px solid #0f0e0c;background:#ecc35a;color:#1a1405;padding:2px 10px;font-family:var(--font-pixel);font-size:13px;box-shadow:2px 2px 0 #000}
