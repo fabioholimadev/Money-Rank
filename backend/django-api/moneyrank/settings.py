@@ -122,6 +122,10 @@ MONEYRANK = {
     # Cabeçalhos x-test-* só são aceitos no ambiente de teste.
     'ALLOW_TEST_IDENTITY': TESTING,
     'ACCESS_CACHE_SECONDS': 30,
+    # LGPD: com CONSENT_REQUIRED=true, o aluno só usa a trilha depois do aceite
+    # da versão atual do termo. Fica desligado até a escola validar o texto.
+    'CONSENT_REQUIRED': env_bool('CONSENT_REQUIRED', default=False),
+    'CONSENT_TERM_VERSION': os.environ.get('CONSENT_TERM_VERSION', '2027.1-rascunho').strip() or '2027.1-rascunho',
 }
 
 LOGGING = {

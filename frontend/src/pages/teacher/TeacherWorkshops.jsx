@@ -181,7 +181,7 @@ export default function TeacherWorkshops() {
 
       <TeacherError message={error} />
 
-      <nav aria-label="Filtrar oficinas" className="mt-6 inline-flex rounded-2xl border border-(--mr-border) bg-(--mr-surface-muted) p-1">
+      <nav aria-label="Filtrar oficinas" className="mt-6 inline-flex max-w-full overflow-x-auto rounded-2xl border border-(--mr-border) bg-(--mr-surface-muted) p-1">
         {[['OPEN', 'Em andamento'], ['CLOSED', 'Encerradas'], ['ALL', 'Todas']].map(([value, label]) => (
           <button key={value} type="button" onClick={() => setFilter(value)} className={`min-h-10 rounded-xl px-4 text-sm font-black ${filter === value ? 'bg-(--mr-accent) text-(--mr-on-accent)' : 'text-(--mr-text-muted) hover:text-(--mr-text)'}`}>{label}</button>
         ))}

@@ -4,6 +4,8 @@ import { BrowserRouter as Router, Navigate, Outlet, Routes, Route } from 'react-
 import LandingPage from './pages/LandingPage';
 import Login from './pages/Login';
 import CompleteProfile from './pages/CompleteProfile';
+import Consentimento from './pages/Consentimento';
+import ConsentGate from './components/ConsentGate';
 
 // Páginas protegidas
 import StudentDashboard from './pages/StudentDashboard';
@@ -62,6 +64,14 @@ function App() {
             </ProtectedRoute>
           }
         />
+        <Route
+          path="/consentimento"
+          element={
+            <ProtectedRoute requiredRole={USER_ROLES.STUDENT}>
+              <Consentimento />
+            </ProtectedRoute>
+          }
+        />
         <Route path="/cadastro" element={<Navigate to="/login" replace />} />
         <Route path="/esqueci-senha" element={<Navigate to="/login" replace />} />
         <Route path="/redefinir-senha" element={<Navigate to="/login" replace />} />
@@ -74,7 +84,7 @@ function App() {
             </ProtectedRoute>
           }
         >
-          <Route element={<ProtectedRoute experience="REGULAR"><Outlet /></ProtectedRoute>}>
+          <Route element={<ProtectedRoute experience="REGULAR"><ConsentGate /></ProtectedRoute>}>
             <Route path="/student" element={<StudentDashboard />} />
             <Route path="/trilha" element={<TrilhaHub />} />
             <Route path="/trilha/saude-consumo/introducao/conteudo" element={<ConteudoIntroducao />} />

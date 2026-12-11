@@ -58,8 +58,14 @@ export default function MySchoolRanking() {
         {me && (
           <div className="border-2 border-(--mr-accent) bg-(--mr-accent-soft) px-4 py-3 text-center">
             <p className="text-xs font-black uppercase tracking-wider text-(--mr-accent-ink)">Sua posição</p>
-            <p className="mr-pixel-font text-3xl text-(--mr-text)">{me.position}º</p>
-            <p className="text-xs font-bold text-(--mr-text-soft)">{Number(me.totalPoints || 0).toLocaleString('pt-BR')} pontos</p>
+            {Number(me.totalPoints) > 0 ? (
+              <>
+                <p className="mr-pixel-font text-3xl text-(--mr-text)">{me.position}º</p>
+                <p className="text-xs font-bold text-(--mr-text-soft)">{Number(me.totalPoints).toLocaleString('pt-BR')} pontos</p>
+              </>
+            ) : (
+              <p className="mt-1 max-w-40 text-xs font-bold text-(--mr-text-soft)">Faça uma atividade da trilha para entrar no ranking.</p>
+            )}
           </div>
         )}
       </div>
