@@ -30,6 +30,7 @@ import AdminSchools from './pages/admin/AdminSchools';
 import AdminTeachers from './pages/admin/AdminTeachers';
 import AdminStudents from './pages/admin/AdminStudents';
 import AdminWorkshops from './pages/admin/AdminWorkshops';
+import AdminAccess from './pages/admin/AdminAccess';
 import { TeacherWorkspaceProvider } from './contexts/TeacherWorkspaceContext';
 import { AdminWorkspaceProvider } from './contexts/AdminWorkspaceContext';
 import TeacherStudio from './pages/TeacherStudio';
@@ -133,6 +134,7 @@ function App() {
             <Route path="/admin/professores" element={<AdminTeachers />} />
             <Route path="/admin/alunos" element={<AdminStudents />} />
             <Route path="/admin/oficinas" element={<AdminWorkshops />} />
+            <Route path="/admin/acessos" element={<AdminAccess />} />
           </Route>
         </Route>
         <Route path="*" element={<Navigate to="/" replace />} />

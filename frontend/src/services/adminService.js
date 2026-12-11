@@ -32,3 +32,18 @@ export async function setUserSchool(uid, schoolId) {
     body: { schoolId: schoolId || null },
   });
 }
+
+export async function fetchEntitlements() {
+  const result = await fetchApiJson('/api/admin/entitlements');
+  return result.entitlements || [];
+}
+
+export async function createEntitlement(input) {
+  const result = await fetchApiJson('/api/admin/entitlements', { method: 'POST', body: input });
+  return result.entitlement;
+}
+
+export async function endEntitlement(entitlementId) {
+  const result = await fetchApiJson(`/api/admin/entitlements/${encodeURIComponent(entitlementId)}/end`, { method: 'POST', body: {} });
+  return result.entitlement;
+}
