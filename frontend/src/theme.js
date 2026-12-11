@@ -13,13 +13,13 @@ const theme = createTheme({
     text: { primary: '#f4efe4', secondary: '#b3a993' },
     divider: '#34302a',
   },
-  shape: { borderRadius: 14 },
+  shape: { borderRadius: 0 },
   typography: {
     fontFamily: 'Nunito, "Segoe UI", system-ui, sans-serif',
-    button: { fontWeight: 900, textTransform: 'none' },
-    h1: { fontWeight: 900 },
-    h2: { fontWeight: 900 },
-    h3: { fontWeight: 800 },
+    button: { fontFamily: '"Pixelify Sans", ui-monospace, monospace', fontWeight: 700, textTransform: 'none' },
+    h1: { fontFamily: '"Pixelify Sans", ui-monospace, monospace', fontWeight: 700 },
+    h2: { fontFamily: '"Pixelify Sans", ui-monospace, monospace', fontWeight: 700 },
+    h3: { fontFamily: '"Pixelify Sans", ui-monospace, monospace', fontWeight: 700 },
   },
   components: {
     MuiCssBaseline: { styleOverrides: { body: { backgroundColor: 'var(--mr-canvas)' } } },
