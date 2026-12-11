@@ -73,7 +73,7 @@ Power BI e este painel: o Power BI faz bem KPIs, linhas com período anterior, f
 
 ## Ainda não feito
 
-- Telas no frontend para estas rotas (serão feitas junto com o novo visual).
+- Telas no frontend: feitas em 11/12 (`/professor/turmas` para turmas e temporadas; cartão "Ranking da escola" no topo de `/ranking` para o aluno escolher a turma e ver a temporada). Falta a tela do admin para concessões de acesso.
 - Trilhas editáveis pelo admin: hoje as trilhas vêm do banco pedagógico carregado por `seed_initial_data`, e o Estúdio editorial é usado por professores.
 - Integração real com o jogo (autenticação do jogo, envio de resultados): depende do modelo de negócios.
 - O ranking global antigo (`/api/ranking`) continua igual, para as telas atuais.

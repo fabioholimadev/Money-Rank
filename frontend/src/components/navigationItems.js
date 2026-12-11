@@ -51,6 +51,7 @@ const TEACHER_SECTIONS = [
   {
     title: 'Gestão',
     items: [
+      { label: 'Turmas e ranking', short: 'Turmas', to: '/professor/turmas', Icon: EmojiEventsRounded },
       { label: 'Oficinas', short: 'Oficinas', to: '/professor/oficinas', Icon: Diversity3Rounded },
       { label: 'Períodos', short: 'Períodos', to: '/professor/periodos', Icon: CalendarMonthRounded },
       { label: 'Estúdio de conteúdo', short: 'Estúdio', to: '/professor/estudio', Icon: AutoStoriesRounded },

@@ -8,6 +8,7 @@ import Person from '@mui/icons-material/Person';
 import { getAvatarOption } from '../constants/profileOptions';
 import { fetchGlobalRanking } from '../services/rankingDataService';
 import { EmptyState, LoadingState, PageHeader, Surface } from '../components/ui/DesignSystem';
+import MySchoolRanking from '../components/school/MySchoolRanking';
 
 function positionPresentation(position) {
   switch (position) {
@@ -100,6 +101,7 @@ export default function Ranking() {
     : ranking.individuals;
   return (
     <div className="space-y-6 py-2 text-(--mr-text) sm:py-4">
+      <MySchoolRanking />
       <Surface className="bg-gradient-to-br from-(--mr-surface) to-(--mr-accent-soft) p-6 sm:p-8">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <PageHeader eyebrow="Tabela de líderes" title="Ranking Geral" description="Cada CapiCoin conquistada na trilha pontua individualmente e soma para sua turma." icon={<Leaderboard sx={{ fontSize: 34 }} />} />

@@ -41,6 +41,7 @@ import WorkshopRanking from './pages/WorkshopRanking';
 
 // Infraestrutura de layout
 import TeacherSchoolPanel from './pages/teacher/TeacherSchoolPanel';
+import TeacherSchoolRanking from './pages/teacher/TeacherSchoolRanking';
 import ProtectedRoute from './components/ProtectedRoute';
 import Layout from './components/Layout';
 import { USER_ROLES } from './lib/roleAccess';
@@ -107,6 +108,7 @@ function App() {
             <Route path="/professor/atividades" element={<TeacherActivities />} />
             <Route path="/professor/periodos" element={<TeacherPeriods />} />
           </Route>
+          <Route path="/professor/turmas" element={<TeacherSchoolRanking />} />
           <Route path="/professor/oficinas" element={<TeacherWorkshops />} />
           <Route path="/professor/oficinas/:eventId" element={<TeacherWorkshops />} />
           <Route path="/professor/sistema" element={<TeacherSystem />} />
