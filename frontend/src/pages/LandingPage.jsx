@@ -553,7 +553,6 @@ export default function LandingPage() {
           <div>
             <img src="/brand/money-rank-wordmark-dark.png" alt="Money Rank" className="h-12 w-auto" />
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-[#e8d9c0]">Educação financeira e fiscal em jogo: tabuleiro físico, cofre eletrônico e plataforma digital, feitos por professores e estudantes da escola pública.</p>
-            <p className="mt-4 text-xs text-[#cdb89a]">ETE Jurandir Bezerra Lins · Igarassu, PE<br />Espaço CRIA · apoio FACEPE (Edital nº 19/2026)</p>
           </div>
           <nav aria-label="Rodapé">
             <h2 className="lp-foot-title">Navegação</h2>
