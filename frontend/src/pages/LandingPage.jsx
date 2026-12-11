@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import AccountTreeRounded from '@mui/icons-material/AccountTreeRounded';
 import ArrowForwardRounded from '@mui/icons-material/ArrowForwardRounded';
@@ -28,11 +28,82 @@ const NAV_ITEMS = [
 ];
 
 const HUD = [
-  ['trophy', '2º lugar', '32ª Ciência Jovem'],
-  ['star', '48 partidas', 'testadas com estudantes'],
-  ['coin', '360 moedas', 'impressas em 3D'],
-  ['heart', '36 casas', 'no percurso do tabuleiro'],
+  ['trophy', 2, 'º lugar', '32ª Ciência Jovem'],
+  ['star', 48, ' partidas', 'testadas com estudantes'],
+  ['coin', 360, ' moedas', 'impressas em 3D'],
+  ['heart', 36, ' casas', 'no percurso do tabuleiro'],
 ];
+
+// Moedas do hero: posição em % e atraso da animação. Clicar "coleta" a moeda.
+const HERO_COINS = [[8, 22, 0], [88, 18, 0.4], [16, 52, 0.9], [80, 48, 1.3], [68, 9, 1.7]];
+
+const reducedMotion = () => typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
+// Revela os blocos marcados com data-reveal quando entram na tela, como itens
+// surgindo numa fase de jogo. Sem IntersectionObserver, tudo fica visível.
+function useReveal(rootRef) {
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root || !('IntersectionObserver' in window) || reducedMotion()) return undefined;
+    root.classList.add('lp-anim');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-in');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
+    root.querySelectorAll('[data-reveal]').forEach((element) => observer.observe(element));
+    return () => observer.disconnect();
+  }, [rootRef]);
+}
+
+// Placar que conta até o valor quando aparece na tela.
+function ScoreCounter({ value, suffix }) {
+  const ref = useRef(null);
+  const [shown, setShown] = useState(value);
+  useEffect(() => {
+    const element = ref.current;
+    if (!element || !('IntersectionObserver' in window) || reducedMotion()) return undefined;
+    let frame = 0;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      const start = performance.now();
+      const tick = (time) => {
+        const progress = Math.min(1, (time - start) / 1100);
+        setShown(Math.round(value * (1 - (1 - progress) ** 3)));
+        if (progress < 1) frame = requestAnimationFrame(tick);
+      };
+      setShown(0);
+      frame = requestAnimationFrame(tick);
+    }, { threshold: 0.6 });
+    observer.observe(element);
+    return () => { observer.disconnect(); cancelAnimationFrame(frame); };
+  }, [value]);
+  return <strong ref={ref} className="block text-xl leading-tight text-(--mr-text) sm:text-2xl" style={{ fontFamily: 'var(--font-pixel)' }}>{shown}{suffix}</strong>;
+}
+
+function HeroCoins() {
+  const [taken, setTaken] = useState([]);
+  const collect = (index) => setTaken((list) => (list.includes(index) ? list : [...list, index]));
+  return (
+    <>
+      {HERO_COINS.map(([left, top, delay], index) => (
+        <button key={index} type="button" tabIndex={-1} aria-hidden="true" onClick={() => collect(index)}
+          className={`lp-coin ${taken.includes(index) ? 'lp-coin-taken' : ''} ${index > 2 ? 'hidden sm:block' : ''}`}
+          style={{ left: `${left}%`, top: `${top}%`, animationDelay: `${delay}s` }}>
+          <span className="lp-coin-spin" style={{ animationDelay: `${delay}s` }}><Icon name="coin" size={6} /></span>
+          <span className="lp-plus">+10</span>
+        </button>
+      ))}
+      {taken.length > 0 && (
+        <p className="lp-score" aria-live="polite"><Icon name="coin" size={3} /> {taken.length * 10} CapiCoins</p>
+      )}
+    </>
+  );
+}
 
 const BOARD_PARTS = [
   ['Percurso externo', '36 casas de trabalho, consumo, tributos e imprevistos. Cada parada pede uma decisão sobre o dinheiro do seu personagem.'],
@@ -113,7 +184,7 @@ function SectionTitle({ eyebrow, title, children, centered = false }) {
 function Section({ id, muted = false, className = '', children }) {
   return (
     <section id={id} className={`relative scroll-mt-20 px-5 py-20 sm:px-8 sm:py-24 ${muted ? 'bg-(--mr-surface-muted)' : ''} ${className}`}>
-      <div className="relative mx-auto max-w-6xl">{children}</div>
+      <div className="relative mx-auto max-w-6xl" data-reveal>{children}</div>
     </section>
   );
 }
@@ -144,7 +215,7 @@ function PixelBar({ label, value, tone }) {
         <span className="text-3xl text-(--mr-text)" style={{ fontFamily: 'var(--font-pixel)' }}>{value}%</span>
       </div>
       <div className="mt-2 grid grid-cols-20 gap-[3px]" aria-hidden="true">
-        {Array.from({ length: 20 }, (_, index) => <i key={index} className={`lp-cell ${index < filled ? tone : ''}`} />)}
+        {Array.from({ length: 20 }, (_, index) => <i key={index} className={`lp-cell ${index < filled ? `lp-cell-on ${tone}` : ''}`} style={{ '--i': index }} />)}
       </div>
     </div>
   );
@@ -152,9 +223,11 @@ function PixelBar({ label, value, tone }) {
 
 export default function LandingPage() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const pageRef = useRef(null);
+  useReveal(pageRef);
 
   return (
-    <div id="inicio" className="min-h-screen bg-(--mr-canvas) text-(--mr-text)">
+    <div id="inicio" ref={pageRef} className="min-h-screen bg-(--mr-canvas) text-(--mr-text)">
       <style>{LANDING_CSS}</style>
       <header className="sticky top-0 z-50 border-b-[3px] border-(--mr-line) bg-(--mr-canvas)/90 backdrop-blur">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3 sm:px-8">
@@ -188,6 +261,7 @@ export default function LandingPage() {
             <img src={PHOTO('tabuleiro-digital')} alt="" className="lp-board" fetchPriority="high" />
           </div>
           <div className="lp-hero-fade" aria-hidden="true" />
+          <HeroCoins />
 
           <div className="relative z-10 mx-auto max-w-5xl text-center">
             <p className="lp-chip">Educação financeira e fiscal para o ensino médio</p>
@@ -198,9 +272,10 @@ export default function LandingPage() {
               O jogo que liga as suas escolhas aos impostos e aos serviços públicos.
             </p>
             <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
-              <Link to="/login" className="mr-button-primary min-h-14 px-8 text-base">▶ Começar a jogar</Link>
+              <Link to="/login" className="mr-button-primary lp-start min-h-14 px-8 text-base"><span className="lp-blink" aria-hidden="true">▶</span> Começar a jogar</Link>
               <a href="#jogo" className="mr-button-secondary min-h-14 px-8 text-base">Conhecer o tabuleiro</a>
             </div>
+            <p className="lp-press mt-6 hidden sm:block" aria-hidden="true">Pressione start</p>
           </div>
 
           <div className="lp-pawns" aria-hidden="true">
@@ -215,11 +290,11 @@ export default function LandingPage() {
         {/* HUD com os números do projeto. */}
         <div className="relative z-20 -mt-10 px-5 sm:px-8">
           <ul className="lp-hud mx-auto grid max-w-5xl grid-cols-2 lg:grid-cols-4">
-            {HUD.map(([icon, value, label]) => (
-              <li key={value} className="flex items-center gap-3 px-4 py-4 sm:px-6">
-                <Icon name={icon} size={5} />
+            {HUD.map(([icon, value, suffix, label]) => (
+              <li key={label} className="flex items-center gap-3 px-4 py-4 sm:px-6">
+                <span className="lp-hud-icon"><Icon name={icon} size={5} /></span>
                 <div>
-                  <strong className="block text-xl leading-tight text-(--mr-text) sm:text-2xl" style={{ fontFamily: 'var(--font-pixel)' }}>{value}</strong>
+                  <ScoreCounter value={value} suffix={suffix} />
                   <span className="text-xs font-bold text-(--mr-text-muted) sm:text-sm">{label}</span>
                 </div>
               </li>
@@ -255,7 +330,7 @@ export default function LandingPage() {
           </SectionTitle>
           <div className="mt-12 grid items-start gap-8 lg:grid-cols-[1.1fr_0.9fr]">
             <Photo name="tabuleiro-fisico" alt="Tabuleiro da Money Rank montado em MDF e acrílico, com o porta-moedas ao lado" caption="Protótipo em MDF e acrílico, com o porta-moedas impresso em 3D" className="aspect-[4/3]" />
-            <ol className="grid gap-4">
+            <ol className="grid gap-4" data-stagger>
               {BOARD_PARTS.map(([title, text], index) => (
                 <li key={title} className="mr-surface flex gap-4 p-5">
                   <span className="lp-level">{index + 1}</span>
@@ -267,7 +342,7 @@ export default function LandingPage() {
               ))}
             </ol>
           </div>
-          <div className="mt-10 grid gap-6 sm:grid-cols-3">
+          <div className="mt-10 grid gap-6 sm:grid-cols-3" data-stagger>
             {PIECES.map(([name, caption]) => <Photo key={name} name={name} alt={caption} caption={caption} className="aspect-square" />)}
           </div>
         </Section>
@@ -296,7 +371,7 @@ export default function LandingPage() {
           <SectionTitle eyebrow="Feito na escola" title="Cada peça saiu das mãos dos estudantes.">
             No Espaço CRIA da ETE Jurandir Bezerra Lins, a equipe modelou personagens, imprimiu 360 moedas e 16 peões, cortou o tabuleiro a laser e programou o Cofre Público.
           </SectionTitle>
-          <div className="mt-12 grid auto-rows-[11rem] grid-cols-2 gap-4 sm:auto-rows-[13rem] lg:grid-cols-4">
+          <div data-stagger className="mt-12 grid auto-rows-[11rem] grid-cols-2 gap-4 sm:auto-rows-[13rem] lg:grid-cols-4">
             {MAKER.map(([name, caption, span]) => <Photo key={name} name={name} alt={caption} caption={caption} className={span} />)}
           </div>
         </Section>
@@ -304,7 +379,7 @@ export default function LandingPage() {
         <Section id="conquistas" className="lp-trophy-band">
           <div className="grid items-center gap-12 lg:grid-cols-[1fr_1fr]">
             <div>
-              <div className="flex items-center gap-4"><Icon name="trophy" size={9} /><Icon name="star" size={6} /></div>
+              <div className="flex items-end gap-4"><span className="lp-trophy"><Icon name="trophy" size={9} /></span><span className="lp-twinkle"><Icon name="star" size={6} /></span></div>
               <SectionTitle eyebrow="Conquistas" title="2º lugar na 32ª Ciência Jovem.">
                 Categoria Ensino Médio Técnico, em Caruaru, de 1 a 3 de dezembro de 2026. A equipe levou o troféu, três medalhas, três tablets e uma credencial internacional.
               </SectionTitle>
@@ -324,7 +399,7 @@ export default function LandingPage() {
 
         <Section id="trajetoria" muted>
           <SectionTitle centered eyebrow="Mapa da jornada" title="Do primeiro debate ao pódio." />
-          <ol className="lp-map mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-6">
+          <ol data-stagger className="lp-map mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-6">
             {JOURNEY.map(([date, title, text], index) => (
               <li key={title} className={`lp-stop ${index === JOURNEY.length - 1 ? 'lp-stop-next' : ''}`}>
                 <span className="lp-level">{index === JOURNEY.length - 1 ? '?' : index + 1}</span>
@@ -361,7 +436,7 @@ export default function LandingPage() {
           <SectionTitle centered eyebrow="Equipe" title="Quem constrói a Money Rank">
             Professores e estudantes da ETE Jurandir Bezerra Lins, em Igarassu, Pernambuco.
           </SectionTitle>
-          <div className="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+          <div className="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5" data-stagger>
             {TEAM.map(([initials, name, role, src]) => (
               <article key={name} className="mr-surface p-5 text-center">
                 <Portrait initials={initials} name={name} src={src} />
@@ -390,10 +465,10 @@ export default function LandingPage() {
 
         <section className="relative px-5 pt-16 sm:px-8">
           <div className="lp-final mx-auto max-w-4xl p-9 text-center sm:p-14">
-            <div className="flex justify-center"><Capybara size={5} /></div>
+            <div className="lp-capy flex justify-center"><span className="lp-spark lp-spark-a"><Icon name="star" size={3} /></span><Capybara size={5} /><span className="lp-spark lp-spark-b"><Icon name="star" size={3} /></span></div>
             <h2 className="mt-6 text-3xl text-[#f4efe4] sm:text-5xl">Pronto para a sua jogada?</h2>
             <p className="mx-auto mt-4 max-w-xl text-lg text-[#e0d8c8]">Entre com a conta Google da escola e comece pela primeira trilha.</p>
-            <Link to="/login" className="mr-button-primary mt-8 min-h-14 px-8 text-base">▶ Começar a jogar</Link>
+            <Link to="/login" className="mr-button-primary lp-start mt-8 min-h-14 px-8 text-base"><span className="lp-blink" aria-hidden="true">▶</span> Começar a jogar</Link>
           </div>
           <PixelGround className="mt-16" height={48} />
         </section>
@@ -444,4 +519,53 @@ const LANDING_CSS = `
 @keyframes lp-blink{50%{opacity:.45}}
 .lp-portrait{display:block;margin:0 auto;width:88px;aspect-ratio:1;border:3px solid var(--mr-line);box-shadow:3px 3px 0 var(--mr-pixel-shadow)}
 .lp-final{border:3px solid #0f0e0c;background:radial-gradient(90% 90% at 50% 0%,#3a2c10,#141019 70%);box-shadow:inset 0 0 0 3px #a87c14,8px 8px 0 rgba(0,0,0,.45)}
+/* ── animações de jogo ── */
+.lp-anim [data-reveal]{opacity:0;transform:translateY(28px)}
+.lp-anim [data-reveal].is-in{animation:lp-pop .55s steps(6) forwards}
+@keyframes lp-pop{0%{opacity:0;transform:translateY(28px)}60%{opacity:1;transform:translateY(-4px)}100%{opacity:1;transform:none}}
+.lp-anim [data-reveal] [data-stagger]>*{opacity:0}
+.lp-anim [data-reveal].is-in [data-stagger]>*{animation:lp-spawn .4s steps(4) forwards}
+.lp-anim [data-reveal].is-in [data-stagger]>*:nth-child(2){animation-delay:.08s}
+.lp-anim [data-reveal].is-in [data-stagger]>*:nth-child(3){animation-delay:.16s}
+.lp-anim [data-reveal].is-in [data-stagger]>*:nth-child(4){animation-delay:.24s}
+.lp-anim [data-reveal].is-in [data-stagger]>*:nth-child(5){animation-delay:.32s}
+.lp-anim [data-reveal].is-in [data-stagger]>*:nth-child(6){animation-delay:.4s}
+.lp-anim [data-reveal].is-in [data-stagger]>*:nth-child(7){animation-delay:.48s}
+.lp-anim [data-reveal].is-in [data-stagger]>*:nth-child(n+8){animation-delay:.56s}
+@keyframes lp-spawn{0%{opacity:0;transform:scale(.85)}70%{opacity:1;transform:scale(1.04)}100%{opacity:1;transform:none}}
+.lp-anim .lp-cell-on{background:var(--mr-surface-sunken)}
+.lp-anim .is-in .lp-cell-on{animation:lp-fill .01s steps(1) forwards;animation-delay:calc(.5s + var(--i) * 70ms)}
+.lp-anim .is-in .lp-cell-bad{--fill:#e8323c}.lp-anim .is-in .lp-cell-gold{--fill:var(--mr-accent)}
+@keyframes lp-fill{to{background:var(--fill)}}
+.lp-coin{position:absolute;z-index:6;padding:6px;background:none;border:0;cursor:pointer;animation:lp-float 2.6s ease-in-out infinite}
+.lp-coin-spin{display:block;animation:lp-spin 1s steps(4) infinite;filter:drop-shadow(3px 3px 0 rgba(0,0,0,.6))}
+@keyframes lp-spin{0%,100%{transform:scaleX(1)}25%{transform:scaleX(.55)}50%{transform:scaleX(.12)}75%{transform:scaleX(.55)}}
+@keyframes lp-float{50%{transform:translateY(-12px)}}
+.lp-plus{position:absolute;left:50%;top:0;transform:translateX(-50%);opacity:0;font-family:var(--font-pixel);font-size:16px;color:#ecc35a;text-shadow:2px 2px 0 #000;pointer-events:none}
+.lp-coin-taken{pointer-events:none}
+.lp-coin-taken .lp-coin-spin{animation:lp-grab .35s steps(4) forwards}
+.lp-coin-taken .lp-plus{animation:lp-plus .7s steps(6) forwards}
+@keyframes lp-grab{0%{transform:translateY(0)}50%{transform:translateY(-22px) scale(1.2)}100%{transform:translateY(-30px) scale(0);opacity:0}}
+@keyframes lp-plus{0%{opacity:1;top:0}100%{opacity:0;top:-38px}}
+.lp-score{position:absolute;z-index:12;top:16px;left:16px;display:flex;align-items:center;gap:6px;margin:0;border:3px solid #0f0e0c;background:#141019;color:#ecc35a;padding:4px 10px;font-family:var(--font-pixel);font-size:14px;box-shadow:3px 3px 0 #000;animation:lp-spawn .3s steps(3)}
+.lp-blink{display:inline-block;animation:lp-blink 1s steps(2) infinite}
+.lp-press{font-family:var(--font-pixel);font-size:14px;letter-spacing:.3em;text-transform:uppercase;color:#ecc35a;text-shadow:2px 2px 0 #000;animation:lp-blink 1.1s steps(2) infinite}
+.lp-start:hover{animation:lp-jiggle .3s steps(3)}
+@keyframes lp-jiggle{33%{transform:translate(-2px,-2px)}66%{transform:translate(2px,-1px)}}
+.lp-pawns .lp-pawn{animation:lp-enter .9s steps(6) both,lp-hop 2.4s steps(2) .9s infinite}
+.lp-pawns .lp-pawn:nth-child(n+4){animation-name:lp-enter-r,lp-hop}
+@keyframes lp-enter{from{transform:translateX(-160px);opacity:0}to{transform:none;opacity:1}}
+@keyframes lp-enter-r{from{transform:translateX(160px);opacity:0}to{transform:none;opacity:1}}
+.lp-hud-icon{display:inline-flex;animation:lp-float 2.2s steps(3) infinite}
+.lp-hud li:nth-child(2) .lp-hud-icon{animation-delay:.3s}.lp-hud li:nth-child(3) .lp-hud-icon{animation-delay:.6s}.lp-hud li:nth-child(4) .lp-hud-icon{animation-delay:.9s}
+.lp-photo{transition:transform .15s steps(2),box-shadow .15s steps(2)}
+.lp-photo:hover{transform:translate(-3px,-3px);box-shadow:inset 0 0 0 2px var(--mr-accent),9px 9px 0 var(--mr-pixel-shadow)}
+.mr-surface:is(li,article):hover{transform:translate(-2px,-2px)}
+.lp-trophy{display:inline-flex;animation:lp-float 1.8s steps(3) infinite}
+.lp-twinkle{display:inline-flex;animation:lp-blink 1.4s steps(2) infinite}
+.lp-capy{position:relative;gap:10px;align-items:flex-start}
+.lp-capy>svg{animation:lp-bounce 1.2s steps(3) infinite}
+@keyframes lp-bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.lp-spark{display:inline-flex;animation:lp-blink 1s steps(2) infinite}.lp-spark-b{animation-delay:.5s;margin-top:18px}
+@media (prefers-reduced-motion: reduce){.lp-coin,.lp-coin-spin,.lp-pawns .lp-pawn,.lp-board,.lp-press,.lp-blink,.lp-hud-icon,.lp-capy>svg{animation:none!important}}
 `;
