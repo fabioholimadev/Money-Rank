@@ -35,7 +35,7 @@ const HUD = [
 ];
 
 // Moedas do hero: posição em % e atraso da animação. Clicar "coleta" a moeda.
-const HERO_COINS = [[8, 22, 0], [88, 18, 0.4], [16, 52, 0.9], [80, 48, 1.3], [68, 9, 1.7]];
+const HERO_COINS = [[90, 14, 0], [6, 12, 0.4], [62, 74, 0.9], [93, 56, 1.3], [74, 8, 1.7]];
 
 const reducedMotion = () => typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
@@ -256,27 +256,28 @@ export default function LandingPage() {
 
       <main>
         {/* HERO: o visitante é um peão olhando o tabuleiro. */}
-        <section className="lp-hero relative isolate flex min-h-[calc(100svh-4.25rem)] items-start justify-center overflow-hidden px-5 pb-44 pt-10 sm:pb-40 sm:pt-24">
-          <div className="lp-board-stage" aria-hidden="true">
-            <img src={PHOTO('tabuleiro-digital')} alt="" className="lp-board" fetchPriority="high" />
-          </div>
+        <section className="lp-hero relative isolate flex min-h-[calc(100svh-4.25rem)] items-start overflow-hidden px-5 pb-44 pt-10 sm:px-8 sm:pb-40 sm:pt-24 lg:items-center lg:pb-28 lg:pt-16">
+          <picture className="lp-hero-art" aria-hidden="true">
+            <source media="(max-width: 767px)" srcSet={PHOTO('hero-mobile')} />
+            <img src={PHOTO('hero')} alt="" className="lp-board" fetchPriority="high" />
+          </picture>
           <div className="lp-hero-fade" aria-hidden="true" />
           <HeroCoins />
 
-          <div className="relative z-10 mx-auto max-w-5xl text-center">
+          <div className="relative z-10 mx-auto w-full max-w-7xl text-center lg:text-left"><div className="lg:max-w-xl">
             <p className="lp-chip">Educação financeira e fiscal para o ensino médio</p>
-            <h1 className="mt-6 text-[2.15rem] leading-[1.08] text-[#f4efe4] sm:text-6xl lg:text-7xl">
-              Seu dinheiro. Sua cidade.<br /><span className="text-[#ecc35a]">Sua jogada.</span>
+            <h1 className="mt-6 text-[2.15rem] leading-[1.08] text-[#f4efe4] sm:text-6xl lg:text-[4.2rem]">
+              Seu dinheiro.<br className="hidden lg:block" /> Sua cidade.<br /><span className="text-[#ecc35a]">Sua jogada.</span>
             </h1>
-            <p className="lp-sub mx-auto mt-5 max-w-xl text-lg leading-relaxed text-[#e0d8c8] sm:text-xl">
+            <p className="lp-sub mx-auto mt-5 max-w-xl lg:mx-0 text-lg leading-relaxed text-[#e0d8c8] sm:text-xl">
               O jogo que liga as suas escolhas aos impostos e aos serviços públicos.
             </p>
-            <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
+            <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row lg:justify-start">
               <Link to="/login" className="mr-button-primary lp-start min-h-14 px-8 text-base"><span className="lp-blink" aria-hidden="true">▶</span> Começar a jogar</Link>
               <a href="#jogo" className="mr-button-secondary min-h-14 px-8 text-base">Conhecer o tabuleiro</a>
             </div>
             <p className="lp-press mt-6 hidden sm:block" aria-hidden="true">Pressione start</p>
-          </div>
+          </div></div>
 
           <div className="lp-pawns" aria-hidden="true">
             <Pawn color="green" size={7} className="lp-pawn" />
@@ -329,7 +330,13 @@ export default function LandingPage() {
             Você recebe uma profissão e um salário, paga as contas, enfrenta imprevistos e decide com a mesa o que fazer com o dinheiro arrecadado.
           </SectionTitle>
           <div className="mt-12 grid items-start gap-8 lg:grid-cols-[1.1fr_0.9fr]">
-            <Photo name="tabuleiro-fisico" alt="Tabuleiro da Money Rank montado em MDF e acrílico, com o porta-moedas ao lado" caption="Protótipo em MDF e acrílico, com o porta-moedas impresso em 3D" className="aspect-[4/3]" />
+            <div className="grid gap-4">
+              <Photo name="dados-no-tabuleiro" alt="Tabuleiro da Money Rank no app, com os dados rolando no centro" caption="Lançando os dados no app da partida" className="aspect-[4/3]" />
+              <div className="grid grid-cols-2 gap-4">
+                <Photo name="detalhe-inicio" alt="Casa de início do tabuleiro, com a bandeira de largada" caption="Casa 01: Início" className="aspect-[4/3]" />
+                <Photo name="detalhe-hospital" alt="Casa do hospital no tabuleiro" caption="Casa 10: Hospital" className="aspect-[4/3]" />
+              </div>
+            </div>
             <ol className="grid gap-4" data-stagger>
               {BOARD_PARTS.map(([title, text], index) => (
                 <li key={title} className="mr-surface flex gap-4 p-5">
@@ -348,7 +355,7 @@ export default function LandingPage() {
         </Section>
 
         <Section id="plataforma">
-          <div className="grid items-center gap-12 lg:grid-cols-[0.9fr_1.1fr]">
+          <div className="grid items-center gap-12 lg:grid-cols-[0.75fr_1.25fr]">
             <div>
               <SectionTitle eyebrow="Físico + digital" title="A partida continua depois da aula.">
                 O tabuleiro puxa a conversa em grupo. A plataforma leva o mesmo assunto para o celular, com explicação a cada resposta.
@@ -363,7 +370,11 @@ export default function LandingPage() {
               </ul>
               <Link to="/login" className="mr-button-primary mt-9 min-h-13 px-7">Entrar na plataforma <ArrowForwardRounded /></Link>
             </div>
-            <Photo name="partida" alt="Estudante jogando a Money Rank com o tabuleiro, as fichas e o app no notebook" caption="Partida de teste: tabuleiro, fichas e o app no notebook" className="aspect-[4/3] lg:rotate-[1.2deg]" />
+            <figure className="lp-photo lp-figital">
+              <img src={PHOTO('figital')} alt="À esquerda, o tabuleiro físico em MDF e acrílico; à direita, o mesmo tabuleiro no app" loading="lazy" decoding="async" className="h-full w-full object-cover" />
+              <span className="lp-tag lp-tag-l">Físico</span>
+              <span className="lp-tag lp-tag-r">Digital</span>
+            </figure>
           </div>
         </Section>
 
@@ -464,7 +475,7 @@ export default function LandingPage() {
         </Section>
 
         <section className="relative px-5 pt-16 sm:px-8">
-          <div className="lp-final mx-auto max-w-4xl p-9 text-center sm:p-14">
+          <div className="lp-final mx-auto max-w-4xl p-9 text-center sm:p-14" style={{ backgroundImage: `linear-gradient(180deg, rgba(20,16,25,.82), rgba(20,16,25,.94)), url(${PHOTO('tabuleiro-3d')})` }}>
             <div className="lp-capy flex justify-center"><span className="lp-spark lp-spark-a"><Icon name="star" size={3} /></span><Capybara size={5} /><span className="lp-spark lp-spark-b"><Icon name="star" size={3} /></span></div>
             <h2 className="mt-6 text-3xl text-[#f4efe4] sm:text-5xl">Pronto para a sua jogada?</h2>
             <p className="mx-auto mt-4 max-w-xl text-lg text-[#e0d8c8]">Entre com a conta Google da escola e comece pela primeira trilha.</p>
@@ -486,20 +497,21 @@ export default function LandingPage() {
 
 const LANDING_CSS = `
 .grid-cols-20{grid-template-columns:repeat(20,minmax(0,1fr))}
-.lp-hero{background:radial-gradient(120% 80% at 50% 100%,#2a2010 0%,#0d0b12 60%,#07060a 100%)}
-.lp-board-stage{position:absolute;inset:0;perspective:1100px;perspective-origin:50% 0%;display:flex;justify-content:center;pointer-events:none}
-.lp-board{position:absolute;top:50%;width:min(1180px,135vw);max-width:none;transform:rotateX(58deg) rotateZ(-6deg);transform-origin:50% 0;
-  border:10px solid #0f0e0c;outline:6px solid #a87c14;box-shadow:0 0 0 14px #2b2214,0 60px 120px rgba(0,0,0,.6);image-rendering:pixelated;
-  animation:lp-drift 18s ease-in-out infinite alternate}
-@keyframes lp-drift{from{transform:rotateX(58deg) rotateZ(-6deg) translateY(0)}to{transform:rotateX(58deg) rotateZ(-3deg) translateY(-14px)}}
-.lp-hero-fade{position:absolute;inset:0;background:radial-gradient(60% 45% at 50% 30%,rgba(7,6,10,.85),transparent 75%),linear-gradient(180deg,rgba(7,6,10,.95) 0%,rgba(7,6,10,.8) 42%,rgba(7,6,10,.1) 72%,rgba(7,6,10,.5) 100%)}
+.lp-hero{background:#07060a}
+.lp-hero-art{position:absolute;inset:0;z-index:-1}
+.lp-board{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right center;transform-origin:100% 60%;animation:lp-zoom 22s ease-in-out infinite alternate}
+@keyframes lp-zoom{from{transform:translateX(9%) scale(.94)}to{transform:translateX(7%) scale(.99)}}
+@media(max-width:1023px){.lp-board{animation:none;transform:none}}
+@media(max-width:767px){.lp-board{object-fit:contain;object-position:center bottom}}
+.lp-hero-fade{position:absolute;inset:0;z-index:0;background:linear-gradient(90deg,#07060a 0%,rgba(7,6,10,.9) 34%,rgba(7,6,10,.35) 50%,rgba(7,6,10,0) 64%),linear-gradient(0deg,rgba(7,6,10,.7) 0%,transparent 30%)}
+@media(max-width:1023px){.lp-hero-fade{background:linear-gradient(180deg,rgba(7,6,10,.95) 0%,rgba(7,6,10,.82) 50%,rgba(7,6,10,.25) 78%,rgba(7,6,10,.6) 100%)}.lp-board{object-position:center bottom}.lp-hero-art{top:auto;height:62%}}
 .lp-chip{display:inline-block;max-width:100%;border:3px solid #0f0e0c;background:#ecc35a;color:#1a1405;padding:4px 12px;font-family:var(--font-pixel);font-size:13px;letter-spacing:.04em;box-shadow:3px 3px 0 #000}
 .lp-hero h1{text-shadow:4px 4px 0 #000}.lp-sub{text-shadow:2px 2px 0 #000}
 .lp-pawns{position:absolute;left:0;right:0;bottom:3.5rem;z-index:5;display:flex;align-items:flex-end;gap:clamp(8px,2vw,28px);padding:0 clamp(12px,5vw,72px);pointer-events:none}
 .lp-pawn{filter:drop-shadow(4px 6px 0 rgba(0,0,0,.55));animation:lp-hop 2.4s steps(2) infinite}
 .lp-pawn:nth-child(2){animation-delay:.6s}.lp-pawn:nth-child(4){animation-delay:1.2s}.lp-pawn:nth-child(5){animation-delay:1.8s}
 @keyframes lp-hop{50%{transform:translateY(-6px)}}
-@media(max-width:639px){.lp-chip{font-size:11px}.lp-pawns{bottom:3.5rem}.lp-pawn{width:42px;height:auto}.lp-board{top:62%;width:170vw}}
+@media(max-width:639px){.lp-chip{font-size:11px}.lp-pawns{bottom:3.5rem}.lp-pawn{width:42px;height:auto}}
 .lp-hud{border:3px solid var(--mr-line);background:var(--mr-surface);box-shadow:inset 0 0 0 2px var(--mr-bevel),6px 6px 0 var(--mr-pixel-shadow)}
 .lp-hud li+li{border-left:3px dashed var(--mr-border)}
 @media(max-width:1023px){.lp-hud li:nth-child(3){border-left:0}.lp-hud li:nth-child(n+3){border-top:3px dashed var(--mr-border)}}
@@ -518,7 +530,10 @@ const LANDING_CSS = `
 .lp-stop-next .lp-level{background:var(--mr-surface);color:var(--mr-accent-ink);animation:lp-blink 1.2s steps(2) infinite}
 @keyframes lp-blink{50%{opacity:.45}}
 .lp-portrait{display:block;margin:0 auto;width:88px;aspect-ratio:1;border:3px solid var(--mr-line);box-shadow:3px 3px 0 var(--mr-pixel-shadow)}
-.lp-final{border:3px solid #0f0e0c;background:radial-gradient(90% 90% at 50% 0%,#3a2c10,#141019 70%);box-shadow:inset 0 0 0 3px #a87c14,8px 8px 0 rgba(0,0,0,.45)}
+.lp-final{border:3px solid #0f0e0c;background-color:#141019;background-size:cover;background-position:center;box-shadow:inset 0 0 0 3px #a87c14,8px 8px 0 rgba(0,0,0,.45)}
+.lp-figital{aspect-ratio:2767/1000}
+.lp-tag{position:absolute;top:10px;border:2px solid #0f0e0c;background:#ecc35a;color:#1a1405;padding:2px 10px;font-family:var(--font-pixel);font-size:13px;box-shadow:2px 2px 0 #000}
+.lp-tag-l{left:10px}.lp-tag-r{right:10px}
 /* ── animações de jogo ── */
 .lp-anim [data-reveal]{opacity:0;transform:translateY(28px)}
 .lp-anim [data-reveal].is-in{animation:lp-pop .55s steps(6) forwards}
@@ -567,5 +582,5 @@ const LANDING_CSS = `
 .lp-capy>svg{animation:lp-bounce 1.2s steps(3) infinite}
 @keyframes lp-bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
 .lp-spark{display:inline-flex;animation:lp-blink 1s steps(2) infinite}.lp-spark-b{animation-delay:.5s;margin-top:18px}
-@media (prefers-reduced-motion: reduce){.lp-coin,.lp-coin-spin,.lp-pawns .lp-pawn,.lp-board,.lp-press,.lp-blink,.lp-hud-icon,.lp-capy>svg{animation:none!important}}
+@media (prefers-reduced-motion: reduce){.lp-board,.lp-coin,.lp-coin-spin,.lp-pawns .lp-pawn,.lp-board,.lp-press,.lp-blink,.lp-hud-icon,.lp-capy>svg{animation:none!important}}
 `;
