@@ -49,10 +49,21 @@ def filter_rows(rows, class_id):
     ]
 
 
-def build_sheets(period_id, class_id, dashboard, export_rows):
+def with_research_consent(rows, consented_uids):
+    """Marca em cada aluno se o responsável autorizou o uso na pesquisa (termo LGPD)."""
+    if consented_uids is None:
+        return rows
+    return [
+        {**row, 'researchConsent': 'sim' if row.get('studentUid') in consented_uids else 'não'}
+        for row in rows or []
+    ]
+
+
+def build_sheets(period_id, class_id, dashboard, export_rows, consented_uids=None):
+    students = with_research_consent(dashboard.get('studentMetrics'), consented_uids)
     return [
         ('Resumo', [{'periodId': period_id, 'classFilter': class_id, **(dashboard.get('summary') or {})}]),
-        ('Alunos', filter_rows(dashboard.get('studentMetrics'), class_id)),
+        ('Alunos', filter_rows(students, class_id)),
         ('Tentativas', filter_rows(export_rows.get('attempts'), class_id)),
         ('Atividades', filter_rows(dashboard.get('phaseMetrics'), class_id)),
         ('Transações', filter_rows(export_rows.get('transactions'), class_id)),

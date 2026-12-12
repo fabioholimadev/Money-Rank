@@ -578,7 +578,7 @@ export default function LandingPage() {
         </div>
         <div className="border-t-2 border-[#5a3a22]">
           <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-5 py-5 text-xs text-[#cdb89a] sm:flex-row sm:px-8">
-            <p>© {new Date().getFullYear()} Money Rank. Todos os direitos reservados.</p>
+            <p>© {new Date().getFullYear()} Money Rank. Todos os direitos reservados. <Link to="/privacidade" className="lp-foot-link">Política de privacidade</Link></p>
             <a href="#inicio" className="lp-foot-link" style={{ fontFamily: 'var(--font-pixel)' }}>▲ Voltar ao topo</a>
           </div>
         </div>

@@ -16,6 +16,7 @@ from .models import PedagogicalItem
 from .serializers import iso
 from .serializers import profile as profile_json
 from .services import admin as admin_service
+from .services import consent as consent_service
 from .services import export as export_service
 from .services import periods as periods_service
 from .services import profile as profile_service
@@ -281,8 +282,10 @@ def teacher_export(request):
         raise ApiError('invalid_class_filter', status=400)
     dashboard = reports_service.teacher_dashboard(request.user.uid, period_id)
     export_rows = reports_service.pilot_export_rows(period_id)
+    student_uids = [row.get('studentUid') for row in dashboard.get('studentMetrics') or [] if row.get('studentUid')]
+    consented = consent_service.research_uids(student_uids)
     content = export_service.build_workbook(
-        export_service.build_sheets(period_id, class_id, dashboard, export_rows),
+        export_service.build_sheets(period_id, class_id, dashboard, export_rows, consented_uids=consented),
     )
     response = HttpResponse(
         content, content_type='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',

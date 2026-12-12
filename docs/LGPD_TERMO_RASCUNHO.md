@@ -21,6 +21,8 @@ Os alunos são menores de idade. A LGPD (art. 14) pede o consentimento específi
 | API | `GET`/`POST /api/me/consent`, `POST /api/me/consent/revoke` (`core/views_consent.py`, `core/services/consent.py`) |
 | Banco | tabela `consent_records` (migração `0003_consentimento_lgpd`) |
 | Professor | `GET /api/schools/:id/students` devolve `consentAccepted` por aluno |
+| Planilha do professor | aba Alunos com a coluna `researchConsent` (sim/não): só "sim" quando o aceite vigente autoriza a pesquisa |
+| Power BI | view `analytics.dim_student_consent` (aceite mais recente não revogado, sem o nome do responsável). Para a pesquisa, filtrar `research_consent = TRUE` |
 
 Variáveis da API (Render):
 

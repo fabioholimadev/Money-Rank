@@ -42,6 +42,13 @@ def accepted_uids(uids):
                                             revoked_at__isnull=True).values_list('user_uid', flat=True))
 
 
+def research_uids(uids):
+    """Alunos com aceite vigente que autorizaram o uso dos dados na pesquisa."""
+    return set(ConsentRecord.objects.filter(user_uid__in=list(uids), term_version=term_version(),
+                                            revoked_at__isnull=True, research_use=True)
+               .values_list('user_uid', flat=True))
+
+
 def status(identity):
     user = User.objects.filter(uid=identity.uid).only('uid', 'role').first()
     applies = user is not None and user.role == UserRole.STUDENT

@@ -23,7 +23,7 @@ Escrito em 11/12/2026. Migração `core/migrations/0002_escolas_turmas_ranking_p
 | Painel do professor | `GET /api/schools/:id/students`: cada aluno com turma, fase atual, fases concluídas, tentativas, acertos, moedas, pontos na temporada, sequência e última atividade. Filtro por turma. |
 | Acesso aos produtos (`product_entitlements`) | Concessão de `SYSTEM` ou `GAME` para a escola inteira ou para uma pessoa, com plano e validade. Por enquanto o sistema fica aberto a todos e o jogo só aparece com concessão ativa. |
 | Vínculo com o jogo (`game_links`) | Tabela reservada: liga a conta do sistema ao jogador do jogo e guarda o estado que o jogo devolver. Nenhuma rota usa ainda. |
-| Power BI | Views novas `dim_school_classes`, `dim_ranking_seasons` e `fact_season_points` (mesma regra do ranking da API, conferido com 30 alunos aleatórios). `dim_students` ganhou a turma; `fact_coin_transactions` ganhou escola, turma e `is_workshop`. |
+| Power BI | Views novas `dim_school_classes`, `dim_ranking_seasons` e `fact_season_points` (mesma regra do ranking da API, conferido com 30 alunos aleatórios). `dim_students` ganhou a turma; `fact_coin_transactions` ganhou escola, turma e `is_workshop`. Em 12/12, `dim_student_consent` (aceite do termo LGPD por aluno, sem nome do responsável). |
 
 Quem administra a escola: o admin do sistema ou um professor vinculado àquela escola (`users.school_id`).
 
