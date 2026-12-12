@@ -258,3 +258,7 @@ O Money Rank reúne iniciativas de educação financeira e fiscal. Este reposit�
 O histórico das branches antigas está em [`docs/HISTORICO_BRANCHES.md`](docs/HISTORICO_BRANCHES.md).
 
 Para publicar: mescle o PR na `main`, depois abra um PR de `main` para `producao` (ou avance `producao` até a `main`) e dispare o deploy no Render.
+
+## Licença
+
+Código proprietário: todos os direitos reservados à Money Rank. Veja o arquivo [`LICENSE`](LICENSE). Para pedir autorização de uso, escreva para startup.moneyrank@gmail.com.
