@@ -202,3 +202,26 @@ LEFT JOIN capi_coin_transactions AS movement
   )
 WHERE season.status <> 'DRAFT'
 GROUP BY season.id, season.school_id, account.firebase_uid, account.school_class_id;
+
+-- Termo de consentimento (LGPD): aceite vigente de cada aluno, sem nome do
+-- responsável. Para a pesquisa, use só alunos com research_consent = TRUE
+-- (junte com dim_students por student_uid). Alunos sem linha aqui não aceitaram.
+-- Traz o aceite mais recente não revogado; se o termo mudar de versão, filtre
+-- term_version no Power BI pela versão vigente (CONSENT_TERM_VERSION).
+CREATE OR REPLACE VIEW analytics.dim_student_consent AS
+SELECT DISTINCT ON (record.user_uid)
+  record.user_uid AS student_uid,
+  record.term_version,
+  record.guardian_relationship,
+  record.guardian_consent,
+  record.student_assent,
+  record.research_use AS research_consent,
+  record.accepted_at,
+  (record.accepted_at AT TIME ZONE 'America/Fortaleza')::date AS accepted_local_date
+FROM consent_records AS record
+INNER JOIN users AS account
+  ON account.firebase_uid = record.user_uid
+  AND account.is_test = FALSE
+  AND account.role::text = 'STUDENT'
+WHERE record.revoked_at IS NULL
+ORDER BY record.user_uid, record.accepted_at DESC;

@@ -2,6 +2,17 @@
 
 Escrito em 11/12/2026. Implantação prevista: fevereiro de 2027, na ETE Jurandir Bezerra Lins, coletando dados dos alunos.
 
+## Situação em 12/12/2026
+
+O diagnóstico abaixo é de 11/12, antes da publicação. Desde então:
+
+- **No ar:** a API Django (`money-rank-api-django`) e o site (`money-rank-web`) publicam da branch `producao`, que fica sempre igual à `main` (fluxo: branch de trabalho, PR para `main`, avançar `producao`, deploy manual no Render). A migração Django já está na `main`.
+- **Login:** Firebase Auth com Google e App Check funcionando em produção.
+- **Banco:** PostgreSQL grátis do Render (`money-rank-db-demo`), que **vence em 31/12/2026**. Precisa virar plano pago antes disso.
+- **Etapa 1 (demonstração):** feita.
+- **Etapa 3:** telas de turmas, temporadas e ranking por escola (PR #8); termo LGPD com registro do aceite, desligado até a escola validar (PR #9); revisão das telas no celular (PR #9); consentimento na exportação Excel e no Power BI (esta mudança). Detalhes em cada item abaixo.
+- **Falta de você:** plano pago do banco e da API, exportar os dados antigos do Cloud SQL, lista de turmas da ETE, quem valida o termo, links da equipe na página inicial.
+
 ## 1. Diagnóstico
 
 **A migração para Python já está feita no código.** Ela está na branch `feat/django-api` (último commit em 30/11/2026), não na `main`. A `main` ainda tem a versão antiga (React + Express + Supabase, de outubro).
@@ -81,10 +92,10 @@ Decidir e montar (passos B2 a B4 do handoff):
 - domínio próprio, se houver.
 
 ### Etapa 3. Adaptar à ETE (até 31/01)
-1. **Turmas e ranking por escola.** Feito na API em 11/12/2026: turmas cadastradas por escola, temporadas do ranking (semana, mês, trimestre ou livre) com prêmios, painel por aluno e acesso separado ao jogo. Detalhes em `docs/ESCOLAS_RANKING_E_JOGO.md`. Falta: as telas no frontend e a lista de turmas da ETE.
-2. **LGPD e consentimento.** Os alunos são menores e os dados serão usados em pesquisa. Precisa de termo de consentimento dos responsáveis e assentimento do aluno, aceite registrado no sistema (data e versão do termo), política de privacidade e prazo de guarda. O texto deve ser validado com a escola.
-3. **Coleta de dados.** A exportação Excel do professor e as 9 views do Power BI (`backend/django-api/powerbi/`) já existem e escondem e-mails. Definir quais indicadores a pesquisa precisa e conferir se as views cobrem.
-4. **Revisão das telas** no celular e nos dois temas, e das fotos da equipe na página inicial.
+1. **Turmas e ranking por escola.** Feito na API em 11/12/2026: turmas cadastradas por escola, temporadas do ranking (semana, mês, trimestre ou livre) com prêmios, painel por aluno e acesso separado ao jogo. Detalhes em `docs/ESCOLAS_RANKING_E_JOGO.md`. Telas no frontend feitas em 11/12 (PR #8: `/professor/turmas`, ranking da escola em `/ranking`, `/admin/acessos`). Falta: a lista de turmas da ETE.
+2. **LGPD e consentimento.** Os alunos são menores e os dados serão usados em pesquisa. Precisa de termo de consentimento dos responsáveis e assentimento do aluno, aceite registrado no sistema (data e versão do termo), política de privacidade e prazo de guarda. O texto deve ser validado com a escola. Feito em 11/12 (PR #9): rascunho do termo em `/consentimento`, aceite registrado com versão e data, revogação, e o painel do professor mostra quem aceitou. Fica desligado até a validação (`CONSENT_REQUIRED=true` liga). Ver `docs/LGPD_TERMO_RASCUNHO.md`. Falta: validar o texto, política de privacidade e prazo de guarda.
+3. **Coleta de dados.** A exportação Excel do professor e as 9 views do Power BI (`backend/django-api/powerbi/`) já existem e escondem e-mails. Definir quais indicadores a pesquisa precisa e conferir se as views cobrem. Feito em 12/12: a aba Alunos da planilha ganhou a coluna `researchConsent` (sim/não) e o Power BI ganhou a view `analytics.dim_student_consent` (aceite vigente de cada aluno, sem o nome do responsável), para a pesquisa usar só quem autorizou. Agora são 13 views. Falta: a lista de indicadores da pesquisa.
+4. **Revisão das telas** no celular e nos dois temas, e das fotos da equipe na página inicial. Celular feito em 11/12: todas as telas de aluno, professor e admin conferidas em 320px; só Oficinas transbordava, corrigido. Fotos da equipe atualizadas; faltam os links de LinkedIn, Instagram e Lattes.
 
 ### Etapa 4. Piloto (última semana de janeiro)
 Uma turma ou um grupo de teste na ETE usando o ambiente definitivo. Repetir o teste de carga no Render (contra o ambiente de teste ou demonstração, nunca com dados reais). Corrigir o que aparecer.

@@ -67,3 +67,26 @@ class ConsentTests(ApiTestCase):
         self.call(STUDENT, 'post', '/api/me/consent', VALID)
         rows = self.call(TEACHER, 'get', f'/api/schools/{school.id}/students').json()['students']
         self.assertTrue(rows[0]['consentAccepted'])
+
+
+class ConsentExportTests(ApiTestCase):
+    def test_research_uids_only_with_research_use(self):
+        from core.services import consent as consent_service
+        version = settings.MONEYRANK['CONSENT_TERM_VERSION']
+        base = {'term_version': version, 'guardian_name': 'Resp', 'guardian_relationship': 'Mãe',
+                'guardian_consent': True, 'student_assent': True}
+        ConsentRecord.objects.create(user_uid='a1', research_use=True, **base)
+        ConsentRecord.objects.create(user_uid='a2', research_use=False, **base)
+        ConsentRecord.objects.create(user_uid='a3', research_use=True, term_version='antiga',
+                                     guardian_name='Resp', guardian_relationship='Pai')
+        self.assertEqual(consent_service.research_uids(['a1', 'a2', 'a3', 'a4']), {'a1'})
+
+    def test_student_sheet_marks_consent_without_uid(self):
+        from core.services import export as export_service
+        dashboard = {'studentMetrics': [{'studentUid': 'a1', 'points': 3}, {'studentUid': 'a2', 'points': 1}]}
+        sheets = dict(export_service.build_sheets('p-1', 'TODAS', dashboard, {}, consented_uids={'a1'}))
+        alunos = sheets['Alunos']
+        self.assertEqual([row['researchConsent'] for row in alunos], ['sim', 'não'])
+        self.assertTrue(all('studentUid' not in row for row in alunos))
+        sem_termo = dict(export_service.build_sheets('p-1', 'TODAS', dashboard, {}))['Alunos']
+        self.assertNotIn('researchConsent', sem_termo[0])
