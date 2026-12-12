@@ -4,6 +4,7 @@ import { BrowserRouter as Router, Navigate, Outlet, Routes, Route } from 'react-
 import LandingPage from './pages/LandingPage';
 import Login from './pages/Login';
 import CompleteProfile from './pages/CompleteProfile';
+import Privacidade from './pages/Privacidade';
 import Consentimento from './pages/Consentimento';
 import ConsentGate from './components/ConsentGate';
 
@@ -56,6 +57,7 @@ function App() {
         {/* ── Rotas públicas (sem TopBar / BottomNav) ──────────────────── */}
         <Route path="/" element={<LandingPage />} />
         <Route path="/login" element={<Login />} />
+        <Route path="/privacidade" element={<Privacidade />} />
         <Route
           path="/completar-perfil"
           element={

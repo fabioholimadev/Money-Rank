@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { BrandWordmark } from '../components/BrandIdentity';
 import { CONSENT_TERM } from '../constants/consentTerm';
 import { markConsentAccepted } from '../lib/consentCache';
@@ -51,6 +51,7 @@ export default function Consentimento() {
           <h1 className="mt-2 text-2xl font-black sm:text-3xl">{CONSENT_TERM.title}</h1>
           <p className="mt-3 text-sm leading-6 text-(--mr-text-muted)">{CONSENT_TERM.intro}</p>
           {status?.termVersion && <p className="mt-2 text-xs text-(--mr-text-subtle)">Versão do termo: {status.termVersion}</p>}
+          <p className="mt-2 text-xs text-(--mr-text-subtle)">Mais detalhes na <Link to="/privacidade" className="underline">política de privacidade</Link>.</p>
 
           <div className="mt-6 space-y-4">
             {CONSENT_TERM.sections.map((section) => (

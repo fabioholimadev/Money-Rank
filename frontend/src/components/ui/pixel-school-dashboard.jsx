@@ -173,6 +173,11 @@ export function PixelSchoolDashboard({
     });
   }, [studentRows, classId, sort]);
 
+  const consentSummary = useMemo(() => {
+    const accepted = sortedStudents.filter((row) => row.consentAccepted).length;
+    return accepted > 0 ? `termo aceito: ${accepted} de ${sortedStudents.length}` : '';
+  }, [sortedStudents]);
+
   const prizes = view.season?.prizes || [];
   const daysLeft = view.season?.endsAt ? Math.max(0, Math.ceil((new Date(view.season.endsAt).getTime() - now) / 86400000)) : null;
 
@@ -279,7 +284,7 @@ export function PixelSchoolDashboard({
         </div>
 
         <div className="mrpx-grid-main">
-          <Panel title="Alunos" sub="Clique no título da coluna para ordenar">
+          <Panel title="Alunos" sub={consentSummary ? `Clique no título da coluna para ordenar · ${consentSummary}` : 'Clique no título da coluna para ordenar'}>
             <div className="mrpx-table-wrap">
               <table className="mrpx-table">
                 <thead>
@@ -299,7 +304,11 @@ export function PixelSchoolDashboard({
                   )}
                   {sortedStudents.map((row) => (
                     <tr key={row.uid}>
-                      <td><strong>{row.preferredName}</strong>{row.currentStreak >= 3 && <span className="mrpx-streak" title="Sequência de dias"> 🔥{row.currentStreak}</span>}</td>
+                      <td>
+                        <strong>{row.preferredName}</strong>
+                        {row.currentStreak >= 3 && <span className="mrpx-streak" title="Sequência de dias"> 🔥{row.currentStreak}</span>}
+                        {row.consentAccepted && <span className="mrpx-consent" title="Termo de consentimento aceito pelo responsável"> ✓ termo</span>}
+                      </td>
                       <td>
                         {row.classId ? (
                           <button type="button" className="mrpx-link" onClick={() => onClassChange?.(row.classId)}>{row.className}</button>
@@ -609,7 +618,7 @@ const CSS = `
 .mrpx-kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .mrpx-kpi-ring{grid-column:1/-1}
 @media(min-width:1024px){.mrpx-kpis{grid-template-columns:repeat(5,minmax(0,1fr))}.mrpx-kpi-ring{grid-column:auto}}
-@media(max-width:639px){.mrpx-hud-side{display:none}.mrpx-title{margin-left:0}.mrpx-spark{display:none}.mrpx-kpi{min-height:0}.mrpx-hud,.mrpx-toolbar{padding-left:12px;padding-right:12px}.mrpx-body{padding:12px}}
+@media(max-width:639px){.mrpx-cloud-a,.mrpx-cloud-b{display:none}.mrpx-hud-side{display:none}.mrpx-title{margin-left:0}.mrpx-spark{display:none}.mrpx-kpi{min-height:0}.mrpx-hud,.mrpx-toolbar{padding-left:12px;padding-right:12px}.mrpx-body{padding:12px}}
 .mrpx-kpi{position:relative;text-align:left;padding:12px 14px;cursor:pointer;color:inherit;font:inherit;display:flex;flex-direction:column;gap:2px;min-height:112px}
 .mrpx-kpi:hover{transform:translate(-1px,-1px);box-shadow:inset 0 0 0 2px var(--bevel),5px 5px 0 var(--shadow)}
 .mrpx-kpi.mrpx-active{background:var(--active);outline:3px solid var(--accent2);outline-offset:-7px}
@@ -682,6 +691,7 @@ const CSS = `
 .mrpx-table td{padding:7px 6px;border-bottom:2px dashed var(--soft)}
 .mrpx-table tbody tr:hover{background:var(--hl)}
 .mrpx-link{background:none;border:0;padding:0;color:var(--link);text-decoration:underline;cursor:pointer;font:inherit}
+.mrpx-consent{font-size:11px;font-weight:700;color:var(--good);white-space:nowrap}
 .mrpx-phases{display:inline-flex;gap:3px}.mrpx-phases i{width:12px;height:12px;border:2px solid var(--line);background:var(--soft2)}.mrpx-phases i.on{background:var(--accent2)}
 .mrpx-prizes{list-style:none;margin:0;padding:0 12px;display:flex;flex-direction:column;gap:8px}
 .mrpx-prizes li{display:flex;gap:10px;align-items:center;border:2px solid var(--line);background:var(--prize);padding:8px}
